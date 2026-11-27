@@ -1,0 +1,250 @@
+
+name: Tennis Deciding Set Telegram Alerts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packages
+        run: pip install requests pycryptodome
+
+      - name: Check live matches and send alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import json
+          import base64
+          import requests
+          from datetime import datetime, timezone
+          from Crypto.Cipher import AES
+          from Crypto.Protocol.KDF import PBKDF2
+          from Crypto.Hash import SHA256
+          from Crypto.Util.Padding import unpad
+
+          APP = "FW6137D1984DA35ACE"
+          KEY = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
+          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+
+          BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+          CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+          def decrypt_feed(value):
+              raw = base64.b64decode(value).decode("latin1")
+              ciphertext, iv = raw.split(":", 1)
+              key = PBKDF2(
+                  KEY,
+                  SALT,
+                  dkLen=32,
+                  count=100,
+                  hmac_hash_module=SHA256
+              )
+              cipher = AES.new(
+                  key,
+                  AES.MODE_CBC,
+                  bytes.fromhex(iv)
+              )
+              plain = unpad(
+                  cipher.decrypt(base64.b64decode(ciphertext)),
+                  16
+              )
+              return json.loads(plain.decode("utf-8"))
+
+          def normalize(name):
+              return re.findall(r"[a-z0-9]+", name.lower())
+
+          def load_selected():
+              selected = []
+              with open("Matches.txt", encoding="utf-8") as f:
+                  for line in f:
+                      if " - " in line:
+                          a, b = line.strip().split(" - ", 1)
+                          if a.strip() and b.strip():
+                              selected.append(
+                                  (normalize(a), normalize(b))
+                              )
+              return selected
+
+          def matches_selected(players, selected):
+              names = [normalize(p) for p in players]
+
+              for x, y in selected:
+                  for i in range(len(names)):
+                      for j in range(i + 1, len(names)):
+                          if (
+                              set(x).issubset(set(names[i]))
+                              and set(y).issubset(set(names[j]))
+                          ) or (
+                              set(x).issubset(set(names[j]))
+                              and set(y).issubset(set(names[i]))
+                          ):
+                              return True
+              return False
+
+          date = datetime.now(timezone.utc).strftime("%Y%m%d")
+          url = (
+              "https://es-ds.enetscores.com/11.720/"
+              + APP
+              + "/live-en-livescore-daily-2-"
+              + date
+          )
+
+          response = requests.get(
+              url,
+              headers={"X-ES-code": APP},
+              timeout=30
+          )
+          response.raise_for_status()
+
+          outer = response.json()
+          data = decrypt_feed(outer["content"])
+          tournaments = data.get("data", {})
+
+          selected = load_selected()
+
+          try:
+              with open("alerted_matches.json", encoding="utf-8") as f:
+                  alerted = set(str(x) for x in json.load(f))
+          except (FileNotFoundError, json.JSONDecodeError):
+              alerted = set()
+
+          found = 0
+          sent = 0
+
+          for tournament in tournaments.values():
+              for match in tournament.get("e", {}).values():
+
+                  if str(match.get("st")) != "inprogress":
+                      continue
+
+                  if str(match.get("ns")) != "3":
+                      continue
+
+                  if str(match.get("si")) != "265":
+                      continue
+
+                  match_id = str(match.get("id", ""))
+
+                  if not match_id or match_id in alerted:
+                      continue
+
+                  par = match.get("par", {})
+                  if isinstance(par, dict):
+                      entries = list(par.values())
+                  elif isinstance(par, list):
+                      entries = par
+                  else:
+                      continue
+
+                  entries = [
+                      p for p in entries
+                      if isinstance(p, dict) and p.get("pn")
+                  ]
+
+                  players = [str(p["pn"]) for p in entries]
+
+                  if len(players) < 2:
+                      continue
+
+                  if not matches_selected(players, selected):
+                      continue
+
+                  found += 1
+
+                  side_a = [
+                      str(p["pn"]) for key, p in (
+                          par.items() if isinstance(par, dict)
+                          else enumerate(par)
+                      )
+                      if str(key) in ("1", "3")
+                      and isinstance(p, dict) and p.get("pn")
+                  ]
+
+                  side_b = [
+                      str(p["pn"]) for key, p in (
+                          par.items() if isinstance(par, dict)
+                          else enumerate(par)
+                      )
+                      if str(key) in ("2", "4")
+                      and isinstance(p, dict) and p.get("pn")
+                  ]
+
+                  if not side_a or not side_b:
+                      side_a = [players[0]]
+                      side_b = [players[1]]
+
+                  score_a = entries[0]
+                  score_b = entries[1]
+
+                  s1 = str(score_a.get("rs80", "-")) + " - " + str(score_b.get("rs80", "-"))
+                  s2 = str(score_a.get("rs81", "-")) + " - " + str(score_b.get("rs81", "-"))
+                  s3 = str(score_a.get("rs82", "-")) + " - " + str(score_b.get("rs82", "-"))
+
+                  message = (
+                      "🎾 TENNIS - THIRD SET ALERT\n\n"
+                      + " vs ".join(side_a)
+                      + " vs "
+                      + " / ".join(side_b)
+                      + "\n\n"
+                      + "Set 1: " + s1 + "\n"
+                      + "Set 2: " + s2 + "\n"
+                      + "Set 3: " + s3 + "\n\n"
+                      + "Tournament: "
+                      + str(tournament.get("t", {}).get("nm", "Unknown"))
+                      + "\nMatch ID: " + match_id
+                  )
+
+                  tg = requests.post(
+                      "https://api.telegram.org/bot"
+                      + BOT_TOKEN
+                      + "/sendMessage",
+                      data={
+                          "chat_id": CHAT_ID,
+                          "text": message
+                      },
+                      timeout=20
+                  )
+                  tg.raise_for_status()
+
+                  result = tg.json()
+                  if not result.get("ok"):
+                      raise RuntimeError(
+                          "Telegram rejected alert: " + str(result)
+                      )
+
+                  print("TELEGRAM ALERT SENT:", match_id)
+                  alerted.add(match_id)
+                  sent += 1
+
+          with open("alerted_matches.json", "w", encoding="utf-8") as f:
+              json.dump(sorted(alerted), f, indent=2)
+
+          print("Selected matches:", len(selected))
+          print("New selected third-set matches:", found)
+          print("Telegram alerts sent:", sent)
+          PY
+
+      - name: Save alert history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alerted_matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update alerted tennis matches"
+            git push
+          fi
