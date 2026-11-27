@@ -1,0 +1,93 @@
+
+name: Tennis Deciding Set Telegram Alerts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install Python packages
+        run: pip install requests pycryptodome
+
+      - name: Check live tennis matches
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cat > monitor.py <<'PY'
+          import os, json, base64, requests, hashlib
+          from datetime import datetime, timezone
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import unpad
+          from Crypto.Protocol.KDF import PBKDF2
+          from Crypto.Hash import SHA256
+
+          APP = "FW6137D1984DA35ACE"
+          BASE = "https://es-ds.enetscores.com/11.720/"
+          PASSWORD = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
+          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+
+          date = datetime.now(timezone.utc).strftime("%Y%m%d")
+          url = BASE + APP + "/live-en-livescore-daily-2-" + date
+
+          response = requests.get(
+              url,
+              headers={"X-ES-code": APP},
+              timeout=30
+          )
+          response.raise_for_status()
+          encrypted = response.json()["content"]
+
+          raw = base64.b64decode(encrypted).decode("latin1")
+          cipher_text, iv_hex = raw.split(":")
+          key = PBKDF2(
+              PASSWORD.encode(),
+              SALT.encode(),
+              dkLen=32,
+              count=100,
+              hmac_hash_module=SHA256
+          )
+          cipher = AES.new(key, AES.MODE_CBC, bytes.fromhex(iv_hex))
+          plain = unpad(
+              cipher.decrypt(base64.b64decode(cipher_text)),
+              AES.block_size
+          ).decode("utf-8")
+
+          data = json.loads(plain)["data"]
+
+          def walk(obj):
+              if isinstance(obj, dict):
+                  if all(k in obj for k in ("id", "st", "si", "ns")):
+                      yield obj
+                  for value in obj.values():
+                      yield from walk(value)
+              elif isinstance(obj, list):
+                  for value in obj:
+                      yield from walk(value)
+
+          matches = list(walk(data))
+          print("Matches found:", len(matches))
+
+          for match in matches:
+              if str(match.get("st")) == "inprogress":
+                  print(
+                      "LIVE:",
+                      match.get("id"),
+                      "set code:", match.get("si"),
+                      "sets:", match.get("ns")
+                  )
+
+          print("Feed downloaded and decrypted successfully.")
+          PY
+
+          python monitor.py
