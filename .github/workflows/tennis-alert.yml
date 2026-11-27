@@ -1,0 +1,172 @@
+
+name: Tennis Deciding Set Telegram Alerts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packages
+        run: pip install requests pycryptodome
+
+      - name: Monitor selected matches
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cat > monitor.py <<'PY'
+          import os, json, base64, re, requests
+          from datetime import datetime, timezone
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import unpad
+          from Crypto.Protocol.KDF import PBKDF2
+          from Crypto.Hash import SHA256
+
+          APP = "FW6137D1984DA35ACE"
+          PASSWORD = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
+          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+
+          def tokens(name):
+              return set(re.findall(r"[a-z0-9]+", name.lower()))
+
+          def same_player(selected_name, feed_name):
+              a = tokens(selected_name)
+              b = tokens(feed_name)
+              return len(a) >= 2 and len(b) >= 2 and (
+                  a.issubset(b) or b.issubset(a)
+              )
+
+          selected = []
+          with open("Matches.txt", encoding="utf-8") as f:
+              for line in f:
+                  if "-" in line:
+                      a, b = line.strip().split("-", 1)
+                      if a.strip() and b.strip():
+                          selected.append((a.strip(), b.strip()))
+
+          print("Selected matches:", len(selected))
+
+          date = datetime.now(timezone.utc).strftime("%Y%m%d")
+          url = (
+              "https://es-ds.enetscores.com/11.720/"
+              + APP + "/live-en-livescore-daily-2-" + date
+          )
+
+          response = requests.get(
+              url, headers={"X-ES-code": APP}, timeout=30
+          )
+          response.raise_for_status()
+
+          encrypted = response.json()["content"]
+          raw = base64.b64decode(encrypted).decode("latin1")
+          ciphertext, iv = raw.split(":", 1)
+
+          key = PBKDF2(
+              PASSWORD.encode(), SALT.encode(),
+              dkLen=32, count=100, hmac_hash_module=SHA256
+          )
+
+          cipher = AES.new(key, AES.MODE_CBC, bytes.fromhex(iv))
+          plain = unpad(
+              cipher.decrypt(base64.b64decode(ciphertext)),
+              AES.block_size
+          ).decode("utf-8")
+
+          data = json.loads(plain)["data"]
+
+          def walk(obj):
+              if isinstance(obj, dict):
+                  if all(k in obj for k in ("id", "st", "si", "ns", "par")):
+                      yield obj
+                  for value in obj.values():
+                      yield from walk(value)
+              elif isinstance(obj, list):
+                  for value in obj:
+                      yield from walk(value)
+
+          try:
+              with open("alerted_matches.json", encoding="utf-8") as f:
+                  alerted = set(str(x) for x in json.load(f))
+          except FileNotFoundError:
+              alerted = set()
+
+          new_alerts = []
+
+          for match in walk(data):
+              if str(match.get("st")) != "inprogress":
+                  continue
+              if str(match.get("ns")) != "3":
+                  continue
+              if str(match.get("si")) != "265":
+                  continue
+
+              event_id = str(match["id"])
+              if event_id in alerted:
+                  continue
+
+              players = [
+                  p.get("pn", "")
+                  for p in match.get("par", {}).values()
+                  if isinstance(p, dict) and p.get("pn")
+              ]
+
+              if len(players) < 2:
+                  continue
+
+              for a, b in selected:
+                  if (
+                      any(same_player(a, p) for p in players)
+                      and any(same_player(b, p) for p in players)
+                  ):
+                      message = (
+                          "🎾 DECIDING SET ALERT\n\n"
+                          + a + " vs " + b
+                          + "\nMatch ID: " + event_id
+                          + "\nStatus: Third set in progress"
+                      )
+
+                      tg = requests.post(
+                          "https://api.telegram.org/bot"
+                          + os.environ["TELEGRAM_BOT_TOKEN"]
+                          + "/sendMessage",
+                          json={
+                              "chat_id": os.environ["TELEGRAM_CHAT_ID"],
+                              "text": message
+                          },
+                          timeout=20
+                      )
+                      tg.raise_for_status()
+
+                      print("TELEGRAM ALERT SENT:", event_id)
+                      alerted.add(event_id)
+                      new_alerts.append(event_id)
+                      break
+
+          with open("alerted_matches.json", "w", encoding="utf-8") as f:
+              json.dump(sorted(alerted), f)
+
+          print("New alerts:", len(new_alerts))
+          print("Monitor completed.")
+          PY
+
+          python monitor.py
+
+      - name: Save alert history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alerted_matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update tennis alert history"
+            git push
+          fi
