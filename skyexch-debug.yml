@@ -1,18 +1,27 @@
-name: SkyExch Debug
+
+name: SkyExch Match URL Test
 
 on:
   workflow_dispatch:
 
 jobs:
-  debug:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Find JavaScript files
+      - name: Test live match page
         run: |
-          curl -L -s https://www.skyexch.biz/ -o page.html
-          echo "HTML size:"
+          URL="https://www.skyexch.biz/#/fullMarket/2-36365442?marketId=1.266109849"
+
+          echo "Testing SkyExch live match page..."
+
+          curl -L -A "Mozilla/5.0" \
+            -sS -o page.html \
+            -w "HTTP status: %{http_code}\n" \
+            "https://www.skyexch.biz/"
+
+          echo "Downloaded size:"
           wc -c page.html
-          echo "JavaScript files:"
-          grep -Eo 'src=["'\''][^"'\'']+\.js[^"'\'']*' page.html || echo "No JS files found"
-          echo "HTML preview:"
-          head -c 1000 page.html
+
+          echo "Page preview:"
+          head -c 500 page.html
+
