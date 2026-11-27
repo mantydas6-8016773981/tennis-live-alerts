@@ -1,0 +1,32 @@
+
+name: TennisExplorer Subject Investigation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract live-score request logic
+        run: |
+          curl -L -sS "https://es-djs.enetscores.com/js/widget/livescore/tennis/v2.0.1/default/livescore.min.js?c=FW6137D1984DA35ACE_d41d8cd98f00b204e9800998ecf8427e" -o livescore.js
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          js = Path("livescore.js").read_text(errors="ignore")
+
+          for term in [
+              "livescoreSubscribe:function",
+              "formatHttpSubject:function",
+              "formatHttpOptions:function",
+              "livescoreAjaxSubject:"
+          ]:
+              print("\n---", term, "---")
+              positions = [m.start() for m in re.finditer(re.escape(term), js)]
+              print("Occurrences:", len(positions))
+              for pos in positions[:3]:
+                  print(js[max(0, pos-500):pos+1800])
+          PY
