@@ -1,0 +1,54 @@
+
+name: TennisExplorer Monitor Test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Check TennisExplorer
+        run: |
+          python -m pip install requests beautifulsoup4
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+
+          url = "https://www.tennisexplorer.com/live/"
+          headers = {
+              "User-Agent": "Mozilla/5.0"
+          }
+
+          response = requests.get(
+              url, headers=headers, timeout=30
+          )
+
+          print("HTTP status:", response.status_code)
+          print("Page size:", len(response.text))
+
+          response.raise_for_status()
+
+          soup = BeautifulSoup(response.text, "html.parser")
+          page = soup.get_text(" ", strip=True).lower()
+
+          matches = Path("Matches.txt").read_text(
+              encoding="utf-8"
+          ).splitlines()
+
+          print("\nMATCH CHECK:")
+          for match in matches:
+              names = match.lower().split(" - ")
+              found = all(
+                  name.split()[0] in page for name in names
+              )
+              print(("FOUND: " if found else "NOT FOUND: ") + match)
+
+          print("\nTennisExplorer access test completed.")
+          PY
