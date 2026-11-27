@@ -1,0 +1,41 @@
+
+name: TennisExplorer API Investigation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download scripts
+        run: |
+          mkdir -p scripts
+
+          for file in main.js.php xhr-lib.js lib-cjs.js; do
+            curl -L -sS \
+              "https://www.tennisexplorer.com/res/$file" \
+              -o "scripts/$file"
+          done
+
+      - name: Find live score requests
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          patterns = [
+              r'.{0,150}(?:setRequestFile|setMethod|setVar).{0,250}',
+              r'.{0,150}(?:XMLHttpRequest|ajax|fetch\().{0,250}',
+              r'.{0,150}(?:/res/|\.php|/live/|score|match).{0,250}'
+          ]
+
+          for filename in ["main.js.php", "xhr-lib.js", "lib-cjs.js"]:
+              path = Path("scripts") / filename
+              content = path.read_text(errors="ignore")
+              print("\n---", filename, "---")
+              for pattern in patterns:
+                  matches = re.findall(pattern, content, re.I)
+                  for match in matches[:15]:
+                      print(match[:450])
+          PY
