@@ -1,0 +1,32 @@
+
+name: TennisExplorer Script Investigation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect live score scripts
+        run: |
+          curl -L -sS -A "Mozilla/5.0" \
+            https://www.tennisexplorer.com/live/ -o page.html
+
+          mkdir -p scripts
+
+          grep -Eo 'src="[^"]+"' page.html |
+            cut -d '"' -f2 |
+            grep '^/res/' |
+            sort -u |
+            while read src; do
+              file=$(basename "$src" | cut -d '?' -f1)
+              echo "Downloading $file"
+              curl -L -sS \
+                "https://www.tennisexplorer.com$src" \
+                -o "scripts/$file"
+            done
+
+          echo "Searching scripts for live score data:"
+          grep -Eio '.{0,100}(ajax|livescore|score|match|xhr|api|json|/live/).{0,150}' \
+            scripts/* | head -60 || true
