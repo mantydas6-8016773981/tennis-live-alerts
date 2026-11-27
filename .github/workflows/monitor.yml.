@@ -1,0 +1,60 @@
+
+name: TennisExplorer Monitor Test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Inspect TennisExplorer live page
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m pip install requests beautifulsoup4
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+
+          matches_file = Path("matches.txt")
+
+          if not matches_file.exists():
+              raise SystemExit("ERROR: matches.txt not found")
+
+          matches = [
+              line.strip()
+              for line in matches_file.read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          ]
+
+          print("Selected matches:", len(matches))
+
+          url = "https://www.tennisexplorer.com/live/"
+          headers = {
+              "User-Agent": "Mozilla/5.0"
+          }
+
+          response = requests.get(
+              url,
+              headers=headers,
+              timeout=30
+          )
+
+          print("HTTP status:", response.status_code)
+          print("Page size:", len(response.text))
+          response.raise_for_status()
+
+          soup = BeautifulSoup(response.text, "html.parser")
+
+          print("\nPAGE TEXT PREVIEW:")
+          print(soup.get_text(" ", strip=True)[:5000])
+
+          print("\nINSPECTION COMPLETED")
+          PY
