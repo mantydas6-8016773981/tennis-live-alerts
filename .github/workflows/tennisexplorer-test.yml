@@ -1,0 +1,22 @@
+
+name: TennisExplorer Live Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find live score scripts
+        run: |
+          curl -L --max-time 30 \
+            -A "Mozilla/5.0" \
+            -sS https://www.tennisexplorer.com/live/ \
+            -o page.html
+
+          echo "JavaScript files:"
+          grep -Eo 'src="[^"]+\.js[^"]*"' page.html | sort -u
+
+          echo "Live and API references:"
+          grep -Eio '.{0,80}(ajax|api|live|score).{0,100}' page.html | head -30
