@@ -1,0 +1,25 @@
+
+name: TennisExplorer Data Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live tennis data
+        run: |
+          URL="https://es-ds.enetscores.com/11.720/FW6137D1984DA35ACE/live-en-livescore-daily-2-20261127"
+
+          curl -L --max-time 30 -sS \
+            -H "X-ES-code: FW6137D1984DA35ACE" \
+            -o data.txt \
+            -w "HTTP status: %{http_code}\n" \
+            "$URL"
+
+          echo "Response size:"
+          wc -c data.txt
+
+          echo "Response preview:"
+          head -c 2500 data.txt
