@@ -1,0 +1,26 @@
+
+name: TennisExplorer Live Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test live page access
+        run: |
+          curl -L --max-time 30 \
+            -A "Mozilla/5.0" \
+            -sS -o page.html \
+            -w "HTTP status: %{http_code}\n" \
+            https://www.tennisexplorer.com/live/
+
+          echo "Page size:"
+          wc -c page.html
+
+          echo "Searching for players:"
+          grep -iE "Bailly|Pietri" page.html | head -10 || true
+
+          echo "Page preview:"
+          head -c 1000 page.html
