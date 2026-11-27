@@ -1,0 +1,40 @@
+
+name: TennisExplorer Endpoint Investigation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download live-score files
+        run: |
+          mkdir -p scripts
+          curl -L -sS "https://es-djs.enetscores.com/js/widget/livescore/tennis/v2.0.1/default/livescore.min.js?c=FW6137D1984DA35ACE_d41d8cd98f00b204e9800998ecf8427e" -o scripts/livescore.js
+          curl -L -sS "https://es-cfg.enetscores.com/ws/11.720.0/FW6137D1984DA35ACE" -o scripts/config.js
+
+      - name: Extract score request details
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          js = Path("scripts/livescore.js").read_text(errors="ignore")
+          cfg = Path("scripts/config.js").read_text(errors="ignore")
+
+          print("--- CONFIGURATION ---")
+          for key in ["dt_url", "mqtt_url", "use_websocket_updates",
+                      "livescore_tennis_resub_interval", "observer_type"]:
+              m = re.search(r'"' + re.escape(key) + r'"\s*:\s*"([^"]*)"', cfg)
+              if m:
+                  print(key, "=", m.group(1))
+
+          print("\n--- JAVASCRIPT REQUEST REFERENCES ---")
+          for term in ["dt_url", "livescore_tennis", "observer_api",
+                       "resubscribe", "eventFK", "data_encryption"]:
+              positions = [m.start() for m in re.finditer(re.escape(term), js, re.I)]
+              print("\nTERM:", term, "| occurrences:", len(positions))
+              for pos in positions[:4]:
+                  print(js[max(0,pos-350):pos+600])
+          PY
