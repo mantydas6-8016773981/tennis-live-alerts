@@ -1,0 +1,35 @@
+
+name: TennisExplorer Subject Trace
+
+on:
+  workflow_dispatch:
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trace live-score subject
+        run: |
+          curl -L -sS "https://es-djs.enetscores.com/js/widget/livescore/tennis/v2.0.1/default/livescore.min.js?c=FW6137D1984DA35ACE_d41d8cd98f00b204e9800998ecf8427e" -o livescore.js
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          js = Path("livescore.js").read_text(errors="ignore")
+
+          terms = [
+              "livescoreAjaxSubject=",
+              "livescoreInitialSubjects=",
+              "livescoreUpdateSubjects=",
+              "setLivescore",
+              "prepareLivescore",
+              "livescoreSubscribe"
+          ]
+
+          for term in terms:
+              positions = [m.start() for m in re.finditer(re.escape(term), js, re.I)]
+              print("\n---", term, "| occurrences:", len(positions), "---")
+              for pos in positions[:8]:
+                  print(js[max(0, pos-500):pos+1200])
+          PY
