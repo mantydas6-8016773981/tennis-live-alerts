@@ -1,0 +1,276 @@
+
+name: Tennis Deciding Set Telegram Alerts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tennis-deciding-set-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packages
+        run: pip install requests pycryptodome
+
+      - name: Monitor selected matches
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import json
+          import time
+          import base64
+          import unicodedata
+          import requests
+          from pathlib import Path
+          from datetime import datetime, timedelta, timezone
+          from Crypto.Cipher import AES
+          from Crypto.Protocol.KDF import PBKDF2
+          from Crypto.Hash import SHA256
+          from Crypto.Util.Padding import unpad
+
+          KEY = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
+          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+          HEADER = "FW6137D1984DA35ACE"
+
+          BOT = os.environ["TELEGRAM_BOT_TOKEN"]
+          CHAT = os.environ["TELEGRAM_CHAT_ID"]
+
+          match_file = Path("Matches.txt")
+          state_file = Path("alerted.txt")
+
+          if not match_file.exists():
+              raise SystemExit("ERROR: Matches.txt not found")
+
+          selected = [
+              line.strip()
+              for line in match_file.read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          ]
+
+          if not selected:
+              raise SystemExit("ERROR: No matches in Matches.txt")
+
+          print("SELECTED MATCHES:", len(selected))
+
+          alerted = set()
+          if state_file.exists():
+              alerted = set(state_file.read_text().splitlines())
+
+          def normal(value):
+              value = unicodedata.normalize("NFKD", str(value))
+              value = "".join(
+                  c for c in value if not unicodedata.combining(c)
+              )
+              return re.sub(r"[^a-z0-9]", "", value.lower())
+
+          def split_match(match):
+              parts = re.split(
+                  r"\s+-\s+|(?<=\w)-(?=\w)",
+                  match,
+                  maxsplit=1
+              )
+              if len(parts) != 2:
+                  return None
+              return parts[0].strip(), parts[1].strip()
+
+          def decrypt(value):
+              raw = base64.b64decode(value).decode("latin1")
+              ciphertext, iv = raw.split(":", 1)
+              key = PBKDF2(
+                  KEY, SALT, dkLen=32,
+                  count=100, hmac_hash_module=SHA256
+              )
+              cipher = AES.new(
+                  key, AES.MODE_CBC, bytes.fromhex(iv)
+              )
+              return unpad(
+                  cipher.decrypt(base64.b64decode(ciphertext)),
+                  16
+              ).decode("utf-8")
+
+          def get_events(date_string):
+              url = (
+                  "https://es-ds.enetscores.com/11.720/"
+                  "FW6137D1984DA35ACE/live-en-livescore-daily-2-"
+                  + date_string
+              )
+
+              response = requests.get(
+                  url,
+                  headers={"X-ES-code": HEADER},
+                  timeout=25
+              )
+              response.raise_for_status()
+
+              outer = response.json()
+              data = json.loads(decrypt(outer["content"]))
+
+              events = []
+              for tournament in data.get("data", {}).values():
+                  info = tournament.get("t", {})
+                  for event in tournament.get("e", {}).values():
+                      events.append((info, event))
+
+              return events
+
+          def telegram(message):
+              url = (
+                  "https://api.telegram.org/bot"
+                  + BOT + "/sendMessage"
+              )
+              response = requests.post(
+                  url,
+                  json={"chat_id": CHAT, "text": message},
+                  timeout=20
+              )
+              response.raise_for_status()
+
+              if not response.json().get("ok"):
+                  raise RuntimeError("Telegram rejected the message")
+
+          print("MONITOR START:", datetime.now(timezone.utc).isoformat())
+
+          now = datetime.now(timezone.utc)
+          dates = [
+              now.strftime("%Y%m%d"),
+              (now - timedelta(days=1)).strftime("%Y%m%d"),
+              (now + timedelta(days=1)).strftime("%Y%m%d")
+          ]
+
+          sent = 0
+          found = set()
+
+          for poll in range(1, 10):
+              print("\nPOLL:", poll)
+
+              for date_string in dates:
+                  try:
+                      events = get_events(date_string)
+                      print(
+                          "FEED CHECKED:", date_string,
+                          "EVENTS:", len(events)
+                      )
+                  except Exception as error:
+                      print("FEED ERROR:", date_string, str(error))
+                      continue
+
+                  for info, event in events:
+                      players = [
+                          str(p.get("pn", ""))
+                          for p in event.get("par", {}).values()
+                      ]
+
+                      event_names = (
+                          str(event.get("enm", "")) + " "
+                          + " ".join(players)
+                      )
+                      event_normal = normal(event_names)
+
+                      for match in selected:
+                          parts = split_match(match)
+
+                          if not parts:
+                              print("INVALID MATCH FORMAT:", match)
+                              continue
+
+                          a, b = normal(parts[0]), normal(parts[1])
+
+                          if not (a in event_normal and b in event_normal):
+                              continue
+
+                          found.add(match)
+
+                          status = str(event.get("st", "")).lower()
+                          set_name = str(event.get("sn", ""))
+
+                          print(
+                              "MATCH FOUND:", match,
+                              "| STATUS:", status,
+                              "| SET:", set_name,
+                              "| ID:", event.get("id")
+                          )
+
+                          deciding = bool(
+                              re.search(
+                                  r"3rd\s*set|third\s*set|3\s*set|"
+                                  r"deciding\s*set|final\s*set",
+                                  set_name,
+                                  re.IGNORECASE
+                              )
+                          )
+
+                          if status != "inprogress" or not deciding:
+                              continue
+
+                          match_id = str(event.get("id", ""))
+                          if not match_id:
+                              match_id = normal(match)
+
+                          if match_id in alerted:
+                              print("ALREADY ALERTED:", match)
+                              continue
+
+                          message = (
+                              "🚨 TENNIS DECIDING SET ALERT 🚨\n\n"
+                              + match + "\n\n"
+                              + "Tournament: "
+                              + str(info.get("nm", "Unknown"))
+                              + "\nStatus: " + set_name
+                              + "\nMatch ID: " + match_id
+                          )
+
+                          try:
+                              telegram(message)
+                              alerted.add(match_id)
+                              sent += 1
+                              print("TELEGRAM ALERT SENT:", match)
+                          except Exception as error:
+                              print("TELEGRAM ERROR:", str(error))
+
+              if poll < 9:
+                  time.sleep(30)
+
+          print("\nMATCHES FOUND:", len(found))
+          print("MATCHES NOT FOUND:")
+          for match in selected:
+              if match not in found:
+                  print("-", match)
+
+          state_file.write_text(
+              "\n".join(sorted(alerted))
+              + ("\n" if alerted else ""),
+              encoding="utf-8"
+          )
+
+          print("\nTOTAL ALERTS SENT:", sent)
+          print("MONITOR FINISHED")
+          PY
+
+      - name: Save alert history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alerted.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Update tennis alert history"
+            git push
+          else
+            echo "No alert history changes"
+          fi
