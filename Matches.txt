@@ -1,11 +1,5 @@
-Flavio Cobolli - Jiri Lehecka
-Eduardo Ribeiro - Franco Roncadelli
-Juan Manuel La Serna - Genaro Alberto Olivieri
 Lucas Andrade Da Silva - Luciano Emanuel Ambrogi
-Carole Monnet - Veronika Erjavec
-Varvara Lepchenko - Laura Samson
 Luis Carlos Alvarez Val - Axel Nefve
-Timo Legout - Samuel Heredia
 Guiomar Maristany Zuleta - Maria Lourdes Carle
 Diego Dedura - Thomas Faurel
 Gilles Arnaud Bailly - Philip Henning
