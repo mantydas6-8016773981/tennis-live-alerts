@@ -142,11 +142,12 @@ jobs:
               if completed_sets < 1:
                   continue
 
-              # This monitor sends alerts only for best-of-three matches
-              # when the match reaches 1-1 in sets and the third set begins.
+              # Alert when the deciding set begins:
+              # best-of-three at 1-1 (third set), best-of-five at 2-2 (fifth set).
               if match_format == "BO5":
-                  continue
-              deciding = sets == [1, 1]
+                  deciding = sets == [2, 2]
+              else:
+                  deciding = sets == [1, 1]
 
               if match.get("status") != "live" or not deciding:
                   continue
