@@ -28,6 +28,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FEED_APP: ${{ secrets.FEED_APP }}
+          FEED_KEY: ${{ secrets.FEED_KEY }}
+          FEED_SALT: ${{ secrets.FEED_SALT }}
         run: |
           python3 - <<'PY'
           import os
@@ -42,9 +45,9 @@ jobs:
           from Crypto.Hash import SHA256
           from Crypto.Util.Padding import unpad
 
-          APP = "FW6137D1984DA35ACE"
-          KEY = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
-          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+          APP = os.environ["FEED_APP"]
+          KEY = os.environ["FEED_KEY"]
+          SALT = os.environ["FEED_SALT"]
 
           BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
           CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
