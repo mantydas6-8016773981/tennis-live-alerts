@@ -35,6 +35,11 @@ jobs:
           git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
           python -m pip install --disable-pip-version-check -r /tmp/flashscore-scraper/requirements.txt
 
+      - name: Compare match IDs and player-name similarity across Flashscore and LiveTennisAPI
+        env:
+          LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
+        run: python compare_match_identity.py
+
       - name: Check Flashscore tennis feeds and remove confirmed finished matches
         run: python cleanup_flashscore_matches.py
 
