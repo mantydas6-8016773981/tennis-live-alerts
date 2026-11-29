@@ -25,9 +25,9 @@ FIXTURE = """
 </body></html>
 """
 
-TOURNAMENT_FIXTURE = r"""
+TOURNAMENT_FIXTURE = """
 <html><body><script>
-self.__next_f.push([1,"0:HL[\"/static/app.css\",\"style\"]\n1:HL[\"/static/app.js\",\"script\"]\n2:  \"matches\":[{\\"id\\":987654,\\"tournamentId\\":123,\\"p1Id\\":127923,\\"p2Id\\":4745,\\"date\\":\\"2026-11-30\\",\\"status\\":\\"Live\\",\\"p1TotalScore\\":1,\\"p2TotalScore\\":1,\\"numberOfSets\\":2,\\"p1Name\\":\\"Nicolas Villalon Valdes\\",\\"p1Url\\":\\"N-Villalon\\",\\"p2Name\\":\\"Benjamin Perez Mora\\",\\"p2Url\\":\\"B-Perez-Mora\\",\\"stageName\\":null}]"])
+{"matches":[{"id":987654,"tournamentId":123,"p1Id":127923,"p2Id":4745,"date":"2026-11-30","status":"Live","p1TotalScore":1,"p2TotalScore":1,"numberOfSets":2,"p1Name":"Nicolas Villalon Valdes","p1Url":"N-Villalon","p2Name":"Benjamin Perez Mora","p2Url":"B-Perez-Mora","stageName":null}]}
 </script></body></html>
 """
 
