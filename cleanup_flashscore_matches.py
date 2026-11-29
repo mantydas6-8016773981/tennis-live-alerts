@@ -1,6 +1,5 @@
-import re
 import sys
-from match_identity import normalize_name, pair_key, parse_watchlist_line
+from match_identity import load_watchlist, same_match
 
 SCRAPER_DIR = "/tmp/flashscore-scraper"
 sys.path.insert(0, SCRAPER_DIR)
@@ -29,8 +28,8 @@ def collect(day):
 
 
 def main():
-    with open("Matches.txt", encoding="utf-8") as f:
-        original = [line.strip() for line in f if line.strip()]
+    watchlist = load_watchlist("Matches.txt")
+    original = [row["line"] for row in watchlist]
 
     all_rows = collect(0) + collect(-1)
     unique = {}
@@ -41,14 +40,8 @@ def main():
 
     kept, removed = [], []
     for line in original:
-        parsed = parse_watchlist_line(line)
-        if not parsed:
-            kept.append(line)
-            print("KEEP invalid/unparseable row:", line)
-            continue
-
-        wanted = pair_key(parsed[0], parsed[1])
-        hits = [m for m in all_rows if pair_key(m["p1"], m["p2"]) == wanted]
+        parsed = next(row for row in watchlist if row["line"] == line)
+        hits = [m for m in all_rows if same_match(parsed["p1"], parsed["p2"], m["p1"], m["p2"])]
         finished = [m for m in hits if m["status"] == "finished"]
 
         if len(finished) == 1 and len(hits) == 1:
@@ -62,7 +55,7 @@ def main():
             else:
                 print("KEEP no exact full-name match in today's/yesterday's Flashscore feed:", line)
 
-    print("MATCH RULE: exact normalized full player names only; no fuzzy surname/initial matching.")
+    print("MATCH RULE: shared same_match() implementation; exact normalized complete player names only, order-independent.")
     print("FEED MATCHES:", len(all_rows))
     print("WATCHLIST BEFORE:", len(original))
     print("CONFIRMED FINISHED REMOVALS:", len(removed))
