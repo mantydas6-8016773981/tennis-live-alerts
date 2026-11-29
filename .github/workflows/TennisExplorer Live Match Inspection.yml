@@ -1,9 +1,6 @@
 name: Flashscore Free Feed Test
 
 on:
-  push:
-    paths:
-      - ".github/workflows/TennisExplorer Live Match Inspection.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,12 +27,12 @@ jobs:
           done
           curl -fsS "http://127.0.0.1:8000/health" >/dev/null
 
-      - name: Check tennis feed and compare selected matches
+      - name: Classify all selected matches
         run: |
           curl -fsS --max-time 45 "http://127.0.0.1:8000/matches/live?sport=tennis" -o /tmp/live.json
           curl -fsS --max-time 45 "http://127.0.0.1:8000/matches?sport=tennis" -o /tmp/day.json
           python - <<'PY'
-          import json, re
+          import json, re, unicodedata
           from pathlib import Path
 
           selected = [x.strip() for x in Path("Matches.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -45,56 +42,82 @@ jobs:
           def rows(payload):
               out = []
               for comp in payload.get("competitions", []):
-                  competition = comp.get("competition", {})
                   for match in comp.get("matches", []):
-                      match = dict(match)
-                      match["_competition"] = competition
-                      out.append(match)
+                      row = dict(match)
+                      row["_competition"] = comp.get("competition", {})
+                      out.append(row)
               return out
 
-          live_rows = rows(live)
-          day_rows = rows(day)
+          live_rows, day_rows = rows(live), rows(day)
+          def norm(s):
+              s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+              return re.sub(r"[^a-z0-9]", "", s)
+
+          def person_match(wanted, side):
+              variants = [side.get("name", ""), side.get("full_name", ""), side.get("short_name", "")]
+              w = norm(wanted)
+              for variant in variants:
+                  a = norm(variant)
+                  if w and a and (w in a or a in w):
+                      return True
+              # Handle abbreviated scoreboard names such as "Guttau, N".
+              wt = re.findall(r"[a-z0-9]+", wanted.lower())
+              for variant in variants:
+                  at = re.findall(r"[a-z0-9]+", variant.lower())
+                  if len(at) >= 2 and len(wt) >= 2:
+                      if wt[-1] == at[0] and wt[0][0] == at[-1][0]:
+                          return True
+                      if wt[-1] == at[-1] and wt[0][0] == at[0][0]:
+                          return True
+              return False
+
+          def split_pair(line):
+              # Matches.txt uses one hyphen as the player separator.
+              parts = line.split("-", 1)
+              return parts if len(parts) == 2 else ("", "")
+
+          def pair_match(line, match):
+              a, b = split_pair(line)
+              home, away = match.get("home") or {}, match.get("away") or {}
+              return (person_match(a, home) and person_match(b, away)) or (person_match(a, away) and person_match(b, home))
+
+          print("SELECTED ENTRIES:", len(selected))
           print("LIVE TENNIS MATCHES:", len(live_rows))
           print("TODAY TENNIS MATCHES:", len(day_rows))
           print("COMPETITIONS:", day.get("competition_count", len(day.get("competitions", []))))
 
-          def norm(s):
-              return re.sub(r"[^a-z0-9]", "", str(s).lower())
-
-          def player_match(wanted, actual):
-              w, a = norm(wanted), norm(actual)
-              if not w or not a:
-                  return False
-              if w in a or a in w:
-                  return True
-              wt, at = re.findall(r"[a-z0-9]+", wanted.lower()), re.findall(r"[a-z0-9]+", actual.lower())
-              if not wt or not at:
-                  return False
-              return wt[-1] == at[0] and wt[0][0] == at[-1][0] if len(at) > 1 else False
-
-          def pair_match(line, match):
-              parts = re.split(r"\s*-\s*", line, maxsplit=1)
-              if len(parts) != 2:
-                  return False
-              home = (match.get("home") or {}).get("name", "")
-              away = (match.get("away") or {}).get("name", "")
-              return (player_match(parts[0], home) and player_match(parts[1], away)) or (player_match(parts[0], away) and player_match(parts[1], home))
-
-          found = []
-          for name in selected:
-              hit = next((m for m in day_rows if pair_match(name, m)), None)
-              if hit:
-                  found.append((name, hit))
-          live_found = [(name, m) for name, m in found if m.get("status") == "live"]
-          print("SELECTED MATCHES FOUND IN TODAY FEED:", len(found), "/", len(selected))
-          print("SELECTED MATCHES LIVE NOW:", len(live_found))
-          for name, m in live_found:
-              score = m.get("periods") or []
+          counts = {"LIVE": 0, "SCHEDULED": 0, "COMPLETED": 0, "OTHER": 0, "NOT IN TODAY FEED": 0}
+          matched_ids = set()
+          for wanted in selected:
+              hits = [m for m in day_rows if pair_match(wanted, m)]
+              if not hits:
+                  counts["NOT IN TODAY FEED"] += 1
+                  print("NOT IN TODAY FEED (possibly completed/archived; not proven):", wanted)
+                  continue
+              # Prefer live row if duplicated; otherwise use the first exact pair hit.
+              m = next((x for x in hits if x.get("status") == "live"), hits[0])
+              status = str(m.get("status", "")).lower()
+              if status == "live":
+                  bucket = "LIVE"
+              elif status in ("finished", "complete", "completed", "ended"):
+                  bucket = "COMPLETED"
+              elif status in ("not_started", "scheduled", "upcoming", "fixture"):
+                  bucket = "SCHEDULED"
+              else:
+                  bucket = "OTHER"
+              counts[bucket] += 1
+              matched_ids.add(str(m.get("id", "")))
               comp = m.get("_competition") or {}
-              print("LIVE MATCH:", name, "| ID:", m.get("id"), "| STATUS:", m.get("status"), "| SETS:", json.dumps(score), "| TOURNAMENT:", comp.get("name"))
+              periods = m.get("periods") or []
+              print(f"{bucket}: {wanted} | status={status} | id={m.get('id')} | sets={json.dumps(periods)} | tournament={comp.get('name', 'Unknown')}")
+
+          print("STATUS TOTALS:")
+          for key, value in counts.items():
+              print(f"{key}: {value}")
+          print("LIVE FEED MATCHES WITH STRUCTURED SET SCORES:", sum(1 for m in live_rows if m.get("periods")))
           if not day_rows:
               raise SystemExit("FAIL: Flashscore returned no tennis match rows.")
-          if not any(m.get("periods") for m in live_rows):
-              raise SystemExit("FAIL: live tennis rows did not include structured set scores.")
-          print("PASS: Flashscore feed is accessible and returns tennis matches with structured scores.")
+          if not live_rows or not any(m.get("periods") for m in live_rows):
+              raise SystemExit("FAIL: no live tennis rows with structured set scores; cannot validate deciding-set alerts.")
+          print("PASS: source reachable and live tennis set scores are structured. Full selected-match coverage is NOT yet proven.")
           PY
