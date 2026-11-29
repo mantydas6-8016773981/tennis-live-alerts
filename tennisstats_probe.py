@@ -129,30 +129,45 @@ def main():
             print("  CONTEXT:", response.text[max(0, hit.start()-100):hit.end()+180].replace("\\n", " ")[:300])
 
     print("\nTARGETED IDENTITY CONTEXT:")
-    for node in soup.select("div.match-player-row"):
-        card = node.parent.parent
+    selected = None
+    for player_row in soup.select("div.match-player-row"):
+        card = player_row.parent.parent
         rows = card.select("div.match-player-row")
         if len(rows) != 2:
             continue
         names = [r.get_text(" ", strip=True) for r in rows]
+        if "/" in names[0] or "/" in names[1]:
+            continue
         h2h = [(a.get_text(" ", strip=True), a.get("href")) for a in card.select("a[href*='/h2h/']")]
-        time_text = card.get_text(" ", strip=True)
-        print("PAIR:", names, "| H2H PLAYER IDS:", h2h, "| CARD TEXT:", time_text[:350])
-        print("CARD HTML:", str(card)[:1800])
-        break
+        if h2h:
+            selected = (card, names, h2h)
+            break
+    if selected:
+        card, names, h2h = selected
+        panel = card.find_parent("div", class_="league-panel")
+        print("PAIR:", names, "| H2H PLAYER IDS:", h2h)
+        print("CARD HTML:", str(card)[:2200])
+        print("LEAGUE PANEL HTML:", str(panel)[:4500] if panel else "not found")
+        for name in names:
+            pos = response.text.find(name.split(" ")[0])
+            print("RAW HTML NAME CONTEXT:", name, "| POSITION:", pos)
+            if pos >= 0:
+                print(response.text[max(0,pos-700):pos+1300])
+    else:
+        print("NO SINGLES CARD WITH H2H LINK FOUND IN THIS BOARD SNAPSHOT.")
 
-    print("\nMATCH OBJECT CLIENT COMPONENT CONTEXT:")
+    print("\\nMATCH OBJECT CLIENT COMPONENT CONTEXT:")
     for node in soup.select("script[src]"):
         src = node.get("src") or ""
         if "1_2f6t30oy88d.js" not in src:
             continue
         js_url = src if src.startswith("http") else "https://www.tennisstats247.com" + src
         js_text = requests.get(js_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
-        for needle in ("e.matches.map", "match.id", "predictionMatchWinner"):
+        for needle in ("e.matches.map", "match.id", "match.player1Id", "match.p1Id", "match.p1Name"):
             pos = js_text.find(needle)
             print("NEEDLE:", needle, "| FOUND:", pos)
             if pos >= 0:
-                print("CONTEXT:", js_text[max(0, pos-700):pos+1100])
+                print("CONTEXT:", js_text[max(0,pos-900):pos+1400])
         break
 
     print("PROBE COMPLETE — read-only; no repository data changed.")
