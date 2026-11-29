@@ -1,2 +1,4 @@
-# Add new matches below in this format:
-# Full Player One | Full Player Two
+# Isolated end-to-end test batch
+QA Test Player One | QA Test Player Two
+QA Test Player Two | QA Test Player One
+Sergio Luis Hernandez R | Bruno Oliveira
