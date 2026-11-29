@@ -1,11 +1,15 @@
 import unittest
-from tennisstats_source import parse_board_html, is_deciding_set_started, is_confirmed_finished
+from match_identity import pair_key
+from tennisstats_source import (
+    parse_board_html,
+    fetch_board,
+    _format_from_number_of_sets,
+    is_deciding_set_started,
+    is_confirmed_finished,
+)
 
 FIXTURE = """
 <html><body>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SportsEvent","name":"Nicolas Villalon Valdes vs Benjamin Perez Mora","startDate":"2026-11-29T12:00","competitor":[{"@type":"Person","name":"Nicolas Villalon Valdes"},{"@type":"Person","name":"Benjamin Perez Mora"}],"superEvent":{"@type":"SportsEvent","name":"Temuco"},"sport":"Tennis"}
-</script>
 <div class="league-panel">
   <div><a class="tournament-link" href="/tournaments/men/Chile/temuco/Challenger-Singles/">Temuco - Challenger - Singles</a></div>
   <div class="flex">
@@ -21,18 +25,52 @@ FIXTURE = """
 </body></html>
 """
 
+TOURNAMENT_FIXTURE = r"""
+<html><body><script>
+self.__next_f.push([1,"0:HL[\"/static/app.css\",\"style\"]\n1:HL[\"/static/app.js\",\"script\"]\n2:  \"matches\":[{\\"id\\":987654,\\"tournamentId\\":123,\\"p1Id\\":127923,\\"p2Id\\":4745,\\"date\\":\\"2026-11-30\\",\\"status\\":\\"Live\\",\\"p1TotalScore\\":1,\\"p2TotalScore\\":1,\\"numberOfSets\\":2,\\"p1Name\\":\\"Nicolas Villalon Valdes\\",\\"p1Url\\":\\"N-Villalon\\",\\"p2Name\\":\\"Benjamin Perez Mora\\",\\"p2Url\\":\\"B-Perez-Mora\\",\\"stageName\\":null}]"])
+</script></body></html>
+"""
+
+
+class FakeResponse:
+    def __init__(self, text, url):
+        self.text = text
+        self.url = url
+
+    def raise_for_status(self):
+        return None
+
+
+class FakeSession:
+    def get(self, url, **kwargs):
+        if url == "https://www.tennisstats247.com/":
+            return FakeResponse(FIXTURE, url)
+        return FakeResponse(TOURNAMENT_FIXTURE, url)
+
 
 class TennisStatsSourceTests(unittest.TestCase):
-    def test_extracts_canonical_event_identity_and_score(self):
+    def test_extracts_board_card(self):
         matches = parse_board_html(FIXTURE)
         self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].status, "live")
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(len(matches[0].set_scores), 3)
+
+    def test_tournament_detail_supplies_explicit_bo3_and_stable_event_id(self):
+        wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
+        matches = fetch_board(session=FakeSession(), wanted_pairs=wanted)
+        self.assertEqual(len(matches), 1)
         match = matches[0]
-        self.assertEqual(match.player_ids, ("127923", "4745"))
-        self.assertEqual(match.match_date, "2026-11-29")
-        self.assertEqual(match.status, "live")
-        self.assertEqual(match.sets, (1, 1))
-        self.assertEqual(len(match.set_scores), 3)
-        self.assertIn("/tournaments/men/Chile/temuco/Challenger-Singles", match.event_key)
+        self.assertEqual(match.match_format, "BO3")
+        self.assertEqual(match.event_key, "/tournaments/men/Chile/temuco/Challenger-Singles|987654")
+        self.assertEqual(match.match_date, "2026-11-30")
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_number_of_sets_is_explicit_and_fail_closed(self):
+        self.assertEqual(_format_from_number_of_sets(2), "BO3")
+        self.assertEqual(_format_from_number_of_sets(3), "BO5")
+        self.assertEqual(_format_from_number_of_sets(None), "unknown")
+        self.assertEqual(_format_from_number_of_sets(0), "unknown")
 
     def test_unknown_format_never_triggers_alert(self):
         match = parse_board_html(FIXTURE)[0]
