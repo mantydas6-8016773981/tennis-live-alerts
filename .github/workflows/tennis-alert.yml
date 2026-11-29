@@ -29,6 +29,9 @@ jobs:
       - name: Install packages
         run: pip install requests
 
+      - name: Run shared match identity regression tests
+        run: python3 -m unittest -v test_match_identity.py
+
       - name: Check live matches and send deciding-set alerts
         env:
           LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
