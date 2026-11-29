@@ -96,18 +96,52 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               alerted = set()
 
-          response = session.get(API + "/matches", params={"status": "live", "limit": 200}, timeout=30)
-          if response.status_code == 401:
-              raise SystemExit("Live Tennis API authentication failed (401).")
-          if response.status_code == 429:
-              raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
-          response.raise_for_status()
-          if "json" not in response.headers.get("Content-Type", "").lower():
-              raise SystemExit("LIVE FEED ERROR: expected JSON; no alerts evaluated.")
-          payload = response.json()
-          if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-              raise SystemExit("LIVE FEED ERROR: unexpected JSON structure; no alerts evaluated.")
-          matches = payload["data"]
+          # Read every page of the live slate. The API can paginate even when
+          # limit=200 is requested; ignoring meta.has_more silently misses matches.
+          matches = []
+          offset = 0
+          page_number = 0
+          while True:
+              response = session.get(
+                  API + "/matches",
+                  params={"status": "live", "limit": 200, "offset": offset},
+                  timeout=30,
+              )
+              if response.status_code == 401:
+                  raise SystemExit("Live Tennis API authentication failed (401).")
+              if response.status_code == 429:
+                  raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
+              response.raise_for_status()
+              if "json" not in response.headers.get("Content-Type", "").lower():
+                  raise SystemExit("LIVE FEED ERROR: expected JSON; no alerts evaluated.")
+              payload = response.json()
+              if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+                  raise SystemExit("LIVE FEED ERROR: unexpected JSON structure; no alerts evaluated.")
+              page = payload["data"]
+              matches.extend(page)
+              page_number += 1
+              meta = payload.get("meta") or {}
+              print(
+                  "LIVE FEED PAGE:", page_number,
+                  "| RETURNED:", len(page),
+                  "| OFFSET:", meta.get("offset", offset),
+                  "| TOTAL:", meta.get("total", "unknown"),
+                  "| HAS MORE:", meta.get("has_more", False),
+              )
+              if not meta.get("has_more", False):
+                  break
+              next_offset = int(meta.get("offset", offset)) + int(meta.get("limit", 200))
+              if next_offset <= offset:
+                  raise SystemExit("LIVE FEED ERROR: pagination did not advance; no alerts evaluated.")
+              offset = next_offset
+
+          # De-duplicate by stable match ID in case pages overlap during a live update.
+          unique = {}
+          for match in matches:
+              match_id = str(match.get("id", ""))
+              if match_id:
+                  unique[match_id] = match
+          matches = list(unique.values())
           if not matches:
               raise SystemExit("LIVE FEED ERROR: API returned zero live matches; refusing an empty poll.")
           print("LIVE MATCHES RETURNED:", len(matches))
