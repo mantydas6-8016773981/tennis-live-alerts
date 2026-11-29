@@ -86,8 +86,14 @@ def _score(card):
 def parse_board_html(html: str, source_url: str = BOARD_URL):
     soup = BeautifulSoup(html, "html.parser")
     parsed = []
+    seen_cards = set()
     for row in soup.select("div.league-panel div.match-player-row"):
         card = row.parent.parent
+        # Process each card once without collapsing separate same-pair matches.
+        card_identity = id(card)
+        if card_identity in seen_cards:
+            continue
+        seen_cards.add(card_identity)
         rows = card.select("div.match-player-row")
         if len(rows) != 2:
             continue
@@ -117,11 +123,7 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
             event_key=event_key,
             source_url=source_url,
         ))
-    unique = {}
-    for match in parsed:
-        key = (match.tournament_path, pair_key(match.player1, match.player2))
-        unique[key] = match
-    return list(unique.values())
+    return parsed
 
 
 def _extract_tournament_match_objects(html):
@@ -311,4 +313,21 @@ def is_deciding_set_started(match: TennisStatsMatch) -> bool:
 
 
 def is_confirmed_finished(match: TennisStatsMatch) -> bool:
-    return match.status == "finished" and len(match.set_scores) >= 2
+    """Require a finished status and a complete, internally consistent final score."""
+    if match.status != "finished" or len(match.set_scores) < 2:
+        return False
+    completed_sets = [0, 0]
+    for score in match.set_scores:
+        parsed = re.fullmatch(r"(\d+)-(\d+)", str(score).strip())
+        if not parsed:
+            return False
+        p1, p2 = (int(parsed.group(1)), int(parsed.group(2)))
+        # A set is complete only when won by two games at 6+, or by 7-6.
+        if not ((max(p1, p2) >= 6 and abs(p1 - p2) >= 2) or (p1, p2) in {(7, 6), (6, 7)}):
+            return False
+        if p1 > p2:
+            completed_sets[0] += 1
+        else:
+            completed_sets[1] += 1
+    reported_sets = tuple(match.sets)
+    return tuple(completed_sets) == reported_sets and max(completed_sets) >= 2
