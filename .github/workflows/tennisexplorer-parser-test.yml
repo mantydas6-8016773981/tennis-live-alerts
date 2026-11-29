@@ -43,7 +43,7 @@ jobs:
                       if href not in seen:
                           seen.add(href)
                           print("ROW",href,"|",row[:300])
-                          print("HTML",str(tr)[:1800])
+                          print("HTML",str(tr)[:1800])\n                          print("NEXT",str(tr.find_next_sibling("tr"))[:1800])
                   else:
                       print("ANCHOR",a.get("href"),"|",a.get_text(" ",strip=True))
               if not anchors:
