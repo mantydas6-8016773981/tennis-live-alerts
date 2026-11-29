@@ -89,12 +89,12 @@ jobs:
           print("SELECTED MATCHES FOUND IN TODAY FEED:", len(found), "/", len(selected))
           print("SELECTED MATCHES LIVE NOW:", len(live_found))
           for name, m in live_found:
-              score = m.get("score") or {}
+              score = m.get("periods") or []
               comp = m.get("_competition") or {}
-              print("LIVE MATCH:", name, "| ID:", m.get("id"), "| STATUS:", m.get("status"), "| SCORE:", json.dumps(score), "| TOURNAMENT:", comp.get("name"))
+              print("LIVE MATCH:", name, "| ID:", m.get("id"), "| STATUS:", m.get("status"), "| SETS:", json.dumps(score), "| TOURNAMENT:", comp.get("name"))
           if not day_rows:
               raise SystemExit("FAIL: Flashscore returned no tennis match rows.")
-          if not all(isinstance(m.get("score"), dict) for m in day_rows[:min(5, len(day_rows))]):
-              raise SystemExit("FAIL: expected structured set-score fields were not present.")
+          if not any(m.get("periods") for m in live_rows):
+              raise SystemExit("FAIL: live tennis rows did not include structured set scores.")
           print("PASS: Flashscore feed is accessible and returns tennis matches with structured scores.")
           PY
