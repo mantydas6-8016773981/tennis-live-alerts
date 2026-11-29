@@ -6,6 +6,9 @@ from tennisstats_source import fetch_board, is_confirmed_finished
 MASTER = Path("Matches.txt")
 
 def main():
+    if not MASTER.read_text(encoding="utf-8").strip():
+        print("Matches.txt is empty; no cleanup required.")
+        return
     watchlist = load_watchlist(str(MASTER))
     board = fetch_board(wanted_pairs={row["key"] for row in watchlist})
     kept, removed = [], []
