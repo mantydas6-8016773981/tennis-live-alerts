@@ -1,15 +1,30 @@
-
-Luis Carlos Alvarez Val-Lucas Andrade Da Silva
-Nikolaos Chatziavraam-Ioannis Kountourakis
-Jiri Cizek-Victor Kalaitzis
-Oleksandr Ovcharenko-Philip Henning
-Gorban A. Gorban A.-Joshua Charlton
-Niklas Guttau-Giacomo Crisostomo
-Lorenzo Rottoli-Alexandru Gliga
 Thomas Faurel-Tuncay Duran
-Finn Reilly-Wojciech Marek
-Jannik Maute-James Beaven
-Tadija Radovanović-Vardan Manukyan
-Luca Castagnola-Karlo Kajin
-Dominique Rolland-Tomas Curras Abasolo
-Imanol Lopez Morillo-Georgios Mitalas
+Gabriel Debru-Giorgio Tabacco
+Juan Manuel La Serna-Felipe Meligeni Rodrigues Alves
+Timo Legout-Luis Carlos Alvarez Valdes
+Niklas Guttau-Giacomo Crisostomo
+Gorban A. Gorban A.-Joshua Charlton
+Lorenzo Rottoli-Alexandru Gliga
+Thibault Genier-Olufemi Okonkwo
+Radu Pieleanu-Andrei Coman
+Vlad Melnic-Daniel Klok
+Jesse Mackinlay-Ben Jones
+Ramkumar Guna-Cem Ilkel
+Viktor Frydrych-Andrea Colombo
+Sebastian Ozdemir-Luka Talan Lopatic
+Joshua Sheehy-Petar Jovanovic
+Cristian Rodriguez-Pablo Alvarado
+Benjamin Perez-Fernando Rengifo
+Juan Trujillo Hernandez-Nick Hollender
+Franco Tenti-Santiago Serrano
+Anirudh Ganesan-Alejandro Urrea
+Mateo Beltran Rubio-Gabriel Voelzke
+Juan Castaneda Moncada-Alexander Bernard
+Bruno Oliveira-Santiago Hernandez Ramirez
+Tomas Paroulek-Dominik Siniakov
+Sebastian Gima-Thilo Behrmann
+Pierluigi Basile-Conor Gannon
+Artem Arzhankin-Saba Purtseladze
+Rihards Neimanis-Simone Cocola
+Santiago Perez Contri-Facundo Hernandez
+Hugo Dellien-Ignacio Monzon
