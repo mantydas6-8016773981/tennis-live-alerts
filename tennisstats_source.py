@@ -34,23 +34,25 @@ def _text(node):
 
 
 def _status(card):
-    status_node = card.select_one(".match-time-col span")
-    if not status_node:
-        return "unknown"
-    classes = " ".join(status_node.get("class", [])).lower()
-    label = _text(status_node).lower()
-    if "match-status--ft" in classes or label in {"ft", "finished", "ended"}:
+    # TennisStats247 uses different status nodes for live and finished cards.
+    classes = " ".join(" ".join(node.get("class", [])) for node in card.select("[class]")).lower()
+    if "match-status--ft" in classes:
         return "finished"
-    if "match-status--abnormal" in classes or label in {
-        "cancelled", "canceled", "walkover", "retired", "abandoned", "postponed"
-    }:
+    if "match-status--abnormal" in classes:
         return "abnormal"
-    if "match-status--live" in classes or label in {"live", "in play", "in-play"}:
+    if card.select_one(".match-status--live, .match-status--live-label, .live-text"):
         return "live"
-    if status_node.select_one(".local-time") or re.search(r"\b\d{1,2}:\d{2}\b", label):
+    status_node = card.select_one(".match-time-col span")
+    label = _text(status_node).lower()
+    if label in {"ft", "finished", "ended"}:
+        return "finished"
+    if label in {"cancelled", "canceled", "walkover", "retired", "abandoned", "postponed"}:
+        return "abnormal"
+    if label in {"live", "in play", "in-play", "in progress", "in_progress", "playing"}:
+        return "live"
+    if status_node and (status_node.select_one(".local-time") or re.search(r"\b\d{1,2}:\d{2}\b", label)):
         return "scheduled"
     return "unknown"
-
 
 def _h2h_player_ids(card):
     for link in card.select('a[href*="/h2h/"]'):
@@ -155,7 +157,7 @@ def _status_from_detail(value):
     label = str(value or "").strip().casefold()
     if label in {"finished", "ft", "ended", "completed"}:
         return "finished"
-    if label in {"live", "in play", "in-play", "in_progress"}:
+    if label in {"live", "in play", "in-play", "in progress", "in_progress", "playing"}:
         return "live"
     if label in {"cancelled", "canceled", "walkover", "retired", "abandoned", "postponed"}:
         return "abnormal"
