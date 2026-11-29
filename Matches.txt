@@ -1,2 +1,3 @@
 Bruno Oliveira | Sergio Luis Hernandez R
 Castaneda Jairo | Alexander Bernard
+QA Test Player One | QA Test Player Two
