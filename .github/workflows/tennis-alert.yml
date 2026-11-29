@@ -36,7 +36,6 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          import re
           import json
           import requests
 
@@ -60,17 +59,6 @@ jobs:
           usage = usage_response.json()
           print("API KEY VALID | TIER:", usage.get("tier"))
           print("API DAILY REMAINING BEFORE POLL:", usage.get("today", {}).get("remaining_day"))
-
-          with open("Matches.txt", encoding="utf-8") as f:
-              selected = [line.strip() for line in f if line.strip()]
-
-          import sys
-          sys.path.insert(0, ".")
-          from match_identity import parse_watchlist_line, pair_key
-
-          def row_matches(line, p1, p2):
-              parts = parse_watchlist_line(line)
-              return bool(parts and pair_key(parts[0], parts[1]) == pair_key(p1, p2))
 
           try:
               with open("alerted_matches.json", encoding="utf-8") as f:
@@ -127,9 +115,8 @@ jobs:
           if not matches:
               raise SystemExit("LIVE FEED ERROR: API returned zero live matches; refusing an empty poll.")
           print("LIVE MATCHES RETURNED:", len(matches))
-          print("SELECTED MATCHES IN FILE:", len(selected))
 
-          matched_count = 0
+          evaluated_count = 0
           alerts_sent = 0
           for match in matches:
               players = match.get("players") or {}
@@ -137,10 +124,7 @@ jobs:
               p2 = (players.get("p2") or {}).get("name", "")
               if not p1 or not p2:
                   continue
-              selected_name = next((line for line in selected if row_matches(line, p1, p2)), None)
-              if not selected_name:
-                  continue
-              matched_count += 1
+              evaluated_count += 1
               match_id = str(match.get("id", ""))
               score = match.get("score") or {}
               raw_sets = score.get("sets")
@@ -156,7 +140,7 @@ jobs:
               already_alerted = bool(match_id and match_id in alerted)
               match_format = str(match.get("format") or "").upper()
               deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1 and match_format != "BO5"
-              print("MATCH CHECK:", repr(selected_name), "| FEED:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
+              print("MATCH CHECK:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
               if status != "live" or not deciding or not match_id or already_alerted:
                   continue
               games = score.get("games") or [[], []]
@@ -170,11 +154,11 @@ jobs:
                   raise RuntimeError("Telegram rejected the message")
               alerted.add(match_id)
               alerts_sent += 1
-              print("TELEGRAM ALERT SENT FOR:", selected_name, "|", match_id)
+              print("TELEGRAM ALERT SENT FOR:", p1, "vs", p2, "|", match_id)
 
           with open("alerted_matches.json", "w", encoding="utf-8") as f:
               json.dump(sorted(alerted), f, indent=2)
-          print("SELECTED MATCHES FOUND IN LIVE FEED:", matched_count)
+          print("LIVE MATCHES WITH PLAYER NAMES EVALUATED:", evaluated_count)
           print("NEW ALERTS SENT:", alerts_sent)
           print("MONITOR COMPLETE")
           PY
