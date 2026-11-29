@@ -22,7 +22,7 @@ def main():
     existing, additions, duplicates = merge_new_matches(existing_lines, incoming_lines)
 
     if additions:
-        board = fetch_board()
+        board = fetch_board(wanted_pairs={row["key"] for row in additions})
         verified = []
         for row in additions:
             hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
