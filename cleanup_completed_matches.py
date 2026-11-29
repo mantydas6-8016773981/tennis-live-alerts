@@ -8,7 +8,7 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://www.tennisexplorer.com/results/"
-TOURS = ("atp-single", "wta-single")
+TOURS = ("atp-single", "wta-single", "challenger-single", "itf-men-single", "itf-women-single")
 LOCAL_TZ = ZoneInfo("Europe/Prague")
 
 
