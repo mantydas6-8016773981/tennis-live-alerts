@@ -27,7 +27,7 @@ class TennisStatsSourceTests(unittest.TestCase):
         matches = parse_board_html(FIXTURE)
         self.assertEqual(len(matches), 1)
         match = matches[0]
-        self.assertEqual(match.player_ids, ("4745", "127923"))
+        self.assertEqual(match.player_ids, ("127923", "4745"))
         self.assertEqual(match.match_date, "2026-11-29")
         self.assertEqual(match.status, "live")
         self.assertEqual(match.sets, (1, 1))
