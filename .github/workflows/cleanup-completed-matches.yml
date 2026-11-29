@@ -6,7 +6,6 @@ on:
     branches: [main]
     paths:
       - "cleanup_flashscore_matches.py"
-      - "compare_match_identity.py"
       - "Matches.txt"
       - "match_identity.py"
       - "source_name_aliases.json"
@@ -39,11 +38,6 @@ jobs:
           git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
           printf "lxml==6.2.0\\n" > /tmp/constraints.txt
           python -m pip install --disable-pip-version-check -c /tmp/constraints.txt -r /tmp/flashscore-scraper/requirements.txt requests
-
-      - name: Compare match IDs and player-name similarity across Flashscore and LiveTennisAPI
-        env:
-          LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
-        run: python compare_match_identity.py
 
       - name: Check Flashscore tennis feeds and remove confirmed finished matches
         run: python cleanup_flashscore_matches.py
