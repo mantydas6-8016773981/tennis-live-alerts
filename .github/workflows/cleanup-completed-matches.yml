@@ -9,6 +9,7 @@ on:
       - "compare_match_identity.py"
       - "Matches.txt"
       - "match_identity.py"
+      - "source_name_aliases.json"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
     - cron: "*/15 * * * *"
