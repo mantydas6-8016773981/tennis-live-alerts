@@ -1,0 +1,20 @@
+name: TennisStats247 Source Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tennisstats_probe.py"
+      - ".github/workflows/tennisstats-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe TennisStats247 page structure
+        run: python3 tennisstats_probe.py
