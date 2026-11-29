@@ -170,7 +170,16 @@ jobs:
               # diagnosed from Actions without exposing credentials.
               status = str(match.get("status", "")).lower()
               already_alerted = bool(match_id and match_id in alerted)
-              deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1
+              match_format = str(match.get("format") or "").upper()
+              # A 1-1 set score is decisive only in best-of-three.
+              # The API can leave format null for some lower-tour matches;
+              # only an explicit BO5 is excluded.
+              deciding = (
+                  len(sets) == 2
+                  and sets[0] == 1
+                  and sets[1] == 1
+                  and match_format != "BO5"
+              )
               print(
                   "MATCH CHECK:",
                   repr(selected_name),
@@ -179,6 +188,7 @@ jobs:
                   "| STATUS:", repr(status),
                   "| RAW SETS:", repr(raw_sets),
                   "| NORMALIZED SETS:", repr(sets),
+                  "| FORMAT:", repr(match_format or "UNKNOWN"),
                   "| ALREADY ALERTED:", already_alerted,
                   "| DECIDING:", deciding
               )
