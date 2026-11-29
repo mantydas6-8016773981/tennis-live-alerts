@@ -8,6 +8,7 @@ on:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
       - "match_identity.py"
+      - "source_name_aliases.json"
   schedule:
     - cron: "*/15 * * * *"
 
