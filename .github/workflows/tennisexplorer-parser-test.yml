@@ -1,0 +1,48 @@
+name: TennisExplorer Parser Dry Run
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tennisexplorer-parser-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect TennisExplorer result rows (no file changes)
+        run: |
+          python - <<'PY'
+          import requests, datetime, re
+          from bs4 import BeautifulSoup
+          s=requests.Session()
+          s.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"})
+          day=datetime.date(2026,11,29)
+          types=["atp-single","wta-single","atp-double","wta-double"]
+          for typ in types:
+              u="https://www.tennisexplorer.com/results/"
+              r=s.get(u,params={"type":typ,"year":day.year,"month":f"{day.month:02d}","day":f"{day.day:02d}"},timeout=30)
+              print("\\nTYPE",typ,"HTTP",r.status_code,"BYTES",len(r.content),"URL",r.url)
+              r.raise_for_status()
+              soup=BeautifulSoup(r.text,"html.parser")
+              anchors=soup.select('a[href*="match-detail"]')
+              print("MATCH DETAIL LINKS",len(anchors))
+              seen=set()
+              for a in anchors[:12]:
+                  tr=a.find_parent("tr")
+                  if tr:
+                      row=" ".join(tr.stripped_strings)
+                      href=a.get("href","")
+                      if href not in seen:
+                          seen.add(href)
+                          print("ROW",href,"|",row[:300])
+                  else:
+                      print("ANCHOR",a.get("href"),"|",a.get_text(" ",strip=True))
+              if not anchors:
+                  print("HTML PREVIEW",soup.get_text(" ",strip=True)[:600])
+          PY
