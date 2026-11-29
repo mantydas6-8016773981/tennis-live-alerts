@@ -195,5 +195,6 @@ jobs:
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
             git commit -m "Update deciding-set alert history"
+            git pull --rebase origin main
             git push
           fi
