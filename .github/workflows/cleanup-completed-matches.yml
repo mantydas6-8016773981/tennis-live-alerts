@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths:
+      - "cleanup_completed_matches.py"
+      - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
     - cron: "*/30 * * * *"
     - cron: "17 2 * * *"
