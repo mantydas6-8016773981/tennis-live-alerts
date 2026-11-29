@@ -5,6 +5,8 @@ import unicodedata
 from zoneinfo import ZoneInfo
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 BASE = "https://www.tennisexplorer.com/results/"
@@ -163,8 +165,25 @@ def main():
     dates = [today - dt.timedelta(days=i) for i in range(lookback)]
 
     session = requests.Session()
+    # Retry transient TennisExplorer connection failures and rate/server errors.
+    retry = Retry(
+        total=5,
+        connect=5,
+        read=3,
+        status=5,
+        backoff_factor=1.5,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset(["GET"]),
+        respect_retry_after_header=True,
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry, pool_connections=10, pool_maxsize=10)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
     session.headers.update({
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Connection": "keep-alive",
     })
 
     completed = []
@@ -178,7 +197,7 @@ def main():
                     "month": f"{day.month:02d}",
                     "day": f"{day.day:02d}",
                 },
-                timeout=30,
+                timeout=(15, 45),
             )
             print(f"FETCH {day} {tour}: HTTP {response.status_code}, {len(response.content)} bytes")
             response.raise_for_status()
