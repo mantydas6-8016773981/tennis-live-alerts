@@ -8,6 +8,7 @@ on:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
       - "tennisstats_source.py"
+      - "test_tennisstats_source.py"
       - "tennisstats247_alerts.py"
       - "match_identity.py"
       - "source_name_aliases.json"
