@@ -120,42 +120,77 @@ def livetennis_rows():
     return result
 
 
+def best_candidate(p1, p2, rows):
+    ranked = []
+    for match in rows:
+        score, reason = pair_score(p1, p2, match["p1"], match["p2"])
+        ranked.append((score, reason, match))
+    ranked.sort(key=lambda item: item[0], reverse=True)
+    if not ranked or ranked[0][0] < 0.90:
+        return None, "NO HIGH-CONFIDENCE MATCH"
+    if len(ranked) > 1 and ranked[0][0] - ranked[1][0] <= 0.035:
+        return None, "AMBIGUOUS TOP MATCHES"
+    return ranked[0], "MATCH"
+
+
 def main():
     watch = watchlist()
     fs = flashscore_rows()
     lt = livetennis_rows()
-    print("IDENTITY COMPARISON: watchlist vs both independent feeds")
-    print("WATCHLIST ROWS:", len(watch))
-    print("FLASHSCORE MATCHES:", len(fs))
-    print("LIVETENNISAPI LIVE MATCHES:", len(lt))
-    print("NOTE: provider match IDs are source-specific; never compare IDs as if they were shared.")
-    print("MATCHING RULE: compare both player names, allow player order reversal, then report each source ID separately.")
+    confirmed_both = []
+    flashscore_only = []
+    livetennis_only = []
+    neither = []
+    ambiguous = []
+
+    print("MATCHES.TXT CROSS-SOURCE CONSISTENCY REPORT")
+    print("Each watchlist row is checked against both sources by both player names.")
+    print("Provider IDs are reported separately; IDs are not expected to be equal.")
+    print("HIGH CONFIDENCE requires >= 90% name-pair similarity and a unique best candidate.")
+    print("WATCHLIST:", len(watch), "| FLASHSCORE:", len(fs), "| LIVETENNISAPI LIVE:", len(lt))
 
     for line, p1, p2 in watch:
-        print("\nWATCHLIST:", line)
-        for source_rows in (fs, lt):
-            ranked = []
-            for match in source_rows:
-                score, reason = pair_score(p1, p2, match["p1"], match["p2"])
-                if score >= 0.72:
-                    ranked.append((score, reason, match))
-            ranked.sort(key=lambda item: item[0], reverse=True)
-            if not ranked:
-                print("  ", source_rows[0]["source"] if source_rows else "SOURCE",
-                      "| NO CANDIDATE >= 0.72")
-                continue
-            best = ranked[0][0]
-            top = [item for item in ranked if best - item[0] <= 0.035]
-            if len(top) > 1:
-                print("  AMBIGUOUS:", len(top), "near-equal candidates")
-            for score, reason, match in ranked[:3]:
-                label = "HIGH" if score >= 0.90 else "REVIEW"
-                print("  ", match["source"], "|", label,
-                      "| similarity={:.3f}".format(score),
-                      "|", reason,
-                      "| ID=", match["id"],
-                      "|", match["p1"], "vs", match["p2"],
-                      "| status=", match["status"])
+        fmatch, fstatus = best_candidate(p1, p2, fs)
+        lmatch, lstatus = best_candidate(p1, p2, lt)
+        if fmatch and lmatch:
+            confirmed_both.append((line, fmatch, lmatch))
+        elif fstatus == "AMBIGUOUS TOP MATCHES" or lstatus == "AMBIGUOUS TOP MATCHES":
+            ambiguous.append((line, fstatus, lstatus))
+        elif fmatch:
+            flashscore_only.append((line, fmatch, lstatus))
+        elif lmatch:
+            livetennis_only.append((line, fstatus, lmatch))
+        else:
+            neither.append((line, fstatus, lstatus))
+
+    print("\n=== MATCHES CONFIRMED IN BOTH RESOURCES (NO NAME MISMATCH) ===")
+    print("COUNT:", len(confirmed_both))
+    for line, f, l in confirmed_both:
+        print("MATCHES.TXT:", line)
+        print("  FLASHSCORE ID:", f[2]["id"], "|", f[2]["p1"], "vs", f[2]["p2"], "| similarity:", round(f[0], 3))
+        print("  LIVETENNISAPI ID:", l[2]["id"], "|", l[2]["p1"], "vs", l[2]["p2"], "| similarity:", round(l[0], 3))
+
+    print("\n=== FOUND IN FLASHSCORE ONLY / NOT CONFIRMED IN LIVETENNISAPI LIVE ===")
+    print("COUNT:", len(flashscore_only))
+    for line, f, status in flashscore_only:
+        print(line, "| Flashscore ID:", f[2]["id"], "| LiveTennisAPI:", status)
+
+    print("\n=== FOUND IN LIVETENNISAPI LIVE ONLY / NOT CONFIRMED IN FLASHSCORE ===")
+    print("COUNT:", len(livetennis_only))
+    for line, status, l in livetennis_only:
+        print(line, "| Flashscore:", status, "| LiveTennisAPI ID:", l[2]["id"])
+
+    print("\n=== AMBIGUOUS — MANUAL REVIEW ===")
+    print("COUNT:", len(ambiguous))
+    for line, fs_status, lt_status in ambiguous:
+        print(line, "| Flashscore:", fs_status, "| LiveTennisAPI:", lt_status)
+
+    print("\n=== NOT FOUND WITH HIGH CONFIDENCE IN EITHER RESOURCE ===")
+    print("COUNT:", len(neither))
+    for line, fs_status, lt_status in neither:
+        print(line, "| Flashscore:", fs_status, "| LiveTennisAPI:", lt_status)
+
+    print("\nREPORT ONLY: Matches.txt is not modified by this comparison.")
 
 
 if __name__ == "__main__":
