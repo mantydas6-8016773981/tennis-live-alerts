@@ -42,19 +42,32 @@ def wanted_signatures(full_name):
     return signatures
 
 
-def actual_signature(source_name):
+def actual_signatures(source_name):
     t = tokens(source_name)
+    signatures = set()
     if len(t) < 2:
-        return None
-    # TennisExplorer writes surname(s) followed by the player's initial.
+        return signatures
+
+    # TennisExplorer's title attribute can contain either "Surname N."
+    # or a full name such as "Niklas Guttau". Support both formats.
     if len(t[-1]) == 1:
-        return (" ".join(t[:-1]), t[-1])
-    return (t[0], t[1][0])
+        signatures.add((" ".join(t[:-1]), t[-1]))
+        if len(t) >= 3:
+            signatures.add((" ".join(t[-3:-1]), t[-1]))
+    else:
+        # Given-name first: "Niklas Guttau" or "Michael Alejandro Beltr".
+        signatures.add((t[-1], t[0][0]))
+        if len(t) >= 3:
+            signatures.add((" ".join(t[-2:]), t[0][0]))
+        # Surname first: "Guttau Niklas" or "Beltr Michael Alejandro".
+        signatures.add((t[0], t[1][0]))
+        if len(t) >= 3:
+            signatures.add((" ".join(t[:2]), t[2][0]))
+    return signatures
 
 
 def player_matches(wanted, actual):
-    signature = actual_signature(actual)
-    return signature is not None and signature in wanted_signatures(wanted)
+    return bool(wanted_signatures(wanted) & actual_signatures(actual))
 
 
 def extract_completed_rows(html, day, tour):
