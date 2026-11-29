@@ -1,6 +1,5 @@
 
 Luis Carlos Alvarez Val-Lucas Andrade Da Silva
-Hayato Matsuoka-Masamichi Imamura
 Nikolaos Chatziavraam-Ioannis Kountourakis
 Jiri Cizek-Victor Kalaitzis
 Oleksandr Ovcharenko-Philip Henning
