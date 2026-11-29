@@ -6,6 +6,9 @@ on:
     branches: [main, "qa/**"]
     paths:
       - "NewMatches.txt"
+      - "add_new_matches.py"
+      - "tennisstats_source.py"
+      - "match_identity.py"
 
 permissions:
   contents: write
@@ -23,8 +26,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run match identity regression tests
-        run: python3 -m unittest -v test_match_identity.py
+      - name: Install TennisStats247 parser dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run match identity and TennisStats247 parser tests
+        run: |
+          python3 -m unittest -v test_match_identity.py
+          python3 -m unittest -v test_tennisstats_source.py
 
       - name: Validate and append new matches
         run: python3 add_new_matches.py
