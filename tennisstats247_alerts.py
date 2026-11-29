@@ -8,6 +8,11 @@ from tennisstats_source import fetch_board, is_deciding_set_started
 
 HISTORY = Path("alerted_matches.json")
 
+
+def is_alert_candidate(match):
+    """Require a verified BO3 deciding set and a stable event key for deduplication."""
+    return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
+
 def main():
     if not Path("Matches.txt").read_text(encoding="utf-8").strip():
         print("Matches.txt is empty; no alerts to check.")
@@ -34,7 +39,7 @@ def main():
         if match.match_format != "BO3":
             print("BLOCKED: match format is not explicitly BO3:", row["line"], "| format:", match.match_format)
             continue
-        if not is_deciding_set_started(match) or match.event_key in alerted:
+        if not is_alert_candidate(match) or match.event_key in alerted:
             print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
