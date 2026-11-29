@@ -9,6 +9,9 @@ from tennisstats_source import fetch_board, is_deciding_set_started
 HISTORY = Path("alerted_matches.json")
 
 def main():
+    if not Path("Matches.txt").read_text(encoding="utf-8").strip():
+        print("Matches.txt is empty; no alerts to check.")
+        return
     watchlist = load_watchlist("Matches.txt")
     board = fetch_board(wanted_pairs={row["key"] for row in watchlist})
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
