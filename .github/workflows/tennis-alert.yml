@@ -63,32 +63,20 @@ jobs:
           with open("Matches.txt", encoding="utf-8") as f:
               selected = [line.strip() for line in f if line.strip()]
 
-          def tokens(name):
-              return re.findall(r"[a-z0-9]+", str(name).lower())
+          import unicodedata
 
-          def person_matches(wanted, actual):
-              w = tokens(wanted)
-              a = tokens(actual)
-              if not w or not a:
-                  return False
-              if set(w).issubset(set(a)):
-                  return True
-              wanted_surname = w[-1]
-              wanted_initial = w[0][0]
-              if "," in str(actual):
-                  actual_surname = a[0]
-                  actual_initial = a[1][0] if len(a) > 1 else ""
-              else:
-                  actual_surname = a[-1]
-                  actual_initial = a[0][0]
-              return wanted_surname == actual_surname and wanted_initial == actual_initial
+          def normalize_name(name):
+              value = unicodedata.normalize("NFKD", str(name or ""))
+              value = value.encode("ascii", "ignore").decode("ascii").lower()
+              return " ".join(re.findall(r"[a-z0-9]+", value))
 
           def row_matches(line, p1, p2):
               parts = re.split(r"\s*-\s*", line, maxsplit=1)
               if len(parts) != 2:
                   return False
-              a, b = parts
-              return (person_matches(a, p1) and person_matches(b, p2)) or (person_matches(a, p2) and person_matches(b, p1))
+              wanted = sorted((normalize_name(parts[0]), normalize_name(parts[1])))
+              actual = sorted((normalize_name(p1), normalize_name(p2)))
+              return bool(wanted[0] and wanted[1] and wanted == actual)
 
           try:
               with open("alerted_matches.json", encoding="utf-8") as f:
