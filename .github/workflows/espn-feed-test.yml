@@ -2,6 +2,9 @@ name: ESPN Tennis Feed Test (No Telegram)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/espn-feed-test.yml'
 
 permissions:
   contents: read
