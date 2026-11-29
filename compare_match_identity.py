@@ -1,6 +1,6 @@
 import os
 import sys
-from match_identity import load_watchlist, pair_key, same_match
+from match_identity import load_watchlist, normalize_name, pair_key, same_match
 
 import requests
 
@@ -80,8 +80,8 @@ def exact_candidates(p1, p2, rows):
 
 def diagnostic_name_score(left, right):
     """Candidate-ranking aid only; never authorizes an identity match."""
-    a = set(pair_key(left, left)[0].split()) if pair_key(left, left) else set()
-    b = set(pair_key(right, right)[0].split()) if pair_key(right, right) else set()
+    a = set(normalize_name(left).split())
+    b = set(normalize_name(right).split())
     if not a or not b:
         return 0.0
     overlap = len(a & b) / max(len(a), len(b))
