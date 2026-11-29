@@ -70,35 +70,38 @@ def actual_signatures(source_name):
 
 def player_matches(wanted, actual):
     """
-    Match watchlist full names against TennisExplorer's common
-    'Surname Initial.' format, including compound surnames.
-    Ignore seed numbers because tokens() already strips digits.
+    Match watchlist names against TennisExplorer's "Surname Initial."
+    format, including watchlist entries written either Given Surname
+    or Surname Given. Require both a surname token and a matching initial.
     """
     w = tokens(wanted)
     a = tokens(actual)
     if len(w) < 2 or len(a) < 2:
         return False
 
-    # Watchlist is normally Given-name(s) Surname. A trailing one-letter
-    # token is often the initial of a second surname (e.g. Trujillo H.).
-    wanted_initial = w[0][0]
-    wanted_surname = w[1:]
-    if len(wanted_surname) > 1 and len(wanted_surname[-1]) == 1:
-        wanted_surname = wanted_surname[:-1]
+    # Support both watchlist orientations:
+    # "Niklas Guttau" -> surname Guttau, initial N
+    # "Castaneda Jairo" -> surname Castaneda, initial J
+    candidates = [
+        (w[0][0], [x for x in w[1:] if len(x) > 1]),
+        (w[1][0], [x for x in [w[0]] + w[2:] if len(x) > 1]),
+    ]
 
-    # TennisExplorer result rows commonly use Surname [compound surname] I.
+    # TennisExplorer commonly displays "Surname [compound] Initial."
     if len(a[-1]) == 1:
         actual_initial = a[-1]
         actual_surname = a[:-1]
-        if wanted_initial != actual_initial:
-            return False
-        # At least one meaningful surname token must agree. Prefer the
-        # final surname token, but allow compound-name overlap.
-        meaningful = [x for x in wanted_surname if len(x) > 1]
-        return bool(meaningful and set(meaningful) & set(actual_surname))
+        for initial, surname_tokens in candidates:
+            if initial != actual_initial or not surname_tokens:
+                continue
+            # Require the final surname token to agree. This supports
+            # abbreviated compound surnames without matching on a given name.
+            if surname_tokens[-1] == actual_surname[-1]:
+                return True
+        return False
 
-    # Fallback for source pages that provide full names instead of initials.
-    return bool(wanted_signatures(wanted) & actual_signatures(actual))
+    # Full-name source titles: compare all tokens, allowing either order.
+    return tuple(w) == tuple(a) or tuple(w) == tuple(reversed(a))
 
 
 def extract_completed_rows(html, day, tour):
