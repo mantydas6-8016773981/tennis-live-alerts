@@ -3,7 +3,7 @@ name: Tennis Deciding Set Telegram Alerts
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
@@ -109,8 +109,26 @@ jobs:
           if response.status_code == 429:
               raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
           response.raise_for_status()
-          payload = response.json()
-          matches = payload.get("data", [])
+          content_type = response.headers.get("Content-Type", "")
+          if "json" not in content_type.lower():
+              preview = response.text[:240].replace("\\n", " ")
+              raise SystemExit(
+                  "LIVE FEED ERROR: expected JSON but received "
+                  + content_type + ". No alerts were evaluated. Response preview: "
+                  + repr(preview)
+              )
+          try:
+              payload = response.json()
+          except ValueError:
+              raise SystemExit("LIVE FEED ERROR: response was not valid JSON; no alerts were evaluated.")
+          if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+              raise SystemExit(
+                  "LIVE FEED ERROR: unexpected JSON structure; expected data[] list. "
+                  "No alerts were evaluated."
+              )
+          matches = payload["data"]
+          if not matches:
+              raise SystemExit("LIVE FEED ERROR: API returned zero live matches. Refusing to report a successful empty poll.")
           print("LIVE MATCHES RETURNED:", len(matches))
           print("SELECTED MATCHES IN FILE:", len(selected))
 
