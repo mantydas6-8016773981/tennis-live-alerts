@@ -1,7 +1,6 @@
 import os
-import re
 import sys
-from match_identity import normalize_name, pair_key, parse_watchlist_line
+from match_identity import load_watchlist, pair_key, same_match
 
 import requests
 
@@ -13,19 +12,7 @@ from flashscore.matches import get_matches
 
 
 def parse_watchlist():
-    rows = []
-    with open("Matches.txt", encoding="utf-8") as f:
-        for raw in f:
-            line = raw.strip()
-            if not line:
-                continue
-            parsed = parse_watchlist_line(line)
-            if not parsed:
-                print("INVALID MATCHES.TXT ROW:", line)
-                continue
-            rows.append({"line": line, "p1": parsed[0], "p2": parsed[1]})
-    return rows
-
+    return load_watchlist("Matches.txt")
 
 def flashscore_rows():
     rows, seen = [], set()
@@ -89,7 +76,7 @@ def livetennis_rows():
 
 def exact_candidates(p1, p2, rows):
     wanted = pair_key(p1, p2)
-    return [row for row in rows if pair_key(row["p1"], row["p2"]) == wanted]
+    return [row for row in rows if same_match(p1, p2, row["p1"], row["p2"])]
 
 
 def main():
@@ -97,7 +84,7 @@ def main():
     fs = flashscore_rows()
     lt = livetennis_rows()
     print("STRICT CROSS-SOURCE IDENTITY REPORT")
-    print("Rule: exact normalized full player names only; no fuzzy, surname-only, or initial-only matching.")
+    print("Rule: shared same_match() implementation; exact normalized complete player names only, order-independent.")
     print("Normalization removes accents and punctuation only; player-name tokens and surnames must otherwise match exactly.")
     print("Provider IDs are provider-specific and are shown separately; this report never pretends they are equal.")
     print("MATCHES.TXT:", len(watch), "| FLASHSCORE:", len(fs), "| LIVETENNISAPI LIVE:", len(lt))
