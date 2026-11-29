@@ -98,9 +98,17 @@ def _score(card):
     # are not represented as additional sets.
     wins = [0, 0]
     for a, b in raw:
-        if int(a) > int(b):
+        ga, gb = int(a), int(b)
+        # A live partial set (for example 5-3 or 6-5) must remain in
+        # set_scores for state detection, but must not count as a won set.
+        completed = (max(ga, gb) >= 6 and abs(ga - gb) >= 2) or (
+            max(ga, gb) == 7 and min(ga, gb) == 6
+        )
+        if not completed:
+            continue
+        if ga > gb:
             wins[0] += 1
-        elif int(b) > int(a):
+        elif gb > ga:
             wins[1] += 1
     return tuple(wins), scores
 
