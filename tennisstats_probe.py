@@ -185,6 +185,37 @@ def main():
                 print("  CONTEXT:", js_text[max(0,pos-450):pos+750])
         break
 
+    print("\nMATCH DETAIL PAGE FORMAT CHECK:")
+    checked = 0
+    seen = set()
+    for link in soup.select('a.h2h-link[href*="/h2h/"]'):
+        href = link.get("href", "")
+        if not href or href in seen:
+            continue
+        seen.add(href)
+        detail_url = href if href.startswith("http") else "https://www.tennisstats247.com" + href
+        try:
+            detail = requests.get(detail_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            print("DETAIL:", detail_url, "| HTTP:", detail.status_code, "| BYTES:", len(detail.content))
+            if detail.ok:
+                page = BeautifulSoup(detail.text, "html.parser")
+                page_text = page.get_text(" ", strip=True)
+                for term in ("best of 3", "best-of-3", "best of 5", "best-of-5", "BO3", "BO5", "match format"):
+                    pos = page_text.casefold().find(term.casefold())
+                    if pos >= 0:
+                        print("DETAIL FORMAT TEXT:", page_text[max(0,pos-120):pos+220])
+                for term in ("bestOf", "best_of", "matchFormat", "match_format", "numberOfSets"):
+                    hits = list(re.finditer(term, detail.text, re.I))
+                    if hits:
+                        print("DETAIL FORMAT FIELD:", term, "| COUNT:", len(hits))
+                        for hit in hits[:3]:
+                            print("  ", detail.text[max(0,hit.start()-150):hit.end()+250][:450])
+            checked += 1
+        except requests.RequestException as exc:
+            print("DETAIL FETCH ERROR:", repr(exc))
+        if checked >= 3:
+            break
+
     print("PROBE COMPLETE — read-only; no repository data changed.")
 
 
