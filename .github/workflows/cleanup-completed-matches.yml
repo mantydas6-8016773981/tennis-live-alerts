@@ -2,21 +2,14 @@ name: Remove Completed Tennis Matches
 
 on:
   workflow_dispatch:
-    inputs:
-      apply:
-        description: "Apply confirmed removals (leave unchecked for a dry run)"
-        required: false
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths:
-      - "cleanup_completed_matches.py"
+      - "cleanup_flashscore_matches.py"
       - "Matches.txt"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
     - cron: "*/15 * * * *"
-    - cron: "17 2 * * *"
 
 permissions:
   contents: write
@@ -28,30 +21,32 @@ concurrency:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
-    env:
-      APPLY_CHANGES: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
-      # Every scheduled cleanup must scan the full 14-day window, not just 2 days.
-      FULL_SCAN: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.apply == true) || github.event_name == 'push' }}
     steps:
-      - name: Checkout repository
+      - name: Checkout watchlist repository
         uses: actions/checkout@v4
 
-      - name: Install parser dependencies
-        run: pip install requests beautifulsoup4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Find completed matches and update watchlist
-        run: python3 cleanup_completed_matches.py
+      - name: Clone open-source Flashscore scraper
+        run: |
+          git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
+          python -m pip install --disable-pip-version-check -r /tmp/flashscore-scraper/requirements.txt
 
-      - name: Commit watchlist cleanup
-        if: env.APPLY_CHANGES == 'true'
+      - name: Check Flashscore tennis feeds and remove confirmed finished matches
+        run: python cleanup_flashscore_matches.py
+
+      - name: Commit confirmed removals
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Remove confirmed completed tennis matches"
+            git commit -m "Remove confirmed finished tennis matches from Flashscore"
             git pull --rebase origin main
             git push
           else
-            echo "No confirmed completed matches; Matches.txt unchanged."
+            echo "No confirmed finished matches; Matches.txt unchanged."
           fi
