@@ -66,6 +66,13 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(match.match_date, "2026-11-30")
         self.assertTrue(is_deciding_set_started(match))
 
+    def test_live_status_label_in_action_column_is_detected(self):
+        action_live = FIXTURE.replace(
+            '<span class="match-status--live">LIVE</span>',
+            '<span class="match-status--live-label">LIVE</span>',
+        )
+        match = parse_board_html(action_live)[0]
+        self.assertEqual(match.status, "live")
     def test_number_of_sets_is_explicit_and_fail_closed(self):
         self.assertEqual(_format_from_number_of_sets(2), "BO3")
         self.assertEqual(_format_from_number_of_sets(3), "BO5")
