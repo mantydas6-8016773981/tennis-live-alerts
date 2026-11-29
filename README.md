@@ -40,7 +40,6 @@ There is no fuzzy matching, surname-only matching, or automatic initials guessin
 - `.github/workflows/add-new-matches.yml`: merges a submitted batch from `NewMatches.txt`.
 - `.github/workflows/tennis-alert.yml`: reads `Matches.txt`, checks TennisStats247, and sends one Telegram alert only when TennisStats247 explicitly identifies a listed match as best-of-three and its deciding set is live. Unknown format is blocked.
 - `.github/workflows/cleanup-completed-matches.yml`: checks TennisStats247 and removes only uniquely matched, confirmed finished rows.
-- `compare_match_identity.py`: reports cross-source exact player-pair matches; it never modifies the master list.
 - `cleanup_tennisstats247_matches.py`: the confirmed-finish cleanup implementation.
 
 The intake and cleanup workflows share a concurrency lock so they do not write `Matches.txt` at the same time. Telegram is the only notification channel; no email is sent.
