@@ -1,4 +1,3 @@
-
 name: Tennis Deciding Set Telegram Alerts
 
 on:
@@ -6,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
@@ -18,153 +17,82 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install packages
-        run: pip install requests pycryptodome
+        run: pip install requests
 
-      - name: Monitor selected matches
+      - name: Check live matches and send deciding-set alerts
         env:
+          LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FEED_APP: ${{ secrets.FEED_APP }}
-          FEED_KEY: ${{ secrets.FEED_KEY }}
-          FEED_SALT: ${{ secrets.FEED_SALT }}
         run: |
           python3 - <<'PY'
           import os
           import re
           import json
-          import base64
-          import time
           import requests
-          from datetime import datetime, timezone, timedelta
-          from Crypto.Cipher import AES
-          from Crypto.Protocol.KDF import PBKDF2
-          from Crypto.Hash import SHA256
-          from Crypto.Util.Padding import unpad
 
-          APP = os.environ["FEED_APP"].strip()
-          KEY = os.environ["FEED_KEY"].strip()
-          SALT = os.environ["FEED_SALT"].strip()
+          API = "https://api.livetennisapi.com/api/public/v1"
+          API_KEY = os.environ.get("LIVETENNISAPI_KEY", "").strip()
+          BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-          BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
-          CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
-
-          def now():
-              return datetime.now(timezone.utc).isoformat()
-
-          def normalize(name):
-              return set(re.findall(r"[a-z0-9]+", name.lower()))
-
-          # Read selected matches
-          with open("Matches.txt", encoding="utf-8") as f:
-              original_lines = f.readlines()
-
-          selected = []
-
-          for line_no, line in enumerate(original_lines):
-              line = line.strip()
-
-              if not line:
-                  continue
-
-              parts = re.split(r"\s*-\s*", line, maxsplit=1)
-
-              if len(parts) != 2:
-                  print("INVALID MATCH LINE:", line)
-                  continue
-
-              a, b = parts
-
-              if a.strip() and b.strip():
-                  selected.append({
-                      "line_no": line_no,
-                      "a": normalize(a),
-                      "b": normalize(b),
-                      "a_name": a.strip(),
-                      "b_name": b.strip(),
-                      "name": line
-                  })
-
-          def person_matches(selected_name, feed_name):
-              selected_tokens = re.findall(r"[a-z0-9]+", selected_name.lower())
-              feed_tokens = re.findall(r"[a-z0-9]+", feed_name.lower())
-
-              if not selected_tokens or not feed_tokens:
-                  return False
-
-              if set(selected_tokens) <= set(feed_tokens):
-                  return True
-
-              # Some score feeds abbreviate names as "Surname, Initial".
-              if "," in feed_name:
-                  feed_surname = feed_tokens[0]
-                  feed_given = feed_tokens[1:]
-              else:
-                  feed_surname = feed_tokens[-1]
-                  feed_given = feed_tokens[:-1]
-
-              selected_surname = selected_tokens[-1]
-              selected_initial = selected_tokens[0][0]
-
-              return (
-                  selected_surname == feed_surname
-                  and bool(feed_given)
-                  and feed_given[0][0] == selected_initial
-              )
-
-          def matching_selected(players):
-              found = []
-
-              for row in selected:
-                  for i in range(len(players)):
-                      for j in range(len(players)):
-                          if i == j:
-                              continue
-
-                          if (
-                              person_matches(row["a_name"], players[i])
-                              and person_matches(row["b_name"], players[j])
-                          ):
-                              found.append(row)
-                              break
-                      else:
-                          continue
-                      break
-
-              return found
-
-          def decrypt_feed(value):
-              raw = base64.b64decode(value).decode("latin1")
-              ciphertext, iv = raw.split(":", 1)
-
-              key = PBKDF2(
-                  KEY,
-                  SALT,
-                  dkLen=32,
-                  count=100,
-                  hmac_hash_module=SHA256
-              )
-
-              cipher = AES.new(
-                  key,
-                  AES.MODE_CBC,
-                  bytes.fromhex(iv)
-              )
-
-              plain = unpad(
-                  cipher.decrypt(base64.b64decode(ciphertext)),
-                  16
-              )
-
-              return json.loads(plain.decode("utf-8"))
+          if not API_KEY:
+              raise SystemExit("Missing GitHub secret: LIVETENNISAPI_KEY")
+          if not BOT_TOKEN or not CHAT_ID:
+              raise SystemExit("Missing Telegram bot token or chat ID secret")
 
           session = requests.Session()
-          session.headers.update({"X-ES-code": APP})
+          session.headers.update({"X-API-Key": API_KEY})
+
+          # /usage is quota-exempt; it validates the key without spending a live-feed call.
+          usage_response = session.get(API + "/usage", timeout=25)
+          if usage_response.status_code == 401:
+              raise SystemExit("Live Tennis API rejected the key (401). Check LIVETENNISAPI_KEY.")
+          usage_response.raise_for_status()
+          usage = usage_response.json()
+          print("API KEY VALID | TIER:", usage.get("tier"))
+          print("API DAILY REMAINING BEFORE POLL:", usage.get("today", {}).get("remaining_day"))
+
+          with open("Matches.txt", encoding="utf-8") as f:
+              selected = [line.strip() for line in f if line.strip()]
+
+          def tokens(name):
+              return re.findall(r"[a-z0-9]+", str(name).lower())
+
+          def person_matches(wanted, actual):
+              w = tokens(wanted)
+              a = tokens(actual)
+              if not w or not a:
+                  return False
+              if set(w).issubset(set(a)):
+                  return True
+
+              # Supports abbreviated feed names such as "Guttau, N".
+              wanted_surname = w[-1]
+              wanted_initial = w[0][0]
+              if "," in str(actual):
+                  actual_surname = a[0]
+                  actual_initial = a[1][0] if len(a) > 1 else ""
+              else:
+                  actual_surname = a[-1]
+                  actual_initial = a[0][0]
+              return wanted_surname == actual_surname and wanted_initial == actual_initial
+
+          def row_matches(line, p1, p2):
+              parts = re.split(r"\\s*-\\s*", line, maxsplit=1)
+              if len(parts) != 2:
+                  return False
+              a, b = parts
+              return (
+                  person_matches(a, p1) and person_matches(b, p2)
+              ) or (
+                  person_matches(a, p2) and person_matches(b, p1)
+              )
 
           try:
               with open("alerted_matches.json", encoding="utf-8") as f:
@@ -172,299 +100,102 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               alerted = set()
 
-          completed_lines = set()
-          total_sent = 0
-          polls = 9
+          # One live-slate request covers all selected matches.
+          response = session.get(
+              API + "/matches",
+              params={"status": "live", "limit": 200},
+              timeout=30
+          )
+          if response.status_code == 401:
+              raise SystemExit("Live Tennis API authentication failed (401).")
+          if response.status_code == 429:
+              raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
+          response.raise_for_status()
+          payload = response.json()
+          matches = payload.get("data", [])
+          print("LIVE MATCHES RETURNED:", len(matches))
+          print("SELECTED MATCHES IN FILE:", len(selected))
 
-          # Check yesterday, today and tomorrow (UTC)
-          dates = [
-              (datetime.now(timezone.utc) - timedelta(days=offset))
-              .strftime("%Y%m%d")
-              for offset in (1, 0, -1)
-          ]
+          matched_count = 0
+          alerts_sent = 0
 
-          print("MONITOR START:", now())
-          print("SELECTED MATCHES:", len(selected))
+          for match in matches:
+              players = match.get("players") or {}
+              p1 = (players.get("p1") or {}).get("name", "")
+              p2 = (players.get("p2") or {}).get("name", "")
+              if not p1 or not p2:
+                  continue
 
-          for row in selected:
-              print("SELECTED:", row["name"])
-
-          print("CHECKING UTC FEED DATES:", dates)
-
-          for poll in range(1, polls + 1):
-              print("\nPOLL:", poll, "TIME:", now())
-
-              for date in dates:
-                  try:
-                      url = (
-                          "https://es-ds.enetscores.com/11.720/"
-                          + APP
-                          + "/live-en-livescore-daily-2-"
-                          + date
-                      )
-
-                      response = session.get(url, timeout=25)
-                      response.raise_for_status()
-
-                      try:
-                          payload = response.json()
-                      except ValueError:
-                          print(
-                              "FEED NON-JSON RESPONSE:",
-                              date,
-                              "| HTTP:",
-                              response.status_code,
-                              "| CONTENT-TYPE:",
-                              response.headers.get("content-type", "unknown"),
-                              "| BODY PREVIEW:",
-                              repr(response.text[:300])
-                          )
-                          continue
-
-                      if not isinstance(payload, dict) or "content" not in payload:
-                          print(
-                              "FEED JSON MISSING CONTENT:",
-                              date,
-                              "| TOP-LEVEL TYPE:",
-                              type(payload).__name__,
-                              "| KEYS:",
-                              list(payload.keys())[:20] if isinstance(payload, dict) else "not a dictionary"
-                          )
-                          continue
-
-                      data = decrypt_feed(payload["content"])
-
-                      print("FEED CHECKED:", date)
-
-                      matches_found = 0
-
-                      for tournament in data.get("data", {}).values():
-                          if not isinstance(tournament, dict):
-                              continue
-
-                          for match in tournament.get("e", {}).values():
-                              if not isinstance(match, dict):
-                                  continue
-
-                              par = match.get("par", {})
-
-                              if isinstance(par, dict):
-                                  entries = list(par.values())
-                              elif isinstance(par, list):
-                                  entries = par
-                              else:
-                                  continue
-
-                              entries = [
-                                  p for p in entries
-                                  if isinstance(p, dict) and p.get("pn")
-                              ]
-
-                              players = [
-                                  str(p["pn"]) for p in entries
-                              ]
-
-                              if len(players) < 2:
-                                  continue
-
-                              matched_rows = matching_selected(players)
-
-                              if not matched_rows:
-                                  continue
-
-                              matches_found += 1
-
-                              match_id = str(match.get("id", ""))
-                              status = str(match.get("st", ""))
-
-                              for row in matched_rows:
-                                  print(
-                                      "MATCH FOUND:",
-                                      row["name"],
-                                      "| FEED PLAYERS:",
-                                      players,
-                                      "| STATUS:",
-                                      status,
-                                      "| SET NUMBER ns:",
-                                      match.get("ns"),
-                                      "| SET STATE si:",
-                                      match.get("si"),
-                                      "| MATCH ID:",
-                                      match_id
-                                  )
-
-                              if status == "finished":
-                                  for row in matched_rows:
-                                      if row["line_no"] not in completed_lines:
-                                          completed_lines.add(row["line_no"])
-                                          print(
-                                              "COMPLETED MATCH:",
-                                              row["name"]
-                                          )
-                                  continue
-
-                              if status != "inprogress":
-                                  continue
-
-                              if str(match.get("ns")) != "3":
-                                  continue
-
-                              if str(match.get("si")) != "265":
-                                  continue
-
-                              if not match_id:
-                                  print("SKIPPED: MATCH ID MISSING")
-                                  continue
-
-                              if match_id in alerted:
-                                  print("ALREADY ALERTED:", match_id)
-                                  continue
-
-                              side_a = [
-                                  str(p["pn"])
-                                  for key, p in (
-                                      par.items() if isinstance(par, dict)
-                                      else enumerate(par)
-                                  )
-                                  if str(key) in ("1", "3")
-                                  and isinstance(p, dict)
-                                  and p.get("pn")
-                              ]
-
-                              side_b = [
-                                  str(p["pn"])
-                                  for key, p in (
-                                      par.items() if isinstance(par, dict)
-                                      else enumerate(par)
-                                  )
-                                  if str(key) in ("2", "4")
-                                  and isinstance(p, dict)
-                                  and p.get("pn")
-                              ]
-
-                              if not side_a or not side_b:
-                                  side_a = [players[0]]
-                                  side_b = [players[1]]
-
-                              score_a = entries[0]
-                              score_b = entries[1]
-
-                              s1 = (
-                                  str(score_a.get("rs80", "-"))
-                                  + " - "
-                                  + str(score_b.get("rs80", "-"))
-                              )
-
-                              s2 = (
-                                  str(score_a.get("rs81", "-"))
-                                  + " - "
-                                  + str(score_b.get("rs81", "-"))
-                              )
-
-                              s3 = (
-                                  str(score_a.get("rs82", "-"))
-                                  + " - "
-                                  + str(score_b.get("rs82", "-"))
-                              )
-
-                              detected_at = now()
-
-                              message = (
-                                  "🎾 TENNIS - THIRD SET ALERT\n\n"
-                                  + " / ".join(side_a)
-                                  + " vs "
-                                  + " / ".join(side_b)
-                                  + "\n\n"
-                                  + "Set 1: " + s1 + "\n"
-                                  + "Set 2: " + s2 + "\n"
-                                  + "Set 3: " + s3 + "\n\n"
-                                  + "Tournament: "
-                                  + str(
-                                      tournament.get("t", {}).get(
-                                          "nm", "Unknown"
-                                      )
-                                  )
-                                  + "\nMatch ID: " + match_id
-                                  + "\nDetected UTC: " + detected_at
-                              )
-
-                              tg = session.post(
-                                  "https://api.telegram.org/bot"
-                                  + BOT_TOKEN
-                                  + "/sendMessage",
-                                  data={
-                                      "chat_id": CHAT_ID,
-                                      "text": message
-                                  },
-                                  timeout=20
-                              )
-
-                              tg.raise_for_status()
-                              result = tg.json()
-
-                              if not result.get("ok"):
-                                  raise RuntimeError(
-                                      "Telegram rejected alert: "
-                                      + str(result)
-                                  )
-
-                              alerted.add(match_id)
-                              total_sent += 1
-
-                              print(
-                                  "TELEGRAM ALERT SENT:",
-                                  match_id
-                              )
-
-                      print(
-                          "MATCHES FOUND IN FEED:",
-                          date,
-                          matches_found
-                      )
-
-                  except Exception as e:
-                      print(
-                          "FEED ERROR:",
-                          date,
-                          now(),
-                          repr(e)
-                      )
-
-              if poll < polls:
-                  time.sleep(30)
-
-          # Remove completed selected matches
-          if completed_lines:
-              updated_lines = [
-                  line
-                  for i, line in enumerate(original_lines)
-                  if i not in completed_lines
-              ]
-
-              with open("Matches.txt", "w", encoding="utf-8") as f:
-                  f.writelines(updated_lines)
-
-              print(
-                  "REMOVED COMPLETED MATCHES:",
-                  len(completed_lines)
+              selected_name = next(
+                  (line for line in selected if row_matches(line, p1, p2)),
+                  None
               )
-          else:
-              print("NO COMPLETED MATCHES TO REMOVE")
+              if not selected_name:
+                  continue
 
-          # Save duplicate-alert history
-          with open("alerted_matches.json", "w") as f:
+              matched_count += 1
+              match_id = str(match.get("id", ""))
+              score = match.get("score") or {}
+              sets = score.get("sets") or []
+              match_format = match.get("format")
+
+              # Best-of-three: 1-1 means the third set is underway.
+              # Best-of-five: 2-2 means the fifth set is underway.
+              if match_format == "BO5":
+                  deciding = sets == [2, 2]
+              else:
+                  deciding = sets == [1, 1]
+
+              if match.get("status") != "live" or not deciding:
+                  continue
+              if not match_id or match_id in alerted:
+                  continue
+
+              games = score.get("games") or [[], []]
+              p1_games = games[0] if len(games) > 0 and isinstance(games[0], list) else []
+              p2_games = games[1] if len(games) > 1 and isinstance(games[1], list) else []
+              set_lines = []
+              for index, (g1, g2) in enumerate(zip(p1_games, p2_games), start=1):
+                  set_lines.append(f"Set {index}: {g1}-{g2}")
+              score_text = "\\n".join(set_lines) if set_lines else "Set score not supplied"
+
+              message = (
+                  "🎾 DECIDING SET ALERT\\n\\n"
+                  + p1 + " vs " + p2
+                  + "\\n" + score_text
+                  + "\\nSets: " + str(sets[0]) + "-" + str(sets[1])
+                  + "\\nTournament: " + str(match.get("tournament", "Unknown"))
+                  + "\\nTour: " + str(match.get("tour") or "Unknown")
+                  + "\\nMatch ID: " + match_id
+              )
+
+              tg = requests.post(
+                  "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage",
+                  data={"chat_id": CHAT_ID, "text": message},
+                  timeout=20
+              )
+              tg.raise_for_status()
+              result = tg.json()
+              if not result.get("ok"):
+                  raise RuntimeError("Telegram rejected the message")
+              alerted.add(match_id)
+              alerts_sent += 1
+              print("TELEGRAM ALERT SENT FOR:", selected_name, "|", match_id)
+
+          with open("alerted_matches.json", "w", encoding="utf-8") as f:
               json.dump(sorted(alerted), f, indent=2)
 
-          print("TOTAL ALERTS SENT:", total_sent)
-          print("MONITOR FINISHED:", now())
+          print("SELECTED MATCHES FOUND IN LIVE FEED:", matched_count)
+          print("NEW ALERTS SENT:", alerts_sent)
+          print("MONITOR COMPLETE")
           PY
 
-      - name: Save updated matches and alert history
+      - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt alerted_matches.json
+          git add alerted_matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update completed matches and alert history"
+            git commit -m "Update deciding-set alert history"
             git push
           fi
