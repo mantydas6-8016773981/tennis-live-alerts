@@ -182,7 +182,15 @@ def _enrich_with_tournament_data(matches, client):
                 source_by_pair.setdefault(key, []).append(item)
 
         for match in tournament_matches:
-            candidates = source_by_pair.get(pair_key(match.player1, match.player2), [])
+            candidates = []
+            if match.player_ids:
+                candidates = [
+                    item for item in source_matches
+                    if tuple(sorted((str(item.get("p1Id", "")), str(item.get("p2Id", "")))))
+                    == tuple(sorted(match.player_ids))
+                ]
+            if not candidates:
+                candidates = source_by_pair.get(pair_key(match.player1, match.player2), [])
             if len(candidates) != 1:
                 enriched.append(match)
                 continue
@@ -200,6 +208,8 @@ def _enrich_with_tournament_data(matches, client):
             status = detail_status if detail_status != "unknown" else match.status
             enriched.append(replace(
                 match,
+                player1=str(item.get("p1Name") or match.player1),
+                player2=str(item.get("p2Name") or match.player2),
                 player_ids=ids or match.player_ids,
                 match_date=str(item.get("date") or match.match_date),
                 status=status,
