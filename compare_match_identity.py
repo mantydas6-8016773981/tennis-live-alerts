@@ -78,6 +78,28 @@ def exact_candidates(p1, p2, rows):
     return [row for row in rows if same_match(p1, p2, row["p1"], row["p2"])]
 
 
+def diagnostic_name_score(left, right):
+    """Candidate-ranking aid only; never authorizes an identity match."""
+    a = set(pair_key(left, left)[0].split()) if pair_key(left, left) else set()
+    b = set(pair_key(right, right)[0].split()) if pair_key(right, right) else set()
+    if not a or not b:
+        return 0.0
+    overlap = len(a & b) / max(len(a), len(b))
+    initials = sum(1 for token in a if len(token) == 1 and any(t.startswith(token) for t in b))
+    initials += sum(1 for token in b if len(token) == 1 and any(t.startswith(token) for t in a))
+    return min(1.0, overlap + 0.12 * initials)
+
+def candidate_pairs(p1, p2, rows):
+    """Show possible spelling/abbreviation candidates for manual review only."""
+    ranked = []
+    for row in rows:
+        direct = (diagnostic_name_score(p1, row["p1"]) + diagnostic_name_score(p2, row["p2"])) / 2
+        reverse = (diagnostic_name_score(p1, row["p2"]) + diagnostic_name_score(p2, row["p1"])) / 2
+        score = max(direct, reverse)
+        if score >= 0.20:
+            ranked.append((score, row))
+    return sorted(ranked, key=lambda item: item[0], reverse=True)[:5]
+
 def main():
     watch = parse_watchlist()
     fs = flashscore_rows()
@@ -126,6 +148,18 @@ def main():
     show("EXACT MATCH IN LIVETENNISAPI LIVE ONLY", lt_only)
     show("AMBIGUOUS — MORE THAN ONE EXACT CANDIDATE", ambiguous)
     show("NOT FOUND EXACTLY IN EITHER RESOURCE", neither)
+
+    print("\\n=== POSSIBLE SOURCE-NAME VARIANTS — DIAGNOSTIC ONLY, NOT MATCHES ===")
+    for row, _, _ in neither:
+        print("WATCHLIST:", row["line"])
+        for source_name, source_rows in (("FLASHSCORE", fs), ("LIVETENNISAPI", lt)):
+            candidates = candidate_pairs(row["p1"], row["p2"], source_rows)
+            print(" ", source_name, "candidate spellings:")
+            if not candidates:
+                print("   none")
+            for score, candidate in candidates:
+                print("   SCORE:", round(score, 3), "|", candidate["p1"], "vs", candidate["p2"], "| ID:", candidate["id"], "| EVENT:", candidate["event"], "| STATUS:", candidate["status"])
+    print("WARNING: Candidate scores are for human review only. They are never used by alerts or cleanup.")
     print("\nNOTE: LiveTennisAPI is queried for live matches only. A future or completed match can therefore be absent there.")
     print("REPORT ONLY: Matches.txt is not modified by this comparison.")
 
