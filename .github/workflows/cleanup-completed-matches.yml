@@ -8,6 +8,7 @@ on:
       - "cleanup_tennisstats247_matches.py"
       - "Matches.txt"
       - "tennisstats_source.py"
+      - "test_tennisstats_source.py"
       - "match_identity.py"
       - "source_name_aliases.json"
       - ".github/workflows/cleanup-completed-matches.yml"
