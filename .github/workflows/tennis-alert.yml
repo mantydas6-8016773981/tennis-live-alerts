@@ -142,12 +142,11 @@ jobs:
               if completed_sets < 1:
                   continue
 
-              # Best-of-three: 1-1 means the third set is underway.
-              # Best-of-five: 2-2 means the fifth set is underway.
+              # This monitor sends alerts only for best-of-three matches
+              # when the match reaches 1-1 in sets and the third set begins.
               if match_format == "BO5":
-                  deciding = sets == [2, 2]
-              else:
-                  deciding = sets == [1, 1]
+                  continue
+              deciding = sets == [1, 1]
 
               if match.get("status") != "live" or not deciding:
                   continue
