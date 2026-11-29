@@ -38,6 +38,7 @@ jobs:
           import os
           import json
           import requests
+          from match_identity import pair_key
 
           API = "https://api.livetennisapi.com/api/public/v1"
           API_KEY = os.environ.get("LIVETENNISAPI_KEY", "").strip()
@@ -65,6 +66,30 @@ jobs:
                   alerted = set(str(x) for x in json.load(f))
           except (FileNotFoundError, json.JSONDecodeError):
               alerted = set()
+
+          # Matches.txt is the explicit alert watchlist. Compare complete normalized
+          # player-name pairs, allowing either player order. Try every hyphen as a
+          # possible separator so hyphens inside player names are not misparsed.
+          with open("Matches.txt", encoding="utf-8") as f:
+              watchlist_lines = [line.strip() for line in f if line.strip()]
+
+          if not watchlist_lines:
+              raise SystemExit("WATCHLIST ERROR: Matches.txt is empty; refusing to alert.")
+
+          def watchlist_contains(p1, p2):
+              wanted = pair_key(p1, p2)
+              if wanted is None:
+                  return False
+              for line in watchlist_lines:
+                  for index, char in enumerate(line):
+                      if char != "-":
+                          continue
+                      left, right = line[:index].strip(), line[index + 1:].strip()
+                      if left and right and pair_key(left, right) == wanted:
+                          return True
+              return False
+
+          print("MATCHES.TXT WATCHLIST ENTRIES:", len(watchlist_lines))
 
           # Read every page of the live slate. The API can paginate even when
           # limit=200 is requested; ignoring meta.has_more silently misses matches.
@@ -125,6 +150,7 @@ jobs:
               if not p1 or not p2:
                   continue
               evaluated_count += 1
+              in_watchlist = watchlist_contains(p1, p2)
               match_id = str(match.get("id", ""))
               score = match.get("score") or {}
               raw_sets = score.get("sets")
@@ -140,8 +166,8 @@ jobs:
               already_alerted = bool(match_id and match_id in alerted)
               match_format = str(match.get("format") or "").upper()
               deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1 and match_format != "BO5"
-              print("MATCH CHECK:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
-              if status != "live" or not deciding or not match_id or already_alerted:
+              print("MATCH CHECK:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| IN MATCHES.TXT:", in_watchlist, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
+              if not in_watchlist or status != "live" or not deciding or not match_id or already_alerted:
                   continue
               games = score.get("games") or [[], []]
               p1_games = games[0] if len(games) > 0 and isinstance(games[0], list) else []
