@@ -2,6 +2,10 @@ name: Tennis Deciding Set Telegram Alerts
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tennis-alert.yml"
   schedule:
     - cron: "*/15 * * * *"
 
@@ -205,9 +209,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Rebase on the latest main before committing the updated deduplication history.
+          git pull --rebase origin main
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
             git commit -m "Update deciding-set alert history"
-            git pull --rebase origin main
             git push
+          else
+            echo "Alert history unchanged; nothing to commit."
           fi
