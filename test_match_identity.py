@@ -1,0 +1,64 @@
+import unittest
+
+from match_identity import merge_new_matches, pair_key, same_match
+
+
+class MatchIdentityTests(unittest.TestCase):
+    def test_appends_unique_pair_and_preserves_existing_order(self):
+        existing = [
+            "Bruno Oliveira | Sergio Luis Hernandez R",
+            "Castaneda Jairo | Alexander Bernard",
+        ]
+        incoming = ["Player Alpha | Player Beta"]
+        kept, added, duplicates = merge_new_matches(existing, incoming)
+        self.assertEqual([row["line"] for row in kept], existing)
+        self.assertEqual([row["line"] for row in added], incoming)
+        self.assertEqual(duplicates, 0)
+
+    def test_skips_reversed_duplicate_of_existing_pair(self):
+        existing = ["Bruno Oliveira | Sergio Luis Hernandez R"]
+        incoming = ["Sergio Luis Hernandez R | Bruno Oliveira"]
+        kept, added, duplicates = merge_new_matches(existing, incoming)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(added, [])
+        self.assertEqual(duplicates, 1)
+
+    def test_skips_explicit_alias_duplicate(self):
+        existing = ["Bruno Oliveira | Sergio Luis Hernandez R"]
+        incoming = ["Sergio Luis Hernandez Ramirez | B. Oliveira"]
+        kept, added, duplicates = merge_new_matches(existing, incoming)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(added, [])
+        self.assertEqual(duplicates, 1)
+
+    def test_skips_duplicate_repeated_inside_incoming_batch(self):
+        incoming = [
+            "Player Alpha | Player Beta",
+            "Player Beta | Player Alpha",
+        ]
+        kept, added, duplicates = merge_new_matches([], incoming)
+        self.assertEqual(kept, [])
+        self.assertEqual(len(added), 1)
+        self.assertEqual(duplicates, 1)
+
+    def test_rejects_malformed_row_without_merging(self):
+        with self.assertRaises(ValueError):
+            merge_new_matches(["Player One | Player Two"], ["Malformed row"])
+
+    def test_rejects_duplicate_master_rows(self):
+        with self.assertRaises(ValueError):
+            merge_new_matches(
+                ["Player One | Player Two", "Player Two | Player One"],
+                ["Player Three | Player Four"],
+            )
+
+    def test_cross_source_identity_is_order_independent(self):
+        self.assertTrue(same_match(
+            "Bruno Oliveira", "Sergio Luis Hernandez R",
+            "Sergio Luis Hernandez Ramirez", "B. Oliveira",
+        ))
+        self.assertIsNotNone(pair_key("Player One", "Player Two"))
+
+
+if __name__ == "__main__":
+    unittest.main()
