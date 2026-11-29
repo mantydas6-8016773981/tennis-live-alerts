@@ -1,0 +1,61 @@
+"""TennisStats247-only deciding-set Telegram monitor; fail closed on unknown format."""
+import json
+import os
+from pathlib import Path
+import requests
+from match_identity import load_watchlist, same_match
+from tennisstats_source import fetch_board, is_deciding_set_started
+
+HISTORY = Path("alerted_matches.json")
+
+def main():
+    watchlist = load_watchlist("Matches.txt")
+    board = fetch_board()
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        raise SystemExit("Missing Telegram bot token or chat ID; no alerts sent.")
+    try:
+        alerted = set(json.loads(HISTORY.read_text(encoding="utf-8")))
+    except (FileNotFoundError, json.JSONDecodeError):
+        alerted = set()
+    checked = 0
+    sent = 0
+    for row in watchlist:
+        hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
+        if len(hits) != 1:
+            print("SKIP: no unique TennisStats247 match for", row["line"], "| candidates:", len(hits))
+            continue
+        match = hits[0]
+        checked += 1
+        if match.match_format != "BO3":
+            print("BLOCKED: match format is not explicitly BO3:", row["line"], "| format:", match.match_format)
+            continue
+        if not is_deciding_set_started(match) or match.event_key in alerted:
+            print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
+            continue
+        message = (
+            "🎾 DECIDING SET STARTED\\n\\n"
+            + match.player1 + " vs " + match.player2
+            + "\\nScore: " + " | ".join(match.set_scores)
+            + "\\nTournament: " + match.tournament_name
+            + "\\nSource: TennisStats247"
+        )
+        response = requests.post(
+            "https://api.telegram.org/bot" + token + "/sendMessage",
+            data={"chat_id": chat_id, "text": message},
+            timeout=20,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        if not payload.get("ok"):
+            raise RuntimeError("Telegram API did not confirm message delivery.")
+        alerted.add(match.event_key)
+        sent += 1
+        print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
+    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\\n", encoding="utf-8")
+    print("SOURCE: TennisStats247")
+    print("WATCHLIST:", len(watchlist), "| UNIQUE MATCHES CHECKED:", checked, "| ALERTS CONFIRMED SENT:", sent)
+
+if __name__ == "__main__":
+    main()
