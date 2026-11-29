@@ -150,9 +150,16 @@ def main():
     show("NOT FOUND EXACTLY IN EITHER RESOURCE", neither)
 
     print("\\n=== POSSIBLE SOURCE-NAME VARIANTS — DIAGNOSTIC ONLY, NOT MATCHES ===")
-    for row, _, _ in neither:
+    for row in watch:
+        missing_sources = []
+        if not exact_candidates(row["p1"], row["p2"], fs):
+            missing_sources.append(("FLASHSCORE", fs))
+        if not exact_candidates(row["p1"], row["p2"], lt):
+            missing_sources.append(("LIVETENNISAPI", lt))
+        if not missing_sources:
+            continue
         print("WATCHLIST:", row["line"])
-        for source_name, source_rows in (("FLASHSCORE", fs), ("LIVETENNISAPI", lt)):
+        for source_name, source_rows in missing_sources:
             candidates = candidate_pairs(row["p1"], row["p2"], source_rows)
             print(" ", source_name, "candidate spellings:")
             if not candidates:
