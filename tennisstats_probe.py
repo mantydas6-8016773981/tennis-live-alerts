@@ -216,6 +216,33 @@ def main():
         if checked >= 3:
             break
 
+    print("\nTOURNAMENT PAGE FORMAT CHECK:")
+    tournament_urls = []
+    for node in soup.select("a.tournament-link[href]"):
+        href = node.get("href", "")
+        if href and href not in tournament_urls:
+            tournament_urls.append(href)
+    for href in tournament_urls[:3]:
+        page_url = href if href.startswith("http") else "https://www.tennisstats247.com" + href
+        try:
+            page_response = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            print("TOURNAMENT:", page_url, "| HTTP:", page_response.status_code, "| BYTES:", len(page_response.content))
+            if page_response.ok:
+                page = BeautifulSoup(page_response.text, "html.parser")
+                page_text = page.get_text(" ", strip=True)
+                for term in ("best of 3", "best-of-3", "best of 5", "best-of-5", "BO3", "BO5", "best of three", "best of five"):
+                    pos = page_text.casefold().find(term.casefold())
+                    if pos >= 0:
+                        print("TOURNAMENT FORMAT TEXT:", page_text[max(0,pos-160):pos+260])
+                for term in ("bestOf", "best_of", "matchFormat", "match_format", "numberOfSets", "maxSets", "formatName"):
+                    hits = list(re.finditer(term, page_response.text, re.I))
+                    if hits:
+                        print("TOURNAMENT FORMAT FIELD:", term, "| COUNT:", len(hits))
+                        for hit in hits[:3]:
+                            print("  ", page_response.text[max(0,hit.start()-160):hit.end()+260][:500])
+        except requests.RequestException as exc:
+            print("TOURNAMENT FETCH ERROR:", repr(exc))
+
     print("PROBE COMPLETE — read-only; no repository data changed.")
 
 
