@@ -14,14 +14,15 @@ Use the literal separator ` | ` (space, vertical bar, space). Do not use a hyphe
 
 ## One identity rule across every source
 
-All scripts must import the functions in `match_identity.py`:
+All scripts must import the functions in `match_identity.py`. Explicit provider-name variants are maintained in `source_name_aliases.json` and are applied centrally by the shared normalizer:
 
 - `normalize_name()`: normalize accents, case, and punctuation while retaining all name tokens.
 - `pair_key()`: create an order-independent key from both complete player names.
 - `same_match()`: the only permitted cross-source comparison.
 - `load_watchlist()`: strictly parse and validate `Matches.txt`.
+- `source_name_aliases.json`: verified source-specific abbreviations/spellings mapped to the corresponding master-list name.
 
-A match is identical only when both complete normalized player names match. Player order may be reversed. No fuzzy matching, surname-only matching, initials-only matching, or provider-ID cross-comparison is allowed. Flashscore IDs and LiveTennisAPI IDs are provider-specific.
+A match is identical only when both players resolve to the same canonical full-name pair. Player order may be reversed. Provider abbreviations and spelling variants are accepted only when explicitly listed in `source_name_aliases.json`; there is no fuzzy matching or automatic surname/initial guessing. Flashscore IDs and LiveTennisAPI IDs are provider-specific.
 
 ## Workflows
 
