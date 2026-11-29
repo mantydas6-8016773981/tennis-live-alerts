@@ -1,1 +1,2 @@
-# Add new matches below in this format:\n# Full Player One | Full Player Two\n
+# Add new matches below in this format:
+# Full Player One | Full Player Two
