@@ -30,6 +30,17 @@ TOURNAMENT_FIXTURE = """
 {"matches":[{"id":987654,"tournamentId":123,"p1Id":127923,"p2Id":4745,"date":"2026-11-30","status":"Live","p1TotalScore":1,"p2TotalScore":1,"p1s1":"4","p2s1":"6","p1s2":"6","p2s2":"3","p1s3":"5","p2s3":"3","numberOfSets":2,"p1Name":"Nicolas Villalon Valdes","p1Url":"N-Villalon","p2Name":"Benjamin Perez Mora","p2Url":"B-Perez-Mora","stageName":null}]}
 </script></body></html>
 """
+NO_CARD_BOARD_FIXTURE = """
+<html><body><div class="league-panel">
+<a class="tournament-link" href="/tournaments/men/Chile/temuco/Challenger-Singles/">Temuco - Challenger - Singles</a>
+</div></body></html>
+"""
+
+class FakeEmptyBoardSession:
+    def get(self, url, **kwargs):
+        if url == "https://www.tennisstats247.com/":
+            return FakeResponse(NO_CARD_BOARD_FIXTURE, url)
+        return FakeResponse(TOURNAMENT_FIXTURE, url)
 
 
 class FakeResponse:
@@ -84,6 +95,16 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].event_key.endswith("|987654"), True)
         self.assertEqual(matches[0].match_format, "BO3")
         self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "5-3"))
+    def test_cleanup_finds_tournament_result_after_live_card_disappears(self):
+        wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
+        matches = fetch_board(
+            session=FakeEmptyBoardSession(),
+            wanted_pairs=wanted,
+            include_tournament_history=True,
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].status, "live")
         self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "5-3"))
     def test_number_of_sets_is_explicit_and_fail_closed(self):
         self.assertEqual(_format_from_number_of_sets(2), "BO3")
