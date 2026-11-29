@@ -32,6 +32,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          curl -fsS --max-time 45 "http://127.0.0.1:8000/matches/live?sport=tennis" -o /tmp/live.json
           python - <<'PY'
           import json, os, re, unicodedata, urllib.parse, urllib.request
           from pathlib import Path
