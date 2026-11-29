@@ -15,7 +15,7 @@ on:
       - "Matches.txt"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
     - cron: "17 2 * * *"
 
 permissions:
