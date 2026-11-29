@@ -1,3 +1,4 @@
+"""Regression tests for fail-closed BO3-only watchlist intake."""
 import unittest
 from types import SimpleNamespace
 from add_new_matches import verify_additions
