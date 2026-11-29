@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "cleanup_completed_matches.py"
+      - "Matches.txt"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
     - cron: "*/30 * * * *"
@@ -28,7 +29,7 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     env:
-      APPLY_CHANGES: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+      APPLY_CHANGES: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
       FULL_SCAN: ${{ github.event.schedule == '17 2 * * *' || (github.event_name == 'workflow_dispatch' && inputs.apply == true || github.event_name == 'push') }}
     steps:
       - name: Checkout repository
