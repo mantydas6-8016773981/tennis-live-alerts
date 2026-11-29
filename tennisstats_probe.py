@@ -170,6 +170,21 @@ def main():
                 print("CONTEXT:", js_text[max(0,pos-900):pos+1400])
         break
 
+
+    print("\\nMATCH FORMAT / SCORE SEMANTICS SCAN:")
+    for node in soup.select("script[src]"):
+        src = node.get("src") or ""
+        if "1_2f6t30oy88d.js" not in src:
+            continue
+        js_url = src if src.startswith("http") else "https://www.tennisstats247.com" + src
+        js_text = requests.get(js_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+        for needle in ("bestOf", "best_of", "match.format", "match.status", "setScores", "set_scores", "currentSet", "setsWon"):
+            positions = [m.start() for m in re.finditer(re.escape(needle), js_text, re.I)]
+            print("FORMAT NEEDLE:", needle, "| COUNT:", len(positions))
+            for pos in positions[:4]:
+                print("  CONTEXT:", js_text[max(0,pos-450):pos+750])
+        break
+
     print("PROBE COMPLETE — read-only; no repository data changed.")
 
 
