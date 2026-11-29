@@ -84,7 +84,7 @@ jobs:
               return wanted_surname == actual_surname and wanted_initial == actual_initial
 
           def row_matches(line, p1, p2):
-              parts = re.split(r"\\s*-\\s*", line, maxsplit=1)
+              parts = re.split(r"\s*-\s*", line, maxsplit=1)
               if len(parts) != 2:
                   return False
               a, b = parts
@@ -157,16 +157,16 @@ jobs:
               set_lines = []
               for index, (g1, g2) in enumerate(zip(p1_games, p2_games), start=1):
                   set_lines.append(f"Set {index}: {g1}-{g2}")
-              score_text = "\\n".join(set_lines) if set_lines else "Set score not supplied"
+              score_text = "\n".join(set_lines) if set_lines else "Set score not supplied"
 
               message = (
-                  "🎾 DECIDING SET ALERT\\n\\n"
+                  "🎾 DECIDING SET ALERT\n\n"
                   + p1 + " vs " + p2
-                  + "\\n" + score_text
-                  + "\\nSets: " + str(sets[0]) + "-" + str(sets[1])
-                  + "\\nTournament: " + str(match.get("tournament", "Unknown"))
-                  + "\\nTour: " + str(match.get("tour") or "Unknown")
-                  + "\\nMatch ID: " + match_id
+                  + "\n" + score_text
+                  + "\nSets: " + str(sets[0]) + "-" + str(sets[1])
+                  + "\nTournament: " + str(match.get("tournament", "Unknown"))
+                  + "\nTour: " + str(match.get("tour") or "Unknown")
+                  + "\nMatch ID: " + match_id
               )
 
               tg = requests.post(
