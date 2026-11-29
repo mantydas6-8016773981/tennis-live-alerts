@@ -30,7 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       APPLY_CHANGES: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
-      FULL_SCAN: ${{ github.event.schedule == '17 2 * * *' || (github.event_name == 'workflow_dispatch' && inputs.apply == true || github.event_name == 'push') }}
+      # Every scheduled cleanup must scan the full 14-day window, not just 2 days.
+      FULL_SCAN: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.apply == true) || github.event_name == 'push' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
