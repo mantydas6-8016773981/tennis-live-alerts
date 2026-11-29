@@ -9,6 +9,7 @@ on:
       - "Matches.txt"
       - "tennisstats_source.py"
       - "test_tennisstats_source.py"
+      - "test_tennisstats247_alerts.py"
       - "tennisstats247_alerts.py"
       - "match_identity.py"
       - "source_name_aliases.json"
@@ -36,6 +37,7 @@ jobs:
         run: |
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_tennisstats_source.py
+          python -m unittest -v test_tennisstats247_alerts.py
       - name: Check Matches.txt and send confirmed deciding-set alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
