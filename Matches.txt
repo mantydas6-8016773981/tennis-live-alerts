@@ -1,30 +1,14 @@
-Nikolaos Chatziavraam-Ioannis Kountourakis
-Jiri Cizek-Victor Kalaitzis
-Gorban A. Gorban A.-Joshua Charlton
 Niklas Guttau-Giacomo Crisostomo
-Lorenzo Rottoli-Alexandru Gliga
-Thomas Faurel-Tuncay Duran
-Finn Reilly-Wojciech Marek
-Jannik Maute-James Beaven
-Tadija Radovanovic-Vardan Manukyan
 Janos Fekete-Brian Bozemoj
 Josip Simundza-Gregor Hausberger
-Luca Castagnola-Karlo Kajin
-Dominique Rolland-Tomas Curras Abasolo
 Evangelos Kypriotis-Jacopo Bilardo
-Imanol Lopez Morillo-Georgios Mitalas
-Rares Teodor Pieleanu-Mihai Alexandru Coman
 Tanguy Genier-Oliver Okonkwo
-Vladislav Melnic-Denys Klok
-Gabriel Debru-Giorgio Tabacco
 Gavin Young-Daniel Blazka
 Stijn Pel-Michael Vrbensky
 Gabriele Volpi-Matteo Fondriest
 Miles Jones-Ander Tarrio Ponte
 Benjamin Pietri-Stephanos Schinas
 Leo Raquillet-Mark Whitehouse
-Filippo Francesco Garbe-Liam Hignett
-Matteo Sciahbasi-Si Agostini
 Maxim Zhukov-Pablo Aunion
 Viktor Frydrych-Andrea Colombo
 James Mackinlay-Ben Jones
