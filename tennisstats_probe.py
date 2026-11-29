@@ -43,6 +43,33 @@ def main():
                   "| PLAYERS:", " vs ".join(competitors))
     print("JSON-LD EVENT COUNT:", jsonld_count)
 
+    print("\nJAVASCRIPT API / MATCH ENDPOINT SCAN:")
+    for node in soup.select("script[src]"):
+        src = node.get("src")
+        if not src:
+            continue
+        js_url = src if src.startswith("http") else "https://www.tennisstats247.com" + src
+        try:
+            js_response = requests.get(js_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            print("JS:", src, "| HTTP:", js_response.status_code, "| BYTES:", len(js_response.content))
+            if not js_response.ok:
+                continue
+            js_text = js_response.text
+            patterns = [
+                r"""["']([^"' ]*(?:api|match|event|fixture|score|live)[^"' ]*)["']""",
+                r"""https?://[^"' ]+""",
+            ]
+            found = set()
+            for pattern in patterns:
+                for match in re.findall(pattern, js_text, re.I):
+                    value = match[:240]
+                    if re.search(r"api|match|event|fixture|score|live", value, re.I):
+                        found.add(value)
+            for value in sorted(found)[:60]:
+                print("  ROUTE/STRING:", value)
+        except requests.RequestException as exc:
+            print("JS FETCH ERROR:", src, repr(exc))
+
     print("\nMATCH CARDS AND IDENTITY ATTRIBUTES:")
     count = 0
     for player_row in soup.select("div.match-player-row"):
