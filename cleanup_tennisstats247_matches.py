@@ -29,7 +29,7 @@ def main():
     for line, match in removed:
         print("REMOVE:", line, "|", match.status, "|", match.set_scores, "|", match.event_key)
     if removed:
-        MASTER.write_text("".join(line + "\\n" for line in kept), encoding="utf-8")
+        MASTER.write_text("".join(line + "\n" for line in kept), encoding="utf-8")
         print("APPLIED: uniquely matched TennisStats247 finished rows removed.")
     else:
         print("NO CHANGE: Matches.txt preserved.")
