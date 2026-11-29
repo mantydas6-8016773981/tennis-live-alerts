@@ -239,7 +239,7 @@ def main():
                     if hits:
                         print("TOURNAMENT FORMAT FIELD:", term, "| COUNT:", len(hits))
                         for hit in hits[:3]:
-                            print("  ", page_response.text[max(0,hit.start()-160):hit.end()+260][:500])
+                            print("  ", page_response.text[max(0,hit.start()-900):hit.end()+600][:1500])
         except requests.RequestException as exc:
             print("TOURNAMENT FETCH ERROR:", repr(exc))
 
