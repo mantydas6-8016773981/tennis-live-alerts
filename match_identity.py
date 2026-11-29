@@ -1,16 +1,33 @@
 """Canonical identity rules shared by the tennis watchlist and every source."""
+import json
 import re
 import unicodedata
+from pathlib import Path
+
+
+_ALIAS_PATH = Path(__file__).with_name("source_name_aliases.json")
+with _ALIAS_PATH.open(encoding="utf-8") as _handle:
+    _SOURCE_ALIASES_RAW = json.load(_handle)
+
+
+def _normalize_raw(value):
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = value.encode("ascii", "ignore").decode("ascii").lower()
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+SOURCE_NAME_ALIASES = {
+    _normalize_raw(alias): _normalize_raw(canonical)
+    for alias, canonical in _SOURCE_ALIASES_RAW.items()
+}
 
 WATCHLIST_DELIMITER = " | "
 
 
 def normalize_name(value):
-    """Normalize a complete player name without reducing it to initials/surname."""
-    value = unicodedata.normalize("NFKD", str(value or ""))
-    value = value.encode("ascii", "ignore").decode("ascii").lower()
-    return " ".join(re.findall(r"[a-z0-9]+", value))
-
+    """Normalize a complete name and apply only explicitly listed source aliases."""
+    normalized = _normalize_raw(value)
+    return SOURCE_NAME_ALIASES.get(normalized, normalized)
 
 def pair_key(p1, p2):
     """Order-independent key made from both complete normalized player names."""
