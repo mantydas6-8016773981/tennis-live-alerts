@@ -1,0 +1,54 @@
+name: TennisExplorer Results Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tennisexplorer-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch supported TennisExplorer result lists
+        run: |
+          pip install requests beautifulsoup4
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("Europe/Paris"))
+          urls = []
+          for typ in ("atp-single", "wta-single", "atp-double", "wta-double"):
+              urls.append(f"https://www.tennisexplorer.com/results/?type={typ}&year={now.year}&month={now.month:02d}&day={now.day:02d}")
+          s = requests.Session()
+          s.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36"})
+          total = 0
+          ids = set()
+          for url in urls:
+              r = s.get(url, timeout=30)
+              print("\nURL", url, "HTTP", r.status_code, "BYTES", len(r.content))
+              r.raise_for_status()
+              soup = BeautifulSoup(r.text, "html.parser")
+              links = soup.select('a[href*="match-detail"]')
+              unique = {}
+              for a in links:
+                  href = a.get("href", "")
+                  if "id=" in href:
+                      mid = href.split("id=",1)[1].split("&",1)[0]
+                      unique[mid] = a
+              print("UNIQUE_MATCH_IDS", len(unique))
+              for mid, a in list(unique.items())[:8]:
+                  row = a.find_parent("tr")
+                  print("ROW", mid, (row.get_text(" ", strip=True) if row else a.parent.get_text(" ", strip=True))[:260])
+              total += len(unique)
+              ids.update(unique)
+          print("\nTOTAL_UNIQUE_IDS_ACROSS_LISTS", len(ids), "TOTAL_PER_LIST_SUM", total)
+          if len(ids) == 0:
+              raise SystemExit("No match IDs extracted")
+          PY
