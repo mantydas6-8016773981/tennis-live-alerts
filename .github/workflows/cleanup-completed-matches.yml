@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "cleanup_flashscore_matches.py"
+      - "compare_match_identity.py"
       - "Matches.txt"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
