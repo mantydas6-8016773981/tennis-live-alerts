@@ -1,7 +1,7 @@
 import os
 import re
 import sys
-import unicodedata
+from match_identity import normalize_name, pair_key, parse_watchlist_line
 
 import requests
 
@@ -12,17 +12,6 @@ sys.path.insert(0, SCRAPER_DIR)
 from flashscore.matches import get_matches
 
 
-def normalize_name(value):
-    value = unicodedata.normalize("NFKD", str(value or ""))
-    value = value.encode("ascii", "ignore").decode("ascii").lower()
-    return " ".join(re.findall(r"[a-z0-9]+", value))
-
-
-def pair_key(p1, p2):
-    # Pair key is shared across providers; provider match IDs remain separate.
-    return " | ".join(sorted((normalize_name(p1), normalize_name(p2))))
-
-
 def parse_watchlist():
     rows = []
     with open("Matches.txt", encoding="utf-8") as f:
@@ -30,11 +19,11 @@ def parse_watchlist():
             line = raw.strip()
             if not line:
                 continue
-            parts = re.split(r"\s*-\s*", line, maxsplit=1)
-            if len(parts) != 2 or not all(normalize_name(x) for x in parts):
+            parsed = parse_watchlist_line(line)
+            if not parsed:
                 print("INVALID MATCHES.TXT ROW:", line)
                 continue
-            rows.append({"line": line, "p1": parts[0].strip(), "p2": parts[1].strip()})
+            rows.append({"line": line, "p1": parsed[0], "p2": parsed[1]})
     return rows
 
 
