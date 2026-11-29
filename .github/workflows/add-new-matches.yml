@@ -1,0 +1,38 @@
+name: Add New Tennis Matches
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "NewMatches.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-new-tennis-matches
+  cancel-in-progress: false
+
+jobs:
+  merge-new-matches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Merge new matches into the master watchlist
+        run: python3 add_new_matches.py
+
+      - name: Commit updated master list and cleared inbox
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Matches.txt NewMatches.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add new tennis matches to master watchlist"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No new matches to add; master list unchanged."
+          fi
