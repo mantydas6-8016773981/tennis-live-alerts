@@ -1,20 +1,10 @@
 import re
 import sys
-import unicodedata
+from match_identity import normalize_name, pair_key, parse_watchlist_line
 
 SCRAPER_DIR = "/tmp/flashscore-scraper"
 sys.path.insert(0, SCRAPER_DIR)
 from flashscore.matches import get_matches
-
-
-def normalize_name(value):
-    value = unicodedata.normalize("NFKD", str(value or ""))
-    value = value.encode("ascii", "ignore").decode("ascii").lower()
-    return " ".join(re.findall(r"[a-z0-9]+", value))
-
-
-def pair_key(p1, p2):
-    return tuple(sorted((normalize_name(p1), normalize_name(p2))))
 
 
 def collect(day):
@@ -51,13 +41,13 @@ def main():
 
     kept, removed = [], []
     for line in original:
-        parts = re.split(r"\s*-\s*", line, maxsplit=1)
-        if len(parts) != 2 or not all(normalize_name(x) for x in parts):
+        parsed = parse_watchlist_line(line)
+        if not parsed:
             kept.append(line)
             print("KEEP invalid/unparseable row:", line)
             continue
 
-        wanted = pair_key(parts[0], parts[1])
+        wanted = pair_key(parsed[0], parsed[1])
         hits = [m for m in all_rows if pair_key(m["p1"], m["p2"]) == wanted]
         finished = [m for m in hits if m["status"] == "finished"]
 
