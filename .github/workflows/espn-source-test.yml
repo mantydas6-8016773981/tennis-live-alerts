@@ -1,0 +1,30 @@
+name: Temporary ESPN Tennis Source Test
+on:
+  push:
+    paths:
+      - ".github/workflows/espn-source-test.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test ESPN ATP and WTA scoreboards
+        run: |
+          python - <<'PY'
+          import requests
+          urls = [
+            "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
+            "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard",
+          ]
+          for url in urls:
+              try:
+                  r=requests.get(url,headers={"User-Agent":"Mozilla/5.0"},timeout=20)
+                  print("\\nURL:",url,"STATUS:",r.status_code,"TYPE:",r.headers.get("content-type"))
+                  print("PREVIEW:",r.text[:700])
+                  if r.ok:
+                      d=r.json()
+                      print("EVENTS:",len(d.get("events",[])),"KEYS:",list(d)[:12])
+              except Exception as e:
+                  print("ERROR:",repr(e))
+          PY
