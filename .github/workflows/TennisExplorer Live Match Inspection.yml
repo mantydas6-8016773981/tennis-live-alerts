@@ -1,68 +1,100 @@
-
-name: TennisExplorer Live Match Inspection
+name: Flashscore Free Feed Test
 
 on:
+  push:
+    paths:
+      - ".github/workflows/TennisExplorer Live Match Inspection.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  inspect:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Download and inspect live tennis data
+      - name: Checkout selected matches
+        uses: actions/checkout@v4
+
+      - name: Install and start open-source Flashscore scraper
         run: |
-          pip install pycryptodome
+          git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
+          python -m pip install -r /tmp/flashscore-scraper/requirements.txt
+          cd /tmp/flashscore-scraper
+          python run.py > /tmp/flashscore.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS "http://127.0.0.1:8000/health" >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS "http://127.0.0.1:8000/health" >/dev/null
 
-          DATE=$(date -u +%Y%m%d)
-          URL="https://es-ds.enetscores.com/11.720/FW6137D1984DA35ACE/live-en-livescore-daily-2-$DATE"
+      - name: Check tennis feed and compare selected matches
+        run: |
+          curl -fsS --max-time 45 "http://127.0.0.1:8000/matches/live?sport=tennis" -o /tmp/live.json
+          curl -fsS --max-time 45 "http://127.0.0.1:8000/matches?sport=tennis" -o /tmp/day.json
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
 
-          curl -L -sS -H "X-ES-code: FW6137D1984DA35ACE" "$URL" -o data.json
+          selected = [x.strip() for x in Path("Matches.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
+          live = json.loads(Path("/tmp/live.json").read_text())
+          day = json.loads(Path("/tmp/day.json").read_text())
 
-          python3 - <<'PY'
-          import json, base64
-          from collections import Counter
-          from Crypto.Cipher import AES
-          from Crypto.Protocol.KDF import PBKDF2
-          from Crypto.Hash import SHA256
-          from Crypto.Util.Padding import unpad
+          def rows(payload):
+              out = []
+              for comp in payload.get("competitions", []):
+                  competition = comp.get("competition", {})
+                  for match in comp.get("matches", []):
+                      match = dict(match)
+                      match["_competition"] = competition
+                      out.append(match)
+              return out
 
-          KEY = "%RtR8AB&nWsh=AQC+v!=pgAe@dSQG3kQ"
-          SALT = "orieC_jQQWRmhkPvR6u2kzXeTu6aYupi"
+          live_rows = rows(live)
+          day_rows = rows(day)
+          print("LIVE TENNIS MATCHES:", len(live_rows))
+          print("TODAY TENNIS MATCHES:", len(day_rows))
+          print("COMPETITIONS:", day.get("competition_count", len(day.get("competitions", []))))
 
-          def decrypt(value):
-              raw = base64.b64decode(value).decode("latin1")
-              ciphertext, iv = raw.split(":", 1)
-              key = PBKDF2(KEY, SALT, dkLen=32, count=100, hmac_hash_module=SHA256)
-              cipher = AES.new(key, AES.MODE_CBC, bytes.fromhex(iv))
-              return unpad(cipher.decrypt(base64.b64decode(ciphertext)), 16).decode("utf-8")
+          def norm(s):
+              return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
-          with open("data.json") as f:
-              outer = json.load(f)
+          def player_match(wanted, actual):
+              w, a = norm(wanted), norm(actual)
+              if not w or not a:
+                  return False
+              if w in a or a in w:
+                  return True
+              wt, at = re.findall(r"[a-z0-9]+", wanted.lower()), re.findall(r"[a-z0-9]+", actual.lower())
+              if not wt or not at:
+                  return False
+              return wt[-1] == at[0] and wt[0][0] == at[-1][0] if len(at) > 1 else False
 
-          data = json.loads(decrypt(outer["content"]))
-          tournaments = data.get("data", {})
+          def pair_match(line, match):
+              parts = re.split(r"\s*-\s*", line, maxsplit=1)
+              if len(parts) != 2:
+                  return False
+              home = (match.get("home") or {}).get("name", "")
+              away = (match.get("away") or {}).get("name", "")
+              return (player_match(parts[0], home) and player_match(parts[1], away)) or (player_match(parts[0], away) and player_match(parts[1], home))
 
-          events = []
-          for tournament in tournaments.values():
-              info = tournament.get("t", {})
-              for event in tournament.get("e", {}).values():
-                  events.append((info, event))
-
-          print("TOTAL MATCHES:", len(events))
-          print("STATUS COUNTS:", dict(Counter(e.get("st") for _, e in events)))
-
-          live = [(t, e) for t, e in events
-                  if e.get("st") not in ("finished", "notstarted")]
-
-          print("\nLIVE / OTHER ACTIVE MATCHES:", len(live))
-
-          for t, e in live[:30]:
-              print("\n------------------------------")
-              print("MATCH ID:", e.get("id"))
-              print("TOURNAMENT:", t.get("nm"))
-              print("EVENT TYPE:", e.get("etn"))
-              print("STATUS:", e.get("st"), e.get("sn"))
-              print("PLAYERS:", e.get("enm"))
-              print("MATCH FIELDS:", list(e.keys()))
-              print("PLAYER DATA:", json.dumps(e.get("par", {}), ensure_ascii=False))
-              print("SCORE FIELDS:", {k:v for k,v in e.items() if k.startswith("rs") or k in ("ns","si","fts","mps","mp_data")})
+          found = []
+          for name in selected:
+              hit = next((m for m in day_rows if pair_match(name, m)), None)
+              if hit:
+                  found.append((name, hit))
+          live_found = [(name, m) for name, m in found if m.get("status") == "live"]
+          print("SELECTED MATCHES FOUND IN TODAY FEED:", len(found), "/", len(selected))
+          print("SELECTED MATCHES LIVE NOW:", len(live_found))
+          for name, m in live_found:
+              score = m.get("score") or {}
+              comp = m.get("_competition") or {}
+              print("LIVE MATCH:", name, "| ID:", m.get("id"), "| STATUS:", m.get("status"), "| SCORE:", json.dumps(score), "| TOURNAMENT:", comp.get("name"))
+          if not day_rows:
+              raise SystemExit("FAIL: Flashscore returned no tennis match rows.")
+          if not all(isinstance(m.get("score"), dict) for m in day_rows[:min(5, len(day_rows))]):
+              raise SystemExit("FAIL: expected structured set-score fields were not present.")
+          print("PASS: Flashscore feed is accessible and returns tennis matches with structured scores.")
           PY
