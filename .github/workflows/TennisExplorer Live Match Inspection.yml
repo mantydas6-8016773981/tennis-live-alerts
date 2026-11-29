@@ -124,14 +124,30 @@ jobs:
           if len(ids) != len(set(ids)):
               raise SystemExit("FAIL: duplicate match IDs in the live feed.")
 
-          def is_deciding_set(status, periods, best_of=3):
-              target_set = best_of
-              return str(status).lower() == "live" and len(periods or []) >= target_set
+          def set_is_complete(period):
+              if not isinstance(period, dict):
+                  return False
+              h, a = period.get("home"), period.get("away")
+              if not isinstance(h, (int, float)) or not isinstance(a, (int, float)):
+                  return False
+              high, low = max(h, a), min(h, a)
+              return (high >= 6 and high - low >= 2) or (high == 7 and low == 6)
 
-          assert is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 2, "away": 0}], 3)
-          assert not is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}], 3)
-          assert is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 6, "away": 2}, {"home": 4, "away": 6}, {"home": 1, "away": 0}], 5)
-          assert not is_deciding_set("finished", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 2, "away": 0}], 3)
+          def is_deciding_set(status, periods, best_of=3):
+              periods = periods or []
+              if str(status).lower() != "live" or len(periods) < best_of:
+                  return False
+              return all(set_is_complete(p) for p in periods[:best_of - 1])
+
+          bo3 = [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 0, "away": 0}]
+          bo5 = [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 6, "away": 2}, {"home": 4, "away": 6}, {"home": 0, "away": 0}]
+          assert is_deciding_set("live", bo3, 3)
+          assert not is_deciding_set("live", bo3[:2], 3)
+          assert not is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 5, "away": 4}, {"home": 0, "away": 0}], 3)
+          assert is_deciding_set("live", bo5, 5)
+          assert not is_deciding_set("finished", bo3, 3)
+          assert set_is_complete({"home": 7, "away": 6})
+          assert not set_is_complete({"home": 6, "away": 5})
           sent = set()
           sample_id = ids[0]
           first_send = sample_id not in sent
@@ -139,7 +155,8 @@ jobs:
           second_send = sample_id not in sent
           assert first_send and not second_send, "duplicate-alert guard failed"
           print("PASS: live match IDs are present and unique.")
-          print("PASS: BO3/BO5 deciding-set transition and duplicate-alert test cases.")
+          print("PASS: BO3/BO5 transition checks require all prior sets to be complete.")
+          print("PASS: duplicate-alert guard test case.")
           actual_deciders = [m for m in live_rows if is_deciding_set(m.get("status"), m.get("periods"), 3)]
           print("LIVE BO3 MATCHES CURRENTLY IN SET 3:", len(actual_deciders))
           for m in actual_deciders:
