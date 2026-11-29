@@ -139,9 +139,10 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
             candidates = [d for (p, _t), d in dates.items() if set(p) == set(pair)]
             if len(set(candidates)) == 1:
                 match_date = candidates[0]
-        # H2H URLs encode both provider player IDs. Combine them with the
-        # exact tournament path; JSON-LD date is optional, not a card filter.
-        event_key = "|".join(([match_date] if match_date else []) + [tournament_slug, *ids])
+        # H2H URLs encode both provider player IDs. Keep the source event key
+        # stable across snapshots: optional JSON-LD dates may appear/disappear
+        # as the board changes, so they must not participate in the key.
+        event_key = "|".join([tournament_slug, *ids])
         sets, set_scores = _score(card)
         parsed.append(TennisStatsMatch(
             player1=names[0],
