@@ -16,6 +16,7 @@ jobs:
     steps:
       - name: Test TennisExplorer results pages
         run: |
+          pip install beautifulsoup4
           python - <<'PY'
           import requests
           from bs4 import BeautifulSoup
