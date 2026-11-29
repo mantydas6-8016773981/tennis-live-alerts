@@ -1,0 +1,199 @@
+import datetime as dt
+import os
+import re
+import unicodedata
+from zoneinfo import ZoneInfo
+
+import requests
+from bs4 import BeautifulSoup
+
+BASE = "https://www.tennisexplorer.com/results/"
+TOURS = ("atp-single", "wta-single")
+LOCAL_TZ = ZoneInfo("Europe/Prague")
+
+
+def tokens(value):
+    value = unicodedata.normalize("NFKD", value or "")
+    value = value.encode("ascii", "ignore").decode("ascii").lower()
+    return re.findall(r"[a-z]+", value)
+
+
+def wanted_signatures(full_name):
+    t = tokens(full_name)
+    signatures = set()
+    if len(t) < 2:
+        return signatures
+
+    # Standard full-name order: given name(s), then surname.
+    if len(t[0]) == 1:
+        signatures.add((t[-1], t[0]))
+    elif len(t[-1]) == 1 and len(t) >= 3:
+        # Some names include the surname's initial as a final token.
+        signatures.add((t[-2], t[-1]))
+        if len(t) >= 4:
+            signatures.add((" ".join(t[-3:-1]), t[-1]))
+    else:
+        signatures.add((t[-1], t[0][0]))
+        if len(t) >= 3:
+            signatures.add((" ".join(t[-2:]), t[0][0]))
+
+    # A few source watchlists write surname before given name.
+    signatures.add((t[0], t[1][0]))
+    return signatures
+
+
+def actual_signature(source_name):
+    t = tokens(source_name)
+    if len(t) < 2:
+        return None
+    # TennisExplorer writes surname(s) followed by the player's initial.
+    if len(t[-1]) == 1:
+        return (" ".join(t[:-1]), t[-1])
+    return (t[0], t[1][0])
+
+
+def player_matches(wanted, actual):
+    signature = actual_signature(actual)
+    return signature is not None and signature in wanted_signatures(wanted)
+
+
+def extract_completed_rows(html, day, tour):
+    soup = BeautifulSoup(html, "html.parser")
+    found = []
+
+    # Each singles match is represented by two adjacent rows:
+    # the first player's row contains the match-detail link.
+    for row in soup.select("tr.fRow"):
+        detail = row.select_one('a[href*="match-detail"]')
+        first_cell = row.select_one("td.t-name")
+        if not detail or not first_cell:
+            continue
+
+        opponent_row = row.find_next_sibling("tr")
+        second_cell = opponent_row.select_one("td.t-name") if opponent_row else None
+        if not second_cell:
+            continue
+
+        p1 = first_cell.get("title") or first_cell.get_text(" ", strip=True)
+        p2 = second_cell.get("title") or second_cell.get_text(" ", strip=True)
+        result1 = row.select_one("td.result")
+        result2 = opponent_row.select_one("td.result")
+        if not result1 or not result2:
+            continue
+
+        try:
+            sets1 = int(result1.get_text(" ", strip=True))
+            sets2 = int(result2.get_text(" ", strip=True))
+        except ValueError:
+            continue
+
+        # Require a completed match result (at least two sets won by one
+        # player) and scores for at least two played sets. This deliberately
+        # leaves walkovers and incomplete/ambiguous scorelines untouched.
+        score_cells = row.select("td.score") + opponent_row.select("td.score")
+        scored_cells = sum(
+            bool(re.search(r"\d", cell.get_text(" ", strip=True)))
+            for cell in score_cells
+        )
+        if max(sets1, sets2) < 2 or sets1 + sets2 < 2 or scored_cells < 4:
+            continue
+
+        found.append({
+            "p1": p1,
+            "p2": p2,
+            "date": day.isoformat(),
+            "tour": tour,
+            "match_id": detail.get("href", ""),
+            "sets": (sets1, sets2),
+        })
+    return found
+
+
+def main():
+    with open("Matches.txt", encoding="utf-8") as handle:
+        original_lines = [line.rstrip("\n\r") for line in handle if line.strip()]
+
+    now = dt.datetime.now(LOCAL_TZ)
+    today = now.date()
+    full_scan = os.environ.get("FULL_SCAN", "false").lower() == "true"
+    apply_changes = os.environ.get("APPLY_CHANGES", "false").lower() == "true"
+    lookback = 14 if full_scan else 2
+    dates = [today - dt.timedelta(days=i) for i in range(lookback)]
+
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+    })
+
+    completed = []
+    for day in dates:
+        for tour in TOURS:
+            response = session.get(
+                BASE,
+                params={
+                    "type": tour,
+                    "year": day.year,
+                    "month": f"{day.month:02d}",
+                    "day": f"{day.day:02d}",
+                },
+                timeout=30,
+            )
+            print(f"FETCH {day} {tour}: HTTP {response.status_code}, {len(response.content)} bytes")
+            response.raise_for_status()
+            if len(response.content) < 10000 or "tennis" not in response.text.lower():
+                raise RuntimeError(
+                    f"Unexpected/blocked TennisExplorer page for {day} {tour}; no watchlist changes made."
+                )
+            completed.extend(extract_completed_rows(response.text, day, tour))
+
+    print("CONFIRMED COMPLETED RESULTS:", len(completed))
+    removals = []
+    keep = []
+
+    for line in original_lines:
+        parts = re.split(r"\s*-\s*", line, maxsplit=1)
+        if len(parts) != 2:
+            keep.append(line)
+            continue
+        wanted_a, wanted_b = parts
+        hits = []
+        for match in completed:
+            direct = player_matches(wanted_a, match["p1"]) and player_matches(wanted_b, match["p2"])
+            reverse = player_matches(wanted_a, match["p2"]) and player_matches(wanted_b, match["p1"])
+            if direct or reverse:
+                hits.append(match)
+
+        if len(hits) == 1:
+            removals.append((line, hits[0]))
+        else:
+            if len(hits) > 1:
+                print(f"AMBIGUOUS - keeping: {line} ({len(hits)} matching results)")
+            keep.append(line)
+
+    print(f"WATCHLIST BEFORE: {len(original_lines)}")
+    print(f"SAFE COMPLETED MATCHES FOUND: {len(removals)}")
+    print(f"WATCHLIST REMAINING: {len(keep)}")
+    for line, match in removals:
+        print(
+            "REMOVE CANDIDATE:",
+            line,
+            "=>",
+            f'{match["p1"]} vs {match["p2"]}',
+            f'| {match["date"]} | {match["tour"]} | {match["match_id"]} | sets {match["sets"]}',
+        )
+
+    if not apply_changes:
+        print("DRY RUN ONLY: Matches.txt was not modified.")
+        return
+
+    if removals:
+        with open("Matches.txt", "w", encoding="utf-8", newline="\n") as handle:
+            for line in keep:
+                handle.write(line + "\n")
+        print("APPLIED: removed only uniquely matched completed results.")
+    else:
+        print("No confirmed completed matches to remove.")
+
+
+if __name__ == "__main__":
+    main()
