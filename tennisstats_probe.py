@@ -1,10 +1,11 @@
-"""Read-only probe of TennisStats247's live-board HTML for parser design."""
+"""Read-only TennisStats247 board parser probe."""
+import json
 import re
 import requests
+from bs4 import BeautifulSoup
 from pathlib import Path
 
 URL = "https://www.tennisstats247.com/"
-WATCHLIST = Path("Matches.txt")
 
 
 def main():
@@ -17,30 +18,67 @@ def main():
     print("FINAL URL:", response.url)
     print("CONTENT TYPE:", response.headers.get("content-type", ""))
     response.raise_for_status()
-    html = response.text
-    print("HTML BYTES:", len(html.encode("utf-8")))
-    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
-    print("PAGE TITLE:", re.sub(r"\\s+", " ", title.group(1)).strip() if title else "not found")
-    print("SCRIPT SOURCES:")
-    for src in re.findall(r'<script[^>]+src=["\']([^"\']+)', html, re.I):
-        print(" ", src)
+    soup = BeautifulSoup(response.text, "html.parser")
+    print("HTML BYTES:", len(response.content))
+    print("PAGE TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "not found")
 
-    targets = []
-    for line in WATCHLIST.read_text(encoding="utf-8").splitlines():
-        if " | " in line:
-            targets.extend(part.strip() for part in line.split(" | "))
-    print("WATCHLIST PLAYER TOKENS:", len(targets))
-    lower = html.lower()
-    for name in targets:
-        pos = lower.find(name.lower())
-        if pos < 0:
-            print("PLAYER NOT FOUND IN RAW HTML:", name)
+    print("\nJSON-LD SPORTS EVENTS:")
+    jsonld_count = 0
+    for node in soup.select('script[type="application/ld+json"]'):
+        try:
+            payload = json.loads(node.string or node.get_text())
+        except (json.JSONDecodeError, TypeError):
             continue
-        start, end = max(0, pos - 900), min(len(html), pos + len(name) + 1400)
-        snippet = re.sub(r"\\s+", " ", html[start:end])
-        print("PLAYER HTML CONTEXT:", name)
-        print(snippet[:2500])
+        objects = payload if isinstance(payload, list) else [payload]
+        for obj in objects:
+            if not isinstance(obj, dict) or obj.get("@type") != "SportsEvent":
+                continue
+            jsonld_count += 1
+            competitors = [p.get("name", "") for p in obj.get("competitor", []) if isinstance(p, dict)]
+            print("EVENT:", obj.get("name"), "| DATE:", obj.get("startDate"),
+                  "| TOURNAMENT:", (obj.get("superEvent") or {}).get("name"),
+                  "| PLAYERS:", " vs ".join(competitors))
+    print("JSON-LD EVENT COUNT:", jsonld_count)
 
+    print("\nMATCH CARDS:")
+    seen = set()
+    count = 0
+    for player_row in soup.select("div.match-player-row"):
+        card = player_row.parent.parent
+        rows = card.select("div.match-player-row")
+        if len(rows) != 2:
+            continue
+        p1 = rows[0].get_text(" ", strip=True)
+        p2 = rows[1].get_text(" ", strip=True)
+        key = (id(card), p1, p2)
+        if key in seen:
+            continue
+        seen.add(key)
+        time_box = card.select_one(".match-time-col")
+        action_box = card.select_one(".match-action-col")
+        panel = card.find_parent("div", class_="league-panel")
+        tournament = panel.select_one(".tournament-link") if panel else None
+        score_box = card.select_one(".set-scores")
+        if action_box and action_box.select_one(".match-status--live-label"):
+            status = "live"
+        elif time_box and time_box.select_one(".match-status--ft"):
+            status = "finished"
+        elif time_box and time_box.select_one(".live-text"):
+            status = "live"
+        elif time_box and time_box.select_one(".local-time"):
+            status = "scheduled"
+        else:
+            status = "unknown"
+        href = action_box.select_one("a.h2h-link") if action_box else None
+        print(
+            "CARD:", p1, "|", p2,
+            "| STATUS:", status,
+            "| SET SCORES:", score_box.get_text(" ", strip=True) if score_box else "",
+            "| TOURNAMENT:", tournament.get_text(" ", strip=True) if tournament else "unknown",
+            "| H2H URL:", href.get("href") if href else "none",
+        )
+        count += 1
+    print("MATCH CARD COUNT:", count)
     print("PROBE COMPLETE — no files were changed.")
 
 
