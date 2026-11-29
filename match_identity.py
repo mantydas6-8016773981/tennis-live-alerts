@@ -20,7 +20,7 @@ def pair_key(p1, p2):
 
 def parse_watchlist_line(line):
     """Parse 'Player One - Player Two' without accepting incomplete identities."""
-    parts = re.split(r"\s+-\s+", str(line or "").strip(), maxsplit=1)
+    parts = re.split(r"\s*-\s*", str(line or "").strip(), maxsplit=1)
     if len(parts) != 2 or not all(normalize_name(part) for part in parts):
         return None
     return parts[0].strip(), parts[1].strip()
