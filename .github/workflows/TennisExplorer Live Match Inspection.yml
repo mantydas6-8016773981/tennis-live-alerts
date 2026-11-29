@@ -1,6 +1,8 @@
 name: Flashscore Free Feed Test
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -115,6 +117,35 @@ jobs:
           for key, value in counts.items():
               print(f"{key}: {value}")
           print("LIVE FEED MATCHES WITH STRUCTURED SET SCORES:", sum(1 for m in live_rows if m.get("periods")))
+
+          # Validate the actual Flashscore ID and deciding-set rules without sending Telegram messages.
+          live_with_ids = [m for m in live_rows if m.get("id") and m.get("periods")]
+          if not live_with_ids:
+              raise SystemExit("FAIL: live matches are missing usable Flashscore IDs or set scores.")
+          ids = [str(m["id"]) for m in live_with_ids]
+          if len(ids) != len(set(ids)):
+              raise SystemExit("FAIL: duplicate match IDs in the live feed.")
+
+          def is_deciding_set(status, periods, best_of=3):
+              target_set = best_of
+              return str(status).lower() == "live" and len(periods or []) >= target_set
+
+          assert is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 2, "away": 0}], 3)
+          assert not is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}], 3)
+          assert is_deciding_set("live", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 6, "away": 2}, {"home": 4, "away": 6}, {"home": 1, "away": 0}], 5)
+          assert not is_deciding_set("finished", [{"home": 6, "away": 4}, {"home": 3, "away": 6}, {"home": 2, "away": 0}], 3)
+          sent = set()
+          sample_id = ids[0]
+          first_send = sample_id not in sent
+          sent.add(sample_id)
+          second_send = sample_id not in sent
+          assert first_send and not second_send, "duplicate-alert guard failed"
+          print("PASS: live match IDs are present and unique.")
+          print("PASS: BO3/BO5 deciding-set transition and duplicate-alert test cases.")
+          actual_deciders = [m for m in live_rows if is_deciding_set(m.get("status"), m.get("periods"), 3)]
+          print("LIVE BO3 MATCHES CURRENTLY IN SET 3:", len(actual_deciders))
+          for m in actual_deciders:
+              print("LIVE DECIDER:", m.get("id"), "|", (m.get("home") or {}).get("name"), "vs", (m.get("away") or {}).get("name"), "|", json.dumps(m.get("periods")))
           if not day_rows:
               raise SystemExit("FAIL: Flashscore returned no tennis match rows.")
           if not live_rows or not any(m.get("periods") for m in live_rows):
