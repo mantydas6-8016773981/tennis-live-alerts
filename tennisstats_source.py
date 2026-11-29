@@ -7,7 +7,6 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from datetime import date
 from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
@@ -136,19 +135,13 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
         tournament_slug = tournament_path.rstrip("/")
         pair = tuple(sorted(name.casefold() for name in names))
         match_date = dates.get((pair, tournament_name.casefold()), "")
-        # A date is required to prevent collisions when the same players meet
-        # more than once in the same event/tournament series.
         if not match_date:
-            # The visible tournament label includes event-type suffixes while
-            # JSON-LD superEvent often contains only the short tournament name.
-            # Accept a date only when this player pair maps to exactly one date
-            # across the entire board snapshot.
             candidates = [d for (p, _t), d in dates.items() if set(p) == set(pair)]
             if len(set(candidates)) == 1:
                 match_date = candidates[0]
-        if not match_date:
-            continue
-        event_key = "|".join((match_date, tournament_slug, *ids))
+        # H2H URLs encode both provider player IDs. Combine them with the
+        # exact tournament path; JSON-LD date is optional, not a card filter.
+        event_key = "|".join(([match_date] if match_date else []) + [tournament_slug, *ids])
         sets, set_scores = _score(card)
         parsed.append(TennisStatsMatch(
             player1=names[0],
