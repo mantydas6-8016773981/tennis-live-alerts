@@ -47,12 +47,12 @@ jobs:
           from Crypto.Hash import SHA256
           from Crypto.Util.Padding import unpad
 
-          APP = os.environ["FEED_APP"]
-          KEY = os.environ["FEED_KEY"]
-          SALT = os.environ["FEED_SALT"]
+          APP = os.environ["FEED_APP"].strip()
+          KEY = os.environ["FEED_KEY"].strip()
+          SALT = os.environ["FEED_SALT"].strip()
 
-          BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-          CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+          BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+          CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 
           def now():
               return datetime.now(timezone.utc).isoformat()
