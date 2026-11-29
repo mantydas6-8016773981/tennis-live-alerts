@@ -1,9 +1,8 @@
-"""Read-only TennisStats247 board parser probe."""
+"""Read-only TennisStats247 board parser probe; inspect identity fields on match cards."""
 import json
 import re
 import requests
 from bs4 import BeautifulSoup
-from pathlib import Path
 
 URL = "https://www.tennisstats247.com/"
 
@@ -21,6 +20,10 @@ def main():
     soup = BeautifulSoup(response.text, "html.parser")
     print("HTML BYTES:", len(response.content))
     print("PAGE TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "not found")
+
+    print("\nJAVASCRIPT SOURCES:")
+    for node in soup.select("script[src]"):
+        print("SCRIPT:", node.get("src"))
 
     print("\nJSON-LD SPORTS EVENTS:")
     jsonld_count = 0
@@ -40,8 +43,7 @@ def main():
                   "| PLAYERS:", " vs ".join(competitors))
     print("JSON-LD EVENT COUNT:", jsonld_count)
 
-    print("\nMATCH CARDS:")
-    seen = set()
+    print("\nMATCH CARDS AND IDENTITY ATTRIBUTES:")
     count = 0
     for player_row in soup.select("div.match-player-row"):
         card = player_row.parent.parent
@@ -50,10 +52,6 @@ def main():
             continue
         p1 = rows[0].get_text(" ", strip=True)
         p2 = rows[1].get_text(" ", strip=True)
-        key = (id(card), p1, p2)
-        if key in seen:
-            continue
-        seen.add(key)
         time_box = card.select_one(".match-time-col")
         action_box = card.select_one(".match-action-col")
         panel = card.find_parent("div", class_="league-panel")
@@ -69,17 +67,29 @@ def main():
             status = "scheduled"
         else:
             status = "unknown"
-        href = action_box.select_one("a.h2h-link") if action_box else None
-        print(
-            "CARD:", p1, "|", p2,
-            "| STATUS:", status,
-            "| SET SCORES:", score_box.get_text(" ", strip=True) if score_box else "",
-            "| TOURNAMENT:", tournament.get_text(" ", strip=True) if tournament else "unknown",
-            "| H2H URL:", href.get("href") if href else "none",
-        )
+        links = [(a.get_text(" ", strip=True), a.get("href")) for a in card.select("a[href]")]
+        print("CARD:", p1, "|", p2, "| STATUS:", status,
+              "| SETS:", score_box.get_text(" ", strip=True) if score_box else "",
+              "| TOURNAMENT:", tournament.get_text(" ", strip=True) if tournament else "unknown",
+              "| LINKS:", links)
+        node = card
+        for depth in range(4):
+            if node is None:
+                break
+            attrs = {k: v for k, v in node.attrs.items()
+                     if k.startswith("data-") or k in ("id", "class", "href")}
+            if attrs:
+                print("  ANCESTOR", depth, "ATTRS:", attrs)
+            node = node.parent
         count += 1
     print("MATCH CARD COUNT:", count)
-    print("PROBE COMPLETE — no files were changed.")
+    print("\nPOTENTIAL MATCH IDENTIFIER STRINGS:")
+    for pattern in (r"matchId", r"match_id", r"eventId", r"event_id", r"fixtureId", r"data-match"):
+        hits = list(re.finditer(pattern, response.text, re.I))
+        print(pattern, "COUNT:", len(hits))
+        for hit in hits[:8]:
+            print("  CONTEXT:", response.text[max(0, hit.start()-100):hit.end()+180].replace("\\n", " ")[:300])
+    print("PROBE COMPLETE — read-only; no repository data changed.")
 
 
 if __name__ == "__main__":
