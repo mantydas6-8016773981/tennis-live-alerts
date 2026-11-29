@@ -165,7 +165,7 @@ def main():
         print("SOURCE NAMES:", repr(sample["p1"]), "vs", repr(sample["p2"]))
     print("WATCHLIST SIGNATURE CHECK (first 5):")
     for line in original_lines[:5]:
-        parts = re.split(r"\\s*-\\s*", line, maxsplit=1)
+        parts = re.split(r"\s*-\s*", line, maxsplit=1)
         if len(parts) == 2:
             print("WANTED:", repr(parts[0]), sorted(wanted_signatures(parts[0])),
                   "|", repr(parts[1]), sorted(wanted_signatures(parts[1])))
