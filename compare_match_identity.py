@@ -75,7 +75,6 @@ def livetennis_rows():
 
 
 def exact_candidates(p1, p2, rows):
-    wanted = pair_key(p1, p2)
     return [row for row in rows if same_match(p1, p2, row["p1"], row["p2"])]
 
 
