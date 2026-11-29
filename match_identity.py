@@ -51,7 +51,7 @@ def parse_watchlist_line(line):
     return p1, p2
 
 
-def parse_rows(lines, source_name="match list"):
+def parse_rows(lines, source_name="match list", reject_duplicates=True):
     """Validate rows and reject duplicate canonical player pairs."""
     rows = []
     for line_number, raw in enumerate(lines, start=1):
@@ -84,7 +84,7 @@ def load_watchlist(path="Matches.txt"):
 def merge_new_matches(existing_lines, incoming_lines):
     """Append unique incoming pairs; never replace or reorder existing watchlist rows."""
     existing = parse_rows(existing_lines, source_name="Matches.txt")
-    incoming = parse_rows(incoming_lines, source_name="NewMatches.txt")
+    incoming = parse_rows(\n        incoming_lines, source_name="NewMatches.txt", reject_duplicates=False\n    )
     seen = {row["key"] for row in existing}
     additions = []
     duplicates = 0
