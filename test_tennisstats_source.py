@@ -27,7 +27,7 @@ FIXTURE = """
 
 TOURNAMENT_FIXTURE = """
 <html><body><script>
-{"matches":[{"id":987654,"tournamentId":123,"p1Id":127923,"p2Id":4745,"date":"2026-11-30","status":"Live","p1TotalScore":1,"p2TotalScore":1,"numberOfSets":2,"p1Name":"Nicolas Villalon Valdes","p1Url":"N-Villalon","p2Name":"Benjamin Perez Mora","p2Url":"B-Perez-Mora","stageName":null}]}
+{"matches":[{"id":987654,"tournamentId":123,"p1Id":127923,"p2Id":4745,"date":"2026-11-30","status":"Live","p1TotalScore":1,"p2TotalScore":1,"p1s1":"4","p2s1":"6","p1s2":"6","p2s2":"3","p1s3":"5","p2s3":"3","numberOfSets":2,"p1Name":"Nicolas Villalon Valdes","p1Url":"N-Villalon","p2Name":"Benjamin Perez Mora","p2Url":"B-Perez-Mora","stageName":null}]}
 </script></body></html>
 """
 
@@ -73,6 +73,18 @@ class TennisStatsSourceTests(unittest.TestCase):
         )
         match = parse_board_html(action_live)[0]
         self.assertEqual(match.status, "live")
+    def test_tournament_history_contains_final_score_and_format(self):
+        wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
+        matches = fetch_board(
+            session=FakeSession(),
+            wanted_pairs=wanted,
+            include_tournament_history=True,
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].event_key.endswith("|987654"), True)
+        self.assertEqual(matches[0].match_format, "BO3")
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "5-3"))
     def test_number_of_sets_is_explicit_and_fail_closed(self):
         self.assertEqual(_format_from_number_of_sets(2), "BO3")
         self.assertEqual(_format_from_number_of_sets(3), "BO5")
