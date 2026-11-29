@@ -273,10 +273,16 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
     visible = [m for m in board_matches if pair_key(m.player1, m.player2) in wanted]
     if not include_tournament_history:
         return _enrich_with_tournament_data(visible, client) if visible else []
-    # Cleanup also searches the tournament pages linked from today's board,
-    # because a finished match can disappear from the live board while its
-    # final result remains listed in the tournament's match records.
-    paths = sorted({m.tournament_path for m in board_matches})
+    # Cleanup also searches every tournament page linked from the board HTML,
+    # even when there are no active match cards. A finished match can disappear
+    # from the live board while its final result remains in tournament records.
+    soup = BeautifulSoup(response.text, "html.parser")
+    paths = {m.tournament_path for m in board_matches}
+    for link in soup.select("a.tournament-link[href]"):
+        path = urlparse(link.get("href", "")).path.rstrip("/")
+        if path:
+            paths.add(path)
+    paths = sorted(paths)
     found = []
     for tournament_path in paths:
         page_url = BOARD_URL.rstrip("/") + tournament_path + "/"
