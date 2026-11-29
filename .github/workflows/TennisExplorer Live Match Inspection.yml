@@ -1,6 +1,9 @@
 name: Flashscore Free Feed Test
 
 on:
+  push:
+    paths:
+      - ".github/workflows/TennisExplorer Live Match Inspection.yml"
   workflow_dispatch:
 
 permissions:
