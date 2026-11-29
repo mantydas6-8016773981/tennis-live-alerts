@@ -1,4 +1,6 @@
 import unittest
+from types import SimpleNamespace
+from bs4 import BeautifulSoup
 from match_identity import pair_key
 from tennisstats_source import (
     parse_board_html,
@@ -120,6 +122,38 @@ class TennisStatsSourceTests(unittest.TestCase):
     def test_finished_requires_finished_status_and_final_score(self):
         match = parse_board_html(FIXTURE)[0]
         self.assertFalse(is_confirmed_finished(match))
+
+    def test_finished_status_with_partial_set_is_not_final(self):
+        match = SimpleNamespace(
+            status="finished", sets=(1, 0), set_scores=("6-4", "3-2")
+        )
+        self.assertFalse(is_confirmed_finished(match))
+
+    def test_complete_final_score_must_match_reported_set_count(self):
+        valid = SimpleNamespace(
+            status="finished", sets=(2, 0), set_scores=("6-4", "6-4")
+        )
+        inconsistent = SimpleNamespace(
+            status="finished", sets=(1, 1), set_scores=("6-4", "6-4")
+        )
+        self.assertTrue(is_confirmed_finished(valid))
+        self.assertFalse(is_confirmed_finished(inconsistent))
+
+    def test_distinct_same_pair_cards_are_not_collapsed(self):
+        soup = BeautifulSoup(FIXTURE, "html.parser")
+        panel = soup.select_one("div.league-panel")
+        original = soup.select_one("div.league-panel div.flex")
+        duplicate = BeautifulSoup(str(original), "html.parser").select_one("div.flex")
+        duplicate.select_one('a[href*="/h2h/"]')["href"] = (
+            "/h2h/N-Villalon-B-Perez-Mora-127923-4746/"
+        )
+        panel.append(duplicate)
+        matches = parse_board_html(str(soup))
+        self.assertEqual(len(matches), 2)
+        self.assertEqual(
+            pair_key(matches[0].player1, matches[0].player2),
+            pair_key(matches[1].player1, matches[1].player2),
+        )
 
 
 if __name__ == "__main__":
