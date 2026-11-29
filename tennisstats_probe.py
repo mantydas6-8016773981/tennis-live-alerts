@@ -243,6 +243,36 @@ def main():
         except requests.RequestException as exc:
             print("TOURNAMENT FETCH ERROR:", repr(exc))
 
+    print("\nALL BOARD TOURNAMENT NUMBER-OF-SETS AUDIT:")
+    for node in soup.select("a.tournament-link[href]"):
+        href = node.get("href", "")
+        if not href:
+            continue
+        page_url = href if href.startswith("http") else "https://www.tennisstats247.com" + href
+        try:
+            page_response = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            if not page_response.ok:
+                print("TOURNAMENT AUDIT HTTP:", page_url, page_response.status_code)
+                continue
+            decoded = page_response.text.replace('\\\\"', '"' )
+            objects = re.findall(r'\{"id":\d+,"tournamentId":.*?"stageName":(?:null|"[^"]*")\}', decoded, re.S)
+            counts = {}
+            samples = []
+            for raw_obj in objects:
+                try:
+                    obj = json.loads(raw_obj)
+                except json.JSONDecodeError:
+                    continue
+                if "p1Name" not in obj or "p2Name" not in obj:
+                    continue
+                val = obj.get("numberOfSets")
+                counts[str(val)] = counts.get(str(val), 0) + 1
+                if len(samples) < 3:
+                    samples.append((obj.get("p1Name"), obj.get("p2Name"), val, obj.get("status"), obj.get("id")))
+            print("TOURNAMENT AUDIT:", href, "| objects:", len(objects), "| counts:", counts, "| samples:", samples)
+        except requests.RequestException as exc:
+            print("TOURNAMENT AUDIT ERROR:", href, repr(exc))
+
     print("PROBE COMPLETE — read-only; no repository data changed.")
 
 
