@@ -59,6 +59,16 @@ class MatchIdentityTests(unittest.TestCase):
         ))
         self.assertIsNotNone(pair_key("Player One", "Player Two"))
 
+    def test_villalon_provider_abbreviations_match_master_names(self):
+        self.assertTrue(same_match(
+            "Nicolas Villalon Valdes", "Benjamin Perez Mora",
+            "Villalon, N", "Mora, Benjamin Perez",
+        ))
+        self.assertEqual(
+            pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora"),
+            pair_key("Villalon, N", "Mora, Benjamin Perez"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
