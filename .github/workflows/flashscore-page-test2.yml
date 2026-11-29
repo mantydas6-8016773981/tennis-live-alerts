@@ -1,0 +1,29 @@
+name: Flashscore Page Data Test 2
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/flashscore-page-test2.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect Flashscore tennis page
+        run: |
+          python - <<'PY'
+          import requests,re
+          h=requests.get('https://www.flashscore.com/tennis/',headers={'User-Agent':'Mozilla/5.0'},timeout=25).text
+          print('HTML_BYTES',len(h))
+          for term in ['matchRow','event__match','data-testid','Davis Cup','result','finished','__NEXT_DATA__']:
+              print('TERM',term,'COUNT',h.lower().count(term.lower()))
+          scripts=re.findall(r'<script[^>]+src="([^"]+)',h)
+          print('SCRIPTS',scripts[:20])
+          for pat in [r'data-testid="[^"]*match[^"]*"',r'/match/[^"]+',r'event__match[^>]*']:
+              vals=re.findall(pat,h,re.I)
+              print('PAT',pat,'COUNT',len(vals),'SAMPLE',vals[:15])
+          names=re.findall(r'>([^<>]{2,70})<',h)
+          print('TEXT_SAMPLE',[x.strip() for x in names if any(c.isalpha() for c in x)][:80])
+          PY
