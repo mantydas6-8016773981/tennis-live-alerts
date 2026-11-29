@@ -1,4 +1,4 @@
-name: Tennis Deciding Set Telegram Alerts
+name: TennisStats247 Deciding Set Telegram Alerts
 
 on:
   workflow_dispatch:
@@ -7,10 +7,12 @@ on:
     paths:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
+      - "tennisstats_source.py"
+      - "tennisstats247_alerts.py"
       - "match_identity.py"
       - "source_name_aliases.json"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -23,175 +25,30 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install packages
-        run: pip install requests
-
-      - name: Run shared match identity regression tests
-        run: python3 -m unittest -v test_match_identity.py
-
-      - name: Check live matches and send deciding-set alerts
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install TennisStats247 parser dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run identity and source tests
+        run: |
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_tennisstats_source.py
+      - name: Check Matches.txt and send confirmed deciding-set alerts
         env:
-          LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import json
-          import requests
-          from match_identity import load_watchlist, pair_key
-
-          API = "https://api.livetennisapi.com/api/public/v1"
-          API_KEY = os.environ.get("LIVETENNISAPI_KEY", "").strip()
-          BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-          CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-
-          if not API_KEY:
-              raise SystemExit("Missing GitHub secret: LIVETENNISAPI_KEY")
-          if not BOT_TOKEN or not CHAT_ID:
-              raise SystemExit("Missing Telegram bot token or chat ID secret")
-
-          session = requests.Session()
-          session.headers.update({"X-API-Key": API_KEY})
-
-          usage_response = session.get(API + "/usage", timeout=25)
-          if usage_response.status_code == 401:
-              raise SystemExit("Live Tennis API rejected the key (401). Check LIVETENNISAPI_KEY.")
-          usage_response.raise_for_status()
-          usage = usage_response.json()
-          print("API KEY VALID | TIER:", usage.get("tier"))
-          print("API DAILY REMAINING BEFORE POLL:", usage.get("today", {}).get("remaining_day"))
-
-          try:
-              with open("alerted_matches.json", encoding="utf-8") as f:
-                  alerted = set(str(x) for x in json.load(f))
-          except (FileNotFoundError, json.JSONDecodeError):
-              alerted = set()
-
-          # Matches.txt is the master watchlist. Parse it with the shared,
-          # strict delimiter and exact full-name identity implementation.
-          try:
-              watchlist = load_watchlist("Matches.txt")
-          except (OSError, ValueError) as error:
-              raise SystemExit("WATCHLIST ERROR: " + str(error))
-
-          watchlist_keys = {row["key"] for row in watchlist}
-          print("MATCHES.TXT WATCHLIST ENTRIES:", len(watchlist))
-
-          def watchlist_contains(p1, p2):
-              key = pair_key(p1, p2)
-              return key is not None and key in watchlist_keys
-
-          # Read every page of the live slate. The API can paginate even when
-          # limit=200 is requested; ignoring meta.has_more silently misses matches.
-          matches = []
-          offset = 0
-          page_number = 0
-          while True:
-              response = session.get(
-                  API + "/matches",
-                  params={"status": "live", "limit": 200, "offset": offset},
-                  timeout=30,
-              )
-              if response.status_code == 401:
-                  raise SystemExit("Live Tennis API authentication failed (401).")
-              if response.status_code == 429:
-                  raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
-              response.raise_for_status()
-              if "json" not in response.headers.get("Content-Type", "").lower():
-                  raise SystemExit("LIVE FEED ERROR: expected JSON; no alerts evaluated.")
-              payload = response.json()
-              if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-                  raise SystemExit("LIVE FEED ERROR: unexpected JSON structure; no alerts evaluated.")
-              page = payload["data"]
-              matches.extend(page)
-              page_number += 1
-              meta = payload.get("meta") or {}
-              print(
-                  "LIVE FEED PAGE:", page_number,
-                  "| RETURNED:", len(page),
-                  "| OFFSET:", meta.get("offset", offset),
-                  "| TOTAL:", meta.get("total", "unknown"),
-                  "| HAS MORE:", meta.get("has_more", False),
-              )
-              if not meta.get("has_more", False):
-                  break
-              next_offset = int(meta.get("offset", offset)) + int(meta.get("limit", 200))
-              if next_offset <= offset:
-                  raise SystemExit("LIVE FEED ERROR: pagination did not advance; no alerts evaluated.")
-              offset = next_offset
-
-          # De-duplicate by stable match ID in case pages overlap during a live update.
-          unique = {}
-          for match in matches:
-              match_id = str(match.get("id", ""))
-              if match_id:
-                  unique[match_id] = match
-          matches = list(unique.values())
-          if not matches:
-              raise SystemExit("LIVE FEED ERROR: API returned zero live matches; refusing an empty poll.")
-          print("LIVE MATCHES RETURNED:", len(matches))
-
-          evaluated_count = 0
-          alerts_sent = 0
-          for match in matches:
-              players = match.get("players") or {}
-              p1 = (players.get("p1") or {}).get("name", "")
-              p2 = (players.get("p2") or {}).get("name", "")
-              if not p1 or not p2:
-                  continue
-              evaluated_count += 1
-              in_watchlist = watchlist_contains(p1, p2)
-              match_id = str(match.get("id", ""))
-              score = match.get("score") or {}
-              raw_sets = score.get("sets")
-              sets = []
-              if isinstance(raw_sets, (list, tuple)):
-                  for value in raw_sets:
-                      try:
-                          sets.append(int(value))
-                      except (TypeError, ValueError):
-                          sets = []
-                          break
-              status = str(match.get("status", "")).lower()
-              already_alerted = bool(match_id and match_id in alerted)
-              match_format = str(match.get("format") or "").upper()
-              deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1 and match_format != "BO5"
-              print("MATCH CHECK:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| IN MATCHES.TXT:", in_watchlist, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
-              if not in_watchlist or status != "live" or not deciding or not match_id or already_alerted:
-                  continue
-              games = score.get("games") or [[], []]
-              p1_games = games[0] if len(games) > 0 and isinstance(games[0], list) else []
-              p2_games = games[1] if len(games) > 1 and isinstance(games[1], list) else []
-              set_lines = [f"Set {i}: {g1}-{g2}" for i, (g1, g2) in enumerate(zip(p1_games, p2_games), start=1)]
-              message = ("🎾 DECIDING SET ALERT\n\n" + p1 + " vs " + p2 + "\n" + ("\n".join(set_lines) if set_lines else "Set score not supplied") + "\nSets: " + str(sets[0]) + "-" + str(sets[1]) + "\nTournament: " + str(match.get("tournament", "Unknown")) + "\nTour: " + str(match.get("tour") or "Unknown") + "\nMatch ID: " + match_id)
-              tg = requests.post("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", data={"chat_id": CHAT_ID, "text": message}, timeout=20)
-              tg.raise_for_status()
-              if not tg.json().get("ok"):
-                  raise RuntimeError("Telegram rejected the message")
-              alerted.add(match_id)
-              alerts_sent += 1
-              print("TELEGRAM ALERT SENT FOR:", p1, "vs", p2, "|", match_id)
-
-          with open("alerted_matches.json", "w", encoding="utf-8") as f:
-              json.dump(sorted(alerted), f, indent=2)
-          print("LIVE MATCHES WITH PLAYER NAMES EVALUATED:", evaluated_count)
-          print("NEW ALERTS SENT:", alerts_sent)
-          print("MONITOR COMPLETE")
-          PY
-
-      - name: Save alert history
+        run: python tennisstats247_alerts.py
+      - name: Save alert deduplication history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update deciding-set alert history"
+            git commit -m "Update TennisStats247 alert history"
             git pull --rebase origin main
             git push
           else
-            echo "Alert history unchanged; nothing to commit."
+            echo "No alert history changes."
           fi
