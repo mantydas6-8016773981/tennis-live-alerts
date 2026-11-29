@@ -16,7 +16,7 @@ For each new batch, put only the new rows in `NewMatches.txt`. The **Add New Ten
 
 - Existing rows are preserved in their existing order.
 - Duplicate pairs are skipped, including reversed player order and explicit verified aliases.
-- Invalid rows or duplicate rows within a submitted batch stop the merge; the inbox is not cleared and the master list is not changed.
+- Invalid rows stop the merge; the inbox is not cleared and the master list is not changed. Repeated pairs within the incoming batch are skipped.
 - After a successful merge, `NewMatches.txt` is reset for the next batch.
 - Do not manually replace `Matches.txt` when adding a new batch.
 
