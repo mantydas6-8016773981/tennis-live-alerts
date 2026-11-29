@@ -38,7 +38,7 @@ jobs:
           import os
           import json
           import requests
-          from match_identity import pair_key
+          from match_identity import load_watchlist, pair_key
 
           API = "https://api.livetennisapi.com/api/public/v1"
           API_KEY = os.environ.get("LIVETENNISAPI_KEY", "").strip()
@@ -67,29 +67,19 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               alerted = set()
 
-          # Matches.txt is the explicit alert watchlist. Compare complete normalized
-          # player-name pairs, allowing either player order. Try every hyphen as a
-          # possible separator so hyphens inside player names are not misparsed.
-          with open("Matches.txt", encoding="utf-8") as f:
-              watchlist_lines = [line.strip() for line in f if line.strip()]
+          # Matches.txt is the master watchlist. Parse it with the shared,
+          # strict delimiter and exact full-name identity implementation.
+          try:
+              watchlist = load_watchlist("Matches.txt")
+          except (OSError, ValueError) as error:
+              raise SystemExit("WATCHLIST ERROR: " + str(error))
 
-          if not watchlist_lines:
-              raise SystemExit("WATCHLIST ERROR: Matches.txt is empty; refusing to alert.")
+          watchlist_keys = {row["key"] for row in watchlist}
+          print("MATCHES.TXT WATCHLIST ENTRIES:", len(watchlist))
 
           def watchlist_contains(p1, p2):
-              wanted = pair_key(p1, p2)
-              if wanted is None:
-                  return False
-              for line in watchlist_lines:
-                  for index, char in enumerate(line):
-                      if char != "-":
-                          continue
-                      left, right = line[:index].strip(), line[index + 1:].strip()
-                      if left and right and pair_key(left, right) == wanted:
-                          return True
-              return False
-
-          print("MATCHES.TXT WATCHLIST ENTRIES:", len(watchlist_lines))
+              key = pair_key(p1, p2)
+              return key is not None and key in watchlist_keys
 
           # Read every page of the live slate. The API can paginate even when
           # limit=200 is requested; ignoring meta.has_more silently misses matches.
