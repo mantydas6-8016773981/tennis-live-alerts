@@ -6,8 +6,8 @@ from tennisstats_source import fetch_board
 MASTER = Path("Matches.txt")
 INBOX = Path("NewMatches.txt")
 EMPTY_INBOX = (
-    "# Add new matches below in this format:\\n"
-    "# Full Player One | Full Player Two\\n"
+    "# Add new matches below in this format:\n"
+    "# Full Player One | Full Player Two\n"
 )
 
 
@@ -36,7 +36,7 @@ def main():
 
         combined = existing + verified
         MASTER.write_text(
-            "\\n".join(row["line"] for row in combined) + "\\n",
+            "\n".join(row["line"] for row in combined) + "\n",
             encoding="utf-8",
         )
     else:
