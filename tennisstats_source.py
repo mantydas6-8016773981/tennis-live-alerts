@@ -131,12 +131,11 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
         # A date is required to prevent collisions when the same players meet
         # more than once in the same event/tournament series.
         if not match_date:
-            # JSON-LD name ordering/casing can differ; match by exact player pair
-            # and tournament label only when it is unique in the document.
-            candidates = [
-                d for (p, t), d in dates.items()
-                if set(p) == set(pair) and t == tournament_name.casefold()
-            ]
+            # The visible tournament label includes event-type suffixes while
+            # JSON-LD superEvent often contains only the short tournament name.
+            # Accept a date only when this player pair maps to exactly one date
+            # across the entire board snapshot.
+            candidates = [d for (p, _t), d in dates.items() if set(p) == set(pair)]
             if len(set(candidates)) == 1:
                 match_date = candidates[0]
         if not match_date:
