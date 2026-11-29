@@ -1,6 +1,8 @@
 name: Flashscore Free Feed Test
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
