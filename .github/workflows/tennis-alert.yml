@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/tennis-alert.yml"
+      - "Matches.txt"
   schedule:
     - cron: "*/15 * * * *"
 
@@ -51,7 +52,6 @@ jobs:
           session = requests.Session()
           session.headers.update({"X-API-Key": API_KEY})
 
-          # /usage is quota-exempt; it validates the key without spending a live-feed call.
           usage_response = session.get(API + "/usage", timeout=25)
           if usage_response.status_code == 401:
               raise SystemExit("Live Tennis API rejected the key (401). Check LIVETENNISAPI_KEY.")
@@ -73,8 +73,6 @@ jobs:
                   return False
               if set(w).issubset(set(a)):
                   return True
-
-              # Supports abbreviated feed names such as "Guttau, N".
               wanted_surname = w[-1]
               wanted_initial = w[0][0]
               if "," in str(actual):
@@ -90,11 +88,7 @@ jobs:
               if len(parts) != 2:
                   return False
               a, b = parts
-              return (
-                  person_matches(a, p1) and person_matches(b, p2)
-              ) or (
-                  person_matches(a, p2) and person_matches(b, p1)
-              )
+              return (person_matches(a, p1) and person_matches(b, p2)) or (person_matches(a, p2) and person_matches(b, p1))
 
           try:
               with open("alerted_matches.json", encoding="utf-8") as f:
@@ -102,57 +96,34 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               alerted = set()
 
-          # One live-slate request covers all selected matches.
-          response = session.get(
-              API + "/matches",
-              params={"status": "live", "limit": 200},
-              timeout=30
-          )
+          response = session.get(API + "/matches", params={"status": "live", "limit": 200}, timeout=30)
           if response.status_code == 401:
               raise SystemExit("Live Tennis API authentication failed (401).")
           if response.status_code == 429:
               raise SystemExit("Live Tennis API rate limit reached (429); no retry loop was run.")
           response.raise_for_status()
-          content_type = response.headers.get("Content-Type", "")
-          if "json" not in content_type.lower():
-              preview = response.text[:240].replace("\\n", " ")
-              raise SystemExit(
-                  "LIVE FEED ERROR: expected JSON but received "
-                  + content_type + ". No alerts were evaluated. Response preview: "
-                  + repr(preview)
-              )
-          try:
-              payload = response.json()
-          except ValueError:
-              raise SystemExit("LIVE FEED ERROR: response was not valid JSON; no alerts were evaluated.")
+          if "json" not in response.headers.get("Content-Type", "").lower():
+              raise SystemExit("LIVE FEED ERROR: expected JSON; no alerts evaluated.")
+          payload = response.json()
           if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-              raise SystemExit(
-                  "LIVE FEED ERROR: unexpected JSON structure; expected data[] list. "
-                  "No alerts were evaluated."
-              )
+              raise SystemExit("LIVE FEED ERROR: unexpected JSON structure; no alerts evaluated.")
           matches = payload["data"]
           if not matches:
-              raise SystemExit("LIVE FEED ERROR: API returned zero live matches. Refusing to report a successful empty poll.")
+              raise SystemExit("LIVE FEED ERROR: API returned zero live matches; refusing an empty poll.")
           print("LIVE MATCHES RETURNED:", len(matches))
           print("SELECTED MATCHES IN FILE:", len(selected))
 
           matched_count = 0
           alerts_sent = 0
-
           for match in matches:
               players = match.get("players") or {}
               p1 = (players.get("p1") or {}).get("name", "")
               p2 = (players.get("p2") or {}).get("name", "")
               if not p1 or not p2:
                   continue
-
-              selected_name = next(
-                  (line for line in selected if row_matches(line, p1, p2)),
-                  None
-              )
+              selected_name = next((line for line in selected if row_matches(line, p1, p2)), None)
               if not selected_name:
                   continue
-
               matched_count += 1
               match_id = str(match.get("id", ""))
               score = match.get("score") or {}
@@ -165,73 +136,21 @@ jobs:
                       except (TypeError, ValueError):
                           sets = []
                           break
-
-              # Log every selected live-feed match so a missed alert can be
-              # diagnosed from Actions without exposing credentials.
               status = str(match.get("status", "")).lower()
               already_alerted = bool(match_id and match_id in alerted)
               match_format = str(match.get("format") or "").upper()
-              # A 1-1 set score is decisive only in best-of-three.
-              # The API can leave format null for some lower-tour matches;
-              # only an explicit BO5 is excluded.
-              deciding = (
-                  len(sets) == 2
-                  and sets[0] == 1
-                  and sets[1] == 1
-                  and match_format != "BO5"
-              )
-              print(
-                  "MATCH CHECK:",
-                  repr(selected_name),
-                  "| FEED:", repr(p1), "vs", repr(p2),
-                  "| ID:", match_id,
-                  "| STATUS:", repr(status),
-                  "| RAW SETS:", repr(raw_sets),
-                  "| NORMALIZED SETS:", repr(sets),
-                  "| FORMAT:", repr(match_format or "UNKNOWN"),
-                  "| ALREADY ALERTED:", already_alerted,
-                  "| DECIDING:", deciding
-              )
-
-              if status != "live":
-                  print("SKIP REASON: status is not live |", match_id)
+              deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1 and match_format != "BO5"
+              print("MATCH CHECK:", repr(selected_name), "| FEED:", repr(p1), "vs", repr(p2), "| ID:", match_id, "| STATUS:", repr(status), "| SETS:", repr(sets), "| FORMAT:", repr(match_format or "UNKNOWN"), "| ALREADY ALERTED:", already_alerted, "| DECIDING:", deciding)
+              if status != "live" or not deciding or not match_id or already_alerted:
                   continue
-              if not deciding:
-                  print("SKIP REASON: set score is not 1-1 |", match_id)
-                  continue
-              if not match_id:
-                  print("SKIP REASON: match ID missing |", selected_name)
-                  continue
-              if already_alerted:
-                  print("SKIP REASON: alert already recorded |", match_id)
-                  continue
-
               games = score.get("games") or [[], []]
               p1_games = games[0] if len(games) > 0 and isinstance(games[0], list) else []
               p2_games = games[1] if len(games) > 1 and isinstance(games[1], list) else []
-              set_lines = []
-              for index, (g1, g2) in enumerate(zip(p1_games, p2_games), start=1):
-                  set_lines.append(f"Set {index}: {g1}-{g2}")
-              score_text = "\n".join(set_lines) if set_lines else "Set score not supplied"
-
-              message = (
-                  "🎾 DECIDING SET ALERT\n\n"
-                  + p1 + " vs " + p2
-                  + "\n" + score_text
-                  + "\nSets: " + str(sets[0]) + "-" + str(sets[1])
-                  + "\nTournament: " + str(match.get("tournament", "Unknown"))
-                  + "\nTour: " + str(match.get("tour") or "Unknown")
-                  + "\nMatch ID: " + match_id
-              )
-
-              tg = requests.post(
-                  "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage",
-                  data={"chat_id": CHAT_ID, "text": message},
-                  timeout=20
-              )
+              set_lines = [f"Set {i}: {g1}-{g2}" for i, (g1, g2) in enumerate(zip(p1_games, p2_games), start=1)]
+              message = ("🎾 DECIDING SET ALERT\n\n" + p1 + " vs " + p2 + "\n" + ("\n".join(set_lines) if set_lines else "Set score not supplied") + "\nSets: " + str(sets[0]) + "-" + str(sets[1]) + "\nTournament: " + str(match.get("tournament", "Unknown")) + "\nTour: " + str(match.get("tour") or "Unknown") + "\nMatch ID: " + match_id)
+              tg = requests.post("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", data={"chat_id": CHAT_ID, "text": message}, timeout=20)
               tg.raise_for_status()
-              result = tg.json()
-              if not result.get("ok"):
+              if not tg.json().get("ok"):
                   raise RuntimeError("Telegram rejected the message")
               alerted.add(match_id)
               alerts_sent += 1
@@ -239,7 +158,6 @@ jobs:
 
           with open("alerted_matches.json", "w", encoding="utf-8") as f:
               json.dump(sorted(alerted), f, indent=2)
-
           print("SELECTED MATCHES FOUND IN LIVE FEED:", matched_count)
           print("NEW ALERTS SENT:", alerts_sent)
           print("MONITOR COMPLETE")
@@ -252,7 +170,6 @@ jobs:
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
             git commit -m "Update deciding-set alert history"
-            # Rebase the committed history update on the latest main before pushing.
             git pull --rebase origin main
             git push
           else
