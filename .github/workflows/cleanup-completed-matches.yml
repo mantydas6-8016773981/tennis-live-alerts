@@ -1,0 +1,50 @@
+name: Remove Completed Tennis Matches
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply confirmed removals (leave unchecked for a dry run)"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "*/30 * * * *"
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: completed-match-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      APPLY_CHANGES: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+      FULL_SCAN: ${{ github.event.schedule == '17 2 * * *' || (github.event_name == 'workflow_dispatch' && inputs.apply == true) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install parser dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Find completed matches and update watchlist
+        run: python3 cleanup_completed_matches.py
+
+      - name: Commit watchlist cleanup
+        if: env.APPLY_CHANGES == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Matches.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Remove confirmed completed tennis matches"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No confirmed completed matches; Matches.txt unchanged."
+          fi
