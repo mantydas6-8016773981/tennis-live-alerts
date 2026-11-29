@@ -70,6 +70,17 @@ def main():
         except requests.RequestException as exc:
             print("JS FETCH ERROR:", src, repr(exc))
 
+    print("\nSERVER-RENDERED MATCH DATA / API ROUTE CHECK:")
+    for pattern, label in [
+        (r"""["'](?:id|matchId|eventId|tournamentId|player1Id|player2Id)["']\s*:\s*[^,}]{1,100}""", "MATCH FIELD"),
+        (r"""["'](?:/api/[^"']+|https?://[^"']+)["']""", "API URL"),
+        (r"""(?:fetch|axios\.(?:get|post))\s*\([^)]{1,300}\)""", "NETWORK CALL"),
+    ]:
+        values = list(dict.fromkeys(re.findall(pattern, response.text, re.I)))
+        print(label, "COUNT:", len(values))
+        for value in values[:80]:
+            print(" ", value[:300])
+
     print("\nMATCH CARDS AND IDENTITY ATTRIBUTES:")
     count = 0
     for player_row in soup.select("div.match-player-row"):
