@@ -285,9 +285,14 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
         for item in _extract_tournament_match_objects(detail.text):
             if pair_key(item.get("p1Name"), item.get("p2Name")) in wanted:
                 found.append(_match_from_tournament_object(item, tournament_path, page_url))
-    if found:
-        return found
-    return _enrich_with_tournament_data(visible, client) if visible else []
+    found_pairs = {pair_key(match.player1, match.player2) for match in found}
+    missing_visible = [
+        match for match in visible
+        if pair_key(match.player1, match.player2) not in found_pairs
+    ]
+    if missing_visible:
+        found.extend(_enrich_with_tournament_data(missing_visible, client))
+    return found
 
 
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
