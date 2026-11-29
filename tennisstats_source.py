@@ -1,15 +1,13 @@
-"""Single-source TennisStats247 parser and conservative event identity.
-
-This module is deliberately read-only. It does not edit Matches.txt or send alerts.
-"""
+"""TennisStats247 board + tournament match-data parser (single source)."""
 from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
+from match_identity import pair_key
 
 BOARD_URL = "https://www.tennisstats247.com/"
 USER_AGENT = "Mozilla/5.0 (compatible; TennisAlerts/1.0)"
@@ -35,29 +33,6 @@ def _text(node):
     return node.get_text(" ", strip=True) if node else ""
 
 
-def _event_dates(soup):
-    """Map order-independent player names + tournament to JSON-LD event date."""
-    result = {}
-    for node in soup.select('script[type="application/ld+json"]'):
-        try:
-            payload = json.loads(node.string or node.get_text())
-        except (json.JSONDecodeError, TypeError):
-            continue
-        for obj in (payload if isinstance(payload, list) else [payload]):
-            if not isinstance(obj, dict) or obj.get("@type") != "SportsEvent":
-                continue
-            competitors = obj.get("competitor") or []
-            names = sorted(
-                str(p.get("name", "")).strip().casefold()
-                for p in competitors if isinstance(p, dict)
-            )
-            tournament = str((obj.get("superEvent") or {}).get("name", "")).strip().casefold()
-            start = str(obj.get("startDate", ""))[:10]
-            if len(names) == 2 and all(names) and start:
-                result[(tuple(names), tournament)] = start
-    return result
-
-
 def _status(card):
     status_node = card.select_one(".match-time-col span")
     if not status_node:
@@ -78,13 +53,12 @@ def _status(card):
 
 
 def _h2h_player_ids(card):
-    links = card.select('a[href*="/h2h/"]')
-    for link in links:
+    for link in card.select('a[href*="/h2h/"]'):
         path = urlparse(link.get("href", "")).path
         match = re.search(r"/h2h/[^/]*-(\d+)-(\d+)/?$", path)
         if match:
             return tuple(sorted((match.group(1), match.group(2))))
-    return None
+    return ()
 
 
 def _score(card):
@@ -93,64 +67,47 @@ def _score(card):
         return (), ()
     raw = re.findall(r"(\d+)\s*[-:]\s*(\d+)", _text(score_node))
     scores = tuple(f"{a}-{b}" for a, b in raw)
-    # Player set wins are derived from displayed set scores; tie-break points
-    # are not represented as additional sets.
     wins = [0, 0]
     for a, b in raw:
         ga, gb = int(a), int(b)
-        # A live partial set (for example 5-3 or 6-5) must remain in
-        # set_scores for state detection, but must not count as a won set.
         completed = (max(ga, gb) >= 6 and abs(ga - gb) >= 2) or (
             max(ga, gb) == 7 and min(ga, gb) == 6
         )
-        if not completed:
-            continue
-        if ga > gb:
-            wins[0] += 1
-        elif gb > ga:
-            wins[1] += 1
+        if completed:
+            if ga > gb:
+                wins[0] += 1
+            elif gb > ga:
+                wins[1] += 1
     return tuple(wins), scores
 
 
 def parse_board_html(html: str, source_url: str = BOARD_URL):
     soup = BeautifulSoup(html, "html.parser")
-    dates = _event_dates(soup)
     parsed = []
-    for card in soup.select("div.league-panel div.match-player-row"):
-        card = card.parent.parent
+    for row in soup.select("div.league-panel div.match-player-row"):
+        card = row.parent.parent
         rows = card.select("div.match-player-row")
         if len(rows) != 2:
             continue
-        names = [_text(row.select_one("span.truncate")) for row in rows]
+        names = [_text(item.select_one("span.truncate")) for item in rows]
         if not all(names) or "/" in names[0] or "/" in names[1]:
             continue
-        ids = _h2h_player_ids(card)
         panel = card.find_parent("div", class_="league-panel")
         tournament_link = panel.select_one("a.tournament-link") if panel else None
         tournament_name = _text(tournament_link)
-        tournament_path = urlparse(tournament_link.get("href", "")).path if tournament_link else ""
-        if not ids or not tournament_path or not tournament_name:
-            # No guessed player identity or tournament identity.
+        tournament_path = urlparse(tournament_link.get("href", "")).path.rstrip("/") if tournament_link else ""
+        if not tournament_path or not tournament_name:
             continue
-        tournament_slug = tournament_path.rstrip("/")
-        pair = tuple(sorted(name.casefold() for name in names))
-        match_date = dates.get((pair, tournament_name.casefold()), "")
-        if not match_date:
-            candidates = [d for (p, _t), d in dates.items() if set(p) == set(pair)]
-            if len(set(candidates)) == 1:
-                match_date = candidates[0]
-        # H2H URLs encode both provider player IDs. Keep the source event key
-        # stable across snapshots: optional JSON-LD dates may appear/disappear
-        # as the board changes, so they must not participate in the key.
-        event_key = "|".join([tournament_slug, *ids])
+        ids = _h2h_player_ids(card)
+        event_key = "|".join([tournament_path, *ids]) if ids else ""
         sets, set_scores = _score(card)
         parsed.append(TennisStatsMatch(
             player1=names[0],
             player2=names[1],
             player_ids=ids,
             tournament_name=tournament_name,
-            tournament_path=tournament_slug,
-            match_date=match_date,
+            tournament_path=tournament_path,
+            match_date="",
             status=_status(card),
             sets=sets,
             set_scores=set_scores,
@@ -158,22 +115,117 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
             event_key=event_key,
             source_url=source_url,
         ))
-    # Avoid duplicated card nodes caused by selecting each player row.
     unique = {}
     for match in parsed:
-        unique[match.event_key] = match
+        key = (match.tournament_path, pair_key(match.player1, match.player2))
+        unique[key] = match
     return list(unique.values())
 
 
-def fetch_board(session=None):
+def _extract_tournament_match_objects(html):
+    """Read TennisStats247's embedded tournament match objects, including numberOfSets."""
+    # Match objects are embedded in escaped React server-component payloads.
+    decoded = html.replace('\\"', '"')
+    pattern = re.compile(
+        r'\{"id":\d+,"tournamentId":.*?"stageName":(?:null|"[^"]*")\}',
+        re.DOTALL,
+    )
+    objects = []
+    for found in pattern.finditer(decoded):
+        try:
+            item = json.loads(found.group(0))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(item, dict) and "p1Name" in item and "p2Name" in item:
+            objects.append(item)
+    return objects
+
+
+def _format_from_number_of_sets(value):
+    # TennisStats247's explicit numberOfSets is the sets-to-win target:
+    # 2 => best of 3; 3 => best of 5. Null/other values remain unknown.
+    if value == 2:
+        return "BO3"
+    if value == 3:
+        return "BO5"
+    return "unknown"
+
+
+def _status_from_detail(value):
+    label = str(value or "").strip().casefold()
+    if label in {"finished", "ft", "ended", "completed"}:
+        return "finished"
+    if label in {"live", "in play", "in-play", "in_progress"}:
+        return "live"
+    if label in {"cancelled", "canceled", "walkover", "retired", "abandoned", "postponed"}:
+        return "abnormal"
+    if label in {"scheduled", "not started", "upcoming"}:
+        return "scheduled"
+    return "unknown"
+
+
+def _enrich_with_tournament_data(matches, client):
+    enriched = []
+    by_tournament = {}
+    for match in matches:
+        by_tournament.setdefault(match.tournament_path, []).append(match)
+
+    for tournament_path, tournament_matches in by_tournament.items():
+        page_url = BOARD_URL.rstrip("/") + tournament_path + "/"
+        response = client.get(page_url, headers={"User-Agent": USER_AGENT}, timeout=30)
+        response.raise_for_status()
+        source_matches = _extract_tournament_match_objects(response.text)
+        source_by_pair = {}
+        for item in source_matches:
+            key = pair_key(item.get("p1Name"), item.get("p2Name"))
+            if key:
+                source_by_pair.setdefault(key, []).append(item)
+
+        for match in tournament_matches:
+            candidates = source_by_pair.get(pair_key(match.player1, match.player2), [])
+            if len(candidates) != 1:
+                enriched.append(match)
+                continue
+            item = candidates[0]
+            number_of_sets = item.get("numberOfSets")
+            ids = tuple(sorted((str(item.get("p1Id", "")), str(item.get("p2Id", "")))))
+            ids = tuple(value for value in ids if value)
+            match_id = str(item.get("id", "")).strip()
+            event_key = f"{tournament_path}|{match_id}" if match_id else match.event_key
+            scores = match.set_scores
+            sets = match.sets
+            # Use source detail status where available; board scores remain the
+            # display source for partial deciding-set progress.
+            detail_status = _status_from_detail(item.get("status"))
+            status = detail_status if detail_status != "unknown" else match.status
+            enriched.append(replace(
+                match,
+                player_ids=ids or match.player_ids,
+                match_date=str(item.get("date") or match.match_date),
+                status=status,
+                sets=sets,
+                set_scores=scores,
+                match_format=_format_from_number_of_sets(number_of_sets),
+                event_key=event_key,
+                source_url=page_url,
+            ))
+    return enriched
+
+
+def fetch_board(session=None, wanted_pairs=None):
     client = session or requests.Session()
     response = client.get(BOARD_URL, headers={"User-Agent": USER_AGENT}, timeout=30)
     response.raise_for_status()
-    return parse_board_html(response.text, response.url)
+    matches = parse_board_html(response.text, response.url)
+    if wanted_pairs is not None:
+        wanted = set(wanted_pairs)
+        matches = [m for m in matches if pair_key(m.player1, m.player2) in wanted]
+    if not matches:
+        return []
+    return _enrich_with_tournament_data(matches, client)
 
 
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
-    """Fail closed: format is not exposed, so no match can pass this gate."""
     return (
         match.match_format == "BO3"
         and match.status == "live"
