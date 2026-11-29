@@ -166,6 +166,42 @@ def _status_from_detail(value):
     return "unknown"
 
 
+def _match_from_tournament_object(item, tournament_path, source_url):
+    def integer(value):
+        try:
+            return int(float(value))
+        except (TypeError, ValueError):
+            return 0
+    set_scores = []
+    for index in range(1, 6):
+        p1 = item.get(f"p1s{index}")
+        p2 = item.get(f"p2s{index}")
+        if p1 is None or p2 is None:
+            continue
+        p1_match = re.match(r"\\s*(\\d+)", str(p1))
+        p2_match = re.match(r"\\s*(\\d+)", str(p2))
+        if p1_match and p2_match:
+            set_scores.append(f"{p1_match.group(1)}-{p2_match.group(1)}")
+    ids = tuple(sorted((str(item.get("p1Id", "")), str(item.get("p2Id", "")))))
+    ids = tuple(value for value in ids if value)
+    match_id = str(item.get("id", "")).strip()
+    event_key = f"{tournament_path}|{match_id}" if match_id else ""
+    return TennisStatsMatch(
+        player1=str(item.get("p1Name") or ""),
+        player2=str(item.get("p2Name") or ""),
+        player_ids=ids,
+        tournament_name=str(item.get("tournamentName") or tournament_path.rsplit("/", 1)[-1]),
+        tournament_path=tournament_path,
+        match_date=str(item.get("date") or ""),
+        status=_status_from_detail(item.get("status")),
+        sets=(integer(item.get("p1TotalScore")), integer(item.get("p2TotalScore"))),
+        set_scores=tuple(set_scores),
+        match_format=_format_from_number_of_sets(item.get("numberOfSets")),
+        event_key=event_key,
+        source_url=source_url,
+    )
+
+
 def _enrich_with_tournament_data(matches, client):
     enriched = []
     by_tournament = {}
@@ -224,17 +260,34 @@ def _enrich_with_tournament_data(matches, client):
     return enriched
 
 
-def fetch_board(session=None, wanted_pairs=None):
+def fetch_board(session=None, wanted_pairs=None, include_tournament_history=False):
     client = session or requests.Session()
     response = client.get(BOARD_URL, headers={"User-Agent": USER_AGENT}, timeout=30)
     response.raise_for_status()
-    matches = parse_board_html(response.text, response.url)
-    if wanted_pairs is not None:
-        wanted = set(wanted_pairs)
-        matches = [m for m in matches if pair_key(m.player1, m.player2) in wanted]
-    if not matches:
+    board_matches = parse_board_html(response.text, response.url)
+    if wanted_pairs is None:
+        return _enrich_with_tournament_data(board_matches, client) if board_matches else []
+    wanted = set(wanted_pairs)
+    if not wanted:
         return []
-    return _enrich_with_tournament_data(matches, client)
+    visible = [m for m in board_matches if pair_key(m.player1, m.player2) in wanted]
+    if not include_tournament_history:
+        return _enrich_with_tournament_data(visible, client) if visible else []
+    # Cleanup also searches the tournament pages linked from today's board,
+    # because a finished match can disappear from the live board while its
+    # final result remains listed in the tournament's match records.
+    paths = sorted({m.tournament_path for m in board_matches})
+    found = []
+    for tournament_path in paths:
+        page_url = BOARD_URL.rstrip("/") + tournament_path + "/"
+        detail = client.get(page_url, headers={"User-Agent": USER_AGENT}, timeout=30)
+        detail.raise_for_status()
+        for item in _extract_tournament_match_objects(detail.text):
+            if pair_key(item.get("p1Name"), item.get("p2Name")) in wanted:
+                found.append(_match_from_tournament_object(item, tournament_path, page_url))
+    if found:
+        return found
+    return _enrich_with_tournament_data(visible, client) if visible else []
 
 
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
