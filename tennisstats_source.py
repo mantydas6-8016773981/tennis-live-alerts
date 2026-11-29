@@ -179,7 +179,7 @@ def _match_from_tournament_object(item, tournament_path, source_url):
         if p1 is None or p2 is None:
             continue
         p1_match = re.match(r"\s*(\d+)", str(p1))
-        p2_match = re.match(r"\\s*(\\d+)", str(p2))
+        p2_match = re.match(r"\s*(\d+)", str(p2))
         if p1_match and p2_match:
             set_scores.append(f"{p1_match.group(1)}-{p2_match.group(1)}")
     ids = tuple(sorted((str(item.get("p1Id", "")), str(item.get("p2Id", "")))))
