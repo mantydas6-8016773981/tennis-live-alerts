@@ -244,30 +244,26 @@ def main():
             print("TOURNAMENT FETCH ERROR:", repr(exc))
 
     print("\nALL BOARD TOURNAMENT NUMBER-OF-SETS AUDIT:")
+    from tennisstats_source import _extract_tournament_match_objects, USER_AGENT
+    audited = set()
     for node in soup.select("a.tournament-link[href]"):
         href = node.get("href", "")
-        if not href:
+        if not href or href in audited:
             continue
+        audited.add(href)
         page_url = href if href.startswith("http") else "https://www.tennisstats247.com" + href
         try:
-            page_response = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            page_response = requests.get(page_url, headers={"User-Agent": USER_AGENT}, timeout=30)
             if not page_response.ok:
                 print("TOURNAMENT AUDIT HTTP:", page_url, page_response.status_code)
                 continue
-            decoded = page_response.text.replace('\\\\"', '"' )
-            objects = re.findall(r'\{"id":\d+,"tournamentId":.*?"stageName":(?:null|"[^"]*")\}', decoded, re.S)
+            objects = _extract_tournament_match_objects(page_response.text)
             counts = {}
             samples = []
-            for raw_obj in objects:
-                try:
-                    obj = json.loads(raw_obj)
-                except json.JSONDecodeError:
-                    continue
-                if "p1Name" not in obj or "p2Name" not in obj:
-                    continue
+            for obj in objects:
                 val = obj.get("numberOfSets")
                 counts[str(val)] = counts.get(str(val), 0) + 1
-                if len(samples) < 3:
+                if len(samples) < 5:
                     samples.append((obj.get("p1Name"), obj.get("p2Name"), val, obj.get("status"), obj.get("id")))
             print("TOURNAMENT AUDIT:", href, "| objects:", len(objects), "| counts:", counts, "| samples:", samples)
         except requests.RequestException as exc:
