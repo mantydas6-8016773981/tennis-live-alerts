@@ -11,6 +11,28 @@ EMPTY_INBOX = (
 )
 
 
+def verify_additions(additions, board):
+    """Require one exact player-pair hit and explicit BO3 format before intake."""
+    verified = []
+    for row in additions:
+        hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
+        if len(hits) != 1:
+            raise SystemExit(
+                "INTAKE BLOCKED: expected exactly one TennisStats247 singles match for "
+                + row["line"] + "; found " + str(len(hits))
+                + ". Matches.txt and NewMatches.txt were not changed."
+            )
+        match = hits[0]
+        if match.match_format != "BO3":
+            raise SystemExit(
+                "INTAKE BLOCKED: TennisStats247 does not explicitly confirm BO3 for "
+                + row["line"] + "; reported format: " + match.match_format
+                + ". Unknown/BO5 formats are not added."
+            )
+        verified.append(row)
+    return verified
+
+
 def main():
     if not MASTER.exists():
         raise SystemExit("Matches.txt is missing; refusing to create/replace the master list.")
@@ -23,16 +45,7 @@ def main():
 
     if additions:
         board = fetch_board(wanted_pairs={row["key"] for row in additions})
-        verified = []
-        for row in additions:
-            hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
-            if len(hits) != 1:
-                raise SystemExit(
-                    "INTAKE BLOCKED: expected exactly one TennisStats247 singles match for "
-                    + row["line"] + "; found " + str(len(hits))
-                    + ". Matches.txt and NewMatches.txt were not changed."
-                )
-            verified.append(row)
+        verified = verify_additions(additions, board)
 
         combined = existing + verified
         MASTER.write_text(
