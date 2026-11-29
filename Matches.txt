@@ -1,30 +1,58 @@
-Thomas Faurel-Tuncay Duran
-Gabriel Debru-Giorgio Tabacco
-Juan Manuel La Serna-Felipe Meligeni Rodrigues Alves
-Timo Legout-Luis Carlos Alvarez Valdes
-Niklas Guttau-Giacomo Crisostomo
+Nikolaos Chatziavraam-Ioannis Kountourakis
+Jiri Cizek-Victor Kalaitzis
 Gorban A. Gorban A.-Joshua Charlton
+Niklas Guttau-Giacomo Crisostomo
 Lorenzo Rottoli-Alexandru Gliga
-Thibault Genier-Olufemi Okonkwo
-Radu Pieleanu-Andrei Coman
-Vlad Melnic-Daniel Klok
-Jesse Mackinlay-Ben Jones
-Ramkumar Guna-Cem Ilkel
+Thomas Faurel-Tuncay Duran
+Finn Reilly-Wojciech Marek
+Jannik Maute-James Beaven
+Tadija Radovanovic-Vardan Manukyan
+Janos Fekete-Brian Bozemoj
+Josip Simundza-Gregor Hausberger
+Luca Castagnola-Karlo Kajin
+Dominique Rolland-Tomas Curras Abasolo
+Evangelos Kypriotis-Jacopo Bilardo
+Imanol Lopez Morillo-Georgios Mitalas
+Rares Teodor Pieleanu-Mihai Alexandru Coman
+Tanguy Genier-Oliver Okonkwo
+Vladislav Melnic-Denys Klok
+Gabriel Debru-Giorgio Tabacco
+Gavin Young-Daniel Blazka
+Stijn Pel-Michael Vrbensky
+Gabriele Volpi-Matteo Fondriest
+Miles Jones-Ander Tarrio Ponte
+Benjamin Pietri-Stephanos Schinas
+Leo Raquillet-Mark Whitehouse
+Filippo Francesco Garbe-Liam Hignett
+Matteo Sciahbasi-Si Agostini
+Maxim Zhukov-Pablo Aunion
 Viktor Frydrych-Andrea Colombo
-Sebastian Ozdemir-Luka Talan Lopatic
+James Mackinlay-Ben Jones
+Robert Guna-Cem Ilkel
+Botond Kisantal-Dominik Recek
+Martin Borisiouk-Tomas Krajcovic
+Volodymyr Uzhylovskyi-Bruno Pujol Navarro
+Marwan Ehab-Karim Ibrahim
+Iiro Vasa-Anton Chekhov
+Kacper Szymkowiak-Borislav Kirilov
+Mario Gonzalez Fernande-Karol Malirz
+S Mert Ozdemir-Luka Talan Lopatic
 Joshua Sheehy-Petar Jovanovic
-Cristian Rodriguez-Pablo Alvarado
-Benjamin Perez-Fernando Rengifo
-Juan Trujillo Hernandez-Nick Hollender
-Franco Tenti-Santiago Serrano
-Anirudh Ganesan-Alejandro Urrea
-Mateo Beltran Rubio-Gabriel Voelzke
-Juan Castaneda Moncada-Alexander Bernard
-Bruno Oliveira-Santiago Hernandez Ramirez
-Tomas Paroulek-Dominik Siniakov
-Sebastian Gima-Thilo Behrmann
-Pierluigi Basile-Conor Gannon
-Artem Arzhankin-Saba Purtseladze
-Rihards Neimanis-Simone Cocola
-Santiago Perez Contri-Facundo Hernandez
-Hugo Dellien-Ignacio Monzon
+Tomas Talajka-Michael Savano
+Denys Molchanov-Pawel Juszczak
+Oskari Paldanius-Andriy Poritskyy
+Atharva Sharma-Egor Agafonov
+Brian Dal Zilio-Christopher Papa
+Aleksandr Braynin-Alexandr Tiutchenko
+John Sperle-Edison Ambarzumjan
+Patrik Homola-Stepan Baum
+Brandon Perez-Frazier Rengifo
+Cristian Rodriguez-Patricio Alvarado
+Juan Esteban Trujillo H-Nicolas Hollender
+Juan Manuel La Serna-Felipe Meligeni Alves
+Veronika Erjavec-Guiomar Maristany Zuleta
+Adhithya Ganesan-Andres Urrea
+Michael Alejandro Beltr-Gray Voelzke
+Fermin Tenti-Sebastian Serran
+Bruno Oliveira-Sergio Luis Hernandez R
+Castaneda Jairo-Alexander Bernard
