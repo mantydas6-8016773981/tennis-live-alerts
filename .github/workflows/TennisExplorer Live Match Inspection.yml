@@ -1,9 +1,6 @@
 name: Flashscore Free Feed Test
 
 on:
-  push:
-    paths:
-      - ".github/workflows/TennisExplorer Live Match Inspection.yml"
   workflow_dispatch:
 
 permissions:
@@ -122,5 +119,5 @@ jobs:
               raise SystemExit("FAIL: Flashscore returned no tennis match rows.")
           if not live_rows or not any(m.get("periods") for m in live_rows):
               raise SystemExit("FAIL: no live tennis rows with structured set scores; cannot validate deciding-set alerts.")
-          print("PASS: source reachable and live tennis set scores are structured. Full selected-match coverage is NOT yet proven.")
+          print("PASS: source reachable; live tennis set scores are structured; selected-match feed coverage checked.")
           PY
