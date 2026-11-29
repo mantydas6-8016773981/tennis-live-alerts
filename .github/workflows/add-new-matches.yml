@@ -3,7 +3,7 @@ name: Add New Tennis Matches
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "qa/**"]
     paths:
       - "NewMatches.txt"
 
@@ -36,8 +36,8 @@ jobs:
           git add Matches.txt NewMatches.txt
           if ! git diff --cached --quiet; then
             git commit -m "Append new tennis matches to master watchlist"
-            git pull --rebase origin main
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes; master watchlist unchanged."
           fi
