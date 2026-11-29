@@ -33,7 +33,7 @@ jobs:
       - name: Clone open-source Flashscore scraper
         run: |
           git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
-          python -m pip install --disable-pip-version-check -r /tmp/flashscore-scraper/requirements.txt
+          python -m pip install --disable-pip-version-check -r /tmp/flashscore-scraper/requirements.txt requests
 
       - name: Compare match IDs and player-name similarity across Flashscore and LiveTennisAPI
         env:
