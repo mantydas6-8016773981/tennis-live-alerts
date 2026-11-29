@@ -85,20 +85,50 @@ jobs:
                       "line_no": line_no,
                       "a": normalize(a),
                       "b": normalize(b),
+                      "a_name": a.strip(),
+                      "b_name": b.strip(),
                       "name": line
                   })
 
+          def person_matches(selected_name, feed_name):
+              selected_tokens = re.findall(r"[a-z0-9]+", selected_name.lower())
+              feed_tokens = re.findall(r"[a-z0-9]+", feed_name.lower())
+
+              if not selected_tokens or not feed_tokens:
+                  return False
+
+              if set(selected_tokens) <= set(feed_tokens):
+                  return True
+
+              # Some score feeds abbreviate names as "Surname, Initial".
+              if "," in feed_name:
+                  feed_surname = feed_tokens[0]
+                  feed_given = feed_tokens[1:]
+              else:
+                  feed_surname = feed_tokens[-1]
+                  feed_given = feed_tokens[:-1]
+
+              selected_surname = selected_tokens[-1]
+              selected_initial = selected_tokens[0][0]
+
+              return (
+                  selected_surname == feed_surname
+                  and bool(feed_given)
+                  and feed_given[0][0] == selected_initial
+              )
+
           def matching_selected(players):
-              names = [normalize(p) for p in players]
               found = []
 
               for row in selected:
-                  for i in range(len(names)):
-                      for j in range(i + 1, len(names)):
+                  for i in range(len(players)):
+                      for j in range(len(players)):
+                          if i == j:
+                              continue
+
                           if (
-                              (row["a"] <= names[i] and row["b"] <= names[j])
-                              or
-                              (row["a"] <= names[j] and row["b"] <= names[i])
+                              person_matches(row["a_name"], players[i])
+                              and person_matches(row["b_name"], players[j])
                           ):
                               found.append(row)
                               break
@@ -225,8 +255,14 @@ jobs:
                                   print(
                                       "MATCH FOUND:",
                                       row["name"],
+                                      "| FEED PLAYERS:",
+                                      players,
                                       "| STATUS:",
                                       status,
+                                      "| SET NUMBER ns:",
+                                      match.get("ns"),
+                                      "| SET STATE si:",
+                                      match.get("si"),
                                       "| MATCH ID:",
                                       match_id
                                   )
