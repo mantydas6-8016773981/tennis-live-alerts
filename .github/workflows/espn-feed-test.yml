@@ -89,17 +89,21 @@ jobs:
           matched = []
           missing = []
           for line in selected:
-              # The repository's list uses a single hyphen as the player separator.
-              parts = line.split("-", 1)
-              if len(parts) != 2:
-                  missing.append((line, "invalid list format"))
-                  continue
-              p1, p2 = parts[0].strip(), parts[1].strip()
-              found = next((m for m in feed if (
-                  person_match(p1, m["players"][0]) and person_match(p2, m["players"][1])
-              ) or (
-                  person_match(p1, m["players"][1]) and person_match(p2, m["players"][0])
-              )), None)
+              # Try every hyphen as a separator because some player names themselves contain hyphens.
+              found = None
+              for cut, char in enumerate(line):
+                  if char != "-":
+                      continue
+                  p1, p2 = line[:cut].strip(), line[cut + 1:].strip()
+                  if not p1 or not p2:
+                      continue
+                  found = next((m for m in feed if (
+                      person_match(p1, m["players"][0]) and person_match(p2, m["players"][1])
+                  ) or (
+                      person_match(p1, m["players"][1]) and person_match(p2, m["players"][0])
+                  )), None)
+                  if found:
+                      break
               if found:
                   matched.append((line, found))
               else:
