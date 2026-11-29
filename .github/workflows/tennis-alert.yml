@@ -206,7 +206,33 @@ jobs:
                       response = session.get(url, timeout=25)
                       response.raise_for_status()
 
-                      data = decrypt_feed(response.json()["content"])
+                      try:
+                          payload = response.json()
+                      except ValueError:
+                          print(
+                              "FEED NON-JSON RESPONSE:",
+                              date,
+                              "| HTTP:",
+                              response.status_code,
+                              "| CONTENT-TYPE:",
+                              response.headers.get("content-type", "unknown"),
+                              "| BODY PREVIEW:",
+                              repr(response.text[:300])
+                          )
+                          continue
+
+                      if not isinstance(payload, dict) or "content" not in payload:
+                          print(
+                              "FEED JSON MISSING CONTENT:",
+                              date,
+                              "| TOP-LEVEL TYPE:",
+                              type(payload).__name__,
+                              "| KEYS:",
+                              list(payload.keys())[:20] if isinstance(payload, dict) else "not a dictionary"
+                          )
+                          continue
+
+                      data = decrypt_feed(payload["content"])
 
                       print("FEED CHECKED:", date)
 
