@@ -1,12 +1,13 @@
-name: Remove Completed Tennis Matches
+name: Remove Completed Tennis Matches (TennisStats247)
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "cleanup_flashscore_matches.py"
+      - "cleanup_tennisstats247_matches.py"
       - "Matches.txt"
+      - "tennisstats_source.py"
       - "match_identity.py"
       - "source_name_aliases.json"
       - ".github/workflows/cleanup-completed-matches.yml"
@@ -16,7 +17,6 @@ on:
 permissions:
   contents: write
 
-# Serialize all automated writes to Matches.txt with the new-match intake job.
 concurrency:
   group: matches-txt-writer
   cancel-in-progress: false
@@ -25,33 +25,25 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout watchlist repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Clone open-source Flashscore scraper
+      - name: Install TennisStats247 parser dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run shared identity and parser tests
         run: |
-          git clone --depth 1 https://github.com/omkarcloud/flashscore-scraper.git /tmp/flashscore-scraper
-          printf "lxml==6.2.0\\n" > /tmp/constraints.txt
-          python -m pip install --disable-pip-version-check -c /tmp/constraints.txt -r /tmp/flashscore-scraper/requirements.txt requests
-
-      - name: Run shared match identity regression tests
-        run: python3 -m unittest -v test_match_identity.py
-
-      - name: Check Flashscore tennis feeds and remove confirmed finished matches
-        run: python cleanup_flashscore_matches.py
-
-      - name: Commit confirmed removals
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_tennisstats_source.py
+      - name: Remove only uniquely matched TennisStats247 confirmed finished matches
+        run: python cleanup_tennisstats247_matches.py
+      - name: Commit confirmed removals only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Remove confirmed finished tennis matches from Flashscore"
+            git commit -m "Remove TennisStats247-confirmed finished matches"
             git pull --rebase origin main
             git push
           else
