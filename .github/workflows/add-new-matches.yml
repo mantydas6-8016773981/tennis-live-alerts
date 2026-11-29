@@ -23,6 +23,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Run match identity regression tests
+        run: python3 -m unittest -v test_match_identity.py
+
       - name: Validate and append new matches
         run: python3 add_new_matches.py
 
