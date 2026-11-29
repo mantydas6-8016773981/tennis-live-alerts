@@ -20,5 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install parser
         run: pip install requests beautifulsoup4
-      - name: Test shared TennisStats247 parser\n        run: python3 -m unittest -v test_tennisstats_source.py\n      - name: Probe TennisStats247 page structure
+      - name: Test shared TennisStats247 parser
+        run: python3 -m unittest -v test_tennisstats_source.py
+      - name: Probe TennisStats247 page structure
         run: python3 tennisstats_probe.py
