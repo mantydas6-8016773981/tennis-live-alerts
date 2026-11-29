@@ -10,7 +10,7 @@ HISTORY = Path("alerted_matches.json")
 
 def main():
     watchlist = load_watchlist("Matches.txt")
-    board = fetch_board()
+    board = fetch_board(wanted_pairs={row["key"] for row in watchlist})
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
