@@ -214,11 +214,22 @@ def main():
             if direct or reverse:
                 hits.append(match)
 
+        # The same TennisExplorer result can appear in more than one
+        # category page. Collapse exact duplicate result rows before deciding.
+        unique_hits = {}
+        for hit in hits:
+            key = (hit["date"], hit["match_id"] or
+                   "|".join(sorted((tokens(hit["p1"]).__str__(), tokens(hit["p2"]).__str__()))))
+            unique_hits[key] = hit
+        hits = list(unique_hits.values())
+
         if len(hits) == 1:
             removals.append((line, hits[0]))
         else:
             if len(hits) > 1:
-                print(f"AMBIGUOUS - keeping: {line} ({len(hits)} matching results)")
+                print(f"AMBIGUOUS - keeping: {line} ({len(hits)} distinct completed results)")
+                for hit in hits:
+                    print("  CANDIDATE:", hit["date"], hit["tour"], repr(hit["p1"]), "vs", repr(hit["p2"]), hit["match_id"])
             keep.append(line)
 
     print(f"WATCHLIST BEFORE: {len(original_lines)}")
