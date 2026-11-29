@@ -153,19 +153,9 @@ jobs:
               match_id = str(match.get("id", ""))
               score = match.get("score") or {}
               sets = score.get("sets") or []
-              match_format = match.get("format")
-
-              # Start evaluating a match only after at least one set is complete.
-              completed_sets = sum(sets) if all(isinstance(x, (int, float)) for x in sets) else 0
-              if completed_sets < 1:
-                  continue
-
-              # Alert when the deciding set begins:
-              # best-of-three at 1-1 (third set), best-of-five at 2-2 (fifth set).
-              if match_format == "BO5":
-                  deciding = sets == [2, 2]
-              else:
-                  deciding = sets == [1, 1]
+              # Only alert when a best-of-three match reaches Set 3.
+              # Both players must have won exactly one completed set.
+              deciding = sets == [1, 1]
 
               if match.get("status") != "live" or not deciding:
                   continue
