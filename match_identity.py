@@ -29,6 +29,7 @@ def normalize_name(value):
     normalized = _normalize_raw(value)
     return SOURCE_NAME_ALIASES.get(normalized, normalized)
 
+
 def pair_key(p1, p2):
     """Order-independent key made from both complete normalized player names."""
     names = sorted((normalize_name(p1), normalize_name(p2)))
@@ -50,28 +51,50 @@ def parse_watchlist_line(line):
     return p1, p2
 
 
-def load_watchlist(path="Matches.txt"):
-    """Load valid watchlist entries and fail closed on malformed nonblank rows."""
+def parse_rows(lines, source_name="match list"):
+    """Validate rows and reject duplicate canonical player pairs."""
     rows = []
-    with open(path, encoding="utf-8") as handle:
-        for line_number, raw in enumerate(handle, start=1):
-            line = raw.strip()
-            if not line:
-                continue
-            parsed = parse_watchlist_line(line)
-            if parsed is None:
-                raise ValueError(
-                    f"Invalid watchlist row {line_number}: {line!r}. "
-                    f"Expected exactly one {WATCHLIST_DELIMITER!r} delimiter."
-                )
-            rows.append({"line": line, "p1": parsed[0], "p2": parsed[1],
-                         "key": pair_key(*parsed)})
-    if not rows:
-        raise ValueError("Matches.txt contains no valid match rows.")
+    for line_number, raw in enumerate(lines, start=1):
+        line = str(raw).strip()
+        if not line or line.startswith("#"):
+            continue
+        parsed = parse_watchlist_line(line)
+        if parsed is None:
+            raise ValueError(
+                f"Invalid {source_name} row {line_number}: {line!r}. "
+                f"Expected exactly one {WATCHLIST_DELIMITER!r} delimiter."
+            )
+        p1, p2 = parsed
+        rows.append({"line": line, "p1": p1, "p2": p2, "key": pair_key(p1, p2)})
     keys = [row["key"] for row in rows]
     if len(keys) != len(set(keys)):
-        raise ValueError("Matches.txt contains duplicate player-pair entries.")
+        raise ValueError(f"{source_name} contains duplicate player-pair entries.")
     return rows
+
+
+def load_watchlist(path="Matches.txt"):
+    """Load valid watchlist entries and fail closed on malformed nonblank rows."""
+    with open(path, encoding="utf-8") as handle:
+        rows = parse_rows(handle, source_name=str(path))
+    if not rows:
+        raise ValueError(f"{path} contains no valid match rows.")
+    return rows
+
+
+def merge_new_matches(existing_lines, incoming_lines):
+    """Append unique incoming pairs; never replace or reorder existing watchlist rows."""
+    existing = parse_rows(existing_lines, source_name="Matches.txt")
+    incoming = parse_rows(incoming_lines, source_name="NewMatches.txt")
+    seen = {row["key"] for row in existing}
+    additions = []
+    duplicates = 0
+    for row in incoming:
+        if row["key"] in seen:
+            duplicates += 1
+            continue
+        additions.append(row)
+        seen.add(row["key"])
+    return existing, additions, duplicates
 
 
 def same_match(p1, p2, q1, q2):
