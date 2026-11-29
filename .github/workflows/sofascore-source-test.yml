@@ -1,0 +1,28 @@
+name: Temporary SofaScore Source Test
+on:
+  push:
+    paths:
+      - ".github/workflows/sofascore-source-test.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test public tennis schedule endpoint
+        run: |
+          python - <<'PY'
+          import requests, datetime
+          url = "https://api.sofascore.com/api/v1/sport/tennis/scheduled-tournaments/2026-11-29/page/1"
+          r = requests.get(url, headers={"User-Agent":"Mozilla/5.0"}, timeout=25)
+          print("HTTP_STATUS:", r.status_code)
+          print("CONTENT_TYPE:", r.headers.get("content-type"))
+          print("BODY_PREVIEW:", r.text[:1200])
+          if r.ok:
+              try:
+                  data = r.json()
+                  print("TOP_LEVEL_KEYS:", list(data)[:20])
+                  print("TOURNAMENT_COUNT:", len(data.get("scheduledTournaments", [])))
+              except Exception as e:
+                  print("JSON_PARSE_ERROR:", repr(e))
+          PY
