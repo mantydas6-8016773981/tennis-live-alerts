@@ -156,14 +156,44 @@ jobs:
               matched_count += 1
               match_id = str(match.get("id", ""))
               score = match.get("score") or {}
-              sets = score.get("sets") or []
-              # Only alert when a best-of-three match reaches Set 3.
-              # Both players must have won exactly one completed set.
-              deciding = sets == [1, 1]
+              raw_sets = score.get("sets")
+              sets = []
+              if isinstance(raw_sets, (list, tuple)):
+                  for value in raw_sets:
+                      try:
+                          sets.append(int(value))
+                      except (TypeError, ValueError):
+                          sets = []
+                          break
 
-              if match.get("status") != "live" or not deciding:
+              # Log every selected live-feed match so a missed alert can be
+              # diagnosed from Actions without exposing credentials.
+              status = str(match.get("status", "")).lower()
+              already_alerted = bool(match_id and match_id in alerted)
+              deciding = len(sets) == 2 and sets[0] == 1 and sets[1] == 1
+              print(
+                  "MATCH CHECK:",
+                  repr(selected_name),
+                  "| FEED:", repr(p1), "vs", repr(p2),
+                  "| ID:", match_id,
+                  "| STATUS:", repr(status),
+                  "| RAW SETS:", repr(raw_sets),
+                  "| NORMALIZED SETS:", repr(sets),
+                  "| ALREADY ALERTED:", already_alerted,
+                  "| DECIDING:", deciding
+              )
+
+              if status != "live":
+                  print("SKIP REASON: status is not live |", match_id)
                   continue
-              if not match_id or match_id in alerted:
+              if not deciding:
+                  print("SKIP REASON: set score is not 1-1 |", match_id)
+                  continue
+              if not match_id:
+                  print("SKIP REASON: match ID missing |", selected_name)
+                  continue
+              if already_alerted:
+                  print("SKIP REASON: alert already recorded |", match_id)
                   continue
 
               games = score.get("games") or [[], []]
