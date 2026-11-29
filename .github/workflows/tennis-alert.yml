@@ -137,6 +137,11 @@ jobs:
               sets = score.get("sets") or []
               match_format = match.get("format")
 
+              # Start evaluating a match only after at least one set is complete.
+              completed_sets = sum(sets) if all(isinstance(x, (int, float)) for x in sets) else 0
+              if completed_sets < 1:
+                  continue
+
               # Best-of-three: 1-1 means the third set is underway.
               # Best-of-five: 2-2 means the fifth set is underway.
               if match_format == "BO5":
