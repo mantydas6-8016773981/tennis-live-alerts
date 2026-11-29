@@ -39,6 +39,9 @@ jobs:
           printf "lxml==6.2.0\\n" > /tmp/constraints.txt
           python -m pip install --disable-pip-version-check -c /tmp/constraints.txt -r /tmp/flashscore-scraper/requirements.txt requests
 
+      - name: Run shared match identity regression tests
+        run: python3 -m unittest -v test_match_identity.py
+
       - name: Check Flashscore tennis feeds and remove confirmed finished matches
         run: python cleanup_flashscore_matches.py
 
