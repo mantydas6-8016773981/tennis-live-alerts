@@ -17,8 +17,9 @@ on:
 permissions:
   contents: write
 
+# Serialize all automated writes to Matches.txt with the new-match intake job.
 concurrency:
-  group: completed-match-cleanup
+  group: matches-txt-writer
   cancel-in-progress: false
 
 jobs:
