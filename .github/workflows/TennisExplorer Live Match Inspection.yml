@@ -27,6 +27,107 @@ jobs:
           done
           curl -fsS "http://127.0.0.1:8000/health" >/dev/null
 
+      - name: Send one real deciding-set alert to Telegram (end-to-end test)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, re, unicodedata, urllib.parse, urllib.request
+          from pathlib import Path
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+          if not token or not chat_id:
+              raise SystemExit("FAIL: Telegram repository secrets are not configured (values are not printed).")
+
+          payload = json.load(open("/tmp/live.json", encoding="utf-8"))
+          selected = [x.strip() for x in Path("Matches.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
+
+          def rows(data):
+              for comp in data.get("competitions", []):
+                  for m in comp.get("matches", []):
+                      item = dict(m)
+                      item["_competition"] = comp.get("competition", {})
+                      yield item
+
+          def norm(s):
+              s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+              return re.sub(r"[^a-z0-9]", "", s)
+
+          def person_match(wanted, side):
+              variants = [side.get("name", ""), side.get("full_name", ""), side.get("short_name", "")]
+              w = norm(wanted)
+              for value in variants:
+                  v = norm(value)
+                  if w and v and (w in v or v in w):
+                      return True
+                  wt = re.findall(r"[a-z0-9]+", wanted.lower())
+                  vt = re.findall(r"[a-z0-9]+", str(value).lower())
+                  if len(wt) >= 2 and len(vt) >= 2:
+                      if (wt[-1] == vt[0] and wt[0][0] == vt[-1][0]) or (wt[-1] == vt[-1] and wt[0][0] == vt[0][0]):
+                          return True
+              return False
+
+          def selected_match(m):
+              h, a = m.get("home") or {}, m.get("away") or {}
+              for line in selected:
+                  p = line.split("-", 1)
+                  if len(p) == 2 and ((person_match(p[0], h) and person_match(p[1], a)) or (person_match(p[0], a) and person_match(p[1], h))):
+                      return True
+              return False
+
+          def complete(p):
+              if not isinstance(p, dict):
+                  return False
+              h, a = p.get("home"), p.get("away")
+              if not isinstance(h, (int, float)) or not isinstance(a, (int, float)):
+                  return False
+              hi, lo = max(h, a), min(h, a)
+              return (hi >= 6 and hi - lo >= 2) or (hi == 7 and lo == 6)
+
+          candidates = []
+          for m in rows(payload):
+              periods = m.get("periods") or []
+              status = str(m.get("status", "")).lower()
+              if status != "live" or not m.get("id") or not selected_match(m):
+                  continue
+              # Current set must exist and all earlier sets must be complete.
+              if len(periods) in (3, 5) and all(complete(p) for p in periods[:-1]):
+                  candidates.append(m)
+
+          if not candidates:
+              raise SystemExit("NO LIVE DECIDING-SET MATCH among the selected matches right now; no Telegram test alert sent.")
+
+          m = candidates[0]
+          periods = m.get("periods") or []
+          home = (m.get("home") or {}).get("name", "Player 1")
+          away = (m.get("away") or {}).get("name", "Player 2")
+          sets = [f"Set {i}: {p.get('home', '?')}-{p.get('away', '?')}" for i, p in enumerate(periods, 1)]
+          comp = m.get("_competition") or {}
+          tournament = comp.get("name", "Unknown")
+          tour = comp.get("category", comp.get("type", "Unknown"))
+          message = "\n".join([
+              "🎾 DECIDING SET ALERT — END-TO-END TEST",
+              "",
+              f"{home} vs {away}",
+              *sets,
+              f"Sets: {sum(1 for p in periods[:-1] if p.get('home', 0) > p.get('away', 0))}-{sum(1 for p in periods[:-1] if p.get('away', 0) > p.get('home', 0))}",
+              f"Tournament: {tournament}",
+              f"Tour: {tour}",
+              f"Match ID: {m.get('id')}",
+              "",
+              "Test message: verify Telegram delivery and match details."
+          ])
+          body = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
+          req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body)
+          with urllib.request.urlopen(req, timeout=20) as response:
+              result = json.loads(response.read().decode())
+          if not result.get("ok"):
+              raise SystemExit("FAIL: Telegram rejected the test message.")
+          print("PASS: Telegram accepted one end-to-end test alert for selected live deciding-set match ID", m.get("id"))
+          PY
+
       - name: Classify all selected matches
         run: |
           curl -fsS --max-time 45 "http://127.0.0.1:8000/matches/live?sport=tennis" -o /tmp/live.json
