@@ -10,7 +10,7 @@ def main():
         print("Matches.txt is empty; no cleanup required.")
         return
     watchlist = load_watchlist(str(MASTER))
-    board = fetch_board(wanted_pairs={row["key"] for row in watchlist})
+    board = fetch_board(wanted_pairs={row["key"] for row in watchlist}, include_tournament_history=True)
     kept, removed = [], []
     for row in watchlist:
         hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
