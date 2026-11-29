@@ -35,11 +35,11 @@ def main():
             print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
-            "🎾 DECIDING SET STARTED\\n\\n"
+            "🎾 DECIDING SET STARTED\n\n"
             + match.player1 + " vs " + match.player2
-            + "\\nScore: " + " | ".join(match.set_scores)
-            + "\\nTournament: " + match.tournament_name
-            + "\\nSource: TennisStats247"
+            + "\nScore: " + " | ".join(match.set_scores)
+            + "\nTournament: " + match.tournament_name
+            + "\nSource: TennisStats247"
         )
         response = requests.post(
             "https://api.telegram.org/bot" + token + "/sendMessage",
@@ -53,7 +53,7 @@ def main():
         alerted.add(match.event_key)
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
-    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\\n", encoding="utf-8")
+    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
     print("SOURCE: TennisStats247")
     print("WATCHLIST:", len(watchlist), "| UNIQUE MATCHES CHECKED:", checked, "| ALERTS CONFIRMED SENT:", sent)
 
