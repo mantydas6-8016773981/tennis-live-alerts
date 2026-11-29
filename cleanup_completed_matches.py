@@ -67,6 +67,35 @@ def actual_signatures(source_name):
 
 
 def player_matches(wanted, actual):
+    """
+    Match watchlist full names against TennisExplorer's common
+    'Surname Initial.' format, including compound surnames.
+    Ignore seed numbers because tokens() already strips digits.
+    """
+    w = tokens(wanted)
+    a = tokens(actual)
+    if len(w) < 2 or len(a) < 2:
+        return False
+
+    # Watchlist is normally Given-name(s) Surname. A trailing one-letter
+    # token is often the initial of a second surname (e.g. Trujillo H.).
+    wanted_initial = w[0][0]
+    wanted_surname = w[1:]
+    if len(wanted_surname) > 1 and len(wanted_surname[-1]) == 1:
+        wanted_surname = wanted_surname[:-1]
+
+    # TennisExplorer result rows commonly use Surname [compound surname] I.
+    if len(a[-1]) == 1:
+        actual_initial = a[-1]
+        actual_surname = a[:-1]
+        if wanted_initial != actual_initial:
+            return False
+        # At least one meaningful surname token must agree. Prefer the
+        # final surname token, but allow compound-name overlap.
+        meaningful = [x for x in wanted_surname if len(x) > 1]
+        return bool(meaningful and set(meaningful) & set(actual_surname))
+
+    # Fallback for source pages that provide full names instead of initials.
     return bool(wanted_signatures(wanted) & actual_signatures(actual))
 
 
