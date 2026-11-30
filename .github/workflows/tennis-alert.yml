@@ -1,4 +1,5 @@
 name: Deciding Set Telegram Alerts (Resource A)
+# Verification note: trigger a fresh live monitor test after resource compiler repair.
 
 on:
   workflow_dispatch:
