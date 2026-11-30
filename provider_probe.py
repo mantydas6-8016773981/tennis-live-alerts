@@ -54,6 +54,8 @@ def inspect_page(name, url, session):
     for index, table in enumerate(tables[:8], 1):
         rows = table.find_all("tr")
         print(f"TABLE_{index}_ROWS={len(rows)}")
+        for row in rows[1:3]:
+            print(f"TABLE_{index}_ROW_HTML:", str(row)[:1800])
         for row in rows[:4]:
             cells = [compact(cell.get_text(" ", strip=True), 100)
                      for cell in row.find_all(["th", "td"])]
