@@ -6,6 +6,7 @@ from tennisstats247_alerts import (
     fetch_watchlist_matches,
     is_alert_candidate,
     send_telegram_message,
+    watchlist_row_matches,
 )
 
 
@@ -80,6 +81,29 @@ class AlertSafetyTests(unittest.TestCase):
         session.post.return_value.raise_for_status.side_effect = RuntimeError("HTTP failure")
         with self.assertRaisesRegex(RuntimeError, "HTTP failure"):
             send_telegram_message("token", "chat", "test", session=session)
+
+    def test_resource_a_requires_tournament_when_master_has_one(self):
+        row = {"p1": "Alice Player", "p2": "Bob Player", "tournament": "ITF M25 Antalya"}
+        correct = self.make_match(
+            player1="Alice Player", player2="Bob Player",
+            tournament_name="ITF M25 Antalya",
+        )
+        wrong = self.make_match(
+            player1="Alice Player", player2="Bob Player",
+            tournament_name="ATP Challenger Temuco",
+        )
+        missing = self.make_match(
+            player1="Alice Player", player2="Bob Player",
+            tournament_name="",
+        )
+        self.assertTrue(watchlist_row_matches(row, correct))
+        self.assertFalse(watchlist_row_matches(row, wrong))
+        self.assertFalse(watchlist_row_matches(row, missing))
+
+    def test_resource_a_legacy_pair_only_row_still_requires_unique_pair_elsewhere(self):
+        row = {"p1": "Alice Player", "p2": "Bob Player", "tournament": ""}
+        match = self.make_match(player1="Alice Player", player2="Bob Player")
+        self.assertTrue(watchlist_row_matches(row, match))
 
 
 if __name__ == "__main__":
