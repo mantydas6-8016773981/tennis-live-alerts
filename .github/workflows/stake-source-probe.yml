@@ -15,35 +15,29 @@ jobs:
     steps:
       - name: Install probe dependency
         run: pip install beautifulsoup4
-      - name: Inspect SkyFair in-play tennis data
+      - name: Inspect SkyFair live and results tennis rows
         run: |
           set -euo pipefail
           python - <<'PY'
-          import re
           import requests
           from bs4 import BeautifulSoup
-          url = "https://skyxch.vip/in-play"
-          headers = {
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-              "Accept": "text/html,application/xhtml+xml",
-          }
-          r = requests.get(url, headers=headers, timeout=30)
-          print("HTTP_STATUS:", r.status_code)
-          print("FINAL_URL:", r.url)
-          print("HTML_BYTES:", len(r.content))
-          r.raise_for_status()
-          soup = BeautifulSoup(r.text, "html.parser")
-          print("PAGE_TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "NO_TITLE")
-          print("PAGE_BRAND_HINTS:", [x for x in re.findall(r'(?i)(skyfair|skyexch|skyxch)', r.text)[:20]])
-          for tag in soup.find_all("script", src=True):
-              print("SCRIPT_SRC:", tag.get("src"))
-          for word in ("tennis", "in-play", "live", "set", "game"):
-              positions = [m.start() for m in re.finditer(word, r.text, re.I)]
-              print("RAW_OCCURRENCES", word, len(positions))
-              for pos in positions[:3]:
-                  print("CONTEXT", word, re.sub(r"\\s+", " ", r.text[max(0,pos-180):pos+420])[:600])
-          text = " ".join(soup.stripped_strings)
-          print("VISIBLE_TEXT:", text[:9000])
-          tennis = text.casefold().find("tennis")
-          print("TENNIS_VISIBLE_CONTEXT:", text[max(0,tennis-250):tennis+3000] if tennis >= 0 else "NO TENNIS")
+          base = "https://skyxch.vip"
+          headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
+          for path in ("/in-play", "/in-play?tab=result", "/sports?type=2"):
+              r = requests.get(base + path, headers=headers, timeout=30)
+              print("\\nPAGE:", path, "HTTP:", r.status_code, "BYTES:", len(r.content))
+              r.raise_for_status()
+              soup = BeautifulSoup(r.text, "html.parser")
+              print("TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "")
+              for section in soup.select("section.match-list"):
+                  h = section.select_one("h2.list-title")
+                  title = h.get_text(" ", strip=True) if h else ""
+                  if "tennis" not in title.casefold():
+                      continue
+                  print("TENNIS_SECTION:", title)
+                  for row in section.select(".match-row"):
+                      info = row.select_one("a.match-info")
+                      print("ROW_TEXT:", row.get_text(" ", strip=True))
+                      print("ROW_LINK:", info.get("href") if info else "")
+                      print("ROW_HTML:", str(row)[:3500])
           PY
