@@ -129,23 +129,54 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
 
 
 def _extract_tournament_match_objects(html):
-    """Read TennisStats247's embedded tournament match objects, including numberOfSets."""
-    # Match objects are embedded in escaped React server-component payloads.
-    decoded = html.replace('\\"', '"')
-    pattern = re.compile(
-        r'\{"id":\d+,"tournamentId":.*?"stageName":(?:null|"[^"]*")\}',
-        re.DOTALL,
-    )
-    objects = []
-    for found in pattern.finditer(decoded):
-        try:
-            item = json.loads(found.group(0))
-        except json.JSONDecodeError:
-            continue
-        if isinstance(item, dict) and "p1Name" in item and "p2Name" in item:
-            objects.append(item)
-    return objects
+    """Extract embedded match JSON objects without assuming property order.
 
+    TennisStats247 changes the order and optional presence of fields in its
+    server-rendered payload. A regex tied to id/tournamentId/stageName order
+    silently drops otherwise valid matches. Scan balanced JSON objects and
+    retain only objects with both player names and a match ID.
+    """
+    decoded = html.replace('\\\"', '"')
+    objects = []
+    seen = set()
+    depth = 0
+    start = None
+    in_string = False
+    escaped = False
+    for index, char in enumerate(decoded):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            if depth == 0:
+                start = index
+            depth += 1
+        elif char == "}" and depth:
+            depth -= 1
+            if depth == 0 and start is not None:
+                fragment = decoded[start:index + 1]
+                start = None
+                if '"p1Name"' not in fragment or '"p2Name"' not in fragment:
+                    continue
+                try:
+                    item = json.loads(fragment)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(item, dict) or not item.get("p1Name") or not item.get("p2Name"):
+                    continue
+                match_id = str(item.get("id") or "").strip()
+                if not match_id or match_id in seen:
+                    continue
+                seen.add(match_id)
+                objects.append(item)
+    return objects
 
 def _format_from_number_of_sets(value):
     # TennisStats247's explicit numberOfSets is the sets-to-win target:
