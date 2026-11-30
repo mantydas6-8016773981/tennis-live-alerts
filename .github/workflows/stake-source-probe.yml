@@ -46,6 +46,8 @@ jobs:
               if "tab=result" in path:
                   for node in soup.select("section, .result-list, .result-row, .result-item, .result-card, [class*=result]"):
                       print("RESULT_NODE:", str(node)[:9000])
+                  for node in soup.select("summary.results-event"):
+                      print("RESULT_CARD_PARENT:", str(node.parent)[:7000])
               for form in soup.find_all("form"):
                   print("FORM:", str(form)[:4000])
               for node in soup.select("input, select, option, a"):
