@@ -38,7 +38,7 @@ There is no fuzzy matching, surname-only matching, or automatic initials guessin
 ## Workflows
 
 - `.github/workflows/add-new-matches.yml`: merges a submitted batch from `NewMatches.txt`.
-- `.github/workflows/tennis-alert.yml`: reads `Matches.txt`, checks current TennisStats247 live-board cards only (without merging potentially stale tournament-detail scores), and sends one Telegram alert when a uniquely matched BO3 (or cautiously inferred BO3) has a live third set. Explicit BO5 is blocked. Missing and ambiguous matches are reported as incomplete coverage.
+- `.github/workflows/tennis-alert.yml`: reads `Matches.txt`, searches tournament match records linked from the current TennisStats247 board, and prefers live-board scores/status whenever the same match appears in both places. It sends one Telegram alert when a uniquely matched BO3 (or cautiously inferred BO3) has a live third set. Explicit BO5 is blocked. Missing and ambiguous matches are reported as incomplete coverage.
 - `.github/workflows/cleanup-completed-matches.yml`: checks TennisStats247 and removes only uniquely matched, confirmed finished rows.
 - `cleanup_tennisstats247_matches.py`: the confirmed-finish cleanup implementation.
 
