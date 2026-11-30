@@ -1,0 +1,45 @@
+name: Compile Both Match Resources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Matches.txt"
+      - "match_processing.py"
+      - "match_identity.py"
+      - "test_match_processing.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: matches-txt-writer
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate identity and compiler
+        run: |
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_match_processing.py
+      - name: Compile both resource-specific match files
+        run: python match_processing.py
+      - name: Commit both compiled outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resource_a resource_b
+          if ! git diff --cached --quiet; then
+            git commit -m "Compile identical master matches for both resources"
+            git pull --rebase origin main
+            git push
+          else
+            echo "Both resource outputs already match Matches.txt."
+          fi
