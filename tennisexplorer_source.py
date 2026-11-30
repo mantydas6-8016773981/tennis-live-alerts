@@ -107,9 +107,10 @@ def _same_tournament_context(wanted, source):
         return core, numbers
 
     (left, left_numbers), (right, right_numbers) = signature(wanted), signature(source)
-    # A numbered master tournament requires the same edition number in the
-    # provider result. A generic label cannot verify Hersonissos 5, for example.
-    if left_numbers and left_numbers != right_numbers:
+    # Compare edition numbers when both providers expose them. Some provider
+    # labels omit the edition, so unique player/detail verification remains
+    # necessary in that case.
+    if left_numbers and right_numbers and left_numbers != right_numbers:
         return False
     return bool(left and right and (left == right or left.issubset(right) or right.issubset(left)))
 
