@@ -107,10 +107,11 @@ def compile_match_outputs(master_path="Matches.txt"):
                 "verify_full_names_on_results_board": True,
             },
             "removal_rule": {
-                "status_must_be_finished": True,
-                "final_score_must_be_complete_and_consistent": True,
+                "explicit_winner_record_required": True,
+                "winner_must_match_player_pair": True,
+                "source_publishes_tournament_name": False,
+                "source_publishes_final_score": False,
                 "ambiguous_or_missing_matches_must_be_kept": True,
-                "tournament_must_match_when_provided": bool(tournament),
             },
         })
 

@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from sportstatsapi_alerts import assign_board_matches, is_alert_candidate, watchlist_row_matches
+from sportstatsapi_alerts import assign_board_matches, alert_skip_reason, is_alert_candidate, watchlist_row_matches
 
 
 class SkyFairAlertMatchingTests(unittest.TestCase):
@@ -21,6 +21,18 @@ class SkyFairAlertMatchingTests(unittest.TestCase):
 
     def test_live_deciding_set_at_zero_zero_is_alertable(self):
         self.assertTrue(is_alert_candidate(self.make_match(), "Bogota Challenger"))
+
+    def test_skip_reason_identifies_already_sent_alert(self):
+        match = self.make_match()
+        self.assertEqual(alert_skip_reason(match, "Bogota Challenger", "row-id", {"row-id"}), "already_alerted")
+
+    def test_skip_reason_identifies_non_deciding_match(self):
+        match = self.make_match(sets=(0, 1))
+        self.assertEqual(alert_skip_reason(match, "Bogota Challenger", "row-id", set()), "not_deciding_set")
+
+    def test_skip_reason_allows_new_deciding_set_alert(self):
+        match = self.make_match()
+        self.assertEqual(alert_skip_reason(match, "Bogota Challenger", "row-id", set()), "")
 
     def test_grand_slam_tournament_is_blocked_conservatively(self):
         self.assertFalse(is_alert_candidate(self.make_match(), "Wimbledon Men"))

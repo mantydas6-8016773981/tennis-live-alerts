@@ -14,7 +14,7 @@ Resource A reads SkyFair's public Tennis In-Play board for live deciding-set ale
 
 ## Resource A — deciding-set Telegram alerts
 
-Resource A polls SkyFair's public In-Play page every 15 minutes. It parses only live rows in the Tennis section, matches shortened player labels conservatively against full names in Matches.txt, and alerts when a unique BO3 match is tied 1-1 with a visible current-set score. SkyFair's live rows do not include tournament labels, so the alert uses the tournament name from the master list. Grand Slam events are excluded conservatively because the board does not expose match format.
+Resource A polls SkyFair's public In-Play page every 5 minutes. It parses only live rows in the Tennis section, matches shortened player labels conservatively against full names in Matches.txt, and alerts when a unique BO3 match is tied 1-1 with a visible current-set score. SkyFair's live rows do not include tournament labels, so the alert uses the tournament name from the master list. Grand Slam events are excluded conservatively because the board does not expose match format.
 
 ## Resource B — completed-match cleanup
 

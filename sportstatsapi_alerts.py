@@ -40,6 +40,15 @@ def is_alert_candidate(match, tournament=""):
     )
 
 
+def alert_skip_reason(match, tournament, alert_id, alerted):
+    """Explain why a live match did not produce a new Telegram message."""
+    if not is_alert_candidate(match, tournament):
+        return "not_deciding_set"
+    if alert_id in alerted or match.event_key in alerted:
+        return "already_alerted"
+    return ""
+
+
 def assign_board_matches(watchlist, board):
     """Assign each source event to one master row only; skip cross-row ambiguity."""
     assigned = {}
@@ -112,8 +121,12 @@ def main():
         match = hits[0]
         checked += 1
         alert_id = row["match_id"]
-        if not is_alert_candidate(match, row.get("tournament", "")) or alert_id in alerted or match.event_key in alerted:
-            print("NO ALERT:", row["line"], "| format:", match.match_format, "| sets:", match.sets, "| set scores:", match.set_scores)
+        skip_reason = alert_skip_reason(match, row.get("tournament", ""), alert_id, alerted)
+        if skip_reason == "already_alerted":
+            print("SKIP ALREADY ALERTED (duplicate prevented):", row["line"], "| event:", match.event_key)
+            continue
+        if skip_reason == "not_deciding_set":
+            print("NO ALERT - NOT A VERIFIED DECIDING SET:", row["line"], "| format:", match.match_format, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
             "🎾 DECIDING SET STARTED\n\n"
