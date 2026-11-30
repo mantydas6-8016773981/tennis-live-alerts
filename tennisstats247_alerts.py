@@ -1,4 +1,4 @@
-"""TennisStats247-only deciding-set Telegram monitor; fail closed on unknown format."""
+"""TennisStats247-only deciding-set Telegram monitor."""
 import json
 import os
 from pathlib import Path
@@ -36,9 +36,11 @@ def main():
             continue
         match = hits[0]
         checked += 1
-        if match.match_format != "BO3":
-            print("BLOCKED: match format is not explicitly BO3:", row["line"], "| format:", match.match_format)
+        if match.match_format == "BO5":
+            print("BLOCKED: match is explicitly BO5:", row["line"])
             continue
+        if match.match_format == "unknown":
+            print("FORMAT INFERRED: accepting only if live third set is visible and score is 1-1:", row["line"])
         if not is_alert_candidate(match) or match.event_key in alerted:
             print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
