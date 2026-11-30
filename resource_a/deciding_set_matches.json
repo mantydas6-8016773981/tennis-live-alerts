@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "resource": "deciding_set_alerts",
-  "provider": "sportstatsapi",
+  "provider": "livetennisapi",
   "master_sha256": "2e9cb8b4bdfa60ad9a5ea604594c8107ad72016a80b8418fd76fc3937c108624",
   "match_count": 5,
   "tournament_groups": [
@@ -43,7 +43,7 @@
         "manon leonard",
         "teodora kostovic"
       ],
-      "provider": "sportstatsapi",
+      "provider": "livetennisapi",
       "lookup": {
         "tournament_name": "Angers",
         "require_tournament_match_when_provided": true,
@@ -74,7 +74,7 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
-      "provider": "sportstatsapi",
+      "provider": "livetennisapi",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -105,7 +105,7 @@
         "juan pablo ficovich",
         "nicolas jarry"
       ],
-      "provider": "sportstatsapi",
+      "provider": "livetennisapi",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -136,7 +136,7 @@
         "laura pigossi",
         "valentina vargas"
       ],
-      "provider": "sportstatsapi",
+      "provider": "livetennisapi",
       "lookup": {
         "tournament_name": "Quito Open",
         "require_tournament_match_when_provided": true,
@@ -167,7 +167,7 @@
         "carlos maria zarate",
         "luka bojicic ono"
       ],
-      "provider": "sportstatsapi",
+      "provider": "livetennisapi",
       "lookup": {
         "tournament_name": "Temuco Challenger",
         "require_tournament_match_when_provided": true,
