@@ -1,138 +1,61 @@
-"""Deciding-set Telegram monitor consuming Resource A's compiled match input."""
-import json
-import os
-from pathlib import Path
+name: Deciding Set Telegram Alerts (Resource A)
 
-import requests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tennis-alert.yml"
+      - "Matches.txt"
+      - "match_processing.py"
+      - "tennisstats_source.py"
+      - "test_tennisstats_source.py"
+      - "test_tennisstats247_alerts.py"
+      - "test_match_processing.py"
+      - "tennisstats247_alerts.py"
+      - "match_identity.py"
+      - "source_name_aliases.json"
+  schedule:
+    - cron: "*/5 * * * *"
 
-from match_identity import same_match
-from match_processing import compile_match_outputs, load_resource_matches
-from tennisstats_source import fetch_board, is_deciding_set_started
+permissions:
+  contents: write
 
-HISTORY = Path("alerted_matches.json")
+# Share one lock across every workflow that can push to main.
+concurrency:
+  group: matches-txt-writer
+  cancel-in-progress: false
 
-
-def load_alert_watchlist():
-    """Adapt Resource A's alert-specific schema to the monitor's internal model."""
-    return [
-        {
-            "line": item["player1"] + " | " + item["player2"],
-            "p1": item["player1"],
-            "p2": item["player2"],
-            "key": tuple(item["identity_key"]),
-            "match_id": item["match_id"],
-        }
-        for item in load_resource_matches("alert")
-    ]
-
-
-def is_alert_candidate(match):
-    """Require a confirmed/inferred BO3 deciding set and a stable event key."""
-    return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
-
-
-def fetch_watchlist_matches(watchlist):
-    """Search all linked tournament match records; live-board scores override stale snapshots."""
-    return fetch_board(
-        wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=True,
-    )
-
-
-def send_telegram_message(token, chat_id, message, session=requests):
-    """Send one Telegram message and require an affirmative API response."""
-    response = session.post(
-        "https://api.telegram.org/bot" + token + "/sendMessage",
-        data={"chat_id": chat_id, "text": message},
-        timeout=20,
-    )
-    try:
-        payload = response.json()
-    except ValueError:
-        response.raise_for_status()
-        raise RuntimeError("Telegram returned a non-JSON response; delivery is unconfirmed.")
-    if not payload.get("ok"):
-        description = str(payload.get("description") or "no error description")
-        error_code = payload.get("error_code", response.status_code)
-        raise RuntimeError(
-            "Telegram rejected the message (HTTP "
-            + str(error_code) + "): " + description
-        )
-    response.raise_for_status()
-    return payload
-
-
-def main():
-    compile_match_outputs("Matches.txt")
-    watchlist = load_alert_watchlist()
-    if not watchlist:
-        print("Resource A is empty; no alerts to check.")
-        return
-    board = fetch_watchlist_matches(watchlist)
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        raise SystemExit("Missing Telegram bot token or chat ID; no alerts sent.")
-    try:
-        alerted = set(json.loads(HISTORY.read_text(encoding="utf-8")))
-    except (FileNotFoundError, json.JSONDecodeError):
-        alerted = set()
-    checked = 0
-    sent = 0
-    unmatched = 0
-    ambiguous = 0
-    for row in watchlist:
-        hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
-        if len(hits) != 1:
-            unmatched += len(hits) == 0
-            ambiguous += len(hits) > 1
-            print("SKIP: no unique source match for", row["line"], "| candidates:", len(hits))
-            continue
-        match = hits[0]
-        checked += 1
-        if match.match_format == "BO5":
-            print("BLOCKED: match is explicitly BO5:", row["line"])
-            continue
-        if match.match_format == "unknown":
-            print("FORMAT INFERRED: accepting only if live third set is visible and score is 1-1:", row["line"])
-        if not is_alert_candidate(match) or match.event_key in alerted:
-            print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
-            continue
-        message = (
-            "🎾 DECIDING SET STARTED\n\n"
-            + match.player1 + " vs " + match.player2
-            + "\nScore: " + " | ".join(match.set_scores)
-            + "\nTournament: " + match.tournament_name
-            + "\nSource: TennisStats247"
-        )
-        send_telegram_message(token, chat_id, message)
-        alerted.add(match.event_key)
-        sent += 1
-        print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
-    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
-    if unmatched or ambiguous:
-        warning = (
-            "Incomplete source coverage: "
-            + str(checked) + " of " + str(len(watchlist))
-            + " watched pairs uniquely matched; "
-            + str(unmatched) + " not found; "
-            + str(ambiguous) + " ambiguous."
-        )
-        print("::warning::" + warning)
-        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-        if summary_path:
-            with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("## Watchlist coverage warning\n\n" + warning + "\n")
-    print("RESOURCE: A (DECIDING-SET ALERTS)")
-    print(
-        "WATCHLIST:", len(watchlist),
-        "| BOARD MATCHES:", len(board),
-        "| UNIQUE MATCHES CHECKED:", checked,
-        "| NOT FOUND:", unmatched,
-        "| AMBIGUOUS:", ambiguous,
-        "| ALERTS CONFIRMED SENT:", sent,
-    )
-
-
-if __name__ == "__main__":
-    main()
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install score-source parser dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run identity, source, monitor and compiler tests
+        run: |
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_tennisstats_source.py
+          python -m unittest -v test_tennisstats247_alerts.py
+          python -m unittest -v test_match_processing.py
+      - name: Compile and run Resource A deciding-set monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python tennisstats247_alerts.py
+      - name: Save alert deduplication history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alerted_matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Resource A alert history"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No alert history changes."
+          fi
