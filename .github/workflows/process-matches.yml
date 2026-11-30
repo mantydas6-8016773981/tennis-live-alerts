@@ -2,13 +2,6 @@ name: Compile Both Match Resources
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "Matches.txt"
-      - "match_processing.py"
-      - "match_identity.py"
-      - "test_match_processing.py"
 
 permissions:
   contents: write
