@@ -16,6 +16,14 @@ def is_alert_candidate(match):
     return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
 
 
+def fetch_watchlist_matches(watchlist):
+    """Search the live board and linked tournament records for every watched pair."""
+    return fetch_board(
+        wanted_pairs={row["key"] for row in watchlist},
+        include_tournament_history=True,
+    )
+
+
 def send_telegram_message(token, chat_id, message, session=requests):
     """Send one Telegram message and require an affirmative API response."""
     response = session.post(
@@ -35,7 +43,7 @@ def main():
         print("Matches.txt is empty; no alerts to check.")
         return
     watchlist = load_watchlist("Matches.txt")
-    board = fetch_board(wanted_pairs={row["key"] for row in watchlist})
+    board = fetch_watchlist_matches(watchlist)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
