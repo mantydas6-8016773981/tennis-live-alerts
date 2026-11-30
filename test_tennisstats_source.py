@@ -126,6 +126,27 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "2-1"))
         self.assertTrue(is_deciding_set_started(matches[0]))
 
+
+    def test_finished_live_board_card_cannot_be_revived_by_stale_live_tournament_status(self):
+        finished_board = FIXTURE.replace(
+            '<span class="match-status--live">LIVE</span>',
+            '<span class="match-status--ft">FT</span>',
+        )
+        class FakeFinishedBoardSession:
+            def get(self, url, **kwargs):
+                if url == "https://www.tennisstats247.com/":
+                    return FakeResponse(finished_board, url)
+                return FakeResponse(TOURNAMENT_FIXTURE, url)
+        wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
+        matches = fetch_board(
+            session=FakeFinishedBoardSession(),
+            wanted_pairs=wanted,
+            include_tournament_history=False,
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].status, "finished")
+        self.assertFalse(is_deciding_set_started(matches[0]))
+
     def test_live_board_status_and_score_override_stale_tournament_snapshot(self):
         class FakeStaleDetailSession:
             def get(self, url, **kwargs):
