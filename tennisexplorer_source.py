@@ -50,11 +50,12 @@ def _same_player(source_name, requested_name):
 
 
 def _abbrev_matches(full_name, abbreviated):
-    """Match TE listing names in full-name or surname/initial format.
+    """Match TE full names and surname/initial rows, including compound surnames.
 
-    TennisExplorer may show either "Surname J." abbreviations or complete
-    names (sometimes surname-first). Compare complete token sets first, then
-    fall back to the conservative initial-plus-surname rule.
+    TE abbreviations may retain only the first surname token (e.g. Villalon N.)
+    even when the master name contains a compound surname (Nicolas Villalon
+    Valdes). Match the surname sequence anywhere among the full-name surname
+    tokens rather than requiring it to be the final token.
     """
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(abbreviated or "")).strip()
     short = normalize_name(value).split()
@@ -62,8 +63,6 @@ def _abbrev_matches(full_name, abbreviated):
     if len(short) < 2 or not full:
         return False
 
-    # Full names are commonly shown in either "Given Surname" or
-    # "Surname Given" order. Sorting tokens makes both equivalent.
     if len(short) == len(full):
         left, right = sorted(short), sorted(full)
         if all(
@@ -80,14 +79,18 @@ def _abbrev_matches(full_name, abbreviated):
         return False
     if not surname or full[0][0] != initial:
         return False
-    full_surname = full[1:]
-    if len(full_surname) < len(surname):
+
+    full_surnames = full[1:]
+    if len(full_surnames) < len(surname):
         return False
-    tail = full_surname[-len(surname):]
-    for a, b in zip(tail, surname):
-        if a != b and (min(len(a), len(b)) < 5 or not (a.startswith(b) or b.startswith(a))):
-            return False
-    return True
+    for offset in range(len(full_surnames) - len(surname) + 1):
+        candidate = full_surnames[offset:offset + len(surname)]
+        if all(
+            a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a)))
+            for a, b in zip(candidate, surname)
+        ):
+            return True
+    return False
 
 def parse_results_html(html, base_url=RESULTS_URL):
     """Extract two-row match cards and their detail links from TennisExplorer results."""
