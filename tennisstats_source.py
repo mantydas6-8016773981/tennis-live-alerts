@@ -136,7 +136,7 @@ def _extract_tournament_match_objects(html):
     nested objects inside arrays, and retain match records with both player
     names and a stable match ID.
     """
-    decoded = html.replace('\\\"', '"')
+    decoded = re.sub(r'\\+"', '"', html)
     objects = []
     seen = set()
     starts = []
