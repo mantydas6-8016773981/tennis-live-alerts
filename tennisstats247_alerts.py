@@ -97,7 +97,7 @@ def main():
         summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("## Watchlist coverage warning\\n\\n" + warning + "\\n")
+                summary.write("## Watchlist coverage warning\n\n" + warning + "\n")
     print("SOURCE: TennisStats247")
     print(
         "WATCHLIST:", len(watchlist),
