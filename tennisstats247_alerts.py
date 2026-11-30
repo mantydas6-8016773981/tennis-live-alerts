@@ -2,7 +2,9 @@
 import json
 import os
 from pathlib import Path
+
 import requests
+
 from match_identity import load_watchlist, same_match
 from tennisstats_source import fetch_board, is_deciding_set_started
 
@@ -12,6 +14,21 @@ HISTORY = Path("alerted_matches.json")
 def is_alert_candidate(match):
     """Require a confirmed/inferred BO3 deciding set and a stable event key."""
     return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
+
+
+def send_telegram_message(token, chat_id, message, session=requests):
+    """Send one Telegram message and require an affirmative API response."""
+    response = session.post(
+        "https://api.telegram.org/bot" + token + "/sendMessage",
+        data={"chat_id": chat_id, "text": message},
+        timeout=20,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if not payload.get("ok"):
+        raise RuntimeError("Telegram API did not confirm message delivery.")
+    return payload
+
 
 def main():
     if not Path("Matches.txt").read_text(encoding="utf-8").strip():
@@ -29,9 +46,13 @@ def main():
         alerted = set()
     checked = 0
     sent = 0
+    unmatched = 0
+    ambiguous = 0
     for row in watchlist:
         hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
         if len(hits) != 1:
+            unmatched += len(hits) == 0
+            ambiguous += len(hits) > 1
             print("SKIP: no unique TennisStats247 match for", row["line"], "| candidates:", len(hits))
             continue
         match = hits[0]
@@ -51,21 +72,21 @@ def main():
             + "\nTournament: " + match.tournament_name
             + "\nSource: TennisStats247"
         )
-        response = requests.post(
-            "https://api.telegram.org/bot" + token + "/sendMessage",
-            data={"chat_id": chat_id, "text": message},
-            timeout=20,
-        )
-        response.raise_for_status()
-        payload = response.json()
-        if not payload.get("ok"):
-            raise RuntimeError("Telegram API did not confirm message delivery.")
+        send_telegram_message(token, chat_id, message)
         alerted.add(match.event_key)
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
     print("SOURCE: TennisStats247")
-    print("WATCHLIST:", len(watchlist), "| UNIQUE MATCHES CHECKED:", checked, "| ALERTS CONFIRMED SENT:", sent)
+    print(
+        "WATCHLIST:", len(watchlist),
+        "| BOARD MATCHES:", len(board),
+        "| UNIQUE MATCHES CHECKED:", checked,
+        "| NOT FOUND:", unmatched,
+        "| AMBIGUOUS:", ambiguous,
+        "| ALERTS CONFIRMED SENT:", sent,
+    )
+
 
 if __name__ == "__main__":
     main()
