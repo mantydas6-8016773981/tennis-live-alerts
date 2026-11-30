@@ -147,7 +147,7 @@ def _extract_tournament_match_objects(html):
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
