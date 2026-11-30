@@ -50,12 +50,27 @@ def _same_player(source_name, requested_name):
 
 
 def _abbrev_matches(full_name, abbreviated):
-    """Match TE's 'Surname J.' or 'J. Surname' listing form to a full watchlist name."""
+    """Match TE listing names in full-name or surname/initial format.
+
+    TennisExplorer may show either "Surname J." abbreviations or complete
+    names (sometimes surname-first). Compare complete token sets first, then
+    fall back to the conservative initial-plus-surname rule.
+    """
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(abbreviated or "")).strip()
     short = normalize_name(value).split()
     full = normalize_name(full_name).split()
     if len(short) < 2 or not full:
         return False
+
+    # Full names are commonly shown in either "Given Surname" or
+    # "Surname Given" order. Sorting tokens makes both equivalent.
+    if len(short) == len(full):
+        left, right = sorted(short), sorted(full)
+        if all(
+            a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a)))
+            for a, b in zip(left, right)
+        ):
+            return True
 
     if len(short[-1]) == 1:
         initial, surname = short[-1], short[:-1]
@@ -73,7 +88,6 @@ def _abbrev_matches(full_name, abbreviated):
         if a != b and (min(len(a), len(b)) < 5 or not (a.startswith(b) or b.startswith(a))):
             return False
     return True
-
 
 def parse_results_html(html, base_url=RESULTS_URL):
     """Extract two-row match cards and their detail links from TennisExplorer results."""
