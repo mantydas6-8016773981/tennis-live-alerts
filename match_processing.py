@@ -221,3 +221,7 @@ def load_resource_matches(resource, master_path="Matches.txt"):
         raise ValueError("Resource A and Resource B do not have identical match coverage.")
     selected = a if resource == "alert" else b
     return selected["matches"]
+
+
+if __name__ == "__main__":
+    compile_match_outputs()
