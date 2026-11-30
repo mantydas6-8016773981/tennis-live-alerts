@@ -1,6 +1,8 @@
 import unittest
+from datetime import date
 
 from tennisexplorer_source import (
+    _daily_results_urls,
     _abbrev_matches,
     _same_player,
     _same_tournament_context,
@@ -24,6 +26,13 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertEqual(len(cards), 1)
         self.assertEqual(cards[0]["abbrev1"], "Loge J.")
         self.assertTrue(cards[0]["detail_url"].endswith("id=123"))
+
+    def test_daily_results_urls_cover_all_tours_and_rolling_dates(self):
+        urls = _daily_results_urls(days_back=3, today=date(2026, 12, 1))
+        self.assertEqual(len(urls), 4)
+        self.assertIn("type=all", urls[0])
+        self.assertIn("year=2026&month=11&day=28", urls[0])
+        self.assertIn("year=2026&month=12&day=01", urls[-1])
 
     def test_full_names_match_in_either_name_order(self):
         self.assertTrue(_abbrev_matches("Luca Castagnola", "Luca Castagnola"))
@@ -51,6 +60,7 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(_abbrev_matches("Nicolas Villalon Valdes", "Villalon N."))
         self.assertTrue(_abbrev_matches("Mario Gonzalez Fernande", "Gonzalez Fernandez M."))
         self.assertTrue(_abbrev_matches("Alessio Vasquez", "Vasquez Gehrke A."))
+        self.assertTrue(_abbrev_matches("Juan Pablo Ficovich", "Ficovich J.P."))
 
     def test_full_name_verification_allows_extra_source_surname(self):
         self.assertTrue(_same_player("Alessio Vasquez Gehrke", "Alessio Vasquez"))
@@ -116,7 +126,7 @@ class TennisExplorerSourceTests(unittest.TestCase):
 
         class Session:
             def get(self, url, **kwargs):
-                if url.endswith("/results/"):
+                if "/results/" in url:
                     return Response("""
                     <table>
                       <tr><td><a href="/trnava-challenger/2026/atp-men/">Trnava challenger</a></td></tr>
