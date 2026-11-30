@@ -31,10 +31,19 @@ def send_telegram_message(token, chat_id, message, session=requests):
         data={"chat_id": chat_id, "text": message},
         timeout=20,
     )
-    response.raise_for_status()
-    payload = response.json()
+    try:
+        payload = response.json()
+    except ValueError:
+        response.raise_for_status()
+        raise RuntimeError("Telegram returned a non-JSON response; delivery is unconfirmed.")
     if not payload.get("ok"):
-        raise RuntimeError("Telegram API did not confirm message delivery.")
+        description = str(payload.get("description") or "no error description")
+        error_code = payload.get("error_code", response.status_code)
+        raise RuntimeError(
+            "Telegram rejected the message (HTTP "
+            + str(error_code) + "): " + description
+        )
+    response.raise_for_status()
     return payload
 
 
