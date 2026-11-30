@@ -120,3 +120,5 @@ class TennisExplorerSourceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Explicit tournament mismatch coverage is part of the Resource B release gate.
