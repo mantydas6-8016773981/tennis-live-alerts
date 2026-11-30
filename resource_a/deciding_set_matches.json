@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
   "resource": "deciding_set_alerts",
-  "master_sha256": "c06abd11f613ae6dfcc713f40821abe8994c61896d0d787d5e3738e15fc9dac4",
-  "match_count": 48,
+  "provider": "tennisstats247",
+  "master_sha256": "4b7ce01bb5f61d07faa8183355d9040edf4a8ae030d9e62a179dc396ca297950",
+  "match_count": 47,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -12,6 +13,7 @@
         "ioannis kountourakis",
         "luca castagnola"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Luca Castagnola",
@@ -37,6 +39,7 @@
         "imanol lopez morillo",
         "jacopo bilardo"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Imanol Lopez Morillo",
@@ -62,6 +65,7 @@
         "matteo sciahbasi",
         "vardan manukyan"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Matteo Sciahbasi",
@@ -87,6 +91,7 @@
         "matteo fondriest",
         "miles jones"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Miles Jones",
@@ -112,6 +117,7 @@
         "benjamin pietri",
         "tomas curras abasolo"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Benjamin Pietri",
@@ -137,6 +143,7 @@
         "bruno pujol navarro",
         "leo raquillet"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Leo Raquillet",
@@ -162,6 +169,7 @@
         "nikita belozertsev",
         "nino ehrenschneider"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Nino Ehrenschneider",
@@ -187,6 +195,7 @@
         "luka talan lopatic",
         "mario gonzalez fernande"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Mario Gonzalez Fernande",
@@ -212,6 +221,7 @@
         "georgii kravchenko",
         "ryan peniston"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Georgii Kravchenko",
@@ -237,6 +247,7 @@
         "federico arnaboldi",
         "oleksii krutykh"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Oleksii Krutykh",
@@ -262,6 +273,7 @@
         "denys molchanov",
         "oskari paldanius"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Oskari Paldanius",
@@ -287,35 +299,11 @@
         "filip misolic",
         "george lazarov"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "George Lazarov",
           "Filip Misolic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "f7658a6e343dab96b87f90bf06b3d28db79354bdeb09444cd9a2da272b47daa3",
-      "player1": "Hazem Naw",
-      "player2": "Lorenzo Giustino",
-      "identity_key": [
-        "hazem naw",
-        "lorenzo giustino"
-      ],
-      "lookup": {
-        "player_names": [
-          "Hazem Naw",
-          "Lorenzo Giustino"
         ],
         "require_unique_match": true
       },
@@ -337,6 +325,7 @@
         "aaron funk",
         "yanaki milev"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Yanaki Milev",
@@ -362,6 +351,7 @@
         "juan cruz martin manzan",
         "mees rottgering"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Juan Cruz Martin Manzan",
@@ -387,6 +377,7 @@
         "radu mihai papoe",
         "sergey fomin"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Sergey Fomin",
@@ -412,6 +403,7 @@
         "aziz ouakaa",
         "svyatoslav gulin"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Aziz Ouakaa",
@@ -437,6 +429,7 @@
         "alec beckley",
         "faris zakaria"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Alec Beckley",
@@ -462,6 +455,7 @@
         "carlo alberto caniato",
         "jan hrazdil"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Carlo Alberto Caniato",
@@ -487,6 +481,7 @@
         "lukas pokorny",
         "milos karol"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Lukas Pokorny",
@@ -512,6 +507,7 @@
         "sebastian sorger",
         "tomas lanik"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Sebastian Sorger",
@@ -537,6 +533,7 @@
         "anna lena friedsam",
         "lisa pigato"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Anna-Lena Friedsam",
@@ -562,6 +559,7 @@
         "hynek barton",
         "robin catry"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Robin Catry",
@@ -587,6 +585,7 @@
         "andrej martin",
         "duncan chan"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Duncan Chan",
@@ -612,6 +611,7 @@
         "adhithya ganesan",
         "nicolas hollender"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Adhithya Ganesan",
@@ -637,6 +637,7 @@
         "brandon perez",
         "luciano emanuel ambrogi"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Luciano Emanuel Ambrogi",
@@ -662,6 +663,7 @@
         "alexander bernard",
         "lorenzo claverie"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Lorenzo Claverie",
@@ -687,6 +689,7 @@
         "alessio vasquez",
         "boris arias"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Alessio Vasquez",
@@ -712,6 +715,7 @@
         "ivan dreycopp",
         "milledge cossu"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Milledge Cossu",
@@ -737,6 +741,7 @@
         "axel nefve",
         "matias olivero"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Axel Nefve",
@@ -762,6 +767,7 @@
         "darya khamutsianskaya",
         "jessika ponchet"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Darya Khamutsianskaya",
@@ -787,6 +793,7 @@
         "alexandra osborne",
         "ana isabel martin moral"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Alexandra Osborne",
@@ -812,6 +819,7 @@
         "fernanda labrana",
         "rafaella bernal"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Fernanda Labrana",
@@ -837,6 +845,7 @@
         "marie vogt",
         "tania varela"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Marie Vogt",
@@ -862,6 +871,7 @@
         "gray voelzke",
         "tomas farjat"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Tomas Farjat",
@@ -887,6 +897,7 @@
         "jesse flores",
         "patricio alvarado"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Jesse Flores",
@@ -912,6 +923,7 @@
         "fermin tenti",
         "sergio luis hernandez r"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Fermin Tenti",
@@ -937,6 +949,7 @@
         "federico aguilar cardoz",
         "federico zeballos"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Federico Aguilar Cardoz",
@@ -962,6 +975,7 @@
         "diego fernandez flores",
         "wilson leite"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Wilson Leite",
@@ -987,6 +1001,7 @@
         "ignacio antonio becerra",
         "nicolas villalon valdes"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Nicolas Villalon Valdes",
@@ -1012,6 +1027,7 @@
         "abigail rencheli",
         "dulce maria villarreal"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Abigail Rencheli",
@@ -1037,6 +1053,7 @@
         "martina colmegna",
         "zhibek kulambayeva"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Zhibek Kulambayeva",
@@ -1062,6 +1079,7 @@
         "lea ma",
         "polona hercog"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Lea Ma",
@@ -1087,6 +1105,7 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Alvaro Guillen Meza",
@@ -1112,6 +1131,7 @@
         "breno braga",
         "maxime janvier"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Breno Braga",
@@ -1137,6 +1157,7 @@
         "barbora palicova",
         "sonay kartal"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Sonay Kartal",
@@ -1162,6 +1183,7 @@
         "aran teixido garcia",
         "carolina alves"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Aran Teixido Garcia",
@@ -1187,6 +1209,7 @@
         "laura pigossi",
         "valentina vargas"
       ],
+      "provider": "tennisstats247",
       "lookup": {
         "player_names": [
           "Valentina Vargas",

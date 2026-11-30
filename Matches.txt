@@ -10,7 +10,6 @@ Georgii Kravchenko | Ryan Peniston
 Oleksii Krutykh | Federico Arnaboldi
 Oskari Paldanius | Denys Molchanov
 George Lazarov | Filip Misolic
-Hazem Naw | Lorenzo Giustino
 Yanaki Milev | Aaron Funk
 Juan Cruz Martin Manzan | Mees Rottgering
 Sergey Fomin | Radu Mihai Papoe

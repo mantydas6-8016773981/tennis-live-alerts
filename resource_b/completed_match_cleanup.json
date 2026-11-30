@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
   "resource": "completed_match_cleanup",
-  "master_sha256": "c06abd11f613ae6dfcc713f40821abe8994c61896d0d787d5e3738e15fc9dac4",
-  "match_count": 48,
+  "provider": "tennisexplorer",
+  "master_sha256": "4b7ce01bb5f61d07faa8183355d9040edf4a8ae030d9e62a179dc396ca297950",
+  "match_count": 47,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -12,12 +13,14 @@
         "ioannis kountourakis",
         "luca castagnola"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Luca Castagnola",
           "Ioannis Kountourakis"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -33,12 +36,14 @@
         "imanol lopez morillo",
         "jacopo bilardo"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Imanol Lopez Morillo",
           "Jacopo Bilardo"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -54,12 +59,14 @@
         "matteo sciahbasi",
         "vardan manukyan"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Matteo Sciahbasi",
           "Vardan Manukyan"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -75,12 +82,14 @@
         "matteo fondriest",
         "miles jones"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Miles Jones",
           "Matteo Fondriest"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -96,12 +105,14 @@
         "benjamin pietri",
         "tomas curras abasolo"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Benjamin Pietri",
           "Tomas Curras Abasolo"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -117,12 +128,14 @@
         "bruno pujol navarro",
         "leo raquillet"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Leo Raquillet",
           "Bruno Pujol Navarro"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -138,12 +151,14 @@
         "nikita belozertsev",
         "nino ehrenschneider"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Nino Ehrenschneider",
           "Nikita Belozertsev"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -159,12 +174,14 @@
         "luka talan lopatic",
         "mario gonzalez fernande"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Mario Gonzalez Fernande",
           "Luka Talan Lopatic"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -180,12 +197,14 @@
         "georgii kravchenko",
         "ryan peniston"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Georgii Kravchenko",
           "Ryan Peniston"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -201,12 +220,14 @@
         "federico arnaboldi",
         "oleksii krutykh"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Oleksii Krutykh",
           "Federico Arnaboldi"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -222,12 +243,14 @@
         "denys molchanov",
         "oskari paldanius"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Oskari Paldanius",
           "Denys Molchanov"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -243,33 +266,14 @@
         "filip misolic",
         "george lazarov"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "George Lazarov",
           "Filip Misolic"
         ],
-        "require_unique_match": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f7658a6e343dab96b87f90bf06b3d28db79354bdeb09444cd9a2da272b47daa3",
-      "competitor_a": "Hazem Naw",
-      "competitor_b": "Lorenzo Giustino",
-      "identity_key": [
-        "hazem naw",
-        "lorenzo giustino"
-      ],
-      "lookup": {
-        "competitor_names": [
-          "Hazem Naw",
-          "Lorenzo Giustino"
-        ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -285,12 +289,14 @@
         "aaron funk",
         "yanaki milev"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Yanaki Milev",
           "Aaron Funk"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -306,12 +312,14 @@
         "juan cruz martin manzan",
         "mees rottgering"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Juan Cruz Martin Manzan",
           "Mees Rottgering"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -327,12 +335,14 @@
         "radu mihai papoe",
         "sergey fomin"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Sergey Fomin",
           "Radu Mihai Papoe"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -348,12 +358,14 @@
         "aziz ouakaa",
         "svyatoslav gulin"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Aziz Ouakaa",
           "Svyatoslav Gulin"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -369,12 +381,14 @@
         "alec beckley",
         "faris zakaria"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Alec Beckley",
           "Faris Zakaria"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -390,12 +404,14 @@
         "carlo alberto caniato",
         "jan hrazdil"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Carlo Alberto Caniato",
           "Jan Hrazdil"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -411,12 +427,14 @@
         "lukas pokorny",
         "milos karol"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Lukas Pokorny",
           "Milos Karol"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -432,12 +450,14 @@
         "sebastian sorger",
         "tomas lanik"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Sebastian Sorger",
           "Tomas Lanik"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -453,12 +473,14 @@
         "anna lena friedsam",
         "lisa pigato"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Anna-Lena Friedsam",
           "Lisa Pigato"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -474,12 +496,14 @@
         "hynek barton",
         "robin catry"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Robin Catry",
           "Hynek Barton"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -495,12 +519,14 @@
         "andrej martin",
         "duncan chan"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Duncan Chan",
           "Andrej Martin"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -516,12 +542,14 @@
         "adhithya ganesan",
         "nicolas hollender"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Adhithya Ganesan",
           "Nicolas Hollender"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -537,12 +565,14 @@
         "brandon perez",
         "luciano emanuel ambrogi"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Luciano Emanuel Ambrogi",
           "Brandon Perez"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -558,12 +588,14 @@
         "alexander bernard",
         "lorenzo claverie"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Lorenzo Claverie",
           "Alexander Bernard"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -579,12 +611,14 @@
         "alessio vasquez",
         "boris arias"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Alessio Vasquez",
           "Boris Arias"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -600,12 +634,14 @@
         "ivan dreycopp",
         "milledge cossu"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Milledge Cossu",
           "Ivan Dreycopp"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -621,12 +657,14 @@
         "axel nefve",
         "matias olivero"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Axel Nefve",
           "Matias Olivero"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -642,12 +680,14 @@
         "darya khamutsianskaya",
         "jessika ponchet"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Darya Khamutsianskaya",
           "Jessika Ponchet"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -663,12 +703,14 @@
         "alexandra osborne",
         "ana isabel martin moral"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Alexandra Osborne",
           "Ana Isabel Martin Moral"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -684,12 +726,14 @@
         "fernanda labrana",
         "rafaella bernal"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Fernanda Labrana",
           "Rafaella Bernal"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -705,12 +749,14 @@
         "marie vogt",
         "tania varela"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Marie Vogt",
           "Tania Varela"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -726,12 +772,14 @@
         "gray voelzke",
         "tomas farjat"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Tomas Farjat",
           "Gray Voelzke"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -747,12 +795,14 @@
         "jesse flores",
         "patricio alvarado"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Jesse Flores",
           "Patricio Alvarado"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -768,12 +818,14 @@
         "fermin tenti",
         "sergio luis hernandez r"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Fermin Tenti",
           "Sergio Luis Hernandez R"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -789,12 +841,14 @@
         "federico aguilar cardoz",
         "federico zeballos"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Federico Aguilar Cardoz",
           "Federico Zeballos"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -810,12 +864,14 @@
         "diego fernandez flores",
         "wilson leite"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Wilson Leite",
           "Diego Fernandez Flores"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -831,12 +887,14 @@
         "ignacio antonio becerra",
         "nicolas villalon valdes"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Nicolas Villalon Valdes",
           "Ignacio Antonio Becerra"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -852,12 +910,14 @@
         "abigail rencheli",
         "dulce maria villarreal"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Abigail Rencheli",
           "Dulce Maria Villarreal"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -873,12 +933,14 @@
         "martina colmegna",
         "zhibek kulambayeva"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Zhibek Kulambayeva",
           "Martina Colmegna"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -894,12 +956,14 @@
         "lea ma",
         "polona hercog"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Lea Ma",
           "Polona Hercog"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -915,12 +979,14 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Alvaro Guillen Meza",
           "Stefan Horia Haita"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -936,12 +1002,14 @@
         "breno braga",
         "maxime janvier"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Breno Braga",
           "Maxime Janvier"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -957,12 +1025,14 @@
         "barbora palicova",
         "sonay kartal"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Sonay Kartal",
           "Barbora Palicova"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -978,12 +1048,14 @@
         "aran teixido garcia",
         "carolina alves"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Aran Teixido Garcia",
           "Carolina Alves"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -999,12 +1071,14 @@
         "laura pigossi",
         "valentina vargas"
       ],
+      "provider": "tennisexplorer",
       "lookup": {
         "competitor_names": [
           "Valentina Vargas",
           "Laura Pigossi"
         ],
-        "require_unique_match": true
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
