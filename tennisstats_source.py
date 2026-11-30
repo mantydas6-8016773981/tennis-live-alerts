@@ -358,11 +358,25 @@ def is_deciding_set_started(match: TennisStatsMatch) -> bool:
     whose numberOfSets field is null.
     """
     if (
-        match.status != "live"
+        match.status not in {"live", "unknown"}
         or tuple(match.sets) != (1, 1)
         or len(match.set_scores) < 3
     ):
         return False
+    third = re.fullmatch(r"(\d+)-(\d+)", str(match.set_scores[2]).strip())
+    if match.status == "unknown":
+        # Some TennisStats247 tournament objects omit status while their
+        # third-set game score is already advancing. Accept only a non-zero,
+        # not-yet-completed third set; never infer live from 0-0 alone.
+        if not third:
+            return False
+        p1, p2 = int(third.group(1)), int(third.group(2))
+        completed = (
+            (max(p1, p2) >= 6 and abs(p1 - p2) >= 2)
+            or (p1, p2) in {(7, 6), (6, 7)}
+        )
+        if (p1, p2) == (0, 0) or completed:
+            return False
     if match.match_format == "BO5" or _is_known_bo5_event(match):
         return False
     return match.match_format in {"BO3", "unknown"}
