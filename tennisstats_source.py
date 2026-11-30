@@ -174,11 +174,15 @@ def _extract_tournament_match_objects(html):
     return objects
 
 def _format_from_number_of_sets(value):
-    # TennisStats247's explicit numberOfSets is the sets-to-win target:
-    # 2 => best of 3; 3 => best of 5. Null/other values remain unknown.
-    if value == 2:
+    # TennisStats247 may serialize numberOfSets as either a JSON number or
+    # a numeric string. It is the sets-to-win target: 2 => BO3; 3 => BO5.
+    try:
+        target = int(str(value).strip())
+    except (TypeError, ValueError):
+        return "unknown"
+    if target == 2:
         return "BO3"
-    if value == 3:
+    if target == 3:
         return "BO5"
     return "unknown"
 
