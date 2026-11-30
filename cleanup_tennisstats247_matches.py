@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from match_processing import compile_match_outputs, load_resource_matches
+from match_identity import normalize_name, same_tournament
 from tennisprediction_source import fetch_matches, is_confirmed_finished
 
 MASTER = Path("Matches.txt")
@@ -21,22 +22,39 @@ def load_cleanup_watchlist():
     ]
 
 
+def _source_name_matches(wanted, source):
+    source = " ".join(str(source or "").split())
+    variants = {normalize_name(source)}
+    words = source.split()
+    if len(words) > 1:
+        variants.add(normalize_name(" ".join(reversed(words))))
+    return normalize_name(wanted) in variants
+
+
 def fetch_verified_matches(watchlist):
-    """Verify complete player names and tournament on TennisPrediction's results board."""
+    """Re-check full player identities and tournament after the source lookup."""
     found = fetch_matches(watchlist)
     grouped = {}
     for match_id, match in found:
         grouped.setdefault(match_id, []).append(match)
     verified = {}
     for row in watchlist:
-        candidates = grouped.get(row["match_id"], [])
+        candidates = [
+            match for match in grouped.get(row["match_id"], [])
+            if same_tournament(row["tournament"], match.tournament_name)
+            and (
+                (_source_name_matches(row["p1"], match.player1)
+                 and _source_name_matches(row["p2"], match.player2))
+                or (_source_name_matches(row["p1"], match.player2)
+                    and _source_name_matches(row["p2"], match.player1))
+            )
+        ]
         if len(candidates) != 1:
             print("KEEP NOT FOUND OR AMBIGUOUS:", row["line"], "| candidates:", len(candidates))
             continue
         verified[row["match_id"]] = candidates[0]
     print("TENNISPREDICTION FULL-NAME/Tournament VERIFIED:", len(verified), "/", len(watchlist))
     return verified
-
 
 def serialize_grouped(rows):
     grouped = {}
