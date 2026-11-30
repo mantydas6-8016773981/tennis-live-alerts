@@ -2,8 +2,615 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "tennisexplorer",
-  "master_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "match_count": 0,
-  "tournament_groups": [],
-  "matches": []
+  "master_sha256": "e1662a06baa3485c7960990e96008451f11359421d511ec52b6d9185cea36c7a",
+  "match_count": 19,
+  "tournament_groups": [
+    {
+      "tournament_name": "Angers",
+      "match_ids": [
+        "d48051a70d973ce3b5340c36d1165b715dec9e35deaf5563e31616c304e148b2"
+      ]
+    },
+    {
+      "tournament_name": "Bogota 2",
+      "match_ids": [
+        "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869"
+      ]
+    },
+    {
+      "tournament_name": "Hersonissos 5",
+      "match_ids": [
+        "0820815b4e971a7b22adfe9f1ec2e9807200cceec531d10f908e58f20002b582",
+        "23fbb68993c941bb58cf9bd0ee2b956cd6f0b92ac9b7ea7934301dd08fa5ae5b",
+        "44bdf2b4db4fb651a6d5731e6d62f4ab07cf5d71eb962d4f2009faad2313539d",
+        "5c952709e160bfd51f3ed8b153c0c73f8ef880c553b6212495d06369cbb18f3b",
+        "ae3aee15f458392c4d40daa1f6c3d297b37eee70f9d998ef4348c85015335675",
+        "ba5863f696b7104383da277c4e1edc936a0008cffb308652a062215b6a33151b",
+        "e4c404ff51317176e4349aded90529e70d937b3a613998594ac9ad49291c23ad"
+      ]
+    },
+    {
+      "tournament_name": "Quito",
+      "match_ids": [
+        "7cbef779727a3cea4e51740d743107a6fe462dfb913548b74e2222bc68f1fa0b",
+        "833a489bb01af0f91799d75a586835561724ce480cdc5ebad03907217f9aa753",
+        "8e0b12b84aa72d06806c692bfdc766898346419956476c65e85955cc1a8f02e2",
+        "f513f8beea531d136c735e2989efeefea0a969d804a2f941c720ee1ea1e99623"
+      ]
+    },
+    {
+      "tournament_name": "Soma Bay",
+      "match_ids": [
+        "2c77b8e42247803620450d3bc30f6e95a55b2e3cbf681bc5c6c0343eb5b15979"
+      ]
+    },
+    {
+      "tournament_name": "Temuco",
+      "match_ids": [
+        "043ca95c4d634fdcc77e4c59afcc87642150bc2bcdf52eb4bf5577a143817e0e",
+        "5a86c8f76403fb5a59a204ee5b6297423e7a71f7053cecb4ab9de1cc05e25dda",
+        "d42366d1762537e54a3d3ba5990c1ebf9d3759b1a6ee3e1e9d4ec2810dadd7ed",
+        "e54ff4d3e4d980d26ebc08c4a1eb7c99a42184c7c9a55b6fdcb53e52339a4c45"
+      ]
+    },
+    {
+      "tournament_name": "Trnava",
+      "match_ids": [
+        "7d1267b6577f13ca880291b0a8b5f9f1287b2e25035975ab01177719ddc3cad7"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "d48051a70d973ce3b5340c36d1165b715dec9e35deaf5563e31616c304e148b2",
+      "tournament_name": "Angers",
+      "tournament_group": "Angers",
+      "tournament_key": "angers",
+      "competitor_a": "Sonay Kartal",
+      "competitor_b": "Barbora Palicova",
+      "identity_key": [
+        "barbora palicova",
+        "sonay kartal"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Angers",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Sonay Kartal",
+          "Barbora Palicova"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869",
+      "tournament_name": "Bogota 2",
+      "tournament_group": "Bogota 2",
+      "tournament_key": "bogota 2",
+      "competitor_a": "Alvaro Guillen Meza",
+      "competitor_b": "Stefan Horia Haita",
+      "identity_key": [
+        "alvaro guillen meza",
+        "stefan horia haita"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Bogota 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Alvaro Guillen Meza",
+          "Stefan Horia Haita"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "0820815b4e971a7b22adfe9f1ec2e9807200cceec531d10f908e58f20002b582",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Benjamin Pietri",
+      "competitor_b": "Tomas Curras Abasolo",
+      "identity_key": [
+        "benjamin pietri",
+        "tomas curras abasolo"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Benjamin Pietri",
+          "Tomas Curras Abasolo"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "23fbb68993c941bb58cf9bd0ee2b956cd6f0b92ac9b7ea7934301dd08fa5ae5b",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Georgii Kravchenko",
+      "competitor_b": "Ryan Peniston",
+      "identity_key": [
+        "georgii kravchenko",
+        "ryan peniston"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Georgii Kravchenko",
+          "Ryan Peniston"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "ba5863f696b7104383da277c4e1edc936a0008cffb308652a062215b6a33151b",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Juan Cruz Martin Manzan",
+      "competitor_b": "Mees Rottgering",
+      "identity_key": [
+        "juan cruz martin manzan",
+        "mees rottgering"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Juan Cruz Martin Manzan",
+          "Mees Rottgering"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "e4c404ff51317176e4349aded90529e70d937b3a613998594ac9ad49291c23ad",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Leo Raquillet",
+      "competitor_b": "Bruno Pujol Navarro",
+      "identity_key": [
+        "bruno pujol navarro",
+        "leo raquillet"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Leo Raquillet",
+          "Bruno Pujol Navarro"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "44bdf2b4db4fb651a6d5731e6d62f4ab07cf5d71eb962d4f2009faad2313539d",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Luca Castagnola",
+      "competitor_b": "Ioannis Kountourakis",
+      "identity_key": [
+        "ioannis kountourakis",
+        "luca castagnola"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Luca Castagnola",
+          "Ioannis Kountourakis"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "5c952709e160bfd51f3ed8b153c0c73f8ef880c553b6212495d06369cbb18f3b",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Oleksii Krutykh",
+      "competitor_b": "Federico Arnaboldi",
+      "identity_key": [
+        "federico arnaboldi",
+        "oleksii krutykh"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oleksii Krutykh",
+          "Federico Arnaboldi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "ae3aee15f458392c4d40daa1f6c3d297b37eee70f9d998ef4348c85015335675",
+      "tournament_name": "Hersonissos 5",
+      "tournament_group": "Hersonissos 5",
+      "tournament_key": "hersonissos 5",
+      "competitor_a": "Sergey Fomin",
+      "competitor_b": "Radu Mihai Papoe",
+      "identity_key": [
+        "radu mihai papoe",
+        "sergey fomin"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Hersonissos 5",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Sergey Fomin",
+          "Radu Mihai Papoe"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "7cbef779727a3cea4e51740d743107a6fe462dfb913548b74e2222bc68f1fa0b",
+      "tournament_name": "Quito",
+      "tournament_group": "Quito",
+      "tournament_key": "quito",
+      "competitor_a": "Aran Teixido Garcia",
+      "competitor_b": "Carolina Alves",
+      "identity_key": [
+        "aran teixido garcia",
+        "carolina alves"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Aran Teixido Garcia",
+          "Carolina Alves"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "f513f8beea531d136c735e2989efeefea0a969d804a2f941c720ee1ea1e99623",
+      "tournament_name": "Quito",
+      "tournament_group": "Quito",
+      "tournament_key": "quito",
+      "competitor_a": "Lea Ma",
+      "competitor_b": "Polona Hercog",
+      "identity_key": [
+        "lea ma",
+        "polona hercog"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lea Ma",
+          "Polona Hercog"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "833a489bb01af0f91799d75a586835561724ce480cdc5ebad03907217f9aa753",
+      "tournament_name": "Quito",
+      "tournament_group": "Quito",
+      "tournament_key": "quito",
+      "competitor_a": "Valentina Vargas",
+      "competitor_b": "Laura Pigossi",
+      "identity_key": [
+        "laura pigossi",
+        "valentina vargas"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Valentina Vargas",
+          "Laura Pigossi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "8e0b12b84aa72d06806c692bfdc766898346419956476c65e85955cc1a8f02e2",
+      "tournament_name": "Quito",
+      "tournament_group": "Quito",
+      "tournament_key": "quito",
+      "competitor_a": "Zhibek Kulambayeva",
+      "competitor_b": "Martina Colmegna",
+      "identity_key": [
+        "martina colmegna",
+        "zhibek kulambayeva"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Zhibek Kulambayeva",
+          "Martina Colmegna"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "2c77b8e42247803620450d3bc30f6e95a55b2e3cbf681bc5c6c0343eb5b15979",
+      "tournament_name": "Soma Bay",
+      "tournament_group": "Soma Bay",
+      "tournament_key": "soma bay",
+      "competitor_a": "Matteo Sciahbasi",
+      "competitor_b": "Vardan Manukyan",
+      "identity_key": [
+        "matteo sciahbasi",
+        "vardan manukyan"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Soma Bay",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Matteo Sciahbasi",
+          "Vardan Manukyan"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "5a86c8f76403fb5a59a204ee5b6297423e7a71f7053cecb4ab9de1cc05e25dda",
+      "tournament_name": "Temuco",
+      "tournament_group": "Temuco",
+      "tournament_key": "temuco",
+      "competitor_a": "Alessio Vasquez",
+      "competitor_b": "Boris Arias",
+      "identity_key": [
+        "alessio vasquez",
+        "boris arias"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Temuco",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Alessio Vasquez",
+          "Boris Arias"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "d42366d1762537e54a3d3ba5990c1ebf9d3759b1a6ee3e1e9d4ec2810dadd7ed",
+      "tournament_name": "Temuco",
+      "tournament_group": "Temuco",
+      "tournament_key": "temuco",
+      "competitor_a": "Breno Braga",
+      "competitor_b": "Maxime Janvier",
+      "identity_key": [
+        "breno braga",
+        "maxime janvier"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Temuco",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Breno Braga",
+          "Maxime Janvier"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "e54ff4d3e4d980d26ebc08c4a1eb7c99a42184c7c9a55b6fdcb53e52339a4c45",
+      "tournament_name": "Temuco",
+      "tournament_group": "Temuco",
+      "tournament_key": "temuco",
+      "competitor_a": "Federico Aguilar Cardoz",
+      "competitor_b": "Federico Zeballos",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "federico zeballos"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Temuco",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Federico Aguilar Cardoz",
+          "Federico Zeballos"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "043ca95c4d634fdcc77e4c59afcc87642150bc2bcdf52eb4bf5577a143817e0e",
+      "tournament_name": "Temuco",
+      "tournament_group": "Temuco",
+      "tournament_key": "temuco",
+      "competitor_a": "Wilson Leite",
+      "competitor_b": "Diego Fernandez Flores",
+      "identity_key": [
+        "diego fernandez flores",
+        "wilson leite"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Temuco",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Wilson Leite",
+          "Diego Fernandez Flores"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    },
+    {
+      "match_id": "7d1267b6577f13ca880291b0a8b5f9f1287b2e25035975ab01177719ddc3cad7",
+      "tournament_name": "Trnava",
+      "tournament_group": "Trnava",
+      "tournament_key": "trnava",
+      "competitor_a": "Robin Catry",
+      "competitor_b": "Hynek Barton",
+      "identity_key": [
+        "hynek barton",
+        "robin catry"
+      ],
+      "provider": "tennisexplorer",
+      "lookup": {
+        "tournament_name": "Trnava",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Robin Catry",
+          "Hynek Barton"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_match_detail": true
+      },
+      "removal_rule": {
+        "status_must_be_finished": true,
+        "final_score_must_be_complete_and_consistent": true,
+        "ambiguous_or_missing_matches_must_be_kept": true,
+        "tournament_must_match_when_provided": true
+      }
+    }
+  ]
 }
