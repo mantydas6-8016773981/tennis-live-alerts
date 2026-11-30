@@ -43,3 +43,4 @@ Wilson Leite | Diego Fernandez Flores
 === Trnava ===
 Lukas Pokorny | Milos Karol
 Robin Catry | Hynek Barton
+# Trigger resource compilation from current tournament-grouped master
