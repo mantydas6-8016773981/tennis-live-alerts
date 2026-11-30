@@ -1,4 +1,13 @@
-# Preferred format: group rows under a tournament heading.
-# === Tournament Name ===
-# Player One | Player Two
-# Or use one row: Tournament Name | Player One | Player Two
+=== Dove Men+Care Challenger de Temuco ===
+Breno Braga | Maxime Janvier
+Carlos Maria Zarate | Luka Bojicic Ono
+
+=== Challenger Seguros del Estado (Bogota Challenger) ===
+Alvaro Guillen Meza | Stefan Horia Haita
+Juan Pablo Ficovich | Nicolas Jarry
+
+=== Open In Arte Angers Loire ===
+Manon Leonard | Teodora Kostovic
+
+=== WTA 125 Quito ===
+Valentina Vargas | Laura Pigossi
