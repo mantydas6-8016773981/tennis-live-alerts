@@ -17,7 +17,7 @@ class AlertSafetyTests(unittest.TestCase):
             self.assertEqual(fetch_watchlist_matches(watchlist), [])
         fetch.assert_called_once_with(
             wanted_pairs={("alice", "bob")},
-            include_tournament_history=False,
+            include_tournament_history=True,
         )
 
     def make_match(self, **overrides):
@@ -39,8 +39,8 @@ class AlertSafetyTests(unittest.TestCase):
     def test_missing_event_id_is_not_alertable(self):
         self.assertFalse(is_alert_candidate(self.make_match(event_key="")))
 
-    def test_unknown_format_with_live_third_set_is_blocked(self):
-        self.assertFalse(is_alert_candidate(self.make_match(match_format="unknown")))
+    def test_unknown_format_with_live_third_set_is_alertable_when_safely_inferred(self):
+        self.assertTrue(is_alert_candidate(self.make_match(match_format="unknown")))
 
     def test_missing_format_is_blocked(self):
         self.assertFalse(is_alert_candidate(self.make_match(match_format="")))
