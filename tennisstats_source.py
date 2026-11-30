@@ -233,7 +233,10 @@ def _match_from_tournament_object(item, tournament_path, source_url):
         status=_status_from_detail(item.get("status")),
         sets=(integer(item.get("p1TotalScore")), integer(item.get("p2TotalScore"))),
         set_scores=tuple(set_scores),
-        match_format=_format_from_tournament_metadata(\n            item.get("numberOfSets"), tournament_path,\n            item.get("tournamentName") or tournament_path.rsplit("/", 1)[-1],\n        ),
+        match_format=_format_from_tournament_metadata(
+            item.get("numberOfSets"), tournament_path,
+            item.get("tournamentName") or tournament_path.rsplit("/", 1)[-1],
+        ),
         event_key=event_key,
         source_url=source_url,
     )
@@ -290,7 +293,10 @@ def _enrich_with_tournament_data(matches, client):
                 status=status,
                 sets=sets,
                 set_scores=scores,
-                match_format=_format_from_tournament_metadata(\n                    number_of_sets, tournament_path,\n                    item.get("tournamentName") or match.tournament_name,\n                ),
+                match_format=_format_from_tournament_metadata(
+                    number_of_sets, tournament_path,
+                    item.get("tournamentName") or match.tournament_name,
+                ),
                 event_key=event_key,
                 source_url=page_url,
             ))
