@@ -35,14 +35,17 @@ def _match_id(row):
 
 
 def _tournament_groups(matches, player_a, player_b):
+    """Build deterministic, complete tournament groups for either resource."""
     grouped = {}
     for item in matches:
-        tournament = item.get("tournament_name") or "Tournament not specified"
+        tournament = str(item.get("tournament_name") or "").strip()
+        if not tournament:
+            raise ValueError("Every master match must have a verified tournament before resource compilation.")
         group = grouped.setdefault(tournament, [])
         group.append(item["match_id"])
     return [
-        {"tournament_name": tournament, "match_ids": ids}
-        for tournament, ids in grouped.items()
+        {"tournament_name": tournament, "match_ids": sorted(ids)}
+        for tournament, ids in sorted(grouped.items(), key=lambda pair: pair[0].casefold())
     ]
 
 
@@ -55,6 +58,13 @@ def compile_match_outputs(master_path="Matches.txt"):
     rows = parse_rows(raw.decode("utf-8").splitlines(), source_name=str(master))
     if not rows:
         raise ValueError("Matches.txt contains no valid matches; outputs were not replaced.")
+    unlabeled = [row for row in rows if not str(row.get("tournament") or "").strip()]
+    if unlabeled:
+        sample = "; ".join(row["p1"] + " vs " + row["p2"] for row in unlabeled[:5])
+        raise ValueError(
+            f"Refusing to compile resources: {len(unlabeled)} master matches lack tournament labels. "
+            + sample
+        )
 
     alert_matches, cleanup_matches = [], []
     for row in rows:
@@ -63,6 +73,7 @@ def compile_match_outputs(master_path="Matches.txt"):
         alert_matches.append({
             "match_id": match_id,
             "tournament_name": tournament,
+            "tournament_group": tournament,
             "tournament_key": row["tournament_key"],
             "player1": row["p1"],
             "player2": row["p2"],
