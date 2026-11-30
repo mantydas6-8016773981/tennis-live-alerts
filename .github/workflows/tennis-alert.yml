@@ -8,16 +8,16 @@ on:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
       - "match_processing.py"
-      - "tennisstats_source.py"
-      - "test_tennisstats_source.py"
-      - "test_tennisstats247_alerts.py"
+      - "sportstatsapi_source.py"
+      - "test_sportstatsapi_source.py"
+      - "test_sportstatsapi_alerts.py"
       - "test_match_processing.py"
-      - "tennisstats247_alerts.py"
+      - "sportstatsapi_alerts.py"
       - "match_identity.py"
       - "test_match_identity.py"
       - "source_name_aliases.json"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
@@ -42,9 +42,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SPORTSTATS_KEY: ${{ secrets.SPORTSTATS_KEY }}
         run: |
           set -euo pipefail
-          python tennisstats247_alerts.py
+          python sportstatsapi_alerts.py
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
