@@ -21,9 +21,6 @@ class ResourceBCleanupTests(unittest.TestCase):
     @patch("cleanup_tennisstats247_matches.fetch_matches")
     def test_tournament_mismatch_not_verified_by_source_adapter_contract(self, fetch):
         fetch.return_value = [("id1", match(tournament="Quito Open"))]
-        # The adapter is responsible for tournament filtering; cleanup still
-        # rejects a candidate returned under an unexpected tournament.
-        fetch.return_value = []
         self.assertEqual(fetch_verified_matches([row()]), {})
 
     @patch("cleanup_tennisstats247_matches.fetch_matches")
