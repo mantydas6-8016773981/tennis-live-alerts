@@ -56,8 +56,6 @@ def compile_match_outputs(master_path="Matches.txt"):
         raise FileNotFoundError("Matches.txt is missing; refusing to compile empty outputs.")
     raw = master.read_bytes()
     rows = parse_rows(raw.decode("utf-8").splitlines(), source_name=str(master))
-    if not rows:
-        raise ValueError("Matches.txt contains no valid matches; outputs were not replaced.")
     unlabeled = [row for row in rows if not str(row.get("tournament") or "").strip()]
     if unlabeled:
         sample = "; ".join(row["p1"] + " vs " + row["p2"] for row in unlabeled[:5])
