@@ -1,7 +1,7 @@
 import unittest
 
 from tennisexplorer_source import (
-    _abbrev_matches,
+    _abbrev_matches,\n    _same_player,
     is_complete_final_score,
     parse_match_detail_html,
     parse_results_html,
@@ -47,6 +47,13 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertFalse(_abbrev_matches("John Smith", "Loge J."))
         self.assertTrue(_abbrev_matches("Nicolas Villalon Valdes", "Villalon N."))
         self.assertTrue(_abbrev_matches("Mario Gonzalez Fernande", "Gonzalez Fernandez M."))
+        self.assertTrue(_abbrev_matches("Alessio Vasquez", "Vasquez Gehrke A."))
+
+    def test_full_name_verification_allows_extra_source_surname(self):
+        self.assertTrue(_same_player("Alessio Vasquez Gehrke", "Alessio Vasquez"))
+        self.assertTrue(_same_player("Vasquez Gehrke Alessio", "Alessio Vasquez"))
+        self.assertFalse(_same_player("Alessio Vasquez", "Alessio Vasquez Gehrke"))
+        self.assertFalse(_same_player("Alessio Garcia", "Alessio Vasquez"))
 
     def test_detail_page_extracts_full_names_and_score(self):
         html = """
