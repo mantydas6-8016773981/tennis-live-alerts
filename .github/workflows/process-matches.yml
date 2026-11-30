@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: matches-resource-compiler
+  group: matches-txt-writer
   cancel-in-progress: false
 
 jobs:
