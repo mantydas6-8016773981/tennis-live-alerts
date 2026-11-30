@@ -1,2 +1,4 @@
-# Add new matches below in this format:
-# Full Player One | Full Player Two
+# Preferred format: group rows under a tournament heading.
+# === Tournament Name ===
+# Player One | Player Two
+# Or use one row: Tournament Name | Player One | Player Two
