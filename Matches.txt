@@ -1,17 +1,12 @@
 === Angers ===
-Anna-Lena Friedsam | Lisa Pigato
-Darya Khamutsianskaya | Jessika Ponchet
 Sonay Kartal | Barbora Palicova
 
 === Bogota 2 ===
-Adhithya Ganesan | Nicolas Hollender
 Alvaro Guillen Meza | Stefan Horia Haita
 Jesse Flores | Patricio Alvarado
-Lorenzo Claverie | Alexander Bernard
 Tomas Farjat | Gray Voelzke
 
 === Chisinau 2 ===
-Nino Ehrenschneider | Nikita Belozertsev
 
 === Hersonissos 5 ===
 Benjamin Pietri | Tomas Curras Abasolo
@@ -29,18 +24,13 @@ Valentina Vargas | Laura Pigossi
 Zhibek Kulambayeva | Martina Colmegna
 
 === Soma Bay ===
-Alec Beckley | Faris Zakaria
 Matteo Sciahbasi | Vardan Manukyan
-Yanaki Milev | Aaron Funk
 
 === Temuco ===
 Alessio Vasquez | Boris Arias
 Breno Braga | Maxime Janvier
 Federico Aguilar Cardoz | Federico Zeballos
-Nicolas Villalon Valdes | Ignacio Antonio Becerra
 Wilson Leite | Diego Fernandez Flores
 
 === Trnava ===
-Lukas Pokorny | Milos Karol
 Robin Catry | Hynek Barton
-# Trigger resource compilation from current tournament-grouped master
