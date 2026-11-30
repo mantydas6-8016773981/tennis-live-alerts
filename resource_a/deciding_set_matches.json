@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "resource": "deciding_set_alerts",
-  "provider": "livetennisapi",
-  "master_sha256": "2e9cb8b4bdfa60ad9a5ea604594c8107ad72016a80b8418fd76fc3937c108624",
-  "match_count": 5,
+  "provider": "skyfair",
+  "master_sha256": "8816c494d8908cfbd606714b769a418f0537b2e357405be31ef0fadefa373af2",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Angers",
@@ -19,6 +19,26 @@
       ]
     },
     {
+      "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
+      "match_ids": [
+        "0582d4efb0e5f44539e7aa9430d9806ed8307f1d4dc456f211504b6e1b279550",
+        "aff75eae2635b586ce7c2e4a8d802277e300a52c1b92a9cd03d3fe0bf40a73c0"
+      ]
+    },
+    {
+      "tournament_name": "Dove Men+Care Challenger de Temuco",
+      "match_ids": [
+        "12457419ee7c3db21f9c2fd5651d71e5b22b20c758e9973cc02517a4ff76eb2c",
+        "d9ee97990a4674a0b953def2930f84096b1b3375d6feac461150d260a5517f70"
+      ]
+    },
+    {
+      "tournament_name": "Open In Arte Angers Loire",
+      "match_ids": [
+        "21d2b183c77000e7567606481bb9902083b5df42ac36d02630c9aa0603f0178c"
+      ]
+    },
+    {
       "tournament_name": "Quito Open",
       "match_ids": [
         "da5545a7e330767181f6f1b536774d477b638d232cb1b88be9c3eb01dbb75ef0"
@@ -28,6 +48,12 @@
       "tournament_name": "Temuco Challenger",
       "match_ids": [
         "9b04f27b1023b4b8a0d19d3eb515e61978075830dcce88576238d3f0003a78e4"
+      ]
+    },
+    {
+      "tournament_name": "WTA 125 Quito",
+      "match_ids": [
+        "95ef76f4249923694ac9154f07f769342d0adb83cdb434e61467fffa642087cb"
       ]
     }
   ],
@@ -43,7 +69,7 @@
         "manon leonard",
         "teodora kostovic"
       ],
-      "provider": "livetennisapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Angers",
         "require_tournament_match_when_provided": true,
@@ -74,7 +100,7 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
-      "provider": "livetennisapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -105,7 +131,7 @@
         "juan pablo ficovich",
         "nicolas jarry"
       ],
-      "provider": "livetennisapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -136,7 +162,7 @@
         "laura pigossi",
         "valentina vargas"
       ],
-      "provider": "livetennisapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Quito Open",
         "require_tournament_match_when_provided": true,
@@ -167,13 +193,199 @@
         "carlos maria zarate",
         "luka bojicic ono"
       ],
-      "provider": "livetennisapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Temuco Challenger",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Carlos Maria Zarate",
           "Luka Bojicic Ono"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "12457419ee7c3db21f9c2fd5651d71e5b22b20c758e9973cc02517a4ff76eb2c",
+      "tournament_name": "Dove Men+Care Challenger de Temuco",
+      "tournament_group": "Dove Men+Care Challenger de Temuco",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Breno Braga",
+      "player2": "Maxime Janvier",
+      "identity_key": [
+        "breno braga",
+        "maxime janvier"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Dove Men+Care Challenger de Temuco",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Breno Braga",
+          "Maxime Janvier"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "d9ee97990a4674a0b953def2930f84096b1b3375d6feac461150d260a5517f70",
+      "tournament_name": "Dove Men+Care Challenger de Temuco",
+      "tournament_group": "Dove Men+Care Challenger de Temuco",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Carlos Maria Zarate",
+      "player2": "Luka Bojicic Ono",
+      "identity_key": [
+        "carlos maria zarate",
+        "luka bojicic ono"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Dove Men+Care Challenger de Temuco",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Carlos Maria Zarate",
+          "Luka Bojicic Ono"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "aff75eae2635b586ce7c2e4a8d802277e300a52c1b92a9cd03d3fe0bf40a73c0",
+      "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
+      "tournament_group": "Challenger Seguros del Estado (Bogota Challenger)",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "player1": "Alvaro Guillen Meza",
+      "player2": "Stefan Horia Haita",
+      "identity_key": [
+        "alvaro guillen meza",
+        "stefan horia haita"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Alvaro Guillen Meza",
+          "Stefan Horia Haita"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0582d4efb0e5f44539e7aa9430d9806ed8307f1d4dc456f211504b6e1b279550",
+      "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
+      "tournament_group": "Challenger Seguros del Estado (Bogota Challenger)",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "player1": "Juan Pablo Ficovich",
+      "player2": "Nicolas Jarry",
+      "identity_key": [
+        "juan pablo ficovich",
+        "nicolas jarry"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Juan Pablo Ficovich",
+          "Nicolas Jarry"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "21d2b183c77000e7567606481bb9902083b5df42ac36d02630c9aa0603f0178c",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Manon Leonard",
+      "player2": "Teodora Kostovic",
+      "identity_key": [
+        "manon leonard",
+        "teodora kostovic"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Manon Leonard",
+          "Teodora Kostovic"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "95ef76f4249923694ac9154f07f769342d0adb83cdb434e61467fffa642087cb",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "player1": "Valentina Vargas",
+      "player2": "Laura Pigossi",
+      "identity_key": [
+        "laura pigossi",
+        "valentina vargas"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Valentina Vargas",
+          "Laura Pigossi"
         ],
         "require_unique_match": true
       },
