@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date, timedelta
 from urllib.parse import urljoin
 
 import requests
@@ -136,21 +137,34 @@ def _abbrev_matches(full_name, abbreviated):
         ):
             return True
 
-    if len(short[-1]) == 1:
-        initial, surname = short[-1], short[:-1]
-    elif len(short[0]) == 1:
-        initial, surname = short[0], short[1:]
-    else:
-        return False
-    if not surname or full[0][0] != initial:
-        return False
-
-    full_surnames = full[1:]
-    return any(
-        a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a)))
-        for a in surname
-        for b in full_surnames
-    )
+    # TennisExplorer commonly formats initials as "Ficovich J.P.".
+    # Match one-to-three initials against given-name initials and require
+    # every surname token to match a distinct full-name token.
+    for initial_index, initials in enumerate(short):
+        if not (1 <= len(initials) <= 3 and initials.isalpha()):
+            continue
+        surname = short[:initial_index] + short[initial_index + 1:]
+        if not surname:
+            continue
+        remaining = list(enumerate(full))
+        for wanted in sorted(surname, key=len, reverse=True):
+            found = next((
+                index for index, candidate in remaining
+                if candidate == wanted or (
+                    min(len(candidate), len(wanted)) >= 5
+                    and (candidate.startswith(wanted) or wanted.startswith(candidate))
+                )
+            ), None)
+            if found is None:
+                break
+            remaining = [(index, candidate) for index, candidate in remaining if index != found]
+        else:
+            given_initials = "".join(full[index][0] for index, _ in remaining)
+            if len(initials) == 1 and any(full[index][0] == initials for index, _ in remaining):
+                return True
+            if len(initials) > 1 and given_initials.startswith(initials):
+                return True
+    return False
 
 def parse_results_html(html, base_url=RESULTS_URL):
     """Extract result cards and inherit the tournament heading above each group."""
@@ -252,14 +266,41 @@ def is_confirmed_finished(match):
     return match.status == "finished" and is_complete_final_score(match.set_scores)
 
 
-def fetch_matches(watchlist, session=None):
-    """Find candidate result rows, fetch detail pages, and verify exact full-name pairs."""
+def _daily_results_urls(days_back=3, today=None):
+    """Build a rolling window of dated all-tour results pages."""
+    if days_back < 0:
+        raise ValueError("days_back must be zero or greater.")
+    current = today or date.today()
+    return [
+        RESULTS_URL + f"?type=all&year={day.year}&month={day.month:02d}&day={day.day:02d}"
+        for offset in range(days_back, -1, -1)
+        for day in [current - timedelta(days=offset)]
+    ]
+
+
+def fetch_matches(watchlist, session=None, days_back=3, today=None):
+    """Find candidates across recent daily boards and verify exact full-name pairs."""
     client = session or _session_with_retries()
-    response = client.get(RESULTS_URL, headers=HEADERS, timeout=30)
-    response.raise_for_status()
-    cards = parse_results_html(response.text, response.url)
+    cards, seen_detail_urls = [], set()
+    successful_boards = 0
+    for results_url in _daily_results_urls(days_back=days_back, today=today):
+        try:
+            response = client.get(results_url, headers=HEADERS, timeout=30)
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            print("TENNISEXPLORER RESULTS PAGE FAILED:", results_url, "|", repr(exc))
+            continue
+        successful_boards += 1
+        for card in parse_results_html(response.text, response.url):
+            if card["detail_url"] in seen_detail_urls:
+                continue
+            seen_detail_urls.add(card["detail_url"])
+            cards.append(card)
+
+    print("TENNISEXPLORER DAILY BOARDS:", successful_boards, "/", days_back + 1)
+    print("TENNISEXPLORER UNIQUE RESULT CARDS:", len(cards))
     print("TENNISEXPLORER CARD SAMPLE:", [
-        (card["abbrev1"], card["abbrev2"], card["detail_url"])
+        (card["abbrev1"], card["abbrev2"], card["tournament_name"], card["detail_url"])
         for card in cards[:40]
     ])
     output = []
@@ -292,9 +333,7 @@ def fetch_matches(watchlist, session=None):
             print("TENNISEXPLORER TOURNAMENT MISMATCH:", row["line"], "| source:", card_tournament)
             continue
         try:
-            detail_response = client.get(
-                card["detail_url"], headers=HEADERS, timeout=30
-            )
+            detail_response = client.get(card["detail_url"], headers=HEADERS, timeout=30)
             detail_response.raise_for_status()
             match = parse_match_detail_html(
                 detail_response.text, detail_response.url,
@@ -316,6 +355,5 @@ def fetch_matches(watchlist, session=None):
                   match.player1, "vs", match.player2)
             continue
         output.append((row["match_id"], match))
-    print("TENNISEXPLORER RESULT CARDS:", len(cards))
     print("TENNISEXPLORER WATCHLIST MATCHES VERIFIED:", len(output), "/", len(watchlist))
     return output
