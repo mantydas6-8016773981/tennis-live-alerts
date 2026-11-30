@@ -1,7 +1,8 @@
 import unittest
 
 from tennisexplorer_source import (
-    _abbrev_matches,\n    _same_player,
+    _abbrev_matches,
+    _same_player,
     is_complete_final_score,
     parse_match_detail_html,
     parse_results_html,
