@@ -10,7 +10,7 @@ class MatchProcessingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             master = root / "Matches.txt"
-            master.write_text("Player One | Player Two\nPlayer Three | Player Four\n", encoding="utf-8")
+            master.write_text("=== Event Alpha ===\nPlayer One | Player Two\n=== Event Beta ===\nPlayer Three | Player Four\n", encoding="utf-8")
             import match_processing
             old_a, old_b = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
             try:
@@ -72,6 +72,12 @@ class MatchProcessingTests(unittest.TestCase):
                 self.assertEqual(a["match_count"], 2)
                 self.assertEqual(a["tournament_groups"], b["tournament_groups"])
                 self.assertEqual(
+                    [g["tournament_name"] for g in a["tournament_groups"]],
+                    ["ATP Challenger Temuco", "ITF M25 Antalya"],
+                )
+                self.assertTrue(all(m["tournament_group"] == m["tournament_name"] for m in a["matches"]))
+                self.assertTrue(all(m["tournament_group"] == m["tournament_name"] for m in b["matches"]))
+                self.assertEqual(
                     [m["tournament_name"] for m in a["matches"]],
                     ["ITF M25 Antalya", "ATP Challenger Temuco"],
                 )
@@ -83,24 +89,12 @@ class MatchProcessingTests(unittest.TestCase):
             finally:
                 match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
 
-    def test_legacy_rows_are_kept_in_unassigned_tournament_group(self):
+    def test_legacy_rows_without_tournament_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            master = root / "Matches.txt"
-            master.write_text("Player One | Player Two\n", encoding="utf-8")
-            import match_processing
-            old_a, old_b = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
-            try:
-                match_processing.ALERT_OUTPUT = root / "resource_a.json"
-                match_processing.CLEANUP_OUTPUT = root / "resource_b.json"
-                a, b = compile_match_outputs(master)
-                self.assertEqual(a["tournament_groups"], [{
-                    "tournament_name": "Tournament not specified",
-                    "match_ids": [a["matches"][0]["match_id"]],
-                }])
-                self.assertEqual(a["tournament_groups"], b["tournament_groups"])
-            finally:
-                match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
+            master = Path(tmp) / "Matches.txt"
+            master.write_text("Player One | Player Two\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "lack tournament labels"):
+                compile_match_outputs(master)
 
 
 if __name__ == "__main__":
