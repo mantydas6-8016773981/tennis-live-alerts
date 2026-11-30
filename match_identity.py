@@ -30,6 +30,17 @@ def normalize_name(value):
     return SOURCE_NAME_ALIASES.get(normalized, normalized)
 
 
+def normalize_tournament(value):
+    """Normalize a tournament label without guessing aliases."""
+    return _normalize_raw(value)
+
+
+def same_tournament(wanted, source):
+    """Conservative tournament comparison: exact normalized label or full containment."""
+    left, right = normalize_tournament(wanted), normalize_tournament(source)
+    return bool(left and right and (left == right or left in right or right in left))
+
+
 def pair_key(p1, p2):
     """Order-independent key made from both complete normalized player names."""
     names = sorted((normalize_name(p1), normalize_name(p2)))
@@ -39,36 +50,65 @@ def pair_key(p1, p2):
 
 
 def parse_watchlist_line(line):
-    """Parse the unambiguous format: Full Player One | Full Player Two."""
+    """Parse legacy two-column player rows."""
     value = str(line or "").strip()
-    if value.count(WATCHLIST_DELIMITER) != 1:
+    parts = [part.strip() for part in value.split("|")]
+    if len(parts) != 2 or not all(parts):
         return None
-    p1, p2 = (part.strip() for part in value.split(WATCHLIST_DELIMITER, 1))
-    if not normalize_name(p1) or not normalize_name(p2):
-        return None
+    p1, p2 = parts
     if pair_key(p1, p2) is None:
         return None
     return p1, p2
 
 
 def parse_rows(lines, source_name="match list", reject_duplicates=True):
-    """Validate rows and reject duplicate canonical player pairs."""
+    """Parse legacy rows, explicit Tournament | Player | Player rows and tournament sections.
+
+    Section syntax: === Tournament Name === followed by Player One | Player Two.
+    A three-column row can appear anywhere and overrides the current section.
+    """
     rows = []
+    current_tournament = ""
     for line_number, raw in enumerate(lines, start=1):
         line = str(raw).strip()
         if not line or line.startswith("#"):
             continue
-        parsed = parse_watchlist_line(line)
-        if parsed is None:
+        section = re.fullmatch(r"===\s*(.*?)\s*===", line)
+        if section:
+            current_tournament = section.group(1).strip()
+            if not current_tournament:
+                raise ValueError(f"Empty tournament section in {source_name} row {line_number}.")
+            continue
+        parts = [part.strip() for part in line.split("|")]
+        if len(parts) == 3 and [p.casefold() for p in parts] == [
+            "tournament name", "player one", "player two"
+        ]:
+            continue
+        if len(parts) == 3 and all(parts):
+            tournament, p1, p2 = parts
+        elif len(parts) == 2 and all(parts):
+            p1, p2 = parts
+            tournament = current_tournament
+        else:
             raise ValueError(
                 f"Invalid {source_name} row {line_number}: {line!r}. "
-                f"Expected exactly one {WATCHLIST_DELIMITER!r} delimiter."
+                "Expected Player One | Player Two or Tournament | Player One | Player Two."
             )
-        p1, p2 = parsed
-        rows.append({"line": line, "p1": p1, "p2": p2, "key": pair_key(p1, p2)})
-    keys = [row["key"] for row in rows]
-    if reject_duplicates and len(keys) != len(set(keys)):
-        raise ValueError(f"{source_name} contains duplicate player-pair entries.")
+        key = pair_key(p1, p2)
+        tournament_key = normalize_tournament(tournament)
+        if key is None:
+            raise ValueError(f"Invalid or identical player names in {source_name} row {line_number}.")
+        rows.append({
+            "line": line,
+            "tournament": tournament,
+            "tournament_key": tournament_key,
+            "p1": p1,
+            "p2": p2,
+            "key": key,
+        })
+    identities = [(row["tournament_key"], row["key"]) for row in rows]
+    if reject_duplicates and len(identities) != len(set(identities)):
+        raise ValueError(f"{source_name} contains duplicate tournament/player-pair entries.")
     return rows
 
 
@@ -82,20 +122,19 @@ def load_watchlist(path="Matches.txt"):
 
 
 def merge_new_matches(existing_lines, incoming_lines):
-    """Append unique incoming pairs; never replace or reorder existing watchlist rows."""
+    """Append unique tournament/player identities; preserve original row order."""
     existing = parse_rows(existing_lines, source_name="Matches.txt")
-    incoming = parse_rows(
-        incoming_lines, source_name="NewMatches.txt", reject_duplicates=False
-    )
-    seen = {row["key"] for row in existing}
+    incoming = parse_rows(incoming_lines, source_name="NewMatches.txt", reject_duplicates=False)
+    seen = {(row["tournament_key"], row["key"]) for row in existing}
     additions = []
     duplicates = 0
     for row in incoming:
-        if row["key"] in seen:
+        identity = (row["tournament_key"], row["key"])
+        if identity in seen:
             duplicates += 1
             continue
         additions.append(row)
-        seen.add(row["key"])
+        seen.add(identity)
     return existing, additions, duplicates
 
 
