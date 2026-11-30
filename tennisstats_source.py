@@ -132,15 +132,14 @@ def _extract_tournament_match_objects(html):
     """Extract embedded match JSON objects without assuming property order.
 
     TennisStats247 changes the order and optional presence of fields in its
-    server-rendered payload. A regex tied to id/tournamentId/stageName order
-    silently drops otherwise valid matches. Scan balanced JSON objects and
-    retain only objects with both player names and a match ID.
+    server-rendered payload. Scan every balanced JSON object, including
+    nested objects inside arrays, and retain match records with both player
+    names and a stable match ID.
     """
     decoded = html.replace('\\\"', '"')
     objects = []
     seen = set()
-    depth = 0
-    start = None
+    starts = []
     in_string = False
     escaped = False
     for index, char in enumerate(decoded):
@@ -155,27 +154,23 @@ def _extract_tournament_match_objects(html):
         if char == '"':
             in_string = True
         elif char == "{":
-            if depth == 0:
-                start = index
-            depth += 1
-        elif char == "}" and depth:
-            depth -= 1
-            if depth == 0 and start is not None:
-                fragment = decoded[start:index + 1]
-                start = None
-                if '"p1Name"' not in fragment or '"p2Name"' not in fragment:
-                    continue
-                try:
-                    item = json.loads(fragment)
-                except json.JSONDecodeError:
-                    continue
-                if not isinstance(item, dict) or not item.get("p1Name") or not item.get("p2Name"):
-                    continue
-                match_id = str(item.get("id") or "").strip()
-                if not match_id or match_id in seen:
-                    continue
-                seen.add(match_id)
-                objects.append(item)
+            starts.append(index)
+        elif char == "}" and starts:
+            object_start = starts.pop()
+            fragment = decoded[object_start:index + 1]
+            if '"p1Name"' not in fragment or '"p2Name"' not in fragment:
+                continue
+            try:
+                item = json.loads(fragment)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(item, dict) or not item.get("p1Name") or not item.get("p2Name"):
+                continue
+            match_id = str(item.get("id") or "").strip()
+            if not match_id or match_id in seen:
+                continue
+            seen.add(match_id)
+            objects.append(item)
     return objects
 
 def _format_from_number_of_sets(value):
