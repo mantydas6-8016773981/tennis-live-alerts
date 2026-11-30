@@ -23,9 +23,11 @@ ATP Challenger Temuco | Player Five | Player Six
 
 A tournament section applies to subsequent two-column player rows until another section starts. A three-column row carries its own tournament regardless of the current section. Blank lines and lines beginning with `#` are ignored.
 
-## Backward compatibility
+## Mandatory tournament identity
 
-Existing two-column rows without a tournament section remain valid. They are compiled into a **Tournament not specified** group. These rows can only be matched by the complete normalized player pair, and ambiguous source matches are rejected. Tournament-first verification is only possible after a real tournament name is added; the compiler never invents one.
+Every **new** match must include its tournament name. Use a tournament section or a three-column row. New two-column rows without a tournament are rejected by intake. Tournament names are not guessed from player names.
+
+Older two-column rows already in the master are temporarily retained while they are safely backfilled from source records. They are explicitly counted as unresolved and are not considered tournament-grouped. The goal is zero unlabeled rows; a single "Tournament not specified" bucket is not an acceptable final state.
 
 ## Matching and safety
 
