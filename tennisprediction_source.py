@@ -36,12 +36,11 @@ def _date_urls(days_back=7, future_days=1, today=None):
 
 
 def _player(row):
-    for a in row.find_all("a", href=True):
-        name = " ".join(a.get_text(" ", strip=True).split())
-        if len(name.split()) >= 2 and re.search(r"[A-Za-z]", name):
-            return a
+    for anchor in row.find_all("a", href=True):
+        name = " ".join(anchor.get_text(" ", strip=True).split())
+        if "/player" in anchor["href"].lower() and len(name.split()) >= 2:
+            return anchor
     return None
-
 
 def _clean(name):
     name = re.sub(r"\([^)]*\)|\[[^]]*\]", "", name)
