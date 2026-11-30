@@ -28,6 +28,18 @@ def serialize_master(rows):
     return "\n".join(lines) + ("\n" if lines else "")
 
 
+def validate_new_matches_have_tournaments(additions):
+    """Reject new rows without a tournament; never infer an event from names alone."""
+    unlabeled = [row for row in additions if not row.get("tournament")]
+    if unlabeled:
+        preview = "; ".join(row["line"] for row in unlabeled[:5])
+        raise ValueError(
+            "Every new match must include its tournament name. "
+            "Use a === Tournament Name === section or Tournament | Player 1 | Player 2. "
+            f"Unlabeled rows: {preview}"
+        )
+
+
 def main():
     if not MASTER.exists():
         raise SystemExit("Matches.txt is missing; refusing to create/replace the master list.")
@@ -46,14 +58,10 @@ def main():
     combined = existing + additions
     # Every newly submitted match must carry a tournament identity. Legacy
     # rows are preserved until their tournament can be backfilled from a source.
-    unlabeled_additions = [row for row in additions if not row.get("tournament")]
-    if unlabeled_additions:
-        preview = "; ".join(row["line"] for row in unlabeled_additions[:5])
-        raise SystemExit(
-            "REJECTED: every new match must include its tournament name. "
-            "Use a === Tournament Name === section or Tournament | Player 1 | Player 2. "
-            f"Unlabeled rows: {preview}"
-        )
+    try:
+        validate_new_matches_have_tournaments(additions)
+    except ValueError as exc:
+        raise SystemExit("REJECTED: " + str(exc))
 
     if additions:
         MASTER.write_text(
