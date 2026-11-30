@@ -40,6 +40,19 @@ def is_alert_candidate(match, tournament=""):
     )
 
 
+def assign_board_matches(watchlist, board):
+    """Assign each source event to one master row only; skip cross-row ambiguity."""
+    assigned = {}
+    ambiguous = set()
+    for match in board:
+        owners = [row for row in watchlist if watchlist_row_matches(row, match)]
+        if len(owners) == 1:
+            assigned.setdefault(owners[0]["match_id"], []).append(match)
+        elif len(owners) > 1:
+            ambiguous.update(row["match_id"] for row in owners)
+    return assigned, ambiguous
+
+
 def fetch_watchlist_matches(watchlist):
     # One public page request returns the live tennis board; filter locally.
     return fetch_live_matches()
@@ -80,9 +93,14 @@ def main():
         alerted = set(json.loads(HISTORY.read_text(encoding="utf-8")))
     except (FileNotFoundError, json.JSONDecodeError):
         alerted = set()
+    assigned, ambiguous_rows = assign_board_matches(watchlist, board)
     sent = checked = not_on_board = ambiguous = 0
     for row in watchlist:
-        hits = [match for match in board if watchlist_row_matches(row, match)]
+        if row["match_id"] in ambiguous_rows:
+            ambiguous += 1
+            print("SKIP: SkyFair pair matches multiple master rows:", row["line"])
+            continue
+        hits = assigned.get(row["match_id"], [])
         if len(hits) != 1:
             if not hits:
                 not_on_board += 1

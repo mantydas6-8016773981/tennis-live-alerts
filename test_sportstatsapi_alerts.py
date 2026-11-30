@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from sportstatsapi_alerts import is_alert_candidate, watchlist_row_matches
+from sportstatsapi_alerts import assign_board_matches, is_alert_candidate, watchlist_row_matches
 
 
 class SkyFairAlertMatchingTests(unittest.TestCase):
@@ -47,9 +47,16 @@ class SkyFairAlertMatchingTests(unittest.TestCase):
         )))
 
     def test_provider_has_no_tournament_label_master_tournament_is_retained(self):
-        row = {"p1": "Player One", "p2": "Player Two", "tournament": "Bogota Challenger"}
+        row = {"p1": "Player One", "p2": "Player Two", "tournament": "Bogota Challenger", "match_id": "id1"}
         # SkyFair's live row omits tournament; the master list remains the tournament authority.
         self.assertTrue(watchlist_row_matches(row, self.make_match(tournament_name="")))
+
+    def test_same_pair_in_two_master_tournaments_is_ambiguous(self):
+        first = {"p1": "Player One", "p2": "Player Two", "tournament": "Event A", "match_id": "id1"}
+        second = {"p1": "Player One", "p2": "Player Two", "tournament": "Event B", "match_id": "id2"}
+        assigned, ambiguous = assign_board_matches([first, second], [self.make_match()])
+        self.assertEqual(assigned, {})
+        self.assertEqual(ambiguous, {"id1", "id2"})
 
 
 if __name__ == "__main__":
