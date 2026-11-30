@@ -80,6 +80,34 @@ def _same_player(source_name, requested_name):
         remaining.pop(found)
     return True
 
+def _same_tournament_context(wanted, source):
+    """Compare event labels after removing provider circuit words and round numbers.
+
+    This is used only after both abbreviated player names identify one unique
+    result card, and the full names are verified on its detail page.
+    """
+    if same_tournament(wanted, source):
+        return True
+
+    ignored = {
+        "atp", "wta", "itf", "challenger", "futures", "tennis",
+        "men", "mens", "women", "womens", "singles", "doubles",
+        "qualifying", "qualification",
+    }
+
+    def signature(value):
+        tokens = normalize_name(value).split()
+        return {
+            token for token in tokens
+            if token not in ignored
+            and not token.isdigit()
+            and not re.fullmatch(r"[mw]\\d+", token)
+        }
+
+    left, right = signature(wanted), signature(source)
+    return bool(left and right and (left == right or left.issubset(right) or right.issubset(left)))
+
+
 def _abbrev_matches(full_name, abbreviated):
     """Match TE full names and surname/initial rows, including compound surnames.
 
@@ -118,11 +146,18 @@ def _abbrev_matches(full_name, abbreviated):
     )
 
 def parse_results_html(html, base_url=RESULTS_URL):
-    """Extract two-row match cards and their detail links from TennisExplorer results."""
+    """Extract result cards and inherit the tournament heading above each group."""
     soup = BeautifulSoup(html, "html.parser")
     cards = []
     seen = set()
+    current_tournament = ""
     for first in soup.select("tr"):
+        heading = first.select_one(
+            "a[href*='/tournament/'], a[href*='/tournaments/']"
+        )
+        if heading:
+            current_tournament = heading.get_text(" ", strip=True)
+            continue
         second = first.find_next_sibling("tr")
         if second is None:
             continue
@@ -138,13 +173,14 @@ def parse_results_html(html, base_url=RESULTS_URL):
         cards.append({
             "abbrev1": a.get_text(" ", strip=True),
             "abbrev2": b.get_text(" ", strip=True),
+            "tournament_name": current_tournament,
             "detail_url": url,
         })
     return cards
 
 
-def parse_match_detail_html(html, source_url):
-    """Read the first two full player profile names and the match's set-score tuple."""
+def parse_match_detail_html(html, source_url, fallback_tournament_name=""):
+    """Read full player names, scores and tournament; use the results-board group as fallback."""
     soup = BeautifulSoup(html, "html.parser")
     players = []
     for link in soup.select("a[href*='/player/']"):
@@ -168,7 +204,7 @@ def parse_match_detail_html(html, source_url):
             for item in score_match.group(1).split(",")
         )
     tournament_node = soup.select_one("a[href*='/tournament/'], a[href*='/tournaments/'], .tournament-name, .tournament")
-    tournament_name = tournament_node.get_text(" ", strip=True) if tournament_node else ""
+    tournament_name = tournament_node.get_text(" ", strip=True) if tournament_node else str(fallback_tournament_name or "").strip()
     event_match = re.search(r"[?&]id=(\d+)", source_url)
     event_key = "tennisexplorer:" + event_match.group(1) if event_match else source_url
     status = "finished" if is_complete_final_score(scores) else "unknown"
@@ -230,23 +266,37 @@ def fetch_matches(watchlist, session=None):
                 and _abbrev_matches(p2, card["abbrev1"])
             )
         ]
+        wanted_tournament = str(row.get("tournament") or "").strip()
+        if len(candidates) > 1 and wanted_tournament:
+            candidates = [
+                card for card in candidates
+                if _same_tournament_context(wanted_tournament, card.get("tournament_name", ""))
+            ]
         if len(candidates) != 1:
             print("TENNISEXPLORER CANDIDATE COUNT:", row["line"], "|", len(candidates))
             continue
+        card = candidates[0]
+        card_tournament = str(card.get("tournament_name") or "").strip()
+        if wanted_tournament and card_tournament and not _same_tournament_context(
+            wanted_tournament, card_tournament
+        ):
+            print("TENNISEXPLORER TOURNAMENT MISMATCH:", row["line"], "| source:", card_tournament)
+            continue
         try:
             detail_response = client.get(
-                candidates[0]["detail_url"], headers=HEADERS, timeout=30
+                card["detail_url"], headers=HEADERS, timeout=30
             )
             detail_response.raise_for_status()
             match = parse_match_detail_html(
-                detail_response.text, detail_response.url
+                detail_response.text, detail_response.url,
+                fallback_tournament_name=card_tournament,
             )
         except (requests.RequestException, ValueError) as exc:
             print("TENNISEXPLORER DETAIL FETCH/PARSE FAILED:", row["line"], "|", repr(exc))
             continue
-        wanted_tournament = str(row.get("tournament") or "").strip()
-        if wanted_tournament and not same_tournament(wanted_tournament, match.tournament_name):
-            print("TENNISEXPLORER TOURNAMENT MISMATCH/UNKNOWN:", row["line"], "| source:", match.tournament_name or "not exposed")
+        source_tournament = match.tournament_name or card_tournament
+        if wanted_tournament and not _same_tournament_context(wanted_tournament, source_tournament):
+            print("TENNISEXPLORER TOURNAMENT MISMATCH/UNKNOWN:", row["line"], "| source:", source_tournament or "not exposed")
             continue
         exact_pair = (
             (_same_player(match.player1, p1) and _same_player(match.player2, p2))
