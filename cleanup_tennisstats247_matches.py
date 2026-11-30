@@ -65,7 +65,7 @@ def main():
     for line, match in removed:
         print("REMOVE:", line, "|", match.status, "|", match.set_scores, "|", match.event_key)
     if removed:
-        MASTER.write_text("".join(line + "\n" for line in kept), encoding="utf-8")
+        MASTER.write_text(serialize_grouped(kept), encoding="utf-8")
         compile_match_outputs(MASTER)
         print("APPLIED: uniquely matched, confirmed finished rows removed.")
         print("RESOURCE A AND RESOURCE B RECOMPILED FROM UPDATED MASTER.")
