@@ -129,48 +129,30 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
 
 
 def _extract_tournament_match_objects(html):
-    """Extract embedded match JSON objects without assuming property order.
+    """Extract flat match records embedded in TennisStats247's RSC payload.
 
-    TennisStats247 changes the order and optional presence of fields in its
-    server-rendered payload. Scan every balanced JSON object, including
-    nested objects inside arrays, and retain match records with both player
-    names and a stable match ID.
+    The site serializes match objects inside escaped React server-component
+    strings. Normalize escaped quotes, then scan every flat JSON object rather
+    than assuming a particular property order or surrounding wrapper shape.
     """
     decoded = re.sub(r'\\+"', '"', html)
     objects = []
     seen = set()
-    starts = []
-    in_string = False
-    escaped = False
-    for index, char in enumerate(decoded):
-        if in_string:
-            if escaped:
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == '"':
-                in_string = False
+    for found in re.finditer(r"\{[^{}]*\}", decoded, re.DOTALL):
+        fragment = found.group(0)
+        if '"p1Name"' not in fragment or '"p2Name"' not in fragment:
             continue
-        if char == '"':
-            in_string = True
-        elif char == "{":
-            starts.append(index)
-        elif char == "}" and starts:
-            object_start = starts.pop()
-            fragment = decoded[object_start:index + 1]
-            if '"p1Name"' not in fragment or '"p2Name"' not in fragment:
-                continue
-            try:
-                item = json.loads(fragment)
-            except json.JSONDecodeError:
-                continue
-            if not isinstance(item, dict) or not item.get("p1Name") or not item.get("p2Name"):
-                continue
-            match_id = str(item.get("id") or "").strip()
-            if not match_id or match_id in seen:
-                continue
-            seen.add(match_id)
-            objects.append(item)
+        try:
+            item = json.loads(fragment)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(item, dict) or not item.get("p1Name") or not item.get("p2Name"):
+            continue
+        match_id = str(item.get("id") or "").strip()
+        if not match_id or match_id in seen:
+            continue
+        seen.add(match_id)
+        objects.append(item)
     return objects
 
 def _format_from_number_of_sets(value):
