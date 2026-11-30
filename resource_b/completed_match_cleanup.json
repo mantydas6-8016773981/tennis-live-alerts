@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "tennisexplorer",
-  "master_sha256": "22e405728d1fa045839a5f042595635c2aa356e6566c702c761e153fc88f8c6a",
-  "match_count": 37,
+  "master_sha256": "8f1b67f011bdf6fbb6d3f60a9f4aad4415e994655607090902c122eaa985b7f3",
+  "match_count": 35,
   "tournament_groups": [
     {
       "tournament_name": "Tournament not specified",
@@ -18,12 +18,10 @@
         "76854d84f27e73eae673fb92159967e19bda54e50b85235e325bc911e4110aa1",
         "1c7fb09c4b66365333f0f61e9db2690dd39b7d98659915c4236265292df07dc7",
         "3b5a97e27c29c968e28acdef0220d88f45a55a872b9ad75d92003265c59a8a6b",
-        "94fa2cf997734fb1ec7372b7c1d26b3426987b0540509911ee723533eb8ed3a8",
         "abe1b0289fa2986cde82a922d65a70a9c165c3101eadab600c2624b8f7f8efb9",
         "700487f39360b04cf18241fb8285e7cf66c4a7a12c59cceb6f5e6a80c8ff9fd3",
         "6348918a08b4a0bb3b1432bedc1ff57cc301fc94240f1b767b5b5df13de95d49",
         "1e8bc95658aa7c92f0d0d113ae36da020b5cc9e561f8ce19e7b604b0df5e67f9",
-        "1202c7a17438d03a4e8a2020bbf646a5875ad3ea02281c6e2379541b9e83ffbb",
         "00b34b4e83adc0de287d4924b0e915c2421c47b9982ebb497ec32e03a98d54c7",
         "0ae82475261759200a44dfc9519e7c01b6e31ece91d5961322bc92da6d071de1",
         "8d6d5d9c49a8bd0af84dd646e652500bd867a6d95fe0475bb7d7b72314cc1fe9",
@@ -330,34 +328,6 @@
       }
     },
     {
-      "match_id": "94fa2cf997734fb1ec7372b7c1d26b3426987b0540509911ee723533eb8ed3a8",
-      "tournament_name": "",
-      "tournament_key": "",
-      "competitor_a": "Aziz Ouakaa",
-      "competitor_b": "Svyatoslav Gulin",
-      "identity_key": [
-        "aziz ouakaa",
-        "svyatoslav gulin"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "tournament_name": "",
-        "require_tournament_match_when_provided": false,
-        "competitor_names": [
-          "Aziz Ouakaa",
-          "Svyatoslav Gulin"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true,
-        "tournament_must_match_when_provided": false
-      }
-    },
-    {
       "match_id": "abe1b0289fa2986cde82a922d65a70a9c165c3101eadab600c2624b8f7f8efb9",
       "tournament_name": "",
       "tournament_key": "",
@@ -458,34 +428,6 @@
         "competitor_names": [
           "Robin Catry",
           "Hynek Barton"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true,
-        "tournament_must_match_when_provided": false
-      }
-    },
-    {
-      "match_id": "1202c7a17438d03a4e8a2020bbf646a5875ad3ea02281c6e2379541b9e83ffbb",
-      "tournament_name": "",
-      "tournament_key": "",
-      "competitor_a": "Duncan Chan",
-      "competitor_b": "Andrej Martin",
-      "identity_key": [
-        "andrej martin",
-        "duncan chan"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "tournament_name": "",
-        "require_tournament_match_when_provided": false,
-        "competitor_names": [
-          "Duncan Chan",
-          "Andrej Martin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true

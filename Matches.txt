@@ -8,12 +8,10 @@ Oleksii Krutykh | Federico Arnaboldi
 Yanaki Milev | Aaron Funk
 Juan Cruz Martin Manzan | Mees Rottgering
 Sergey Fomin | Radu Mihai Papoe
-Aziz Ouakaa | Svyatoslav Gulin
 Alec Beckley | Faris Zakaria
 Lukas Pokorny | Milos Karol
 Anna-Lena Friedsam | Lisa Pigato
 Robin Catry | Hynek Barton
-Duncan Chan | Andrej Martin
 Adhithya Ganesan | Nicolas Hollender
 Lorenzo Claverie | Alexander Bernard
 Alessio Vasquez | Boris Arias
