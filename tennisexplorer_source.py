@@ -15,7 +15,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
-from match_identity import normalize_name
+from match_identity import normalize_name, same_tournament
 
 RESULTS_URL = "https://www.tennisexplorer.com/results/"
 HEADERS = {
@@ -32,6 +32,7 @@ class TennisExplorerMatch:
     event_key: str
     source_url: str
     status: str
+    tournament_name: str = ""
 
 
 def _session_with_retries():
@@ -166,6 +167,8 @@ def parse_match_detail_html(html, source_url):
             re.sub(r"\s+", "", item)
             for item in score_match.group(1).split(",")
         )
+    tournament_node = soup.select_one("a[href*='/tournament/'], a[href*='/tournaments/'], .tournament-name, .tournament")
+    tournament_name = tournament_node.get_text(" ", strip=True) if tournament_node else ""
     event_match = re.search(r"[?&]id=(\d+)", source_url)
     event_key = "tennisexplorer:" + event_match.group(1) if event_match else source_url
     status = "finished" if is_complete_final_score(scores) else "unknown"
@@ -176,6 +179,7 @@ def parse_match_detail_html(html, source_url):
         event_key=event_key,
         source_url=source_url,
         status=status,
+        tournament_name=tournament_name,
     )
 
 
@@ -239,6 +243,10 @@ def fetch_matches(watchlist, session=None):
             )
         except (requests.RequestException, ValueError) as exc:
             print("TENNISEXPLORER DETAIL FETCH/PARSE FAILED:", row["line"], "|", repr(exc))
+            continue
+        wanted_tournament = str(row.get("tournament") or "").strip()
+        if wanted_tournament and not same_tournament(wanted_tournament, match.tournament_name):
+            print("TENNISEXPLORER TOURNAMENT MISMATCH/UNKNOWN:", row["line"], "| source:", match.tournament_name or "not exposed")
             continue
         exact_pair = (
             (_same_player(match.player1, p1) and _same_player(match.player2, p2))
