@@ -16,7 +16,7 @@ New lists are submitted through \`NewMatches.txt\`. Before validation or merging
 
 ## Resource A — deciding-set Telegram alerts
 
-`.github/workflows/tennis-alert.yml` polls Live Tennis API's free `GET /matches?status=live&draw=singles` endpoint every 20 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
+`.github/workflows/tennis-alert.yml` polls Live Tennis API's free `GET /matches?status=live&draw=singles` endpoint every 15 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
 
 ## Resource B — completed-match cleanup
 
