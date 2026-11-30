@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "resource": "completed_match_cleanup",
-  "provider": "sportstatsapi",
+  "provider": "skyfair",
   "master_sha256": "3041fd13843076596edebd3dabf413e328635e3994db2442383cc76596a3fdf1",
   "match_count": 6,
   "tournament_groups": [
@@ -44,7 +44,7 @@
         "breno braga",
         "maxime janvier"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Dove Men+Care Challenger de Temuco",
         "require_tournament_match_when_provided": true,
@@ -73,7 +73,7 @@
         "carlos maria zarate",
         "luka bojicic ono"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Dove Men+Care Challenger de Temuco",
         "require_tournament_match_when_provided": true,
@@ -102,7 +102,7 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
         "require_tournament_match_when_provided": true,
@@ -131,7 +131,7 @@
         "juan pablo ficovich",
         "nicolas jarry"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Challenger Seguros del Estado (Bogota Challenger)",
         "require_tournament_match_when_provided": true,
@@ -160,7 +160,7 @@
         "manon leonard",
         "teodora kostovic"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "Open In Arte Angers Loire",
         "require_tournament_match_when_provided": true,
@@ -189,7 +189,7 @@
         "laura pigossi",
         "valentina vargas"
       ],
-      "provider": "sportstatsapi",
+      "provider": "skyfair",
       "lookup": {
         "tournament_name": "WTA 125 Quito",
         "require_tournament_match_when_provided": true,
