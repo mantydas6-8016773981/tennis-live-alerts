@@ -38,7 +38,17 @@ def normalize_tournament(value):
 def same_tournament(wanted, source):
     """Conservative tournament comparison: exact normalized label or full containment."""
     left, right = normalize_tournament(wanted), normalize_tournament(source)
-    return bool(left and right and (left == right or left in right or right in left))
+    if not left or not right:
+        return False
+    if left == right:
+        return True
+    left_tokens, right_tokens = set(left.split()), set(right.split())
+    # Allow provider prefixes/suffixes only when at least two meaningful tokens
+    # identify the same event; a city-only match is too weak.
+    return (
+        min(len(left_tokens), len(right_tokens)) >= 2
+        and (left_tokens.issubset(right_tokens) or right_tokens.issubset(left_tokens))
+    )
 
 
 def pair_key(p1, p2):
