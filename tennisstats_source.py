@@ -297,6 +297,34 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
         for item in _extract_tournament_match_objects(detail.text):
             if pair_key(item.get("p1Name"), item.get("p2Name")) in wanted:
                 found.append(_match_from_tournament_object(item, tournament_path, page_url))
+    # Tournament objects provide stable IDs, format and final-result history,
+    # but their embedded score fields can lag behind the live board. For a
+    # uniquely matched card that explicitly shows a live third-set score,
+    # prefer the board's current status/sets/scores over stale detail fields.
+    merged = []
+    for detail_match in found:
+        card_hits = [
+            card for card in visible
+            if pair_key(card.player1, card.player2)
+            == pair_key(detail_match.player1, detail_match.player2)
+        ]
+        if len(card_hits) == 1:
+            card = card_hits[0]
+            if (
+                card.status == "live"
+                and len(card.set_scores) >= 3
+                and card.set_scores[2] != "0-0"
+                and tuple(card.sets) == (1, 1)
+            ):
+                detail_match = replace(
+                    detail_match,
+                    status="live",
+                    sets=card.sets,
+                    set_scores=card.set_scores,
+                    source_url=card.source_url,
+                )
+        merged.append(detail_match)
+    found = merged
     found_pairs = {pair_key(match.player1, match.player2) for match in found}
     missing_visible = [
         match for match in visible
