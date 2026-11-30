@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from urllib.parse import urljoin
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 from match_identity import normalize_name
@@ -30,6 +32,25 @@ class TennisExplorerMatch:
     event_key: str
     source_url: str
     status: str
+
+
+def _session_with_retries():
+    """Create a modest retrying GET session for transient source failures."""
+    client = requests.Session()
+    retry = Retry(
+        total=3,
+        connect=3,
+        read=3,
+        status=3,
+        backoff_factor=1,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET"}),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    client.mount("https://", adapter)
+    client.mount("http://", adapter)
+    return client
 
 
 def _tokens(name):
@@ -184,7 +205,7 @@ def is_confirmed_finished(match):
 
 def fetch_matches(watchlist, session=None):
     """Find candidate result rows, fetch detail pages, and verify exact full-name pairs."""
-    client = session or requests.Session()
+    client = session or _session_with_retries()
     response = client.get(RESULTS_URL, headers=HEADERS, timeout=30)
     response.raise_for_status()
     cards = parse_results_html(response.text, response.url)
@@ -208,13 +229,17 @@ def fetch_matches(watchlist, session=None):
         if len(candidates) != 1:
             print("TENNISEXPLORER CANDIDATE COUNT:", row["line"], "|", len(candidates))
             continue
-        detail_response = client.get(
-            candidates[0]["detail_url"], headers=HEADERS, timeout=30
-        )
-        detail_response.raise_for_status()
-        match = parse_match_detail_html(
-            detail_response.text, detail_response.url
-        )
+        try:
+            detail_response = client.get(
+                candidates[0]["detail_url"], headers=HEADERS, timeout=30
+            )
+            detail_response.raise_for_status()
+            match = parse_match_detail_html(
+                detail_response.text, detail_response.url
+            )
+        except (requests.RequestException, ValueError) as exc:
+            print("TENNISEXPLORER DETAIL FETCH/PARSE FAILED:", row["line"], "|", repr(exc))
+            continue
         exact_pair = (
             (_same_player(match.player1, p1) and _same_player(match.player2, p2))
             or (_same_player(match.player1, p2) and _same_player(match.player2, p1))
