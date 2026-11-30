@@ -14,6 +14,7 @@ on:
       - "test_tennisstats_source.py"
       - "test_match_processing.py"
       - "match_identity.py"
+      - "test_match_identity.py"
       - "source_name_aliases.json"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
