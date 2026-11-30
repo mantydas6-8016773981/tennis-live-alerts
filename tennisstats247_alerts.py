@@ -41,9 +41,12 @@ def is_alert_candidate(match):
 
 def fetch_watchlist_matches(watchlist):
     """Search all linked tournament match records; live-board scores override stale snapshots."""
+    # Resource A only needs the live board: the third set must be
+    # visible now. Do not crawl every tournament history page on every poll;
+    # enrich only the watched live cards with their tournament format/ID.
     return fetch_board(
         wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=True,
+        include_tournament_history=False,
     )
 
 
