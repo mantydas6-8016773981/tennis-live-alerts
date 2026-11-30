@@ -1,30 +1,32 @@
-"""Regression tests for fail-closed BO3-only watchlist intake."""
+"""Regression tests for source-neutral, canonical match intake."""
 import unittest
-from types import SimpleNamespace
-from add_new_matches import verify_additions
+
+from add_new_matches import merge_new_matches
+from match_identity import parse_rows
 
 
-class IntakeFormatTests(unittest.TestCase):
-    def setUp(self):
-        self.row = {"p1": "Player One", "p2": "Player Two", "line": "Player One | Player Two"}
+class IntakeTests(unittest.TestCase):
+    def test_additions_are_accepted_without_provider_metadata(self):
+        existing, additions, duplicates = merge_new_matches(
+            ["Player One | Player Two"],
+            ["Player Three | Player Four"],
+        )
+        self.assertEqual(len(existing), 1)
+        self.assertEqual(len(additions), 1)
+        self.assertEqual(duplicates, 0)
 
-    def match(self, match_format):
-        return SimpleNamespace(player1="Player One", player2="Player Two", match_format=match_format)
+    def test_reversed_duplicate_is_skipped(self):
+        existing, additions, duplicates = merge_new_matches(
+            ["Player One | Player Two"],
+            ["Player Two | Player One"],
+        )
+        self.assertEqual(len(existing), 1)
+        self.assertEqual(additions, [])
+        self.assertEqual(duplicates, 1)
 
-    def test_explicit_bo3_is_accepted(self):
-        self.assertEqual(verify_additions([self.row], [self.match("BO3")]), [self.row])
-
-    def test_unknown_format_is_blocked(self):
-        with self.assertRaisesRegex(SystemExit, "does not explicitly confirm BO3"):
-            verify_additions([self.row], [self.match("unknown")])
-
-    def test_bo5_is_blocked(self):
-        with self.assertRaisesRegex(SystemExit, "Unknown/BO5 formats are not added"):
-            verify_additions([self.row], [self.match("BO5")])
-
-    def test_ambiguous_pair_is_blocked(self):
-        with self.assertRaisesRegex(SystemExit, "found 2"):
-            verify_additions([self.row], [self.match("BO3"), self.match("BO3")])
+    def test_malformed_rows_fail_closed(self):
+        with self.assertRaises(ValueError):
+            parse_rows(["Player One vs Player Two"], source_name="NewMatches.txt")
 
 
 if __name__ == "__main__":
