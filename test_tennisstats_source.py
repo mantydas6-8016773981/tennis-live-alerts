@@ -171,6 +171,8 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "5-3"))
     def test_number_of_sets_is_explicit_and_fail_closed(self):
         self.assertEqual(_format_from_number_of_sets(2), "BO3")
+        self.assertEqual(_format_from_number_of_sets("2"), "BO3")
+        self.assertEqual(_format_from_number_of_sets("3"), "BO5")
         self.assertEqual(_format_from_number_of_sets(3), "BO5")
         self.assertEqual(_format_from_number_of_sets(None), "unknown")
         self.assertEqual(_format_from_number_of_sets(0), "unknown")
