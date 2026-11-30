@@ -152,10 +152,12 @@ def parse_results_html(html, base_url=RESULTS_URL):
     seen = set()
     current_tournament = ""
     for first in soup.select("tr"):
-        heading = first.select_one(
-            "a[href*='/tournament/'], a[href*='/tournaments/']"
-        )
-        if heading:
+        heading = first.select_one("a[href]")
+        if (
+            heading
+            and not first.select_one("td.t-name a[href*='/player/']")
+            and not first.select_one("a[href*='/match-detail/']")
+        ):
             current_tournament = heading.get_text(" ", strip=True)
             continue
         second = first.find_next_sibling("tr")
