@@ -95,6 +95,7 @@ def compile_match_outputs(master_path="Matches.txt"):
         cleanup_matches.append({
             "match_id": match_id,
             "tournament_name": tournament,
+            "tournament_group": tournament,
             "tournament_key": row["tournament_key"],
             "competitor_a": row["p1"],
             "competitor_b": row["p2"],
