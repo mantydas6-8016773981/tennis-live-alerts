@@ -27,6 +27,14 @@ def load_alert_watchlist():
     ]
 
 
+def watchlist_row_matches(row, match):
+    """Match both complete player identities and, when supplied, tournament identity."""
+    return same_match(row["p1"], row["p2"], match.player1, match.player2) and (
+        not row.get("tournament")
+        or same_tournament(row["tournament"], getattr(match, "tournament_name", ""))
+    )
+
+
 def is_alert_candidate(match):
     """Require an explicitly verified BO3 deciding set and a stable event key.
 
@@ -94,14 +102,7 @@ def main():
     unmatched = 0
     ambiguous = 0
     for row in watchlist:
-        hits = [
-            m for m in board
-            if same_match(row["p1"], row["p2"], m.player1, m.player2)
-            and (
-                not row.get("tournament")
-                or same_tournament(row["tournament"], getattr(m, "tournament_name", ""))
-            )
-        ]
+        hits = [m for m in board if watchlist_row_matches(row, m)]
         if len(hits) != 1:
             unmatched += len(hits) == 0
             ambiguous += len(hits) > 1
