@@ -2,31 +2,21 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "tennisstats247",
-  "master_sha256": "80dc14398225fbafd9cf393e92026cd2172479b45fbc8ab9d82fef911749857d",
-  "match_count": 30,
+  "master_sha256": "e72044896f130d9ee7cb9cf8be35fa7360dc1672858e34a4ae309839200cf1e4",
+  "match_count": 21,
   "tournament_groups": [
     {
       "tournament_name": "Angers",
       "match_ids": [
-        "52717992f80b4242ef918e0882197a4df3dd37d5561cd9239922f13d3a964344",
-        "618e54e3008e61c0b5a04095586ba625c64d77f370036b03f342801b8a6de3ae",
         "d48051a70d973ce3b5340c36d1165b715dec9e35deaf5563e31616c304e148b2"
       ]
     },
     {
       "tournament_name": "Bogota 2",
       "match_ids": [
-        "2a20cfe5e5fb3d1ab65244979025ab9a71e71c019a907eeac1702b4cc3404a8e",
         "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869",
         "ca45574bd36e0350156dbfe2abc2b14ceabf2547741b5e5df7ba3dd6f86f00b1",
-        "ec02257fb46f8694a5610b68702c79dc5558bf476871c88e3a39f3b5b2dbcc8d",
-        "f538acb6d9ddabf3128db6b70ba7ea944a1ef3884c1eb66b6a1e4a149683bbd3"
-      ]
-    },
-    {
-      "tournament_name": "Chisinau 2",
-      "match_ids": [
-        "2c37c9d3226b82651d6bf425368c9cf1a504918c70172836d1efda1d34939dcc"
+        "ec02257fb46f8694a5610b68702c79dc5558bf476871c88e3a39f3b5b2dbcc8d"
       ]
     },
     {
@@ -53,8 +43,6 @@
     {
       "tournament_name": "Soma Bay",
       "match_ids": [
-        "1b60119308e08b82cbb08c9ae880fa9511d98456baa007e018d03f305b746028",
-        "1fb6bc1abaa19c3e9a14849732cc72cf0f0370a5f147783bcf8dd65370a817b4",
         "2c77b8e42247803620450d3bc30f6e95a55b2e3cbf681bc5c6c0343eb5b15979"
       ]
     },
@@ -64,81 +52,17 @@
         "043ca95c4d634fdcc77e4c59afcc87642150bc2bcdf52eb4bf5577a143817e0e",
         "5a86c8f76403fb5a59a204ee5b6297423e7a71f7053cecb4ab9de1cc05e25dda",
         "d42366d1762537e54a3d3ba5990c1ebf9d3759b1a6ee3e1e9d4ec2810dadd7ed",
-        "e54ff4d3e4d980d26ebc08c4a1eb7c99a42184c7c9a55b6fdcb53e52339a4c45",
-        "f0280121f9f9eab2121daca924048cd06a447c4a652dfd50e862f28ac49c390f"
+        "e54ff4d3e4d980d26ebc08c4a1eb7c99a42184c7c9a55b6fdcb53e52339a4c45"
       ]
     },
     {
       "tournament_name": "Trnava",
       "match_ids": [
-        "6da0d316aba0c76b0b60f70097d9f5d55771f0fc80226939eac0118a6203139f",
         "7d1267b6577f13ca880291b0a8b5f9f1287b2e25035975ab01177719ddc3cad7"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "52717992f80b4242ef918e0882197a4df3dd37d5561cd9239922f13d3a964344",
-      "tournament_name": "Angers",
-      "tournament_group": "Angers",
-      "tournament_key": "angers",
-      "player1": "Anna-Lena Friedsam",
-      "player2": "Lisa Pigato",
-      "identity_key": [
-        "anna lena friedsam",
-        "lisa pigato"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Angers",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Anna-Lena Friedsam",
-          "Lisa Pigato"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "618e54e3008e61c0b5a04095586ba625c64d77f370036b03f342801b8a6de3ae",
-      "tournament_name": "Angers",
-      "tournament_group": "Angers",
-      "tournament_key": "angers",
-      "player1": "Darya Khamutsianskaya",
-      "player2": "Jessika Ponchet",
-      "identity_key": [
-        "darya khamutsianskaya",
-        "jessika ponchet"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Angers",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Darya Khamutsianskaya",
-          "Jessika Ponchet"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
     {
       "match_id": "d48051a70d973ce3b5340c36d1165b715dec9e35deaf5563e31616c304e148b2",
       "tournament_name": "Angers",
@@ -157,37 +81,6 @@
         "player_names": [
           "Sonay Kartal",
           "Barbora Palicova"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2a20cfe5e5fb3d1ab65244979025ab9a71e71c019a907eeac1702b4cc3404a8e",
-      "tournament_name": "Bogota 2",
-      "tournament_group": "Bogota 2",
-      "tournament_key": "bogota 2",
-      "player1": "Adhithya Ganesan",
-      "player2": "Nicolas Hollender",
-      "identity_key": [
-        "adhithya ganesan",
-        "nicolas hollender"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Bogota 2",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Adhithya Ganesan",
-          "Nicolas Hollender"
         ],
         "require_unique_match": true
       },
@@ -264,37 +157,6 @@
       }
     },
     {
-      "match_id": "f538acb6d9ddabf3128db6b70ba7ea944a1ef3884c1eb66b6a1e4a149683bbd3",
-      "tournament_name": "Bogota 2",
-      "tournament_group": "Bogota 2",
-      "tournament_key": "bogota 2",
-      "player1": "Lorenzo Claverie",
-      "player2": "Alexander Bernard",
-      "identity_key": [
-        "alexander bernard",
-        "lorenzo claverie"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Bogota 2",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lorenzo Claverie",
-          "Alexander Bernard"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "ec02257fb46f8694a5610b68702c79dc5558bf476871c88e3a39f3b5b2dbcc8d",
       "tournament_name": "Bogota 2",
       "tournament_group": "Bogota 2",
@@ -312,37 +174,6 @@
         "player_names": [
           "Tomas Farjat",
           "Gray Voelzke"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2c37c9d3226b82651d6bf425368c9cf1a504918c70172836d1efda1d34939dcc",
-      "tournament_name": "Chisinau 2",
-      "tournament_group": "Chisinau 2",
-      "tournament_key": "chisinau 2",
-      "player1": "Nino Ehrenschneider",
-      "player2": "Nikita Belozertsev",
-      "identity_key": [
-        "nikita belozertsev",
-        "nino ehrenschneider"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Chisinau 2",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Nino Ehrenschneider",
-          "Nikita Belozertsev"
         ],
         "require_unique_match": true
       },
@@ -698,37 +529,6 @@
       }
     },
     {
-      "match_id": "1b60119308e08b82cbb08c9ae880fa9511d98456baa007e018d03f305b746028",
-      "tournament_name": "Soma Bay",
-      "tournament_group": "Soma Bay",
-      "tournament_key": "soma bay",
-      "player1": "Alec Beckley",
-      "player2": "Faris Zakaria",
-      "identity_key": [
-        "alec beckley",
-        "faris zakaria"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Soma Bay",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Alec Beckley",
-          "Faris Zakaria"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "2c77b8e42247803620450d3bc30f6e95a55b2e3cbf681bc5c6c0343eb5b15979",
       "tournament_name": "Soma Bay",
       "tournament_group": "Soma Bay",
@@ -746,37 +546,6 @@
         "player_names": [
           "Matteo Sciahbasi",
           "Vardan Manukyan"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1fb6bc1abaa19c3e9a14849732cc72cf0f0370a5f147783bcf8dd65370a817b4",
-      "tournament_name": "Soma Bay",
-      "tournament_group": "Soma Bay",
-      "tournament_key": "soma bay",
-      "player1": "Yanaki Milev",
-      "player2": "Aaron Funk",
-      "identity_key": [
-        "aaron funk",
-        "yanaki milev"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Soma Bay",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Yanaki Milev",
-          "Aaron Funk"
         ],
         "require_unique_match": true
       },
@@ -884,37 +653,6 @@
       }
     },
     {
-      "match_id": "f0280121f9f9eab2121daca924048cd06a447c4a652dfd50e862f28ac49c390f",
-      "tournament_name": "Temuco",
-      "tournament_group": "Temuco",
-      "tournament_key": "temuco",
-      "player1": "Nicolas Villalon Valdes",
-      "player2": "Ignacio Antonio Becerra",
-      "identity_key": [
-        "ignacio antonio becerra",
-        "nicolas villalon valdes"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Temuco",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Nicolas Villalon Valdes",
-          "Ignacio Antonio Becerra"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "043ca95c4d634fdcc77e4c59afcc87642150bc2bcdf52eb4bf5577a143817e0e",
       "tournament_name": "Temuco",
       "tournament_group": "Temuco",
@@ -932,37 +670,6 @@
         "player_names": [
           "Wilson Leite",
           "Diego Fernandez Flores"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "6da0d316aba0c76b0b60f70097d9f5d55771f0fc80226939eac0118a6203139f",
-      "tournament_name": "Trnava",
-      "tournament_group": "Trnava",
-      "tournament_key": "trnava",
-      "player1": "Lukas Pokorny",
-      "player2": "Milos Karol",
-      "identity_key": [
-        "lukas pokorny",
-        "milos karol"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Trnava",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lukas Pokorny",
-          "Milos Karol"
         ],
         "require_unique_match": true
       },
