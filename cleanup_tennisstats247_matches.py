@@ -1,16 +1,37 @@
-"""TennisStats247-only conservative cleanup of Matches.txt."""
+"""Conservative completed-match cleanup consuming Resource B's compiled input."""
 from pathlib import Path
-from match_identity import load_watchlist, same_match
+
+from match_identity import same_match
+from match_processing import compile_match_outputs, load_resource_matches
 from tennisstats_source import fetch_board, is_confirmed_finished
 
 MASTER = Path("Matches.txt")
 
+
+def load_cleanup_watchlist():
+    """Adapt Resource B's cleanup-specific schema to the cleanup engine."""
+    return [
+        {
+            "line": item["competitor_a"] + " | " + item["competitor_b"],
+            "p1": item["competitor_a"],
+            "p2": item["competitor_b"],
+            "key": tuple(item["identity_key"]),
+            "match_id": item["match_id"],
+        }
+        for item in load_resource_matches("cleanup")
+    ]
+
+
 def main():
-    if not MASTER.read_text(encoding="utf-8").strip():
-        print("Matches.txt is empty; no cleanup required.")
+    compile_match_outputs(MASTER)
+    watchlist = load_cleanup_watchlist()
+    if not watchlist:
+        print("Resource B is empty; no cleanup required.")
         return
-    watchlist = load_watchlist(str(MASTER))
-    board = fetch_board(wanted_pairs={row["key"] for row in watchlist}, include_tournament_history=True)
+    board = fetch_board(
+        wanted_pairs={row["key"] for row in watchlist},
+        include_tournament_history=True,
+    )
     kept, removed = [], []
     for row in watchlist:
         hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
@@ -25,17 +46,20 @@ def main():
                 print("KEEP NOT CONFIRMED FINISHED:", row["line"], "|", hits[0].status, "|", hits[0].set_scores)
             else:
                 print("KEEP NOT FOUND ON CURRENT BOARD:", row["line"])
-    print("SOURCE: TennisStats247")
-    print("BOARD MATCHES PARSED:", len(board))
+    print("RESOURCE: B (COMPLETED-MATCH CLEANUP)")
+    print("SOURCE MATCHES PARSED:", len(board))
     print("WATCHLIST BEFORE:", len(watchlist))
     print("CONFIRMED FINISHED REMOVALS:", len(removed))
     for line, match in removed:
         print("REMOVE:", line, "|", match.status, "|", match.set_scores, "|", match.event_key)
     if removed:
         MASTER.write_text("".join(line + "\n" for line in kept), encoding="utf-8")
-        print("APPLIED: uniquely matched TennisStats247 finished rows removed.")
+        compile_match_outputs(MASTER)
+        print("APPLIED: uniquely matched, confirmed finished rows removed.")
+        print("RESOURCE A AND RESOURCE B RECOMPILED FROM UPDATED MASTER.")
     else:
         print("NO CHANGE: Matches.txt preserved.")
+
 
 if __name__ == "__main__":
     main()
