@@ -7,9 +7,25 @@ from match_processing import archive_incoming_batch, compile_match_outputs
 MASTER = Path("Matches.txt")
 INBOX = Path("NewMatches.txt")
 EMPTY_INBOX = (
-    "# Add new matches below in this format:\n"
-    "# Full Player One | Full Player Two\n"
+    "# Preferred format: group rows under a tournament heading.\n"
+    "# === Tournament Name ===\n"
+    "# Player One | Player Two\n"
+    "# Or use one row: Tournament Name | Player One | Player Two\n"
 )
+
+
+def serialize_master(rows):
+    """Write canonical tournament sections without losing inherited section labels."""
+    lines = []
+    active_tournament = None
+    for row in rows:
+        tournament = str(row.get("tournament") or "").strip()
+        if tournament != active_tournament:
+            if tournament:
+                lines.append("=== " + tournament + " ===")
+            active_tournament = tournament
+        lines.append(row["p1"] + " | " + row["p2"])
+    return "\\n".join(lines) + ("\\n" if lines else "")
 
 
 def main():
