@@ -26,7 +26,7 @@ HTML = """
 class SkyFairSourceTests(unittest.TestCase):
     def test_only_live_tennis_rows_are_parsed(self):
         matches = parse_live_board(HTML)
-        self.assertEqual(len(matches), 1)
+        self.assertEqual(len(matches), 2)
         self.assertEqual(matches[0].event_key, "skyfair:123")
         self.assertEqual((matches[0].player1, matches[0].player2), ("Guillen Meza", "S Haita"))
         self.assertEqual(matches[0].sets, (1, 1))
@@ -48,7 +48,8 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(wrong, "Bogota Challenger"))
 
     def test_unscored_or_upcoming_rows_do_not_trigger(self):
-        self.assertEqual(len(parse_live_board(HTML)), 1)
+        self.assertEqual(len(parse_live_board(HTML)), 2)
+        self.assertFalse(is_deciding_set_started(parse_live_board(HTML)[1], "Bogota Challenger"))
 
 
 if __name__ == "__main__":

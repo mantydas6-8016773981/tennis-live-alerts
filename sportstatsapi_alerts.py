@@ -1,4 +1,4 @@
-"""Live Tennis API Resource A: deciding-set Telegram alerts."""
+"""SkyFair Resource A: deciding-set Telegram alerts."""
 import json
 import os
 from pathlib import Path
@@ -41,7 +41,7 @@ def is_alert_candidate(match, tournament=""):
 
 
 def fetch_watchlist_matches(watchlist):
-    # One API request returns the current live tennis board; filter locally.
+    # One public page request returns the live tennis board; filter locally.
     return fetch_live_matches()
 
 
