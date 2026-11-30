@@ -295,7 +295,7 @@ def _enrich_with_tournament_data(matches, client):
             # Use source detail status where available; board scores remain the
             # display source for partial deciding-set progress.
             detail_status = _status_from_detail(item.get("status"))
-            status = detail_status if detail_status != "unknown" else match.status
+            status = match.status  # The current live-board card is authoritative; never revive stale tournament-page status.
             enriched.append(replace(
                 match,
                 player1=str(item.get("p1Name") or match.player1),
