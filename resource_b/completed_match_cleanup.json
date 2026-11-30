@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "resource": "completed_match_cleanup",
-  "provider": "tennisexplorer",
+  "provider": "tennisprediction",
   "master_sha256": "b091d8628c1d37a7edfd99f4644c47d846d9dc6d55ac58c54a70574734ce2d9d",
   "match_count": 6,
   "tournament_groups": [
@@ -44,7 +44,7 @@
         "breno braga",
         "maxime janvier"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Temuco Challenger",
         "require_tournament_match_when_provided": true,
@@ -53,7 +53,7 @@
           "Maxime Janvier"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -73,7 +73,7 @@
         "carlos maria zarate",
         "luka bojicic ono"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Temuco Challenger",
         "require_tournament_match_when_provided": true,
@@ -82,7 +82,7 @@
           "Luka Bojicic Ono"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -102,7 +102,7 @@
         "manon leonard",
         "teodora kostovic"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Angers",
         "require_tournament_match_when_provided": true,
@@ -111,7 +111,7 @@
           "Teodora Kostovic"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -131,7 +131,7 @@
         "alvaro guillen meza",
         "stefan horia haita"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -140,7 +140,7 @@
           "Stefan Horia Haita"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -160,7 +160,7 @@
         "juan pablo ficovich",
         "nicolas jarry"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Bogota Challenger",
         "require_tournament_match_when_provided": true,
@@ -169,7 +169,7 @@
           "Nicolas Jarry"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
@@ -189,7 +189,7 @@
         "laura pigossi",
         "valentina vargas"
       ],
-      "provider": "tennisexplorer",
+      "provider": "tennisprediction",
       "lookup": {
         "tournament_name": "Quito Open",
         "require_tournament_match_when_provided": true,
@@ -198,7 +198,7 @@
           "Laura Pigossi"
         ],
         "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
+        "verify_full_names_on_results_board": true
       },
       "removal_rule": {
         "status_must_be_finished": true,
