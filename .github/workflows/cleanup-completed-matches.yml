@@ -51,8 +51,17 @@ jobs:
           git add Matches.txt resource_a resource_b
           if ! git diff --cached --quiet; then
             git commit -m "Apply Resource B TennisExplorer cleanup and refresh inputs"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3 4; do
+              git pull --rebase origin main
+              if git push; then
+                echo "Push succeeded on attempt ${attempt}."
+                exit 0
+              fi
+              echo "Push race on attempt ${attempt}; retrying after refresh."
+              sleep $((attempt * 2))
+            done
+            echo "Could not push after four synchronized retries."
+            exit 1
           else
             echo "No confirmed finished matches; master unchanged."
           fi
