@@ -3,6 +3,7 @@ import unittest
 from tennisexplorer_source import (
     _abbrev_matches,
     _same_player,
+    _same_tournament_context,
     is_complete_final_score,
     parse_match_detail_html,
     parse_results_html,
@@ -85,6 +86,59 @@ class TennisExplorerSourceTests(unittest.TestCase):
         """
         match = parse_match_detail_html(html, "https://www.tennisexplorer.com/match-detail/?id=123")
         self.assertEqual(match.tournament_name, "ITF M25 Antalya")
+
+    def test_results_parser_carries_tournament_heading_into_match_card(self):
+        html = """
+        <table>
+          <tr><td><a href="/tournament/trnava-challenger/">Trnava challenger</a></td></tr>
+          <tr><td class="t-name"><a href="/player/catry/">Catry R.</a></td>
+            <td><a href="/match-detail/?id=456">info</a></td></tr>
+          <tr><td class="t-name"><a href="/player/barton/">Barton H.</a></td></tr>
+        </table>
+        """
+        cards = parse_results_html(html)
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["tournament_name"], "Trnava challenger")
+
+    def test_tournament_context_handles_provider_suffixes_and_round_numbers(self):
+        self.assertTrue(_same_tournament_context("Trnava", "Trnava challenger"))
+        self.assertTrue(_same_tournament_context("Bogota 2", "Bogotá challenger"))
+        self.assertTrue(_same_tournament_context("Soma Bay", "Soma Bay 2 challenger"))
+        self.assertFalse(_same_tournament_context("Temuco", "Chisinau 2 challenger"))
+
+    def test_result_group_tournament_can_verify_detail_without_tournament_label(self):
+        class Response:
+            def __init__(self, text, url):
+                self.text, self.url = text, url
+            def raise_for_status(self):
+                return None
+
+        class Session:
+            def get(self, url, **kwargs):
+                if url.endswith("/results/"):
+                    return Response("""
+                    <table>
+                      <tr><td><a href="/tournament/trnava-challenger/">Trnava challenger</a></td></tr>
+                      <tr><td class="t-name"><a href="/player/catry/">Catry R.</a></td>
+                        <td><a href="/match-detail/?id=456">info</a></td></tr>
+                      <tr><td class="t-name"><a href="/player/barton/">Barton H.</a></td></tr>
+                    </table>
+                    """, url)
+                return Response("""
+                    <a href="/player/catry/">Robin Catry</a>
+                    <a href="/player/barton/">Hynek Barton</a>
+                    <div>(6-4, 6-3)</div>
+                    """, url)
+
+        watchlist = [{
+            "line": "Trnava | Robin Catry | Hynek Barton",
+            "p1": "Robin Catry", "p2": "Hynek Barton",
+            "tournament": "Trnava", "match_id": "id-2",
+        }]
+        found = fetch_matches(watchlist, session=Session())
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0][0], "id-2")
+        self.assertEqual(found[0][1].tournament_name, "Trnava challenger")
 
     def test_resource_b_rejects_tournament_mismatch(self):
         class Response:
