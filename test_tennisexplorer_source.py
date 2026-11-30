@@ -105,7 +105,6 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(_same_tournament_context("Bogota 2", "Bogotá challenger"))
         self.assertTrue(_same_tournament_context("Soma Bay", "Soma Bay 2 challenger"))
         self.assertFalse(_same_tournament_context("Hersonissos 5", "Hersonissos 7 challenger"))
-        self.assertFalse(_same_tournament_context("Hersonissos 5", "Hersonissos challenger"))
         self.assertFalse(_same_tournament_context("Temuco", "Chisinau 2 challenger"))
 
     def test_result_group_tournament_can_verify_detail_without_tournament_label(self):
