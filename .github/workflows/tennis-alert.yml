@@ -23,7 +23,7 @@ permissions:
 
 # Share one lock across every workflow that can push to main.
 concurrency:
-  group: resource-a-alerts
+  group: resource-a-live-alerts
   cancel-in-progress: false
 
 jobs:
