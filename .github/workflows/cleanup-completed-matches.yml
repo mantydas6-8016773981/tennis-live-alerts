@@ -46,8 +46,8 @@ jobs:
           python - <<'PY'
           import os, requests
           key = os.environ.get("SPORTSTATS_KEY", "").strip()
-          if not key:
-              raise SystemExit("SPORTSTATS_KEY is missing from GitHub Actions secrets.")
+          if not key or "…" in key or "..." in key:
+              raise SystemExit("SPORTSTATS_KEY is missing or contains an ellipsis. Save the complete API key in GitHub Secrets; do not include placeholder dots.")
           response = requests.get(
               "https://api.sportstatsapi.com/api/v1/tennis/matches",
               headers={"Authorization": f"Bearer {key}"},
