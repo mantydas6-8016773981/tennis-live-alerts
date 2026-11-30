@@ -28,6 +28,19 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(_abbrev_matches("Ioannis Kountourakis", "Kountourakis Ioannis"))
         self.assertFalse(_abbrev_matches("Luca Castagnola", "Luca Kountourakis"))
 
+    def test_result_parser_does_not_require_frow_class(self):
+        html = """
+        <table>
+          <tr class="one"><td class="t-name"><a href="/player/misolic/">Misolic F.</a></td>
+            <td><a href="/match-detail/?id=987">info</a></td></tr>
+          <tr class="one"><td class="t-name"><a href="/player/lazarov/">Lazarov G.</a></td></tr>
+        </table>
+        """
+        cards = parse_results_html(html)
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["abbrev1"], "Misolic F.")
+        self.assertEqual(cards[0]["abbrev2"], "Lazarov G.")
+
     def test_surname_first_abbreviations_match_full_names(self):
         self.assertTrue(_abbrev_matches("Jack Loge", "Loge J. (5)"))
         self.assertTrue(_abbrev_matches("Mathys Braun", "Braun M."))
