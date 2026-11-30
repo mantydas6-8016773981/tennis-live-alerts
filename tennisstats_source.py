@@ -266,6 +266,18 @@ def _enrich_with_tournament_data(matches, client):
     return enriched
 
 
+def fetch_live_board(session=None, wanted_pairs=None):
+    """Fetch only the current live-board cards; never replace their scores with stale detail data."""
+    client = session or requests.Session()
+    response = client.get(BOARD_URL, headers={"User-Agent": USER_AGENT}, timeout=30)
+    response.raise_for_status()
+    matches = parse_board_html(response.text, response.url)
+    if wanted_pairs is None:
+        return matches
+    wanted = set(wanted_pairs)
+    return [match for match in matches if pair_key(match.player1, match.player2) in wanted]
+
+
 def fetch_board(session=None, wanted_pairs=None, include_tournament_history=False):
     client = session or requests.Session()
     response = client.get(BOARD_URL, headers={"User-Agent": USER_AGENT}, timeout=30)
