@@ -44,11 +44,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          for attempt in 1 2 3 4 5; do
-            echo "Check ${attempt}/5"
-            python tennisstats247_alerts.py
-            if [ "$attempt" -lt 5 ]; then sleep 60; fi
-          done
+          python tennisstats247_alerts.py
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
