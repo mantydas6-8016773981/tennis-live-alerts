@@ -9,15 +9,20 @@ MASTER = Path("Matches.txt")
 
 
 def serialize_grouped(rows):
-    lines = []
-    active = None
+    # One contiguous, alphabetically ordered section per verified tournament.
+    grouped = {}
     for row in rows:
-        tournament = row["tournament"]
-        if tournament != active:
-            lines.append("=== " + tournament + " ===")
-            active = tournament
-        lines.append(row["p1"] + " | " + row["p2"])
-    return "\n".join(lines) + "\n"
+        tournament = row["tournament"].strip()
+        if not tournament:
+            continue
+        grouped.setdefault(tournament, []).append(row)
+    lines = []
+    for tournament in sorted(grouped, key=str.casefold):
+        lines.append("=== " + tournament + " ===")
+        for row in sorted(grouped[tournament], key=lambda item: (item["p1"].casefold(), item["p2"].casefold())):
+            lines.append(row["p1"] + " | " + row["p2"])
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def backfill():
