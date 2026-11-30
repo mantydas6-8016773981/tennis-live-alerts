@@ -22,6 +22,12 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertEqual(cards[0]["abbrev1"], "Loge J.")
         self.assertTrue(cards[0]["detail_url"].endswith("id=123"))
 
+    def test_full_names_match_in_either_name_order(self):
+        self.assertTrue(_abbrev_matches("Luca Castagnola", "Luca Castagnola"))
+        self.assertTrue(_abbrev_matches("Luca Castagnola", "Castagnola Luca"))
+        self.assertTrue(_abbrev_matches("Ioannis Kountourakis", "Kountourakis Ioannis"))
+        self.assertFalse(_abbrev_matches("Luca Castagnola", "Luca Kountourakis"))
+
     def test_surname_first_abbreviations_match_full_names(self):
         self.assertTrue(_abbrev_matches("Jack Loge", "Loge J. (5)"))
         self.assertTrue(_abbrev_matches("Mathys Braun", "Braun M."))
