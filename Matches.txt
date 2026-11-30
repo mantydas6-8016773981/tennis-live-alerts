@@ -1,7 +1,3 @@
-=== Temuco Challenger ===
-Breno Braga | Maxime Janvier
-Carlos Maria Zarate | Luka Bojicic Ono
-
 === Angers ===
 Manon Leonard | Teodora Kostovic
 
@@ -11,3 +7,6 @@ Juan Pablo Ficovich | Nicolas Jarry
 
 === Quito Open ===
 Valentina Vargas | Laura Pigossi
+
+=== Temuco Challenger ===
+Carlos Maria Zarate | Luka Bojicic Ono
