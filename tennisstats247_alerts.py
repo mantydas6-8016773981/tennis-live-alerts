@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 
 from match_identity import load_watchlist, same_match
-from tennisstats_source import fetch_board, is_deciding_set_started
+from tennisstats_source import fetch_live_board, is_deciding_set_started
 
 HISTORY = Path("alerted_matches.json")
 
@@ -17,11 +17,8 @@ def is_alert_candidate(match):
 
 
 def fetch_watchlist_matches(watchlist):
-    """Search the live board and linked tournament records for every watched pair."""
-    return fetch_board(
-        wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=True,
-    )
+    """Read current scoreboard cards only; tournament detail pages can lag behind live scores."""
+    return fetch_live_board(wanted_pairs={row["key"] for row in watchlist})
 
 
 def send_telegram_message(token, chat_id, message, session=requests):
