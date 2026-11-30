@@ -10,24 +10,21 @@ New lists are submitted through \`NewMatches.txt\`. Before validation or merging
 
 ## Match Processing: one master, two provider-specific inputs
 
-\`match_processing.py\` compiles the master list into two distinct schemas:
-
-- \`resource_a/deciding_set_matches.json\`: Resource A's alert-specific input, with TennisStats247 as its provider.
-- \`resource_b/completed_match_cleanup.json\`: Resource B's cleanup-specific input, with TennisExplorer as its provider.
-
-Both outputs retain identical ordered match IDs, identities, counts and master SHA-256. Each consumer validates its own provider field and the shared master hash before processing.
+`Matches.txt` is compiled into two distinct inputs with identical match identities and tournament groups:
+- Resource A uses Live Tennis API for the live singles scoreboard.
+- Resource B uses SportStatsAPI for completed results and conservative cleanup.
 
 ## Resource A — deciding-set Telegram alerts
 
-\`.github/workflows/tennis-alert.yml\` polls TennisStats247 every five minutes, with five one-minute checks per run. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Telegram delivery must receive an affirmative API response. The provider's current coverage is not guaranteed to include every watchlist match.
+`.github/workflows/tennis-alert.yml` polls Live Tennis API's free `GET /matches?status=live&draw=singles` endpoint every 20 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
 
 ## Resource B — completed-match cleanup
 
-\`.github/workflows/cleanup-completed-matches.yml\` polls TennisExplorer results every 15 minutes. Its adapter first locates candidate rows using abbreviated player names, then opens the match-detail page and verifies both full player names against the exact watchlist pair. It removes a row only when the match-detail page exposes a complete, consistent final score. Missing, ambiguous, incomplete or mismatched records are retained.
+`.github/workflows/cleanup-completed-matches.yml` uses SportStatsAPI's completed-results endpoint. It verifies both full player names and tournament and removes a row only when the final status, winner and score are complete and consistent. Missing, ambiguous or incomplete records are retained. Add the full API key as `SPORTSTATS_KEY`.
 
 ## Provider limitations
 
-The provider probe confirmed that TennisExplorer returned an accessible results page with structured match tables and match-detail links. Flashscore returned HTTP 200 but no server-rendered match tables in the probe, so it was not selected. TennisExplorer's adapter is conservative and will retain matches it cannot uniquely identify; coverage must be measured in the live cleanup logs before claiming all matches are covered.
+Live Tennis API's free plan provides live and upcoming matches, but completed-match history is a paid feature. SportStatsAPI remains Resource B because its free plan includes current-season fixtures, results and live scores, up to 15 minutes delayed. Both services have request limits. GitHub schedule timing also adds delay; this is not an instant push feed.
 
 ## Verification
 
