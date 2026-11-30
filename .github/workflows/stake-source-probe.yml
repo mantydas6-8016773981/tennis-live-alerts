@@ -25,7 +25,8 @@ jobs:
           headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
           urls = [
               "/event?type=2&id=36380438&market=1.266233838",
-              "/in-play?tab=result",
+              "/in-play?tab=result&day=today&sport=tennis",
+              "/in-play?tab=result&day=yesterday&sport=tennis",
               "/sports?type=2",
           ]
           for path in urls:
