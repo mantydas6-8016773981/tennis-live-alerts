@@ -317,8 +317,8 @@ def _is_known_bo5_event(match: TennisStatsMatch) -> bool:
         "australian-open", "australian open", "roland-garros", "roland garros",
         "french-open", "french open", "wimbledon", "us-open", "us open",
     ))
-    men's_singles = any(term in event for term in ("men", "mens", "male", "singles"))
-    return grand_slam and men's_singles
+    mens_singles = any(term in event for term in ("men", "mens", "male", "singles"))
+    return grand_slam and mens_singles
 
 
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
