@@ -13,25 +13,49 @@ def row(p1="Breno Braga", p2="Maxime Janvier", tournament="Temuco Challenger", m
 
 
 class ResourceBCleanupTests(unittest.TestCase):
+    @patch("cleanup_tennisstats247_matches.fetch_tennisexplorer_matches", return_value=[])
     @patch("cleanup_tennisstats247_matches.fetch_matches")
-    def test_full_names_and_tournament_verified(self, fetch):
+    def test_full_names_and_tournament_verified(self, fetch, fallback):
         fetch.return_value = [("id1", match())]
-        self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
+        verified, providers = fetch_verified_matches([row()])
+        self.assertEqual(list(verified), ["id1"])
+        self.assertEqual(providers["id1"], "tennisprediction")
+        fallback.assert_not_called()
 
+    @patch("cleanup_tennisstats247_matches.fetch_tennisexplorer_matches", return_value=[])
     @patch("cleanup_tennisstats247_matches.fetch_matches")
-    def test_tournament_mismatch_not_verified_by_source_adapter_contract(self, fetch):
+    def test_tournament_mismatch_not_verified_by_source_adapter_contract(self, fetch, fallback):
         fetch.return_value = [("id1", match(tournament="Quito Open"))]
-        self.assertEqual(fetch_verified_matches([row()]), {})
+        verified, _ = fetch_verified_matches([row()])
+        self.assertEqual(verified, {})
+        fallback.assert_called_once()
 
+    @patch("cleanup_tennisstats247_matches.fetch_tennisexplorer_matches", return_value=[])
     @patch("cleanup_tennisstats247_matches.fetch_matches")
-    def test_ambiguous_matches_are_kept(self, fetch):
+    def test_ambiguous_matches_are_kept(self, fetch, fallback):
         fetch.return_value = [("id1", match()), ("id1", match())]
-        self.assertEqual(fetch_verified_matches([row()]), {})
+        verified, _ = fetch_verified_matches([row()])
+        self.assertEqual(verified, {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_matches")
-    def test_missing_match_is_kept(self, fetch):
-        fetch.return_value = []
-        self.assertEqual(fetch_verified_matches([row()]), {})
+    @patch("cleanup_tennisstats247_matches.fetch_tennisexplorer_matches", return_value=[])
+    @patch("cleanup_tennisstats247_matches.fetch_matches", return_value=[])
+    def test_missing_match_is_kept_without_network_in_test(self, fetch, fallback):
+        verified, _ = fetch_verified_matches([row()])
+        self.assertEqual(verified, {})
+        fallback.assert_called_once()
+
+    @patch("cleanup_tennisstats247_matches.fetch_tennisexplorer_matches")
+    @patch("cleanup_tennisstats247_matches.fetch_matches", return_value=[])
+    def test_fallback_can_verify_missing_match(self, fetch, fallback):
+        from tennisexplorer_source import TennisExplorerMatch
+        fallback.return_value = [("id1", TennisExplorerMatch(
+            "Breno Braga", "Maxime Janvier", ("7-6", "6-4"),
+            "tennisexplorer:123", "https://www.tennisexplorer.com/match-detail/?id=123",
+            "finished", "ATP Challenger Temuco",
+        ))]
+        verified, providers = fetch_verified_matches([row()])
+        self.assertEqual(list(verified), ["id1"])
+        self.assertEqual(providers["id1"], "tennisexplorer")
 
 
 if __name__ == "__main__":
