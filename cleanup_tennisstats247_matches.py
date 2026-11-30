@@ -3,7 +3,8 @@ from pathlib import Path
 
 from match_processing import compile_match_outputs, load_resource_matches
 from match_identity import normalize_name, same_tournament
-from tennisprediction_source import fetch_matches, is_confirmed_finished\nfrom tennisexplorer_source import fetch_matches as fetch_tennisexplorer_matches, is_confirmed_finished as tennisexplorer_is_confirmed_finished
+from tennisprediction_source import fetch_matches, is_confirmed_finished
+from tennisexplorer_source import fetch_matches as fetch_tennisexplorer_matches, is_confirmed_finished as tennisexplorer_is_confirmed_finished
 
 MASTER = Path("Matches.txt")
 
@@ -69,7 +70,9 @@ def serialize_grouped(rows):
         for row in sorted(grouped[tournament], key=lambda item: (item["p1"].casefold(), item["p2"].casefold())):
             lines.append(row["p1"] + " | " + row["p2"])
         lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+    return "
+".join(lines).rstrip() + "
+"
 
 
 def main():
