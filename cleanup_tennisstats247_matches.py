@@ -10,7 +10,8 @@ MASTER = Path("Matches.txt")
 def load_cleanup_watchlist():
     return [
         {
-            "line": item["competitor_a"] + " | " + item["competitor_b"],
+            "line": (item.get("tournament_name") + " | " if item.get("tournament_name") else "") + item["competitor_a"] + " | " + item["competitor_b"],
+            "tournament": item.get("tournament_name", ""),
             "p1": item["competitor_a"],
             "p2": item["competitor_b"],
             "key": tuple(item["identity_key"]),
