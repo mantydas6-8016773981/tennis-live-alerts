@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Install probe dependency
         run: pip install beautifulsoup4
-      - name: Inspect SkyFair live and results tennis rows
+      - name: Inspect SkyFair tennis event details and results
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -23,21 +23,25 @@ jobs:
           from bs4 import BeautifulSoup
           base = "https://skyxch.vip"
           headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
-          for path in ("/in-play", "/in-play?tab=result", "/sports?type=2"):
+          urls = [
+              "/event?type=2&id=36380438&market=1.266233838",
+              "/in-play?tab=result",
+              "/sports?type=2",
+          ]
+          for path in urls:
               r = requests.get(base + path, headers=headers, timeout=30)
               print("\\nPAGE:", path, "HTTP:", r.status_code, "BYTES:", len(r.content))
               r.raise_for_status()
               soup = BeautifulSoup(r.text, "html.parser")
               print("TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "")
-              for section in soup.select("section.match-list"):
-                  h = section.select_one("h2.list-title")
-                  title = h.get_text(" ", strip=True) if h else ""
-                  if "tennis" not in title.casefold():
-                      continue
-                  print("TENNIS_SECTION:", title)
-                  for row in section.select(".match-row"):
-                      info = row.select_one("a.match-info")
-                      print("ROW_TEXT:", row.get_text(" ", strip=True))
-                      print("ROW_LINK:", info.get("href") if info else "")
-                      print("ROW_HTML:", str(row)[:3500])
+              visible = " ".join(soup.stripped_strings)
+              print("VISIBLE_TEXT:", visible[:9000])
+              for selector in ("section.match-list", ".match-row", ".event-detail", ".score", "[data-game]"):
+                  nodes = soup.select(selector)
+                  if nodes:
+                      print("SELECTOR", selector, "COUNT", len(nodes))
+                      for node in nodes[:8]:
+                          print("NODE:", str(node)[:2200])
+              for script in soup.find_all("script", src=True):
+                  print("SCRIPT_SRC:", script.get("src"))
           PY
