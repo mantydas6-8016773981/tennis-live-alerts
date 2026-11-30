@@ -1,35 +1,45 @@
-Luca Castagnola | Ioannis Kountourakis
-Matteo Sciahbasi | Vardan Manukyan
-Benjamin Pietri | Tomas Curras Abasolo
-Leo Raquillet | Bruno Pujol Navarro
-Nino Ehrenschneider | Nikita Belozertsev
-Georgii Kravchenko | Ryan Peniston
-Oleksii Krutykh | Federico Arnaboldi
-Yanaki Milev | Aaron Funk
-Juan Cruz Martin Manzan | Mees Rottgering
-Sergey Fomin | Radu Mihai Papoe
-Alec Beckley | Faris Zakaria
-Lukas Pokorny | Milos Karol
+=== Angers ===
 Anna-Lena Friedsam | Lisa Pigato
-Robin Catry | Hynek Barton
-Adhithya Ganesan | Nicolas Hollender
-Lorenzo Claverie | Alexander Bernard
-Alessio Vasquez | Boris Arias
 Darya Khamutsianskaya | Jessika Ponchet
-Alexandra Osborne | Ana Isabel Martin Moral
-Fernanda Labrana | Rafaella Bernal
-Marie Vogt | Tania Varela
-Tomas Farjat | Gray Voelzke
-Jesse Flores | Patricio Alvarado
-Fermin Tenti | Sergio Luis Hernandez R
-Federico Aguilar Cardoz | Federico Zeballos
-Wilson Leite | Diego Fernandez Flores
-Nicolas Villalon Valdes | Ignacio Antonio Becerra
-Abigail Rencheli | Dulce Maria Villarreal
-Zhibek Kulambayeva | Martina Colmegna
-Lea Ma | Polona Hercog
-Alvaro Guillen Meza | Stefan Horia Haita
-Breno Braga | Maxime Janvier
 Sonay Kartal | Barbora Palicova
+
+=== Bogota 2 ===
+Adhithya Ganesan | Nicolas Hollender
+Alvaro Guillen Meza | Stefan Horia Haita
+Jesse Flores | Patricio Alvarado
+Lorenzo Claverie | Alexander Bernard
+Tomas Farjat | Gray Voelzke
+
+=== Chisinau 2 ===
+Nino Ehrenschneider | Nikita Belozertsev
+
+=== Hersonissos 5 ===
+Benjamin Pietri | Tomas Curras Abasolo
+Georgii Kravchenko | Ryan Peniston
+Juan Cruz Martin Manzan | Mees Rottgering
+Leo Raquillet | Bruno Pujol Navarro
+Luca Castagnola | Ioannis Kountourakis
+Oleksii Krutykh | Federico Arnaboldi
+Sergey Fomin | Radu Mihai Papoe
+
+=== Quito ===
 Aran Teixido Garcia | Carolina Alves
+Lea Ma | Polona Hercog
 Valentina Vargas | Laura Pigossi
+Zhibek Kulambayeva | Martina Colmegna
+
+=== Soma Bay ===
+Alec Beckley | Faris Zakaria
+Matteo Sciahbasi | Vardan Manukyan
+Yanaki Milev | Aaron Funk
+
+=== Temuco ===
+Alessio Vasquez | Boris Arias
+Breno Braga | Maxime Janvier
+Federico Aguilar Cardoz | Federico Zeballos
+Nicolas Villalon Valdes | Ignacio Antonio Becerra
+Wilson Leite | Diego Fernandez Flores
+
+=== Trnava ===
+Lukas Pokorny | Milos Karol
+Robin Catry | Hynek Barton
