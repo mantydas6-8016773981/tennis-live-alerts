@@ -157,6 +157,37 @@ def _format_from_number_of_sets(value):
     return "unknown"
 
 
+def _format_from_tournament_metadata(number_of_sets, tournament_path, tournament_name=""):
+    """Use explicit source format first, then conservative circuit metadata.
+
+    Men's Grand Slam singles are BO5; women's Grand Slam, ITF and Challenger
+    singles are BO3. Unknown/exhibition formats remain unknown.
+    """
+    explicit = _format_from_number_of_sets(number_of_sets)
+    if explicit != "unknown":
+        return explicit
+    path = str(tournament_path or "").casefold()
+    name = str(tournament_name or "").casefold()
+    metadata = path + " " + name
+    is_women = "/women/" in path or "women" in name or "wta" in path
+    is_men = "/men/" in path or "men" in name or "atp" in path
+    grand_slam_markers = (
+        "australian-open", "australian open", "roland-garros",
+        "french-open", "french open", "wimbledon", "us-open", "us open",
+    )
+    is_grand_slam = any(marker in metadata for marker in grand_slam_markers)
+    if is_grand_slam:
+        if is_women:
+            return "BO3"
+        if is_men:
+            return "BO5"
+        return "unknown"
+    bo3_markers = ("itf", "challenger", "futures", "atp-tour", "wta-tour")
+    if any(marker in metadata for marker in bo3_markers):
+        return "BO3"
+    return "unknown"
+
+
 def _status_from_detail(value):
     label = str(value or "").strip().casefold()
     if label in {"finished", "ft", "ended", "completed"}:
@@ -202,7 +233,7 @@ def _match_from_tournament_object(item, tournament_path, source_url):
         status=_status_from_detail(item.get("status")),
         sets=(integer(item.get("p1TotalScore")), integer(item.get("p2TotalScore"))),
         set_scores=tuple(set_scores),
-        match_format=_format_from_number_of_sets(item.get("numberOfSets")),
+        match_format=_format_from_tournament_metadata(\n            item.get("numberOfSets"), tournament_path,\n            item.get("tournamentName") or tournament_path.rsplit("/", 1)[-1],\n        ),
         event_key=event_key,
         source_url=source_url,
     )
@@ -259,7 +290,7 @@ def _enrich_with_tournament_data(matches, client):
                 status=status,
                 sets=sets,
                 set_scores=scores,
-                match_format=_format_from_number_of_sets(number_of_sets),
+                match_format=_format_from_tournament_metadata(\n                    number_of_sets, tournament_path,\n                    item.get("tournamentName") or match.tournament_name,\n                ),
                 event_key=event_key,
                 source_url=page_url,
             ))
