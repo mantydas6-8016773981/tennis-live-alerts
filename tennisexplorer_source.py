@@ -101,7 +101,7 @@ def _same_tournament_context(wanted, source):
             token for token in tokens
             if token not in ignored
             and not token.isdigit()
-            and not re.fullmatch(r"[mw]\\d+", token)
+            and not re.fullmatch(r"[mw]\d+", token)
         }
 
     left, right = signature(wanted), signature(source)
