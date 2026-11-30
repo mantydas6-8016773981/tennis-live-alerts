@@ -23,8 +23,8 @@ class MatchProcessingTests(unittest.TestCase):
                                  [x["competitor_a"] for x in b["matches"]])
                 self.assertIn("alert_rule", a["matches"][0])
                 self.assertIn("removal_rule", b["matches"][0])
-                self.assertEqual(len(load_resource_matches("alert")), 2)
-                self.assertEqual(len(load_resource_matches("cleanup")), 2)
+                self.assertEqual(len(load_resource_matches("alert", master)), 2)
+                self.assertEqual(len(load_resource_matches("cleanup", master)), 2)
             finally:
                 match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
 
