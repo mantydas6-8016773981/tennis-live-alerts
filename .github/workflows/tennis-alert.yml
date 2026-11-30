@@ -9,7 +9,6 @@ on:
       - "Matches.txt"
       - "match_processing.py"
       - "livetennisapi_source.py"
-      - "livetennisapi_source.py"
       - "test_livetennisapi_source.py"
       - "test_sportstatsapi_alerts.py"
       - "test_match_processing.py"
