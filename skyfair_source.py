@@ -136,3 +136,79 @@ def is_deciding_set_started(match, tournament_name=""):
         and len(match.set_scores) == 2
         and bool(re.fullmatch(r"\d+-\d+", match.set_scores[1]))
     )
+
+
+@dataclass(frozen=True)
+class SkyFairResult:
+    player1: str
+    player2: str
+    winner: str
+    result_date: str
+    status: str = "finished"
+    event_key: str = ""
+
+
+def parse_result_board(html):
+    """Parse explicit Winner records from SkyFair's Result page."""
+    soup = BeautifulSoup(html, "html.parser")
+    results = []
+    for card in soup.select("summary.results-event"):
+        teams = card.select_one(".results-event-team")
+        title = card.select_one(".results-event-score-title")
+        winner_node = card.select_one(".results-event-score")
+        date_node = card.select_one(".results-event-team-date")
+        if not teams or not title or not winner_node or not date_node:
+            continue
+        if title.get_text(" ", strip=True).casefold() != "winner":
+            continue
+        pair = re.split(r"\s+v\s+", teams.get_text(" ", strip=True), maxsplit=1, flags=re.IGNORECASE)
+        if len(pair) != 2 or not all(part.strip() for part in pair):
+            continue
+        winner = winner_node.get_text(" ", strip=True)
+        if winner not in pair:
+            continue
+        result_date = date_node.get_text(" ", strip=True)
+        results.append(SkyFairResult(
+            player1=pair[0].strip(), player2=pair[1].strip(), winner=winner,
+            result_date=result_date,
+            event_key="skyfair-result:" + result_date + ":" + "|".join(pair),
+        ))
+    return results
+
+
+def fetch_recent_results(session=requests):
+    """Fetch SkyFair tennis results for today and yesterday (site-local dates)."""
+    combined, seen = [], set()
+    for day in ("today", "yesterday"):
+        url = BASE_URL + "?tab=result&day=" + day + "&sport=tennis"
+        response = session.get(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+            timeout=30,
+        )
+        if response.status_code == 403:
+            raise RuntimeError("SkyFair denied the tennis results page (403).")
+        if response.status_code == 429:
+            raise RuntimeError("SkyFair rate-limited the tennis results request (429).")
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        if not soup.title or "result" not in soup.title.get_text(" ", strip=True).casefold():
+            raise RuntimeError("SkyFair returned an unexpected page instead of the Result board.")
+        rows = parse_result_board(response.text)
+        print("SKYFAIR RESULTS DAY:", day, "| ROWS:", len(rows))
+        for row in rows:
+            identity = (row.result_date, row.player1.casefold(), row.player2.casefold(), row.winner.casefold())
+            if identity not in seen:
+                seen.add(identity)
+                combined.append(row)
+    print("SKYFAIR COMPLETED TENNIS RESULTS:", len(combined))
+    return combined
+
+
+def is_confirmed_finished_result(result):
+    return (
+        result.status == "finished"
+        and bool(result.player1.strip()) and bool(result.player2.strip())
+        and result.winner in {result.player1, result.player2}
+        and bool(result.result_date.strip()) and bool(result.event_key.strip())
+    )
