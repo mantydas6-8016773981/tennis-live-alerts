@@ -1,9 +1,9 @@
-"""Completed-match cleanup using SportStatsAPI as Resource B."""
+"""Completed-match cleanup using SkyFair's public Result board as Resource B."""
 from pathlib import Path
 
-from match_identity import normalize_name, same_tournament
+from match_identity import normalize_name
 from match_processing import compile_match_outputs, load_resource_matches
-from sportstatsapi_source import fetch_recent_results, is_confirmed_finished
+from skyfair_source import fetch_recent_results, is_confirmed_finished_result
 
 MASTER = Path("Matches.txt")
 
@@ -32,30 +32,35 @@ def _name_matches(wanted, source):
     return wanted_norm in variants
 
 
-def _verified_for_row(row, candidates):
-    return [
-        match for match in candidates
-        if same_tournament(row["tournament"], match.tournament_name)
-        and (
-            (_name_matches(row["p1"], match.player1) and _name_matches(row["p2"], match.player2))
-            or (_name_matches(row["p1"], match.player2) and _name_matches(row["p2"], match.player1))
-        )
-    ]
+def _same_pair(row, result):
+    return (
+        (_name_matches(row["p1"], result.player1) and _name_matches(row["p2"], result.player2))
+        or (_name_matches(row["p1"], result.player2) and _name_matches(row["p2"], result.player1))
+    )
 
 
 def fetch_verified_matches(watchlist):
-    """Return only unique, full-name and tournament verified API matches."""
+    """Verify unique full player pairs; SkyFair result rows do not publish tournament names."""
     candidates = fetch_recent_results()
+    assigned, ambiguous = {}, set()
+    for result in candidates:
+        owners = [row for row in watchlist if _same_pair(row, result)]
+        if len(owners) == 1:
+            assigned.setdefault(owners[0]["match_id"], []).append(result)
+        elif len(owners) > 1:
+            ambiguous.update(row["match_id"] for row in owners)
     verified = {}
     for row in watchlist:
-        hits = _verified_for_row(row, candidates)
-        if len(hits) == 1:
+        hits = assigned.get(row["match_id"], [])
+        if row["match_id"] in ambiguous:
+            print("KEEP AMBIGUOUS PLAYER PAIR (SkyFair omits tournament on result rows):", row["line"])
+        elif len(hits) == 1 and is_confirmed_finished_result(hits[0]):
             verified[row["match_id"]] = hits[0]
-            print("SPORTSTATSAPI VERIFIED:", row["line"])
+            print("SKYFAIR WINNER VERIFIED:", row["line"], "|", hits[0].winner, "|", hits[0].result_date)
         else:
-            print("KEEP NOT FOUND OR AMBIGUOUS:", row["line"], "| candidates:", len(hits))
-    print("SPORTSTATSAPI CANDIDATES:", len(candidates))
-    print("SPORTSTATSAPI UNIQUELY VERIFIED:", len(verified))
+            print("KEEP NOT FOUND OR AMBIGUOUS:", row["line"], "| result candidates:", len(hits))
+    print("SKYFAIR RESULT CANDIDATES:", len(candidates))
+    print("SKYFAIR UNIQUELY VERIFIED MASTER MATCHES:", len(verified))
     return verified
 
 
@@ -84,23 +89,21 @@ def main():
     verified = fetch_verified_matches(watchlist)
     kept, removed = [], []
     for row in watchlist:
-        match = verified.get(row["match_id"])
-        if match is not None and is_confirmed_finished(match):
-            removed.append((row["line"], match))
+        result = verified.get(row["match_id"])
+        if result is not None:
+            removed.append((row["line"], result))
         else:
             kept.append(row)
-            if match is not None:
-                print("KEEP NOT CONFIRMED FINISHED:", row["line"], "|", match.status, "|", match.set_scores)
-    print("RESOURCE B PROVIDER: SPORTSTATSAPI")
+    print("RESOURCE B PROVIDER: SKYFAIR")
     print("WATCHLIST BEFORE:", len(watchlist))
-    print("FULL-NAME AND TOURNAMENT VERIFIED:", len(verified))
+    print("FULL PLAYER-PAIR AND EXPLICIT WINNER VERIFIED:", len(verified))
     print("CONFIRMED FINISHED REMOVALS:", len(removed))
-    for line, match in removed:
-        print("REMOVE:", line, "|", match.status, "|", match.set_scores, "|", match.event_key)
+    for line, result in removed:
+        print("REMOVE:", line, "| winner:", result.winner, "| date:", result.result_date, "|", result.event_key)
     if removed:
         MASTER.write_text(serialize_grouped(kept), encoding="utf-8")
         compile_match_outputs(MASTER)
-        print("APPLIED: uniquely matched, confirmed finished rows removed.")
+        print("APPLIED: unique player-pair matches with explicit SkyFair Winner results removed.")
     else:
         print("NO CHANGE: Matches.txt preserved.")
 
