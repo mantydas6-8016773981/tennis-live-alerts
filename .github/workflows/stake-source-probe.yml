@@ -1,0 +1,40 @@
+name: Stake Tennis Source Probe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stake-source-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Stake live tennis board access
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          url = "https://stake.com/sports/live/tennis"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml",
+          }
+          response = requests.get(url, headers=headers, timeout=30)
+          print("STAKE_HTTP_STATUS:", response.status_code)
+          print("STAKE_FINAL_URL:", response.url)
+          print("STAKE_HTML_BYTES:", len(response.content))
+          response.raise_for_status()
+          soup = BeautifulSoup(response.text, "html.parser")
+          text = " ".join(soup.stripped_strings)
+          markers = ["Live Events", "Tennis", "Challenger", "ITF", "3rd set", "2nd set"]
+          for marker in markers:
+              print("MARKER", repr(marker), ":", marker.casefold() in text.casefold())
+          print("PAGE_TEXT_PREVIEW:", text[:2500])
+          if not any(marker.casefold() in text.casefold() for marker in ("Live Events", "3rd set", "2nd set")):
+              raise SystemExit("Stake returned HTML but no recognizable live tennis scoreboard content.")
+          PY
