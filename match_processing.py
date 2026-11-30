@@ -98,13 +98,13 @@ def compile_match_outputs(master_path="Matches.txt"):
             "competitor_a": row["p1"],
             "competitor_b": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "tennisexplorer",
+            "provider": "tennisstats247",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
                 "competitor_names": [row["p1"], row["p2"]],
                 "require_unique_match": True,
-                "verify_full_names_on_match_detail": True,
+                "verify_full_names_in_tournament_record": True,
             },
             "removal_rule": {
                 "status_must_be_finished": True,
@@ -140,7 +140,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     cleanup_doc = {
         "schema_version": SCHEMA_VERSION,
         "resource": "completed_match_cleanup",
-        "provider": "tennisexplorer",
+        "provider": "tennisstats247",
         "master_sha256": master_digest,
         "match_count": len(cleanup_matches),
         "tournament_groups": _tournament_groups(cleanup_matches, "competitor_a", "competitor_b"),
@@ -157,7 +157,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     print("UNLABELED MATCHES:", len(rows) - specified)
     print("TOURNAMENT GROUPS:", len(alert_doc["tournament_groups"]))
     print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: TENNISSTATS247")
-    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: TENNISEXPLORER")
+    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: TENNISSTATS247")
     print("IDENTICAL COVERAGE:", "PASS")
     print("MASTER SHA256:", master_digest)
     return alert_doc, cleanup_doc
@@ -210,7 +210,7 @@ def load_resource_matches(resource, master_path="Matches.txt"):
         return document
 
     a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "tennisstats247")
-    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "tennisexplorer")
+    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "tennisstats247")
     if a["master_sha256"] != b["master_sha256"] or [
         (m["match_id"], m["identity_key"], m.get("tournament_key", "")) for m in a["matches"]
     ] != [
