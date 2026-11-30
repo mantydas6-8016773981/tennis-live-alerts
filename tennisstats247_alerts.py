@@ -55,7 +55,7 @@ def fetch_watchlist_matches(watchlist):
     # as a live-board card. Live-card scores remain authoritative in fetch_board.
     return fetch_board(
         wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=True,
+        include_tournament_history=False,
     )
 
 
