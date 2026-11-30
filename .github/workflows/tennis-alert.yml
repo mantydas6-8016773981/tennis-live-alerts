@@ -1,4 +1,4 @@
-name: TennisStats247 Deciding Set Telegram Alerts
+name: Deciding Set Telegram Alerts (Resource A)
 
 on:
   workflow_dispatch:
@@ -7,9 +7,11 @@ on:
     paths:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
+      - "match_processing.py"
       - "tennisstats_source.py"
       - "test_tennisstats_source.py"
       - "test_tennisstats247_alerts.py"
+      - "test_match_processing.py"
       - "tennisstats247_alerts.py"
       - "match_identity.py"
       - "source_name_aliases.json"
@@ -31,14 +33,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install TennisStats247 parser dependencies
+      - name: Install score-source parser dependencies
         run: pip install requests beautifulsoup4
-      - name: Run identity and source tests
+      - name: Run identity, source, monitor and compiler tests
         run: |
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_tennisstats_source.py
           python -m unittest -v test_tennisstats247_alerts.py
-      - name: Check Matches.txt and send confirmed deciding-set alerts
+          python -m unittest -v test_match_processing.py
+      - name: Compile and run Resource A deciding-set monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -49,7 +52,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update TennisStats247 alert history"
+            git commit -m "Update Resource A alert history"
             git pull --rebase origin main
             git push
           else
