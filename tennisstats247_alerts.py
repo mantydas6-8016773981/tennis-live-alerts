@@ -99,14 +99,17 @@ def main():
         alerted = set()
     checked = 0
     sent = 0
-    unmatched = 0
+    not_on_board = 0
     ambiguous = 0
     for row in watchlist:
         hits = [m for m in board if watchlist_row_matches(row, m)]
         if len(hits) != 1:
-            unmatched += len(hits) == 0
-            ambiguous += len(hits) > 1
-            print("SKIP: no unique tournament/player match for", row["line"], "| candidates:", len(hits))
+            if not hits:
+                not_on_board += 1
+                print("NOT ON CURRENT LIVE BOARD:", row["line"])
+            else:
+                ambiguous += 1
+                print("SKIP: ambiguous tournament/player match for", row["line"], "| candidates:", len(hits))
             continue
         match = hits[0]
         checked += 1
@@ -131,25 +134,29 @@ def main():
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
-    if unmatched or ambiguous:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if ambiguous:
         warning = (
-            "Incomplete source coverage: "
-            + str(checked) + " of " + str(len(watchlist))
-            + " watched pairs uniquely matched; "
-            + str(unmatched) + " not found; "
-            + str(ambiguous) + " ambiguous."
+            "Ambiguous source matches: " + str(ambiguous)
+            + " watchlist entries matched more than one live event; those entries were skipped."
         )
         print("::warning::" + warning)
-        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("## Watchlist coverage warning\n\n" + warning + "\n")
+                summary.write("## Ambiguous live-board matches\n\n" + warning + "\n")
+    if not_on_board and summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write(
+                "## Not currently on the live board\n\n"
+                + str(not_on_board)
+                + " watched matches are not listed as live right now. They remain on the watchlist and will be checked on later runs.\n"
+            )
     print("RESOURCE: A (DECIDING-SET ALERTS)")
     print(
         "WATCHLIST:", len(watchlist),
         "| BOARD MATCHES:", len(board),
         "| UNIQUE MATCHES CHECKED:", checked,
-        "| NOT FOUND:", unmatched,
+        "| NOT ON LIVE BOARD:", not_on_board,
         "| AMBIGUOUS:", ambiguous,
         "| ALERTS CONFIRMED SENT:", sent,
     )
