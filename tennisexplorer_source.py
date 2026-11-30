@@ -97,7 +97,7 @@ def parse_results_html(html, base_url=RESULTS_URL):
     soup = BeautifulSoup(html, "html.parser")
     cards = []
     seen = set()
-    for first in soup.select("tr.fRow"):
+    for first in soup.select("tr"):
         second = first.find_next_sibling("tr")
         if second is None:
             continue
