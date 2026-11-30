@@ -42,7 +42,7 @@ def is_alert_candidate(match):
     a BO3 decider from an earlier set in a BO5 match.
     """
     return (
-        match.match_format == "BO3"
+        match.match_format in {"BO3", "unknown"}
         and bool(str(match.event_key or "").strip())
         and is_deciding_set_started(match)
     )
@@ -50,12 +50,12 @@ def is_alert_candidate(match):
 
 def fetch_watchlist_matches(watchlist):
     """Search all linked tournament match records; live-board scores override stale snapshots."""
-    # Resource A only needs the live board: the third set must be
-    # visible now. Do not crawl every tournament history page on every poll;
-    # enrich only the watched live cards with their tournament format/ID.
+    # Search linked tournament records as well as live cards. This finds
+    # watched matches that are scheduled or active but not currently rendered
+    # as a live-board card. Live-card scores remain authoritative in fetch_board.
     return fetch_board(
         wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=False,
+        include_tournament_history=True,
     )
 
 
