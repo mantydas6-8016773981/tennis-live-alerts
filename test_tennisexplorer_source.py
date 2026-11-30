@@ -28,11 +28,17 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(cards[0]["detail_url"].endswith("id=123"))
 
     def test_daily_results_urls_cover_all_tours_and_rolling_dates(self):
-        urls = _daily_results_urls(days_back=3, today=date(2026, 12, 1))
-        self.assertEqual(len(urls), 4)
+        urls = _daily_results_urls(days_back=7, future_days=1, today=date(2026, 12, 1))
+        self.assertEqual(len(urls), 9)
         self.assertIn("type=all", urls[0])
-        self.assertIn("year=2026&month=11&day=28", urls[0])
-        self.assertIn("year=2026&month=12&day=01", urls[-1])
+        self.assertIn("year=2026&month=11&day=24", urls[0])
+        self.assertIn("year=2026&month=12&day=02", urls[-1])
+
+    def test_daily_results_urls_reject_negative_window(self):
+        with self.assertRaises(ValueError):
+            _daily_results_urls(days_back=-1, today=date(2026, 12, 1))
+        with self.assertRaises(ValueError):
+            _daily_results_urls(future_days=-1, today=date(2026, 12, 1))
 
     def test_full_names_match_in_either_name_order(self):
         self.assertTrue(_abbrev_matches("Luca Castagnola", "Luca Castagnola"))
