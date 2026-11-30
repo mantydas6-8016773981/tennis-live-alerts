@@ -124,7 +124,9 @@ class MatchIdentityTests(unittest.TestCase):
 
     def test_tournament_match_is_conservative(self):
         self.assertTrue(same_tournament("ITF M25 Antalya", "ITF M25 Antalya"))
-        self.assertTrue(same_tournament("Antalya", "ITF M25 Antalya"))
+        self.assertTrue(same_tournament("ITF M25 Antalya", "ITF M25 Antalya"))
+        self.assertTrue(same_tournament("M25 Antalya", "ITF M25 Antalya"))
+        self.assertFalse(same_tournament("Antalya", "ITF M25 Antalya"))
         self.assertFalse(same_tournament("Antalya", "Temuco"))
         self.assertFalse(same_tournament("ITF M25 Antalya", ""))
 
