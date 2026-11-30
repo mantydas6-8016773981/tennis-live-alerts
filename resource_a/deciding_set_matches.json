@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "resource": "deciding_set_alerts",
-  "master_sha256": "ed916fdcd6012ef227739a8ff426633b319d17c0cfa50781d955e0501f201a19",
-  "match_count": 49,
+  "master_sha256": "c06abd11f613ae6dfcc713f40821abe8994c61896d0d787d5e3738e15fc9dac4",
+  "match_count": 48,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -266,31 +266,6 @@
         "player_names": [
           "Oskari Paldanius",
           "Denys Molchanov"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "24b57dba62eda06af2c198d5395494535f3761a0d35a415a93085f279faa48da",
-      "player1": "John Sperle",
-      "player2": "Stepan Baum",
-      "identity_key": [
-        "john sperle",
-        "stepan baum"
-      ],
-      "lookup": {
-        "player_names": [
-          "John Sperle",
-          "Stepan Baum"
         ],
         "require_unique_match": true
       },

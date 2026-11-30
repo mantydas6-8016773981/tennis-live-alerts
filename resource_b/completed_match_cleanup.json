@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "resource": "completed_match_cleanup",
-  "master_sha256": "ed916fdcd6012ef227739a8ff426633b319d17c0cfa50781d955e0501f201a19",
-  "match_count": 49,
+  "master_sha256": "c06abd11f613ae6dfcc713f40821abe8994c61896d0d787d5e3738e15fc9dac4",
+  "match_count": 48,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -226,27 +226,6 @@
         "competitor_names": [
           "Oskari Paldanius",
           "Denys Molchanov"
-        ],
-        "require_unique_match": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "24b57dba62eda06af2c198d5395494535f3761a0d35a415a93085f279faa48da",
-      "competitor_a": "John Sperle",
-      "competitor_b": "Stepan Baum",
-      "identity_key": [
-        "john sperle",
-        "stepan baum"
-      ],
-      "lookup": {
-        "competitor_names": [
-          "John Sperle",
-          "Stepan Baum"
         ],
         "require_unique_match": true
       },
