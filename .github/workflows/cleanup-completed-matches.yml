@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: matches-txt-writer
+  group: resource-b-cleanup
   cancel-in-progress: false
 
 jobs:
