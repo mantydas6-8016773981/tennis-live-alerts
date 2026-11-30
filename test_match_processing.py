@@ -52,6 +52,56 @@ class MatchProcessingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compile_match_outputs(master)
 
+    def test_tournament_rows_compile_into_grouped_distinct_provider_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            master = root / "Matches.txt"
+            master.write_text(
+                "=== ITF M25 Antalya ===\n"
+                "Player One | Player Two\n"
+                "ATP Challenger Temuco | Player One | Player Two\n"
+                "Tournament Name | Player One | Player Two\n",
+                encoding="utf-8",
+            )
+            import match_processing
+            old_a, old_b = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
+            try:
+                match_processing.ALERT_OUTPUT = root / "resource_a.json"
+                match_processing.CLEANUP_OUTPUT = root / "resource_b.json"
+                a, b = compile_match_outputs(master)
+                self.assertEqual(a["match_count"], 2)
+                self.assertEqual(a["tournament_groups"], b["tournament_groups"])
+                self.assertEqual(
+                    [m["tournament_name"] for m in a["matches"]],
+                    ["ITF M25 Antalya", "ATP Challenger Temuco"],
+                )
+                self.assertNotEqual(a["matches"][0]["match_id"], a["matches"][1]["match_id"])
+                self.assertEqual(a["matches"][0]["lookup"]["tournament_name"], "ITF M25 Antalya")
+                self.assertEqual(b["matches"][1]["lookup"]["tournament_name"], "ATP Challenger Temuco")
+                self.assertEqual(len(load_resource_matches("alert", master)), 2)
+                self.assertEqual(len(load_resource_matches("cleanup", master)), 2)
+            finally:
+                match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
+
+    def test_legacy_rows_are_kept_in_unassigned_tournament_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            master = root / "Matches.txt"
+            master.write_text("Player One | Player Two\n", encoding="utf-8")
+            import match_processing
+            old_a, old_b = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
+            try:
+                match_processing.ALERT_OUTPUT = root / "resource_a.json"
+                match_processing.CLEANUP_OUTPUT = root / "resource_b.json"
+                a, b = compile_match_outputs(master)
+                self.assertEqual(a["tournament_groups"], [{
+                    "tournament_name": "Tournament not specified",
+                    "match_ids": [a["matches"][0]["match_id"]],
+                }])
+                self.assertEqual(a["tournament_groups"], b["tournament_groups"])
+            finally:
+                match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
+
 
 if __name__ == "__main__":
     unittest.main()
