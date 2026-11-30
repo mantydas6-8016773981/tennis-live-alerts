@@ -15,10 +15,11 @@ jobs:
     steps:
       - name: Install probe dependency
         run: pip install beautifulsoup4
-      - name: Test SkyFair in-play tennis board
+      - name: Inspect SkyFair in-play tennis data
         run: |
           set -euo pipefail
           python - <<'PY'
+          import re
           import requests
           from bs4 import BeautifulSoup
           url = "https://skyxch.vip/in-play"
@@ -26,25 +27,23 @@ jobs:
               "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
               "Accept": "text/html,application/xhtml+xml",
           }
-          response = requests.get(url, headers=headers, timeout=30)
-          print("SKYFAIR_HTTP_STATUS:", response.status_code)
-          print("SKYFAIR_FINAL_URL:", response.url)
-          print("SKYFAIR_HTML_BYTES:", len(response.content))
-          response.raise_for_status()
-          soup = BeautifulSoup(response.text, "html.parser")
-          page_text = " ".join(soup.stripped_strings)
-          tennis_section = page_text.casefold().find("tennis")
-          print("TENNIS_SECTION_FOUND:", tennis_section >= 0)
-          if tennis_section >= 0:
-              print("TENNIS_SECTION_PREVIEW:", page_text[tennis_section:tennis_section + 1800])
-          matches = []
-          for a in soup.find_all("a", href=True):
-              label = " ".join(a.stripped_strings)
-              if "in-play" in label.casefold() and any(ch.isalpha() for ch in label):
-                  matches.append(label)
-          print("INPLAY_MATCH_LINKS:", len(matches))
-          for item in matches[:20]:
-              print("MATCH:", item)
-          if tennis_section < 0 or not matches:
-              raise SystemExit("SkyFair returned no readable in-play tennis match links.")
+          r = requests.get(url, headers=headers, timeout=30)
+          print("HTTP_STATUS:", r.status_code)
+          print("FINAL_URL:", r.url)
+          print("HTML_BYTES:", len(r.content))
+          r.raise_for_status()
+          soup = BeautifulSoup(r.text, "html.parser")
+          print("PAGE_TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "NO_TITLE")
+          print("PAGE_BRAND_HINTS:", [x for x in re.findall(r'(?i)(skyfair|skyexch|skyxch)', r.text)[:20]])
+          for tag in soup.find_all("script", src=True):
+              print("SCRIPT_SRC:", tag.get("src"))
+          for word in ("tennis", "in-play", "live", "set", "game"):
+              positions = [m.start() for m in re.finditer(word, r.text, re.I)]
+              print("RAW_OCCURRENCES", word, len(positions))
+              for pos in positions[:3]:
+                  print("CONTEXT", word, re.sub(r"\\s+", " ", r.text[max(0,pos-180):pos+420])[:600])
+          text = " ".join(soup.stripped_strings)
+          print("VISIBLE_TEXT:", text[:9000])
+          tennis = text.casefold().find("tennis")
+          print("TENNIS_VISIBLE_CONTEXT:", text[max(0,tennis-250):tennis+3000] if tennis >= 0 else "NO TENNIS")
           PY
