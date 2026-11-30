@@ -3,11 +3,14 @@ from unittest.mock import patch
 from cleanup_tennisstats247_matches import fetch_verified_matches
 
 
-class FakeMatch:
-    def __init__(self, p1="Breno Braga", p2="Maxime Janvier", tournament="Temuco Challenger"):
+class FakeResult:
+    def __init__(self, p1="Breno Braga", p2="Maxime Janvier", winner="Breno Braga", date="2026/11/30 10:00"):
         self.player1 = p1
         self.player2 = p2
-        self.tournament_name = tournament
+        self.winner = winner
+        self.result_date = date
+        self.status = "finished"
+        self.event_key = "skyfair-result:1"
 
 
 def row(p1="Breno Braga", p2="Maxime Janvier", tournament="Temuco Challenger", match_id="id1"):
@@ -16,29 +19,34 @@ def row(p1="Breno Braga", p2="Maxime Janvier", tournament="Temuco Challenger", m
 
 class ResourceBCleanupTests(unittest.TestCase):
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
-    def test_full_names_and_tournament_verified(self, fetch):
-        fetch.return_value = [FakeMatch()]
-        verified = fetch_verified_matches([row()])
-        self.assertEqual(list(verified), ["id1"])
+    def test_explicit_winner_and_unique_player_pair_verified(self, fetch):
+        fetch.return_value = [FakeResult()]
+        self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
 
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
-    def test_tournament_mismatch_not_verified(self, fetch):
-        fetch.return_value = [FakeMatch(tournament="Quito Open")]
+    def test_winner_not_in_player_pair_rejected(self, fetch):
+        fetch.return_value = [FakeResult(winner="Other Player")]
         self.assertEqual(fetch_verified_matches([row()]), {})
 
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
-    def test_ambiguous_matches_are_not_verified(self, fetch):
-        fetch.return_value = [FakeMatch(), FakeMatch()]
+    def test_duplicate_result_rows_are_ambiguous(self, fetch):
+        fetch.return_value = [FakeResult(), FakeResult(date="2026/11/29 10:00")]
         self.assertEqual(fetch_verified_matches([row()]), {})
 
     @patch("cleanup_tennisstats247_matches.fetch_recent_results", return_value=[])
-    def test_missing_match_is_not_verified(self, fetch):
+    def test_missing_result_is_retained(self, fetch):
         self.assertEqual(fetch_verified_matches([row()]), {})
 
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
-    def test_reversed_player_order_is_verified(self, fetch):
-        fetch.return_value = [FakeMatch("Maxime Janvier", "Breno Braga")]
+    def test_reversed_player_order_verified(self, fetch):
+        fetch.return_value = [FakeResult("Maxime Janvier", "Breno Braga", "Breno Braga")]
         self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
+
+    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    def test_same_pair_in_two_tournaments_is_ambiguous(self, fetch):
+        fetch.return_value = [FakeResult()]
+        rows = [row(match_id="id1"), row(tournament="Other Event", match_id="id2")]
+        self.assertEqual(fetch_verified_matches(rows), {})
 
 
 if __name__ == "__main__":
