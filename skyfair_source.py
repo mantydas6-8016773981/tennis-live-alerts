@@ -88,10 +88,18 @@ def fetch_live_matches(session=requests):
     if response.status_code == 429:
         raise RuntimeError("SkyFair rate-limited the in-play request (429).")
     response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    tennis_sections = [
+        section for section in soup.select("section.match-list")
+        if (section.select_one("h2.list-title") and
+            "tennis" in section.select_one("h2.list-title").get_text(" ", strip=True).casefold())
+    ]
+    if not tennis_sections:
+        raise RuntimeError("SkyFair page loaded but the Tennis section is missing; refusing to treat it as a valid feed.")
     matches = parse_live_board(response.text)
     print("SKYFAIR LIVE TENNIS ROWS:", len(matches))
     if not matches:
-        raise RuntimeError("SkyFair page loaded but no live tennis rows were parsed; refusing to treat an empty page as a valid feed.")
+        print("SKYFAIR STATUS: Tennis section found; there are currently no live tennis rows.")
     return matches
 
 
