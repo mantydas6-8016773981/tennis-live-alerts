@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "tennisstats247",
-  "master_sha256": "e72044896f130d9ee7cb9cf8be35fa7360dc1672858e34a4ae309839200cf1e4",
-  "match_count": 21,
+  "master_sha256": "d1a5236f81f707c9bcb1802d199fe4813f9f48e01b312ddb6b66ab01977e2c7d",
+  "match_count": 20,
   "tournament_groups": [
     {
       "tournament_name": "Angers",
@@ -15,8 +15,7 @@
       "tournament_name": "Bogota 2",
       "match_ids": [
         "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869",
-        "ca45574bd36e0350156dbfe2abc2b14ceabf2547741b5e5df7ba3dd6f86f00b1",
-        "ec02257fb46f8694a5610b68702c79dc5558bf476871c88e3a39f3b5b2dbcc8d"
+        "ca45574bd36e0350156dbfe2abc2b14ceabf2547741b5e5df7ba3dd6f86f00b1"
       ]
     },
     {
@@ -143,37 +142,6 @@
         "player_names": [
           "Jesse Flores",
           "Patricio Alvarado"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ec02257fb46f8694a5610b68702c79dc5558bf476871c88e3a39f3b5b2dbcc8d",
-      "tournament_name": "Bogota 2",
-      "tournament_group": "Bogota 2",
-      "tournament_key": "bogota 2",
-      "player1": "Tomas Farjat",
-      "player2": "Gray Voelzke",
-      "identity_key": [
-        "gray voelzke",
-        "tomas farjat"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "tournament_name": "Bogota 2",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Tomas Farjat",
-          "Gray Voelzke"
         ],
         "require_unique_match": true
       },
