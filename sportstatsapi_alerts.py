@@ -1,4 +1,4 @@
-"""SportStatsAPI Resource A: deciding-set Telegram alerts."""
+"""Live Tennis API Resource A: deciding-set Telegram alerts."""
 import json
 import os
 from pathlib import Path
@@ -7,7 +7,7 @@ import requests
 
 from match_identity import same_match, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
-from sportstatsapi_source import fetch_live_matches, is_deciding_set_started
+from livetennisapi_source import fetch_live_matches, is_deciding_set_started
 
 HISTORY = Path("alerted_matches.json")
 
@@ -86,7 +86,7 @@ def main():
         if len(hits) != 1:
             if not hits:
                 not_on_board += 1
-                print("NOT ON SPORTSTATSAPI LIVE BOARD:", row["line"])
+                print("NOT ON LIVETENNISAPI LIVE BOARD:", row["line"])
             else:
                 ambiguous += 1
                 print("SKIP: ambiguous SportStatsAPI match:", row["line"], "| candidates:", len(hits))
@@ -102,7 +102,7 @@ def main():
             + match.player1 + " vs " + match.player2
             + "\nScore: " + " | ".join(match.set_scores)
             + "\nTournament: " + match.tournament_name
-            + "\nSource: SportStatsAPI (Resource A; free-plan feed may be delayed up to 15 minutes)"
+            + "\nSource: Live Tennis API (Resource A)"
         )
         send_telegram_message(token, chat_id, message)
         alerted.add(alert_id)
