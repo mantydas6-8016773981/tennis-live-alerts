@@ -1,31 +1,117 @@
-"""Probe candidate independent providers from the same GitHub Actions network used in production."""
+"""Inspect candidate provider pages for real, parseable tennis match structures.
+
+This is a diagnostic only. HTTP 200 is not treated as proof that a provider
+can supply the watchlist or that its data is safe to use for alerts/cleanup.
+"""
+from urllib.parse import urljoin
+import re
+
 import requests
+from bs4 import BeautifulSoup
 
 TARGETS = {
     "flashscore_live": "https://www.flashscore.com/tennis/",
     "tennisexplorer_results": "https://www.tennisexplorer.com/results/",
 }
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+}
+BLOCK_MARKERS = (
+    "access denied", "request blocked", "captcha", "cloudflare",
+    "verify you are human", "unusual traffic",
+)
+
+
+def compact(value, limit=240):
+    return re.sub(r"\\s+", " ", str(value or "")).strip()[:limit]
+
+
+def inspect_page(name, url, session):
+    response = session.get(url, headers=HEADERS, timeout=30)
+    body = response.text
+    soup = BeautifulSoup(body, "html.parser")
+    blocked = any(marker in body.casefold() for marker in BLOCK_MARKERS)
+    print(
+        f"PROVIDER={name} HTTP={response.status_code} "
+        f"BYTES={len(response.content)} FINAL_URL={response.url}"
+    )
+    print(f"CONTENT_TYPE={response.headers.get('content-type', '')}")
+    print(f"BLOCKED_OR_CHALLENGE={blocked}")
+    print(f"TITLE={compact(soup.title.get_text(' ', strip=True) if soup.title else '')}")
+
+    scripts = []
+    for tag in soup.select("script[src]"):
+        src = urljoin(response.url, tag.get("src", ""))
+        if src and src not in scripts:
+            scripts.append(src)
+    print(f"EXTERNAL_SCRIPT_COUNT={len(scripts)}")
+    for src in scripts[:12]:
+        print("SCRIPT_URL:", src)
+
+    tables = soup.find_all("table")
+    print(f"TABLE_COUNT={len(tables)}")
+    for index, table in enumerate(tables[:8], 1):
+        rows = table.find_all("tr")
+        print(f"TABLE_{index}_ROWS={len(rows)}")
+        for row in rows[:4]:
+            cells = [compact(cell.get_text(" ", strip=True), 100)
+                     for cell in row.find_all(["th", "td"])]
+            if cells:
+                print(f"TABLE_{index}_SAMPLE:", " | ".join(cells[:8]))
+
+    # Print only short visible text samples from likely match containers.
+    candidates = []
+    selectors = (
+        "[class*=event]", "[class*=match]", "[class*=game]",
+        "[data-event-id]", "[data-testid*=match]",
+    )
+    for selector in selectors:
+        for node in soup.select(selector)[:30]:
+            sample = compact(node.get_text(" ", strip=True), 220)
+            if sample and len(sample) >= 12 and sample not in candidates:
+                candidates.append(sample)
+    print(f"MATCH_CONTAINER_CANDIDATES={len(candidates)}")
+    for sample in candidates[:12]:
+        print("MATCH_SAMPLE:", sample)
+
+    if response.status_code != 200 or len(response.content) < 500 or blocked:
+        raise RuntimeError(f"{name} did not return an unblocked usable HTML response")
+    return {
+        "name": name,
+        "status": response.status_code,
+        "tables": len(tables),
+        "scripts": len(scripts),
+        "match_candidates": len(candidates),
+        "blocked": blocked,
+    }
+
 
 def main():
     session = requests.Session()
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; TennisAlertsProviderProbe/1.0)"}
-    failed = False
+    results = []
+    errors = []
     for name, url in TARGETS.items():
         try:
-            response = session.get(url, headers=headers, timeout=25)
-            body = response.text
-            print(f"PROVIDER={name} HTTP={response.status_code} BYTES={len(response.content)} FINAL_URL={response.url}")
-            print(f"CONTENT_TYPE={response.headers.get('content-type', '')}")
-            print(f"BLOCK_MARKERS={any(x in body.casefold() for x in ('access denied', 'request blocked', 'captcha', 'cloudflare'))}")
-            print(f"HTML_MARKERS={{'html': '<html' in body.casefold(), 'script': '<script' in body.casefold(), 'tennis': 'tennis' in body.casefold()}}")
-            if response.status_code != 200 or len(response.content) < 500:
-                failed = True
-        except requests.RequestException as exc:
-            failed = True
-            print(f"PROVIDER={name} ERROR={type(exc).__name__}: {exc}")
-    if failed:
-        raise SystemExit("At least one candidate provider is not reliably reachable from Actions.")
-    print("PROBE COMPLETE: reachability only; parsing and match coverage are NOT yet validated.")
+            results.append(inspect_page(name, url, session))
+        except (requests.RequestException, RuntimeError) as exc:
+            errors.append(f"{name}: {type(exc).__name__}: {exc}")
+            print(f"PROVIDER_ERROR={errors[-1]}")
+
+    print("=== DIAGNOSTIC SUMMARY ===")
+    for result in results:
+        print(
+            f"{result['name']}: HTTP={result['status']} "
+            f"tables={result['tables']} scripts={result['scripts']} "
+            f"match_container_candidates={result['match_candidates']}"
+        )
+    if errors:
+        raise SystemExit("Provider page inspection failed: " + "; ".join(errors))
+    print(
+        "DIAGNOSTIC ONLY: no match parser, player-identity coverage, "
+        "score validation, or independent provider integration is certified."
+    )
+
 
 if __name__ == "__main__":
     main()
