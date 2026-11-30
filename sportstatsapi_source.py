@@ -165,6 +165,6 @@ def is_confirmed_finished(match):
         return False
     if match.winner1 == match.winner2 or len(match.set_scores) < 2:
         return False
-    if match.sets not in {(2, 0), (0, 2), (3, 0), (0, 3), (2, 1), (1, 2)}:
+    if match.sets not in {(2, 0), (0, 2), (2, 1), (1, 2), (3, 0), (0, 3), (3, 1), (1, 3), (3, 2), (2, 3)}:
         return False
     return all(bool(re.fullmatch(r"\d+-\d+(?:\(\d+\))?", score)) for score in match.set_scores)
