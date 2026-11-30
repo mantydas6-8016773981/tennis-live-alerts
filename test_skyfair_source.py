@@ -54,3 +54,35 @@ class SkyFairSourceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+RESULT_HTML = """
+<html><body><details class="rs-event"><summary class="results-event">
+<span class="results-event-team-wrap">
+<span class="results-event-team-date">2026/11/30 02:48</span>
+<span class="results-event-team">Legout v Lu Alvarez Valdes</span></span>
+<span class="results-event-score-wrap">
+<span class="results-event-score-title">Winner</span>
+<span class="results-event-score">Lu Alvarez Valdes</span></span>
+</summary></details></body></html>
+"""
+
+
+class SkyFairResultTests(unittest.TestCase):
+    def test_parse_explicit_winner(self):
+        from skyfair_source import parse_result_board, is_confirmed_finished_result
+        results = parse_result_board(RESULT_HTML)
+        self.assertEqual(len(results), 1)
+        self.assertEqual((results[0].player1, results[0].player2), ("Legout", "Lu Alvarez Valdes"))
+        self.assertEqual(results[0].winner, "Lu Alvarez Valdes")
+        self.assertTrue(is_confirmed_finished_result(results[0]))
+
+    def test_ignore_non_winner_result_card(self):
+        from skyfair_source import parse_result_board
+        bad = RESULT_HTML.replace("Winner", "Score")
+        self.assertEqual(parse_result_board(bad), [])
+
+    def test_reject_winner_not_in_pair(self):
+        from skyfair_source import parse_result_board
+        bad = RESULT_HTML.replace("Lu Alvarez Valdes</span></span></summary>", "Other Player</span></span></summary>")
+        self.assertEqual(parse_result_board(bad), [])
