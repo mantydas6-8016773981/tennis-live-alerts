@@ -5,7 +5,7 @@ from match_identity import pair_key
 from tennisstats_source import (
     parse_board_html,
     fetch_board,
-    _format_from_number_of_sets,
+    _format_from_number_of_sets,\n    _format_from_tournament_metadata,
     is_deciding_set_started,
     is_confirmed_finished,
 )
@@ -156,6 +156,24 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(_format_from_number_of_sets(3), "BO5")
         self.assertEqual(_format_from_number_of_sets(None), "unknown")
         self.assertEqual(_format_from_number_of_sets(0), "unknown")
+
+    def test_tournament_metadata_fallback_classifies_common_formats(self):
+        self.assertEqual(
+            _format_from_tournament_metadata(None, "/tournaments/men/Chile/Temuco/Challenger-Singles/"),
+            "BO3",
+        )
+        self.assertEqual(
+            _format_from_tournament_metadata(None, "/tournaments/men/France/Roland-Garros/Mens-Singles/"),
+            "BO5",
+        )
+        self.assertEqual(
+            _format_from_tournament_metadata(None, "/tournaments/women/France/Roland-Garros/Womens-Singles/"),
+            "BO3",
+        )
+        self.assertEqual(
+            _format_from_tournament_metadata(None, "/tournaments/men/Some-Exhibition/"),
+            "unknown",
+        )
 
     def test_unknown_status_with_advancing_third_set_score_is_alertable(self):
         match = parse_board_html(FIXTURE)[0]
