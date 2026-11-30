@@ -36,6 +36,30 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install requests beautifulsoup4
+      - name: Verify SportStatsAPI key and connection
+        env:
+          SPORTSTATS_KEY: ${{ secrets.SPORTSTATS_KEY }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          key = os.environ.get("SPORTSTATS_KEY", "").strip()
+          if not key:
+              raise SystemExit("SPORTSTATS_KEY is missing from GitHub Actions secrets.")
+          response = requests.get(
+              "https://api.sportstatsapi.com/api/v1/tennis/matches",
+              headers={"Authorization": f"Bearer {key}"},
+              params={"limit": 1},
+              timeout=20,
+          )
+          print("SportStatsAPI HTTP:", response.status_code)
+          response.raise_for_status()
+          payload = response.json()
+          if payload.get("success") is not True:
+              raise SystemExit("SportStatsAPI responded, but success was not true.")
+          print("SportStatsAPI authentication: PASS")
+          print("API response rows:", len(payload.get("data") or []))
+          print("Daily quota is not printed; API key is never logged.")
+          PY
       - name: Run all tests
         run: python -m unittest discover -v
       - name: Run Resource B cleanup
