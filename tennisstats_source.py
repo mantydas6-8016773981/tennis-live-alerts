@@ -309,10 +309,9 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
         for item in _extract_tournament_match_objects(detail.text):
             if pair_key(item.get("p1Name"), item.get("p2Name")) in wanted:
                 found.append(_match_from_tournament_object(item, tournament_path, page_url))
-    # Tournament objects provide stable IDs, format and final-result history,
-    # but their embedded score fields can lag behind the live board. For a
-    # uniquely matched card that explicitly shows a live third-set score,
-    # prefer the board's current status/sets/scores over stale detail fields.
+    # Tournament pages provide full event coverage and stable event IDs/format.
+    # When a matching board card exists, its current status and score are authoritative.
+    # Never let an older embedded tournament snapshot overwrite the live board score.
     merged = []
     for detail_match in found:
         card_hits = [
@@ -322,19 +321,15 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
         ]
         if len(card_hits) == 1:
             card = card_hits[0]
-            if (
-                card.status == "live"
-                and len(card.set_scores) >= 3
-                and card.set_scores[2] != "0-0"
-                and tuple(card.sets) == (1, 1)
-            ):
-                detail_match = replace(
-                    detail_match,
-                    status="live",
-                    sets=card.sets,
-                    set_scores=card.set_scores,
-                    source_url=card.source_url,
-                )
+            detail_match = replace(
+                detail_match,
+                player1=card.player1,
+                player2=card.player2,
+                status=card.status if card.status != "unknown" else detail_match.status,
+                sets=card.sets if card.set_scores else detail_match.sets,
+                set_scores=card.set_scores if card.set_scores else detail_match.set_scores,
+                source_url=card.source_url,
+            )
         merged.append(detail_match)
     found = merged
     found_pairs = {pair_key(match.player1, match.player2) for match in found}
