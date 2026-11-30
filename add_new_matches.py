@@ -44,9 +44,20 @@ def main():
     # never prevent the user's exact match list from entering the master list.
     existing, additions, duplicates = merge_new_matches(existing_lines, incoming_lines)
     combined = existing + additions
+    # Every newly submitted match must carry a tournament identity. Legacy
+    # rows are preserved until their tournament can be backfilled from a source.
+    unlabeled_additions = [row for row in additions if not row.get("tournament")]
+    if unlabeled_additions:
+        preview = "; ".join(row["line"] for row in unlabeled_additions[:5])
+        raise SystemExit(
+            "REJECTED: every new match must include its tournament name. "
+            "Use a === Tournament Name === section or Tournament | Player 1 | Player 2. "
+            f"Unlabeled rows: {preview}"
+        )
+
     if additions:
         MASTER.write_text(
-            "\n".join(row["line"] for row in combined) + "\n",
+            serialize_master(combined),
             encoding="utf-8",
         )
 
