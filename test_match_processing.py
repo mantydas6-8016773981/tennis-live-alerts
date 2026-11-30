@@ -24,9 +24,9 @@ class MatchProcessingTests(unittest.TestCase):
                 self.assertIn("alert_rule", a["matches"][0])
                 self.assertIn("removal_rule", b["matches"][0])
                 self.assertEqual(a["provider"], "sportstatsapi")
-                self.assertEqual(b["provider"], "tennisprediction")
+                self.assertEqual(b["provider"], "sportstatsapi")
                 self.assertEqual(a["matches"][0]["provider"], "sportstatsapi")
-                self.assertEqual(b["matches"][0]["provider"], "tennisprediction")
+                self.assertEqual(b["matches"][0]["provider"], "sportstatsapi")
                 self.assertEqual(len(load_resource_matches("alert", master)), 2)
                 self.assertEqual(len(load_resource_matches("cleanup", master)), 2)
             finally:
