@@ -76,7 +76,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "player1": row["p1"],
             "player2": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "tennisprediction",
+            "provider": "tennisstats247",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
@@ -98,7 +98,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "competitor_a": row["p1"],
             "competitor_b": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "tennisstats247",
+            "provider": "tennisprediction",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
