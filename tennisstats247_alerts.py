@@ -10,7 +10,7 @@ HISTORY = Path("alerted_matches.json")
 
 
 def is_alert_candidate(match):
-    """Require a verified BO3 deciding set and a stable event key for deduplication."""
+    """Require a confirmed/inferred BO3 deciding set and a stable event key."""
     return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
 
 def main():
