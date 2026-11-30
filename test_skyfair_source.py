@@ -84,5 +84,5 @@ class SkyFairResultTests(unittest.TestCase):
 
     def test_reject_winner_not_in_pair(self):
         from skyfair_source import parse_result_board
-        bad = RESULT_HTML.replace("Lu Alvarez Valdes</span></span></summary>", "Other Player</span></span></summary>")
+        bad = RESULT_HTML.replace('<span class="results-event-score">Lu Alvarez Valdes</span>', '<span class="results-event-score">Other Player</span>')
         self.assertEqual(parse_result_board(bad), [])
