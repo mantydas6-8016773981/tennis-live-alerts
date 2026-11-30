@@ -6,8 +6,6 @@ Alvaro Guillen Meza | Stefan Horia Haita
 Jesse Flores | Patricio Alvarado
 Tomas Farjat | Gray Voelzke
 
-=== Chisinau 2 ===
-
 === Hersonissos 5 ===
 Benjamin Pietri | Tomas Curras Abasolo
 Georgii Kravchenko | Ryan Peniston
