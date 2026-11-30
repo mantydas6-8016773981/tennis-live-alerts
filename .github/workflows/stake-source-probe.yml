@@ -42,6 +42,12 @@ jobs:
                       print("SELECTOR", selector, "COUNT", len(nodes))
                       for node in nodes[:8]:
                           print("NODE:", str(node)[:2200])
+              for form in soup.find_all("form"):
+                  print("FORM:", str(form)[:4000])
+              for node in soup.select("input, select, option, a"):
+                  label = node.get_text(" ", strip=True)
+                  if node.name != "a" or "Today" in label or "Yesterday" in label or "Result" in label:
+                      print("CONTROL_OR_LINK:", node.name, node.attrs, label[:120])
               for script in soup.find_all("script", src=True):
                   print("SCRIPT_SRC:", script.get("src"))
           PY
