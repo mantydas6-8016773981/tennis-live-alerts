@@ -185,6 +185,10 @@ def fetch_matches(watchlist, session=None):
     response = client.get(RESULTS_URL, headers=HEADERS, timeout=30)
     response.raise_for_status()
     cards = parse_results_html(response.text, response.url)
+    print("TENNISEXPLORER CARD SAMPLE:", [
+        (card["abbrev1"], card["abbrev2"], card["detail_url"])
+        for card in cards[:40]
+    ])
     output = []
     for row in watchlist:
         p1, p2 = row["p1"], row["p2"]
