@@ -44,7 +44,7 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(is_complete_final_score(("6-4", "3-6", "6-2")))
         self.assertFalse(is_complete_final_score(("6-4", "3-6", "4-3")))
         self.assertFalse(is_complete_final_score(("6-4", "6-2", "0-0")))
-        self.assertFalse(is_complete_final_score(("6-4", "6-4", "6-4")))
+        self.assertTrue(is_complete_final_score(("6-4", "6-4", "6-4")))  # valid BO5 final
 
 
 if __name__ == "__main__":

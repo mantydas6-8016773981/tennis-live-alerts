@@ -199,7 +199,7 @@ def fetch_matches(watchlist, session=None):
             print("TENNISEXPLORER FULL-NAME MISMATCH:", row["line"], "|",
                   match.player1, "vs", match.player2)
             continue
-        output.append(match)
+        output.append((row["match_id"], match))
     print("TENNISEXPLORER RESULT CARDS:", len(cards))
     print("TENNISEXPLORER WATCHLIST MATCHES VERIFIED:", len(output), "/", len(watchlist))
     return output
