@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "cleanup_tennisstats247_matches.py"
+      - "tennisexplorer_source.py"
+      - "test_tennisexplorer_source.py"
       - "Matches.txt"
       - "match_processing.py"
       - "tennisstats_source.py"
@@ -34,12 +36,13 @@ jobs:
           python-version: "3.12"
       - name: Install cleanup source parser dependencies
         run: pip install requests beautifulsoup4
-      - name: Run identity, source and compiler tests
+      - name: Run identity, source, compiler and TennisExplorer adapter tests
         run: |
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_tennisstats_source.py
+          python -m unittest -v test_tennisexplorer_source.py
           python -m unittest -v test_match_processing.py
-      - name: Compile and run Resource B completed-match cleanup
+      - name: Compile and run Resource B TennisExplorer cleanup
         run: python cleanup_tennisstats247_matches.py
       - name: Commit confirmed removals and refreshed resource inputs
         run: |
@@ -47,7 +50,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt resource_a resource_b
           if ! git diff --cached --quiet; then
-            git commit -m "Apply Resource B confirmed cleanup and refresh inputs"
+            git commit -m "Apply Resource B TennisExplorer cleanup and refresh inputs"
             git pull --rebase origin main
             git push
           else

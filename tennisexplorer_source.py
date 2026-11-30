@@ -1,0 +1,205 @@
+"""Independent TennisExplorer result-detail adapter for Resource B.
+
+The results board supplies candidate match links. Match-detail pages supply
+full player names and set scores. A candidate is returned only when both
+full names match the requested pair and the score is complete.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+from match_identity import normalize_name
+
+RESULTS_URL = "https://www.tennisexplorer.com/results/"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+}
+
+
+@dataclass(frozen=True)
+class TennisExplorerMatch:
+    player1: str
+    player2: str
+    set_scores: tuple[str, ...]
+    event_key: str
+    source_url: str
+    status: str
+
+
+def _tokens(name):
+    return sorted(normalize_name(name).split())
+
+
+def _same_player(source_name, requested_name):
+    """Compare full TE names (surname-first) conservatively, allowing minor suffix truncation."""
+    left, right = _tokens(source_name), _tokens(requested_name)
+    if len(left) != len(right):
+        return False
+    for a, b in zip(left, right):
+        if a == b:
+            continue
+        if min(len(a), len(b)) < 5 or not (a.startswith(b) or b.startswith(a)):
+            return False
+    return True
+
+
+def _abbrev_matches(full_name, abbreviated):
+    """Match TE's 'Surname J.' or 'J. Surname' listing form to a full watchlist name."""
+    value = re.sub(r"\s*\([^)]*\)\s*$", "", str(abbreviated or "")).strip()
+    short = normalize_name(value).split()
+    full = normalize_name(full_name).split()
+    if len(short) < 2 or not full:
+        return False
+
+    if len(short[-1]) == 1:
+        initial, surname = short[-1], short[:-1]
+    elif len(short[0]) == 1:
+        initial, surname = short[0], short[1:]
+    else:
+        return False
+    if not surname or full[0][0] != initial:
+        return False
+    full_surname = full[1:]
+    if len(full_surname) < len(surname):
+        return False
+    tail = full_surname[-len(surname):]
+    for a, b in zip(tail, surname):
+        if a != b and (min(len(a), len(b)) < 5 or not (a.startswith(b) or b.startswith(a))):
+            return False
+    return True
+
+
+def parse_results_html(html, base_url=RESULTS_URL):
+    """Extract two-row match cards and their detail links from TennisExplorer results."""
+    soup = BeautifulSoup(html, "html.parser")
+    cards = []
+    seen = set()
+    for first in soup.select("tr.fRow"):
+        second = first.find_next_sibling("tr")
+        if second is None:
+            continue
+        a = first.select_one("td.t-name a[href*='/player/']")
+        b = second.select_one("td.t-name a[href*='/player/']")
+        detail = first.select_one("a[href*='/match-detail/']") or second.select_one("a[href*='/match-detail/']")
+        if not (a and b and detail):
+            continue
+        url = urljoin(base_url, detail.get("href", ""))
+        if url in seen:
+            continue
+        seen.add(url)
+        cards.append({
+            "abbrev1": a.get_text(" ", strip=True),
+            "abbrev2": b.get_text(" ", strip=True),
+            "detail_url": url,
+        })
+    return cards
+
+
+def parse_match_detail_html(html, source_url):
+    """Read the first two full player profile names and the match's set-score tuple."""
+    soup = BeautifulSoup(html, "html.parser")
+    players = []
+    for link in soup.select("a[href*='/player/']"):
+        name = link.get_text(" ", strip=True)
+        if len(name.split()) >= 2 and name not in players:
+            players.append(name)
+        if len(players) == 2:
+            break
+    if len(players) != 2:
+        raise ValueError("TennisExplorer detail page did not expose two full player names.")
+
+    text = soup.get_text(" ", strip=True)
+    score_match = re.search(
+        r"\((\d+\s*-\s*\d+(?:\s*,\s*\d+\s*-\s*\d+){1,4})\)",
+        text,
+    )
+    scores = ()
+    if score_match:
+        scores = tuple(
+            re.sub(r"\s+", "", item)
+            for item in score_match.group(1).split(",")
+        )
+    event_match = re.search(r"[?&]id=(\d+)", source_url)
+    event_key = "tennisexplorer:" + event_match.group(1) if event_match else source_url
+    status = "finished" if is_complete_final_score(scores) else "unknown"
+    return TennisExplorerMatch(
+        player1=players[0],
+        player2=players[1],
+        set_scores=scores,
+        event_key=event_key,
+        source_url=source_url,
+        status=status,
+    )
+
+
+def is_complete_final_score(scores):
+    """True only for a full match score with all sets complete and a valid winner."""
+    if len(scores) not in {2, 3, 4, 5}:
+        return False
+    wins = [0, 0]
+    for score in scores:
+        found = re.fullmatch(r"(\d+)-(\d+)", str(score).strip())
+        if not found:
+            return False
+        a, b = map(int, found.groups())
+        completed = (
+            (max(a, b) >= 6 and abs(a - b) >= 2)
+            or (a, b) in {(7, 6), (6, 7)}
+        )
+        if not completed or a == b:
+            return False
+        wins[0 if a > b else 1] += 1
+    return max(wins) >= 2 and wins[0] != wins[1]
+
+
+def is_confirmed_finished(match):
+    return match.status == "finished" and is_complete_final_score(match.set_scores)
+
+
+def fetch_matches(watchlist, session=None):
+    """Find candidate result rows, fetch detail pages, and verify exact full-name pairs."""
+    client = session or requests.Session()
+    response = client.get(RESULTS_URL, headers=HEADERS, timeout=30)
+    response.raise_for_status()
+    cards = parse_results_html(response.text, response.url)
+    output = []
+    for row in watchlist:
+        p1, p2 = row["p1"], row["p2"]
+        candidates = [
+            card for card in cards
+            if (
+                _abbrev_matches(p1, card["abbrev1"])
+                and _abbrev_matches(p2, card["abbrev2"])
+            ) or (
+                _abbrev_matches(p1, card["abbrev2"])
+                and _abbrev_matches(p2, card["abbrev1"])
+            )
+        ]
+        if len(candidates) != 1:
+            print("TENNISEXPLORER CANDIDATE COUNT:", row["line"], "|", len(candidates))
+            continue
+        detail_response = client.get(
+            candidates[0]["detail_url"], headers=HEADERS, timeout=30
+        )
+        detail_response.raise_for_status()
+        match = parse_match_detail_html(
+            detail_response.text, detail_response.url
+        )
+        exact_pair = (
+            (_same_player(match.player1, p1) and _same_player(match.player2, p2))
+            or (_same_player(match.player1, p2) and _same_player(match.player2, p1))
+        )
+        if not exact_pair:
+            print("TENNISEXPLORER FULL-NAME MISMATCH:", row["line"], "|",
+                  match.player1, "vs", match.player2)
+            continue
+        output.append(match)
+    print("TENNISEXPLORER RESULT CARDS:", len(cards))
+    print("TENNISEXPLORER WATCHLIST MATCHES VERIFIED:", len(output), "/", len(watchlist))
+    return output

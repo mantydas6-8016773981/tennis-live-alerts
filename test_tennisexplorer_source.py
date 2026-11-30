@@ -1,0 +1,51 @@
+import unittest
+
+from tennisexplorer_source import (
+    _abbrev_matches,
+    is_complete_final_score,
+    parse_match_detail_html,
+    parse_results_html,
+)
+
+
+class TennisExplorerSourceTests(unittest.TestCase):
+    def test_results_rows_are_paired_and_detail_link_extracted(self):
+        html = """
+        <table>
+          <tr class="one fRow"><td class="t-name"><a href="/player/loge/">Loge J.</a></td>
+            <td><a href="/match-detail/?id=123">info</a></td></tr>
+          <tr class="one"><td class="t-name"><a href="/player/braun/">Braun M.</a></td></tr>
+        </table>
+        """
+        cards = parse_results_html(html)
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["abbrev1"], "Loge J.")
+        self.assertTrue(cards[0]["detail_url"].endswith("id=123"))
+
+    def test_surname_first_abbreviations_match_full_names(self):
+        self.assertTrue(_abbrev_matches("Jack Loge", "Loge J. (5)"))
+        self.assertTrue(_abbrev_matches("Mathys Braun", "Braun M."))
+        self.assertFalse(_abbrev_matches("John Smith", "Loge J."))
+
+    def test_detail_page_extracts_full_names_and_score(self):
+        html = """
+        <h1>Loge - Braun</h1>
+        <a href="/player/loge/">Loge Jack</a>
+        <a href="/player/braun/">Braun Mathys</a>
+        <div>(6-1, 6-2)</div>
+        """
+        match = parse_match_detail_html(html, "https://www.tennisexplorer.com/match-detail/?id=123")
+        self.assertEqual(match.player1, "Loge Jack")
+        self.assertEqual(match.player2, "Braun Mathys")
+        self.assertEqual(match.set_scores, ("6-1", "6-2"))
+        self.assertEqual(match.status, "finished")
+
+    def test_only_complete_match_scores_are_finished(self):
+        self.assertTrue(is_complete_final_score(("6-4", "3-6", "6-2")))
+        self.assertFalse(is_complete_final_score(("6-4", "3-6", "4-3")))
+        self.assertFalse(is_complete_final_score(("6-4", "6-2", "0-0")))
+        self.assertFalse(is_complete_final_score(("6-4", "6-4", "6-4")))
+
+
+if __name__ == "__main__":
+    unittest.main()

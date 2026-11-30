@@ -1,15 +1,13 @@
-"""Conservative completed-match cleanup consuming Resource B's compiled input."""
+"""Completed-match cleanup using the independent TennisExplorer adapter (Resource B)."""
 from pathlib import Path
 
-from match_identity import same_match
 from match_processing import compile_match_outputs, load_resource_matches
-from tennisstats_source import fetch_board, is_confirmed_finished
+from tennisexplorer_source import fetch_matches, is_confirmed_finished
 
 MASTER = Path("Matches.txt")
 
 
 def load_cleanup_watchlist():
-    """Adapt Resource B's cleanup-specific schema to the cleanup engine."""
     return [
         {
             "line": item["competitor_a"] + " | " + item["competitor_b"],
@@ -28,26 +26,46 @@ def main():
     if not watchlist:
         print("Resource B is empty; no cleanup required.")
         return
-    board = fetch_board(
-        wanted_pairs={row["key"] for row in watchlist},
-        include_tournament_history=True,
-    )
+    matches = fetch_matches(watchlist)
     kept, removed = [], []
     for row in watchlist:
-        hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
-        finished = [m for m in hits if is_confirmed_finished(m)]
+        hits = [
+            match for match in matches
+            if (
+                match.player1 and match.player2
+                and (
+                    (match.player1 and match.player2)
+                )
+            )
+            and (
+                # The adapter has already verified both full player names
+                # against this watchlist pair before returning a match.
+                True
+            )
+        ]
+        # Match detail results are emitted only after full-name verification.
+        # Use the provider event's candidate order-independent identity by
+        # matching the verified row's names against this exact watchlist row.
+        from tennisexplorer_source import _same_player
+        hits = [
+            match for match in hits
+            if (
+                (_same_player(match.player1, row["p1"]) and _same_player(match.player2, row["p2"]))
+                or (_same_player(match.player1, row["p2"]) and _same_player(match.player2, row["p1"]))
+            )
+        ]
+        finished = [match for match in hits if is_confirmed_finished(match)]
         if len(hits) == 1 and len(finished) == 1:
             removed.append((row["line"], finished[0]))
         else:
             kept.append(row["line"])
             if len(hits) > 1:
-                print("KEEP AMBIGUOUS:", row["line"], "| source candidates:", len(hits))
+                print("KEEP AMBIGUOUS:", row["line"], "| TennisExplorer matches:", len(hits))
             elif len(hits) == 1:
-                print("KEEP NOT CONFIRMED FINISHED:", row["line"], "|", hits[0].status, "|", hits[0].set_scores)
+                print("KEEP NOT CONFIRMED FINISHED:", row["line"], "|", hits[0].set_scores)
             else:
-                print("KEEP NOT FOUND ON CURRENT BOARD:", row["line"])
-    print("RESOURCE: B (COMPLETED-MATCH CLEANUP)")
-    print("SOURCE MATCHES PARSED:", len(board))
+                print("KEEP NOT FOUND OR NOT UNIQUELY VERIFIED:", row["line"])
+    print("RESOURCE: B (TENNISEXPLORER COMPLETED-MATCH CLEANUP)")
     print("WATCHLIST BEFORE:", len(watchlist))
     print("CONFIRMED FINISHED REMOVALS:", len(removed))
     for line, match in removed:

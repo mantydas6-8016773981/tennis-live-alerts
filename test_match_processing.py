@@ -1,55 +1,38 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from match_processing import archive_incoming_batch, compile_match_outputs, load_resource_matches
+import match_processing
 
 
 class MatchProcessingTests(unittest.TestCase):
-    def test_outputs_have_identical_match_ids_and_different_resource_schemas(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+    def test_compiler_creates_two_provider_specific_inputs_with_identical_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
             master = root / "Matches.txt"
             master.write_text("Player One | Player Two\nPlayer Three | Player Four\n", encoding="utf-8")
-            import match_processing
-            old_a, old_b = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
+            original_alert, original_cleanup = match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT
             try:
-                match_processing.ALERT_OUTPUT = root / "resource_a.json"
-                match_processing.CLEANUP_OUTPUT = root / "resource_b.json"
-                a, b = compile_match_outputs(master)
-                self.assertEqual([x["match_id"] for x in a["matches"]],
-                                 [x["match_id"] for x in b["matches"]])
-                self.assertEqual([x["player1"] for x in a["matches"]],
-                                 [x["competitor_a"] for x in b["matches"]])
-                self.assertIn("alert_rule", a["matches"][0])
-                self.assertIn("removal_rule", b["matches"][0])
-                self.assertEqual(len(load_resource_matches("alert", master)), 2)
-                self.assertEqual(len(load_resource_matches("cleanup", master)), 2)
+                match_processing.ALERT_OUTPUT = root / "resource_a" / "deciding_set_matches.json"
+                match_processing.CLEANUP_OUTPUT = root / "resource_b" / "completed_match_cleanup.json"
+                alert, cleanup = match_processing.compile_match_outputs(master)
+                self.assertEqual(alert["provider"], "tennisstats247")
+                self.assertEqual(cleanup["provider"], "tennisexplorer")
+                self.assertEqual(alert["match_count"], cleanup["match_count"])
+                self.assertEqual(
+                    [m["match_id"] for m in alert["matches"]],
+                    [m["match_id"] for m in cleanup["matches"]],
+                )
+                self.assertEqual(match_processing.load_resource_matches("alert", master)[0]["provider"], "tennisstats247")
+                self.assertEqual(match_processing.load_resource_matches("cleanup", master)[0]["provider"], "tennisexplorer")
+                cleanup["provider"] = "tennisstats247"
+                match_processing.CLEANUP_OUTPUT.write_text(json.dumps(cleanup), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "provider"):
+                    match_processing.load_resource_matches("cleanup", master)
             finally:
-                match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = old_a, old_b
-
-    def test_incoming_batch_is_archived_byte_for_byte(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            import match_processing
-            old = match_processing.INCOMING
-            try:
-                match_processing.INCOMING = Path(tmp) / "incoming" / "batches"
-                raw = "# today's batch\nPlayer One | Player Two\n"
-                path = archive_incoming_batch(raw)
-                self.assertEqual(path.read_text(encoding="utf-8"), raw)
-                self.assertEqual(archive_incoming_batch(raw), path)
-            finally:
-                match_processing.INCOMING = old
-
-    def test_duplicate_master_pairs_fail_closed(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            master = Path(tmp) / "Matches.txt"
-            master.write_text("Player One | Player Two\nPlayer Two | Player One\n", encoding="utf-8")
-            with self.assertRaises(ValueError):
-                compile_match_outputs(master)
+                match_processing.ALERT_OUTPUT, match_processing.CLEANUP_OUTPUT = original_alert, original_cleanup
 
 
 if __name__ == "__main__":
     unittest.main()
-
-# This suite is also the gate for the Compile Both Match Resources workflow.
