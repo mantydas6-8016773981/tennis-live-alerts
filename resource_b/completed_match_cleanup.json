@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "tennisexplorer",
-  "master_sha256": "d1a5236f81f707c9bcb1802d199fe4813f9f48e01b312ddb6b66ab01977e2c7d",
-  "match_count": 20,
+  "master_sha256": "e1662a06baa3485c7960990e96008451f11359421d511ec52b6d9185cea36c7a",
+  "match_count": 19,
   "tournament_groups": [
     {
       "tournament_name": "Angers",
@@ -14,8 +14,7 @@
     {
       "tournament_name": "Bogota 2",
       "match_ids": [
-        "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869",
-        "ca45574bd36e0350156dbfe2abc2b14ceabf2547741b5e5df7ba3dd6f86f00b1"
+        "498217f290111522f3717411cb761d7ab7b678e1296522aa39a4d025b75a2869"
       ]
     },
     {
@@ -109,35 +108,6 @@
         "competitor_names": [
           "Alvaro Guillen Meza",
           "Stefan Horia Haita"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true,
-        "tournament_must_match_when_provided": true
-      }
-    },
-    {
-      "match_id": "ca45574bd36e0350156dbfe2abc2b14ceabf2547741b5e5df7ba3dd6f86f00b1",
-      "tournament_name": "Bogota 2",
-      "tournament_group": "Bogota 2",
-      "tournament_key": "bogota 2",
-      "competitor_a": "Jesse Flores",
-      "competitor_b": "Patricio Alvarado",
-      "identity_key": [
-        "jesse flores",
-        "patricio alvarado"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "tournament_name": "Bogota 2",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Jesse Flores",
-          "Patricio Alvarado"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true
