@@ -35,7 +35,7 @@ def serialize_grouped(rows):
         for row in sorted(grouped[tournament], key=lambda item: (item["p1"].casefold(), item["p2"].casefold())):
             lines.append(row["p1"] + " | " + row["p2"])
         lines.append("")
-    return "\\n".join(lines).rstrip() + "\\n"
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main():
