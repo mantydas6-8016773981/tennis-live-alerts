@@ -269,24 +269,32 @@ def is_confirmed_finished(match):
     return match.status == "finished" and is_complete_final_score(match.set_scores)
 
 
-def _daily_results_urls(days_back=3, today=None):
-    """Build a rolling window of dated all-tour results pages."""
+def _daily_results_urls(days_back=7, future_days=1, today=None):
+    """Build a rolling all-tour results window, including timezone-edge dates.
+
+    GitHub Actions runners use UTC while the user and tournament feeds may
+    use a later local calendar date. Include one day ahead to avoid missing
+    same-day results near the UTC date boundary, and retain a full week of
+    past result pages so delayed cleanup runs can still find completed matches.
+    """
     if days_back < 0:
         raise ValueError("days_back must be zero or greater.")
+    if future_days < 0:
+        raise ValueError("future_days must be zero or greater.")
     current = today or date.today()
     return [
         RESULTS_URL + f"?type=all&year={day.year}&month={day.month:02d}&day={day.day:02d}"
-        for offset in range(days_back, -1, -1)
+        for offset in range(days_back, -future_days - 1, -1)
         for day in [current - timedelta(days=offset)]
     ]
 
 
-def fetch_matches(watchlist, session=None, days_back=3, today=None):
+def fetch_matches(watchlist, session=None, days_back=7, future_days=1, today=None):
     """Find candidates across recent daily boards and verify exact full-name pairs."""
     client = session or _session_with_retries()
     cards, seen_detail_urls = [], set()
     successful_boards = 0
-    for results_url in _daily_results_urls(days_back=days_back, today=today):
+    for results_url in _daily_results_urls(days_back=days_back, future_days=future_days, today=today):
         try:
             response = client.get(results_url, headers=HEADERS, timeout=30)
             response.raise_for_status()
@@ -300,7 +308,7 @@ def fetch_matches(watchlist, session=None, days_back=3, today=None):
             seen_detail_urls.add(card["detail_url"])
             cards.append(card)
 
-    print("TENNISEXPLORER DAILY BOARDS:", successful_boards, "/", days_back + 1)
+    print("TENNISEXPLORER DAILY BOARDS:", successful_boards, "/", days_back + future_days + 1)
     print("TENNISEXPLORER UNIQUE RESULT CARDS:", len(cards))
     print("TENNISEXPLORER CARD SAMPLE:", [
         (card["abbrev1"], card["abbrev2"], card["tournament_name"], card["detail_url"])
