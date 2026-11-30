@@ -106,7 +106,7 @@ def parse_results_html(html, base_url=RESULTS_URL):
             continue
         a = first.select_one("td.t-name a[href*='/player/']")
         b = second.select_one("td.t-name a[href*='/player/']")
-        detail = first.select_one("a[href*='/match-detail/']") or second.select_one("a[href*='/match-detail/']")
+        detail = first.select_one("a[href*='/match-detail/']")
         if not (a and b and detail):
             continue
         url = urljoin(base_url, detail.get("href", ""))
