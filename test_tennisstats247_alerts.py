@@ -16,7 +16,7 @@ class AlertSafetyTests(unittest.TestCase):
             self.assertEqual(fetch_watchlist_matches(watchlist), [])
         fetch.assert_called_once_with(
             wanted_pairs={("alice", "bob")},
-            include_tournament_history=True,
+            include_tournament_history=False,
         )
 
     def make_match(self, **overrides):
