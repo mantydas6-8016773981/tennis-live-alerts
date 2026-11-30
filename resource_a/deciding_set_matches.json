@@ -1,12 +1,58 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "tennisstats247",
   "master_sha256": "22e405728d1fa045839a5f042595635c2aa356e6566c702c761e153fc88f8c6a",
   "match_count": 37,
+  "tournament_groups": [
+    {
+      "tournament_name": "Tournament not specified",
+      "match_ids": [
+        "10aeede8966853e47c5b4aabfff862db9fd3eafe3ccaef1bce70061d5a2d34f5",
+        "316eaed613030a73d21aa9fc17074781a0cf8b6dd433494e9181cb92afe68b13",
+        "8ae866ec477d04b12950a05157ffc2fee3eac5e9aa644109d4f62d45664f1fec",
+        "dac89e7fc094e3e53579564ab0df5deb62f5c7a0bf3556d9b320e0dd25f9985a",
+        "4a61a527eb93f7eabfb884bc4543b9e125271ff7504a1aa6bbc7c21d9980d66b",
+        "5ba91e8051baf2a4a26403367c23b94a658495782ab4e153990dd72bb2446e35",
+        "f142caa2ea2e2d93b4b327e8755791bb04673281c97f008f792265c5b18b7451",
+        "76854d84f27e73eae673fb92159967e19bda54e50b85235e325bc911e4110aa1",
+        "1c7fb09c4b66365333f0f61e9db2690dd39b7d98659915c4236265292df07dc7",
+        "3b5a97e27c29c968e28acdef0220d88f45a55a872b9ad75d92003265c59a8a6b",
+        "94fa2cf997734fb1ec7372b7c1d26b3426987b0540509911ee723533eb8ed3a8",
+        "abe1b0289fa2986cde82a922d65a70a9c165c3101eadab600c2624b8f7f8efb9",
+        "700487f39360b04cf18241fb8285e7cf66c4a7a12c59cceb6f5e6a80c8ff9fd3",
+        "6348918a08b4a0bb3b1432bedc1ff57cc301fc94240f1b767b5b5df13de95d49",
+        "1e8bc95658aa7c92f0d0d113ae36da020b5cc9e561f8ce19e7b604b0df5e67f9",
+        "1202c7a17438d03a4e8a2020bbf646a5875ad3ea02281c6e2379541b9e83ffbb",
+        "00b34b4e83adc0de287d4924b0e915c2421c47b9982ebb497ec32e03a98d54c7",
+        "0ae82475261759200a44dfc9519e7c01b6e31ece91d5961322bc92da6d071de1",
+        "8d6d5d9c49a8bd0af84dd646e652500bd867a6d95fe0475bb7d7b72314cc1fe9",
+        "035d13e4574c12814ac74c2267cebd95d5b189910e66b1bad461b6e39fcdd40d",
+        "0c921d7fa1057695f980608b1ff06a22d014f055dc337b8e2267da5eea9dfaf5",
+        "e4f84bc34d92d4300c837da508ecee9840a77514e82026748db0d2a2d5c851d3",
+        "c42e9ea9e49df6a2e719c7d6f1f810f004cf43c95714ca07b2f52a5e8293c69b",
+        "c49d614aaaa40ad8dcea0a3716948560c27ccdfa2870d51a751c7ede236a5e15",
+        "ff83906e904f57199b745d82a6adf4477d569c2c1c4d43b01bab641a998107b7",
+        "ee34b19364cfd44a7ef60cdea692c0f14ceaa3859b89f7db552415800d132c0e",
+        "b917bad53989f8dba674ffb8b9eb4a484aa9c2b447480136012996049330e0c1",
+        "22593bd3b2fe4745b48827f32748262abbba56b6cf5276dfc3920c1f5fe49a3b",
+        "922cd4ca623b4d7c3956cdbd6be07f2163c75354a701fa5f985a9074ba87ea59",
+        "6f59d1563ebce7920ccc35762b1dd76c3fb52e0c80565210d538abaabd69a3bb",
+        "642078a7e2187584e06defbdb1596da3a935d3fd079e681a6e7b92867492fd99",
+        "c4539cb369c310e4511ad44622c31c50b1a4ec329a0d3358bdafb0cdc523d6c3",
+        "e5533a9129914bd500804470f13f0879e1051502164ea1115de4b6d2b9291c5d",
+        "2aa00461a1eb325807e7d1682358439db4b7bed9b27befc474ca319229541b6a",
+        "45b9fdccdf2f6f8a9846c63d427fdf1efd882dfbe50d9605327ac6afc78592e4",
+        "97b0676ad0d22df57c7dfd8e5dd688ef534ac2913557db8431ebb0a29b59ee36",
+        "a1c5ea8fb03b2c453b1db6aac0cc2efb61cc1df7e2994e06892ad715a65e7995"
+      ]
+    }
+  ],
   "matches": [
     {
-      "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
+      "match_id": "10aeede8966853e47c5b4aabfff862db9fd3eafe3ccaef1bce70061d5a2d34f5",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Luca Castagnola",
       "player2": "Ioannis Kountourakis",
       "identity_key": [
@@ -15,6 +61,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Luca Castagnola",
           "Ioannis Kountourakis"
@@ -32,7 +80,9 @@
       }
     },
     {
-      "match_id": "8d270639b2395e83a3dd2f3ec68ecc479df15802a2cb3b27965d507bc68a1580",
+      "match_id": "316eaed613030a73d21aa9fc17074781a0cf8b6dd433494e9181cb92afe68b13",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Matteo Sciahbasi",
       "player2": "Vardan Manukyan",
       "identity_key": [
@@ -41,6 +91,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Matteo Sciahbasi",
           "Vardan Manukyan"
@@ -58,7 +110,9 @@
       }
     },
     {
-      "match_id": "f62f3935da6cc2473850926ad2bd799f06a90c57c204dda2024851f22d6292cb",
+      "match_id": "8ae866ec477d04b12950a05157ffc2fee3eac5e9aa644109d4f62d45664f1fec",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Benjamin Pietri",
       "player2": "Tomas Curras Abasolo",
       "identity_key": [
@@ -67,6 +121,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Benjamin Pietri",
           "Tomas Curras Abasolo"
@@ -84,7 +140,9 @@
       }
     },
     {
-      "match_id": "4ec0dfb23de5a12fe9577b3e948f106921385a4c4360f755667e98b8ba4ff43a",
+      "match_id": "dac89e7fc094e3e53579564ab0df5deb62f5c7a0bf3556d9b320e0dd25f9985a",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Leo Raquillet",
       "player2": "Bruno Pujol Navarro",
       "identity_key": [
@@ -93,6 +151,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Leo Raquillet",
           "Bruno Pujol Navarro"
@@ -110,7 +170,9 @@
       }
     },
     {
-      "match_id": "ffbf7f75a6dd1f819853ea494459acc787110ac2780ade38674374db3bffb9a2",
+      "match_id": "4a61a527eb93f7eabfb884bc4543b9e125271ff7504a1aa6bbc7c21d9980d66b",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Nino Ehrenschneider",
       "player2": "Nikita Belozertsev",
       "identity_key": [
@@ -119,6 +181,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Nino Ehrenschneider",
           "Nikita Belozertsev"
@@ -136,7 +200,9 @@
       }
     },
     {
-      "match_id": "1eb0ba2386a43f588c25b8d38bb2287e26bd3d49b00ebb7546fd330269eaa790",
+      "match_id": "5ba91e8051baf2a4a26403367c23b94a658495782ab4e153990dd72bb2446e35",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Georgii Kravchenko",
       "player2": "Ryan Peniston",
       "identity_key": [
@@ -145,6 +211,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Georgii Kravchenko",
           "Ryan Peniston"
@@ -162,7 +230,9 @@
       }
     },
     {
-      "match_id": "a2e19d9adc52e5da4656b6737d6e775ab74128e3826b504bb51d439a37d43772",
+      "match_id": "f142caa2ea2e2d93b4b327e8755791bb04673281c97f008f792265c5b18b7451",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Oleksii Krutykh",
       "player2": "Federico Arnaboldi",
       "identity_key": [
@@ -171,6 +241,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Oleksii Krutykh",
           "Federico Arnaboldi"
@@ -188,7 +260,9 @@
       }
     },
     {
-      "match_id": "3a1a6952315636c57c0ba09525b2c125e99548d9f19c89a8d489a28d0c5d56f6",
+      "match_id": "76854d84f27e73eae673fb92159967e19bda54e50b85235e325bc911e4110aa1",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Yanaki Milev",
       "player2": "Aaron Funk",
       "identity_key": [
@@ -197,6 +271,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Yanaki Milev",
           "Aaron Funk"
@@ -214,7 +290,9 @@
       }
     },
     {
-      "match_id": "4b68a4729904fb31a61aec89b157850d2ebdff44328f6233fc671fbe80c467bf",
+      "match_id": "1c7fb09c4b66365333f0f61e9db2690dd39b7d98659915c4236265292df07dc7",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Juan Cruz Martin Manzan",
       "player2": "Mees Rottgering",
       "identity_key": [
@@ -223,6 +301,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Juan Cruz Martin Manzan",
           "Mees Rottgering"
@@ -240,7 +320,9 @@
       }
     },
     {
-      "match_id": "8c4a3ad6e5b3487e5dbef781b68ecd0eb0414510ea68ec27cada510442bb8568",
+      "match_id": "3b5a97e27c29c968e28acdef0220d88f45a55a872b9ad75d92003265c59a8a6b",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Sergey Fomin",
       "player2": "Radu Mihai Papoe",
       "identity_key": [
@@ -249,6 +331,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Sergey Fomin",
           "Radu Mihai Papoe"
@@ -266,7 +350,9 @@
       }
     },
     {
-      "match_id": "1b37e12506d477d771e4dee1ff1d2398c26d54ae4b23cbc6e414a289bc3f0e65",
+      "match_id": "94fa2cf997734fb1ec7372b7c1d26b3426987b0540509911ee723533eb8ed3a8",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Aziz Ouakaa",
       "player2": "Svyatoslav Gulin",
       "identity_key": [
@@ -275,6 +361,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Aziz Ouakaa",
           "Svyatoslav Gulin"
@@ -292,7 +380,9 @@
       }
     },
     {
-      "match_id": "ad1b630df8892290eb0ecb0283c31d9a8c0e929ae09d8d3c4dd7ab7cda0b52e7",
+      "match_id": "abe1b0289fa2986cde82a922d65a70a9c165c3101eadab600c2624b8f7f8efb9",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Alec Beckley",
       "player2": "Faris Zakaria",
       "identity_key": [
@@ -301,6 +391,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Alec Beckley",
           "Faris Zakaria"
@@ -318,7 +410,9 @@
       }
     },
     {
-      "match_id": "60070b79af5e1a8be8ff371acc3e19bafba9d6e997c08a34a95d8536e57aa689",
+      "match_id": "700487f39360b04cf18241fb8285e7cf66c4a7a12c59cceb6f5e6a80c8ff9fd3",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Lukas Pokorny",
       "player2": "Milos Karol",
       "identity_key": [
@@ -327,6 +421,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Lukas Pokorny",
           "Milos Karol"
@@ -344,7 +440,9 @@
       }
     },
     {
-      "match_id": "b3abd4d2987038239cdeec43606ae3952bec328afef1662f97f879d88c59c5a0",
+      "match_id": "6348918a08b4a0bb3b1432bedc1ff57cc301fc94240f1b767b5b5df13de95d49",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Anna-Lena Friedsam",
       "player2": "Lisa Pigato",
       "identity_key": [
@@ -353,6 +451,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Anna-Lena Friedsam",
           "Lisa Pigato"
@@ -370,7 +470,9 @@
       }
     },
     {
-      "match_id": "778b3fb7f75342b2b92b91f6ae91d44915933fe5c3715cbc20d708beb2da92ba",
+      "match_id": "1e8bc95658aa7c92f0d0d113ae36da020b5cc9e561f8ce19e7b604b0df5e67f9",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Robin Catry",
       "player2": "Hynek Barton",
       "identity_key": [
@@ -379,6 +481,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Robin Catry",
           "Hynek Barton"
@@ -396,7 +500,9 @@
       }
     },
     {
-      "match_id": "f0cefa67b4ec5c78dc442114baac1983bb1bbfa03608270990d2b5474842893a",
+      "match_id": "1202c7a17438d03a4e8a2020bbf646a5875ad3ea02281c6e2379541b9e83ffbb",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Duncan Chan",
       "player2": "Andrej Martin",
       "identity_key": [
@@ -405,6 +511,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Duncan Chan",
           "Andrej Martin"
@@ -422,7 +530,9 @@
       }
     },
     {
-      "match_id": "1398284717811c040d47df58cb4946046a2a7de7afb0126bd8682130490f45f2",
+      "match_id": "00b34b4e83adc0de287d4924b0e915c2421c47b9982ebb497ec32e03a98d54c7",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Adhithya Ganesan",
       "player2": "Nicolas Hollender",
       "identity_key": [
@@ -431,6 +541,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Adhithya Ganesan",
           "Nicolas Hollender"
@@ -448,7 +560,9 @@
       }
     },
     {
-      "match_id": "e06bdc1b086ff644ef88840557ecc1355098753e9c5e21cfd58566da571af911",
+      "match_id": "0ae82475261759200a44dfc9519e7c01b6e31ece91d5961322bc92da6d071de1",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Lorenzo Claverie",
       "player2": "Alexander Bernard",
       "identity_key": [
@@ -457,6 +571,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Lorenzo Claverie",
           "Alexander Bernard"
@@ -474,7 +590,9 @@
       }
     },
     {
-      "match_id": "4b2ccef018be89797babdc58a28d06ad0b891d08bf469d5042b79363f5cfaaf9",
+      "match_id": "8d6d5d9c49a8bd0af84dd646e652500bd867a6d95fe0475bb7d7b72314cc1fe9",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Alessio Vasquez",
       "player2": "Boris Arias",
       "identity_key": [
@@ -483,6 +601,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Alessio Vasquez",
           "Boris Arias"
@@ -500,7 +620,9 @@
       }
     },
     {
-      "match_id": "3ad2a5c37b0180d84bc5b55ecd82ba77b2257625f5254da6fbce1efc5d74529e",
+      "match_id": "035d13e4574c12814ac74c2267cebd95d5b189910e66b1bad461b6e39fcdd40d",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Darya Khamutsianskaya",
       "player2": "Jessika Ponchet",
       "identity_key": [
@@ -509,6 +631,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Darya Khamutsianskaya",
           "Jessika Ponchet"
@@ -526,7 +650,9 @@
       }
     },
     {
-      "match_id": "ae0d4a150c3ddf469482fd59489f546fbae4aad07cc7c01c86a13e22ee41068c",
+      "match_id": "0c921d7fa1057695f980608b1ff06a22d014f055dc337b8e2267da5eea9dfaf5",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Alexandra Osborne",
       "player2": "Ana Isabel Martin Moral",
       "identity_key": [
@@ -535,6 +661,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Alexandra Osborne",
           "Ana Isabel Martin Moral"
@@ -552,7 +680,9 @@
       }
     },
     {
-      "match_id": "8510bfe1046c4e7499eb9a152c1957f17ef72191b2d7ac9e960562691287576d",
+      "match_id": "e4f84bc34d92d4300c837da508ecee9840a77514e82026748db0d2a2d5c851d3",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Fernanda Labrana",
       "player2": "Rafaella Bernal",
       "identity_key": [
@@ -561,6 +691,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Fernanda Labrana",
           "Rafaella Bernal"
@@ -578,7 +710,9 @@
       }
     },
     {
-      "match_id": "ddd75500ea7b65badad080f6c316a765c47b8b6c3705a90a5a46c899b913ef81",
+      "match_id": "c42e9ea9e49df6a2e719c7d6f1f810f004cf43c95714ca07b2f52a5e8293c69b",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Marie Vogt",
       "player2": "Tania Varela",
       "identity_key": [
@@ -587,6 +721,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Marie Vogt",
           "Tania Varela"
@@ -604,7 +740,9 @@
       }
     },
     {
-      "match_id": "402c4a24d4a00f04cb9ee1fc4b5e7801ca5eae83ba845bb81c2a6279a017f36b",
+      "match_id": "c49d614aaaa40ad8dcea0a3716948560c27ccdfa2870d51a751c7ede236a5e15",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Tomas Farjat",
       "player2": "Gray Voelzke",
       "identity_key": [
@@ -613,6 +751,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Tomas Farjat",
           "Gray Voelzke"
@@ -630,7 +770,9 @@
       }
     },
     {
-      "match_id": "61c50c506c3c41a79e52e9e876117654ee9e89bc26f0e4e5608b1c3805ae5258",
+      "match_id": "ff83906e904f57199b745d82a6adf4477d569c2c1c4d43b01bab641a998107b7",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Jesse Flores",
       "player2": "Patricio Alvarado",
       "identity_key": [
@@ -639,6 +781,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Jesse Flores",
           "Patricio Alvarado"
@@ -656,7 +800,9 @@
       }
     },
     {
-      "match_id": "7496bb4e19624bd9e05e5417b4569215cba5f3eb02e7287bd096e33ea7ce5955",
+      "match_id": "ee34b19364cfd44a7ef60cdea692c0f14ceaa3859b89f7db552415800d132c0e",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Fermin Tenti",
       "player2": "Sergio Luis Hernandez R",
       "identity_key": [
@@ -665,6 +811,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Fermin Tenti",
           "Sergio Luis Hernandez R"
@@ -682,7 +830,9 @@
       }
     },
     {
-      "match_id": "85add887e6bb55467e21f6614dbfb89e416c2425862fd6e2e8efdbee726b6a9b",
+      "match_id": "b917bad53989f8dba674ffb8b9eb4a484aa9c2b447480136012996049330e0c1",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Federico Aguilar Cardoz",
       "player2": "Federico Zeballos",
       "identity_key": [
@@ -691,6 +841,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Federico Aguilar Cardoz",
           "Federico Zeballos"
@@ -708,7 +860,9 @@
       }
     },
     {
-      "match_id": "df821b4180d487c00a9405b7e1e2fb357d8a63f16079f459895767f635c5f38c",
+      "match_id": "22593bd3b2fe4745b48827f32748262abbba56b6cf5276dfc3920c1f5fe49a3b",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Wilson Leite",
       "player2": "Diego Fernandez Flores",
       "identity_key": [
@@ -717,6 +871,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Wilson Leite",
           "Diego Fernandez Flores"
@@ -734,7 +890,9 @@
       }
     },
     {
-      "match_id": "3f96e188c6fea4d8b6cec8c00276885a5ac63bbc3d821141f34526c481df38da",
+      "match_id": "922cd4ca623b4d7c3956cdbd6be07f2163c75354a701fa5f985a9074ba87ea59",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Nicolas Villalon Valdes",
       "player2": "Ignacio Antonio Becerra",
       "identity_key": [
@@ -743,6 +901,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Nicolas Villalon Valdes",
           "Ignacio Antonio Becerra"
@@ -760,7 +920,9 @@
       }
     },
     {
-      "match_id": "9fc8df15ce3a5fe5fc407f7c16fe6d618979983ede6c76fbc79dd52b9c06d452",
+      "match_id": "6f59d1563ebce7920ccc35762b1dd76c3fb52e0c80565210d538abaabd69a3bb",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Abigail Rencheli",
       "player2": "Dulce Maria Villarreal",
       "identity_key": [
@@ -769,6 +931,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Abigail Rencheli",
           "Dulce Maria Villarreal"
@@ -786,7 +950,9 @@
       }
     },
     {
-      "match_id": "334f6460418b628042ad43290726fd4aa90f6a9e4e756b0ee802be0db115ae66",
+      "match_id": "642078a7e2187584e06defbdb1596da3a935d3fd079e681a6e7b92867492fd99",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Zhibek Kulambayeva",
       "player2": "Martina Colmegna",
       "identity_key": [
@@ -795,6 +961,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Zhibek Kulambayeva",
           "Martina Colmegna"
@@ -812,7 +980,9 @@
       }
     },
     {
-      "match_id": "cea5c29d472fb90c58a0654e3075e88ecb02f771b31c48cfe67dcbf83fc21423",
+      "match_id": "c4539cb369c310e4511ad44622c31c50b1a4ec329a0d3358bdafb0cdc523d6c3",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Lea Ma",
       "player2": "Polona Hercog",
       "identity_key": [
@@ -821,6 +991,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Lea Ma",
           "Polona Hercog"
@@ -838,7 +1010,9 @@
       }
     },
     {
-      "match_id": "afa415b6b818cdff0a93f006ecc88935ee92bac1faf42c5f6ae8ea9427c96e5b",
+      "match_id": "e5533a9129914bd500804470f13f0879e1051502164ea1115de4b6d2b9291c5d",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Alvaro Guillen Meza",
       "player2": "Stefan Horia Haita",
       "identity_key": [
@@ -847,6 +1021,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Alvaro Guillen Meza",
           "Stefan Horia Haita"
@@ -864,7 +1040,9 @@
       }
     },
     {
-      "match_id": "a63c8506524b3fadb42c1918a380b7058498dccca7856318f5f160f169a8a5f2",
+      "match_id": "2aa00461a1eb325807e7d1682358439db4b7bed9b27befc474ca319229541b6a",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Breno Braga",
       "player2": "Maxime Janvier",
       "identity_key": [
@@ -873,6 +1051,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Breno Braga",
           "Maxime Janvier"
@@ -890,7 +1070,9 @@
       }
     },
     {
-      "match_id": "c6246bce10890741336d4c0a2938ed47c776d31b641fe1afeb40d37fbafab1fb",
+      "match_id": "45b9fdccdf2f6f8a9846c63d427fdf1efd882dfbe50d9605327ac6afc78592e4",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Sonay Kartal",
       "player2": "Barbora Palicova",
       "identity_key": [
@@ -899,6 +1081,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Sonay Kartal",
           "Barbora Palicova"
@@ -916,7 +1100,9 @@
       }
     },
     {
-      "match_id": "9f25809845640e779f507116f0af3db237ff01d0663e7bd91a4cda2b70f0d8ec",
+      "match_id": "97b0676ad0d22df57c7dfd8e5dd688ef534ac2913557db8431ebb0a29b59ee36",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Aran Teixido Garcia",
       "player2": "Carolina Alves",
       "identity_key": [
@@ -925,6 +1111,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Aran Teixido Garcia",
           "Carolina Alves"
@@ -942,7 +1130,9 @@
       }
     },
     {
-      "match_id": "8f5d9af791f437f1ba44aabb43556b929fc9f3edc638350be27290fdb0aa69b0",
+      "match_id": "a1c5ea8fb03b2c453b1db6aac0cc2efb61cc1df7e2994e06892ad715a65e7995",
+      "tournament_name": "",
+      "tournament_key": "",
       "player1": "Valentina Vargas",
       "player2": "Laura Pigossi",
       "identity_key": [
@@ -951,6 +1141,8 @@
       ],
       "provider": "tennisstats247",
       "lookup": {
+        "tournament_name": "",
+        "require_tournament_match_when_provided": false,
         "player_names": [
           "Valentina Vargas",
           "Laura Pigossi"
