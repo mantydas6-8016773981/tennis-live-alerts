@@ -51,3 +51,5 @@ class MatchProcessingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# This suite is also the gate for the Compile Both Match Resources workflow.
