@@ -109,15 +109,55 @@ def compile_match_outputs(master_path="Matches.txt"):
     return alert_doc, cleanup_doc
 
 
-def load_resource_matches(resource):
-    """Load a previously compiled resource input and validate its basic integrity."""
+def load_resource_matches(resource, master_path="Matches.txt"):
+    """Load one resource input and prove it still exactly matches the current master."""
     path = ALERT_OUTPUT if resource == "alert" else CLEANUP_OUTPUT if resource == "cleanup" else None
     if path is None:
         raise ValueError("resource must be 'alert' or 'cleanup'")
-    document = json.loads(path.read_text(encoding="utf-8"))
-    matches = document.get("matches")
-    if document.get("schema_version") != SCHEMA_VERSION or not isinstance(matches, list):
-        raise ValueError("Unsupported or malformed resource manifest.")
-    if document.get("match_count") != len(matches):
-        raise ValueError("Resource manifest count does not match its contents.")
-    return matches
+
+    master = Path(master_path)
+    if not master.exists():
+        raise FileNotFoundError("Matches.txt is missing; refusing to use stale resource inputs.")
+    raw = master.read_bytes()
+    expected_digest = hashlib.sha256(raw).hexdigest()
+    expected_rows = parse_rows(raw.decode("utf-8").splitlines(), source_name=str(master))
+    expected = [
+        (_match_id(row), row["p1"], row["p2"], list(row["key"]))
+        for row in expected_rows
+    ]
+
+    def read_and_validate(output_path, expected_resource):
+        document = json.loads(output_path.read_text(encoding="utf-8"))
+        matches = document.get("matches")
+        if document.get("schema_version") != SCHEMA_VERSION:
+            raise ValueError("Unsupported resource manifest schema.")
+        if document.get("resource") != expected_resource:
+            raise ValueError("Resource manifest type does not match its consumer.")
+        if document.get("master_sha256") != expected_digest:
+            raise ValueError("Resource manifest is stale: its master hash differs from Matches.txt.")
+        if not isinstance(matches, list) or document.get("match_count") != len(matches):
+            raise ValueError("Resource manifest count does not match its contents.")
+        if len(matches) != len(expected):
+            raise ValueError("Resource manifest does not cover every master match.")
+        actual = []
+        for item in matches:
+            if expected_resource == "deciding_set_alerts":
+                actual.append((item.get("match_id"), item.get("player1"), item.get("player2"), item.get("identity_key")))
+            else:
+                actual.append((item.get("match_id"), item.get("competitor_a"), item.get("competitor_b"), item.get("identity_key")))
+        if actual != expected:
+            raise ValueError("Resource manifest match identities/order differ from Matches.txt.")
+        return document
+
+    # Validate both outputs on every load, so neither resource can silently
+    # consume a stale or mismatched counterpart.
+    a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts")
+    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup")
+    if a["master_sha256"] != b["master_sha256"] or [
+        (m["match_id"], m["identity_key"]) for m in a["matches"]
+    ] != [
+        (m["match_id"], m["identity_key"]) for m in b["matches"]
+    ]:
+        raise ValueError("Resource A and Resource B do not have identical match coverage.")
+    selected = a if resource == "alert" else b
+    return selected["matches"]
