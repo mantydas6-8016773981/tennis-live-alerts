@@ -89,7 +89,7 @@ def main():
                 print("NOT ON LIVETENNISAPI LIVE BOARD:", row["line"])
             else:
                 ambiguous += 1
-                print("SKIP: ambiguous SportStatsAPI match:", row["line"], "| candidates:", len(hits))
+                print("SKIP: ambiguous Live Tennis API match:", row["line"], "| candidates:", len(hits))
             continue
         match = hits[0]
         checked += 1
@@ -109,7 +109,7 @@ def main():
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
-    print("RESOURCE A PROVIDER: SPORTSTATSAPI")
+    print("RESOURCE A PROVIDER: LIVETENNISAPI")
     print(
         "WATCHLIST:", len(watchlist),
         "| LIVE BOARD MATCHES:", len(board),
