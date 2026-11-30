@@ -6,18 +6,21 @@ on:
     branches: [main]
     paths:
       - "cleanup_tennisstats247_matches.py"
+      - "sportstatsapi_source.py"
+      - "test_sportstatsapi_source.py"
       - "test_resource_b_cleanup.py"
       - "Matches.txt"
       - "match_processing.py"
-      - "tennisprediction_source.py"
-      - "test_tennisprediction_source.py"
+
+
       - "test_match_processing.py"
       - "match_identity.py"
       - "test_match_identity.py"
       - "source_name_aliases.json"
+      - "test_resource_b_cleanup.py"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: write
