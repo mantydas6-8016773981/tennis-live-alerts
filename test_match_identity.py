@@ -1,6 +1,6 @@
 import unittest
 
-from match_identity import merge_new_matches, pair_key, same_match
+from match_identity import merge_new_matches, pair_key, same_match, parse_rows, same_tournament
 
 
 class MatchIdentityTests(unittest.TestCase):
@@ -100,6 +100,33 @@ class MatchIdentityTests(unittest.TestCase):
             pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora"),
             pair_key("Villalon, N", "Mora, Benjamin Perez"),
         )
+
+    def test_parses_tournament_sections_and_three_column_rows(self):
+        rows = parse_rows([
+            "=== ITF M25 Antalya ===",
+            "Player One | Player Two",
+            "ATP Challenger Temuco | Player Three | Player Four",
+        ])
+        self.assertEqual(rows[0]["tournament"], "ITF M25 Antalya")
+        self.assertEqual(rows[1]["tournament"], "ATP Challenger Temuco")
+
+    def test_same_player_pair_can_exist_in_different_tournaments(self):
+        rows = parse_rows([
+            "ITF M25 Antalya | Player One | Player Two",
+            "ATP Challenger Temuco | Player One | Player Two",
+        ])
+        self.assertEqual(len(rows), 2)
+        with self.assertRaises(ValueError):
+            parse_rows([
+                "ITF M25 Antalya | Player One | Player Two",
+                "ITF M25 Antalya | Player Two | Player One",
+            ])
+
+    def test_tournament_match_is_conservative(self):
+        self.assertTrue(same_tournament("ITF M25 Antalya", "ITF M25 Antalya"))
+        self.assertTrue(same_tournament("Antalya", "ITF M25 Antalya"))
+        self.assertFalse(same_tournament("Antalya", "Temuco"))
+        self.assertFalse(same_tournament("ITF M25 Antalya", ""))
 
 
 if __name__ == "__main__":
