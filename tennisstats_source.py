@@ -365,9 +365,10 @@ def is_deciding_set_started(match: TennisStatsMatch) -> bool:
         return False
     third = re.fullmatch(r"(\d+)-(\d+)", str(match.set_scores[2]).strip())
     if match.status == "unknown":
-        # Some TennisStats247 tournament objects omit status while their
-        # third-set game score is already advancing. Accept only a non-zero,
-        # not-yet-completed third set; never infer live from 0-0 alone.
+        # TennisStats247 sometimes omits the live-status label even when the
+        # board has published a third-set score slot. With two completed sets
+        # and a 1-1 match score, an explicit third score of 0-0 is the deciding
+        # set's start and must trigger the alert; two set scores alone never do.
         if not third:
             return False
         p1, p2 = int(third.group(1)), int(third.group(2))
@@ -375,7 +376,7 @@ def is_deciding_set_started(match: TennisStatsMatch) -> bool:
             (max(p1, p2) >= 6 and abs(p1 - p2) >= 2)
             or (p1, p2) in {(7, 6), (6, 7)}
         )
-        if (p1, p2) == (0, 0) or completed:
+        if completed:
             return False
     if match.match_format == "BO5" or _is_known_bo5_event(match):
         return False
