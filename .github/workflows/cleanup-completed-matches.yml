@@ -1,4 +1,4 @@
-name: Remove Completed Tennis Matches (TennisStats247)
+name: Completed Match Cleanup (Resource B)
 
 on:
   workflow_dispatch:
@@ -7,8 +7,10 @@ on:
     paths:
       - "cleanup_tennisstats247_matches.py"
       - "Matches.txt"
+      - "match_processing.py"
       - "tennisstats_source.py"
       - "test_tennisstats_source.py"
+      - "test_match_processing.py"
       - "match_identity.py"
       - "source_name_aliases.json"
       - ".github/workflows/cleanup-completed-matches.yml"
@@ -30,23 +32,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install TennisStats247 parser dependencies
+      - name: Install cleanup source parser dependencies
         run: pip install requests beautifulsoup4
-      - name: Run shared identity and parser tests
+      - name: Run identity, source and compiler tests
         run: |
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_tennisstats_source.py
-      - name: Remove only uniquely matched TennisStats247 confirmed finished matches
+          python -m unittest -v test_match_processing.py
+      - name: Compile and run Resource B completed-match cleanup
         run: python cleanup_tennisstats247_matches.py
-      - name: Commit confirmed removals only
+      - name: Commit confirmed removals and refreshed resource inputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt
+          git add Matches.txt resource_a resource_b
           if ! git diff --cached --quiet; then
-            git commit -m "Remove TennisStats247-confirmed finished matches"
+            git commit -m "Apply Resource B confirmed cleanup and refresh inputs"
             git pull --rebase origin main
             git push
           else
-            echo "No confirmed finished matches; Matches.txt unchanged."
+            echo "No confirmed finished matches; master unchanged."
           fi
