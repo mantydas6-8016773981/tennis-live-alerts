@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 
 from match_identity import normalize_name, same_tournament
 
-BASE = "https://www.tennisprediction.com/"
+BASE = "https://tennisprediction.com/"
 NUM = re.compile(r"^\s*(\d+)")
 
 
@@ -125,11 +125,21 @@ def fetch_matches(watchlist, session=None, days_back=7, future_days=1, today=Non
     verified = []
     for url in _date_urls(days_back, future_days, today):
         try:
-            response = session.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml",
+                "Referer": "https://tennisprediction.com/",
+            }
+            response = session.get(url, timeout=25, headers=headers)
             response.raise_for_status()
-        except requests.RequestException as exc:
-            print("TENNISPREDICTION FETCH FAILED:", url, exc)
-            continue
+        except requests.RequestException as first_error:
+            alternate = url.replace("https://tennisprediction.com/", "https://www.tennisprediction.com/")
+            try:
+                response = session.get(alternate, timeout=25, headers=headers)
+                response.raise_for_status()
+            except requests.RequestException as exc:
+                print("TENNISPREDICTION FETCH FAILED:", url, first_error, "| fallback:", exc)
+                continue
         board = parse_results_html(response.text, getattr(response, "url", url) or url)
         print("TENNISPREDICTION BOARD:", url, "| parsed:", len(board))
         for row in watchlist:
