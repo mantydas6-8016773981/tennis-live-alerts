@@ -136,6 +136,24 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(_format_from_number_of_sets(None), "unknown")
         self.assertEqual(_format_from_number_of_sets(0), "unknown")
 
+    def test_unknown_status_with_advancing_third_set_score_is_alertable(self):
+        match = parse_board_html(FIXTURE)[0]
+        match = SimpleNamespace(**{
+            **match.__dict__,
+            "status": "unknown",
+            "set_scores": ("4-6", "6-3", "2-1"),
+        })
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_unknown_status_with_zero_zero_third_set_is_not_alertable(self):
+        match = parse_board_html(FIXTURE)[0]
+        match = SimpleNamespace(**{
+            **match.__dict__,
+            "status": "unknown",
+            "set_scores": ("4-6", "6-3", "0-0"),
+        })
+        self.assertFalse(is_deciding_set_started(match))
+
     def test_unknown_format_infers_bo3_from_live_third_set(self):
         match = parse_board_html(FIXTURE)[0]
         self.assertEqual(match.match_format, "unknown")
