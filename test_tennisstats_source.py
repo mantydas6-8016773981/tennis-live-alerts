@@ -72,6 +72,23 @@ class FakeDivergentScoreSession:
 
 
 class TennisStatsSourceTests(unittest.TestCase):
+    def test_tournament_object_extraction_ignores_json_property_order(self):
+        from tennisstats_source import _extract_tournament_match_objects
+        item = {
+            "p1Name": "Luca Castagnola",
+            "p2Name": "Ioannis Kountourakis",
+            "numberOfSets": 2,
+            "id": 123456,
+            "status": "Live",
+            "p1TotalScore": 1,
+            "p2TotalScore": 1,
+        }
+        html = "<script>" + __import__("json").dumps({"matches": [item]}) + "</script>"
+        found = _extract_tournament_match_objects(html)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["id"], 123456)
+        self.assertEqual(found[0]["numberOfSets"], 2)
+
     def test_extracts_board_card(self):
         matches = parse_board_html(FIXTURE)
         self.assertEqual(len(matches), 1)
