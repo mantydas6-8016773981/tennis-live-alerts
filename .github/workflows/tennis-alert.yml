@@ -23,7 +23,7 @@ permissions:
 
 # Share one lock across every workflow that can push to main.
 concurrency:
-  group: matches-txt-writer
+  group: deciding-set-alerts
   cancel-in-progress: false
 
 jobs:
