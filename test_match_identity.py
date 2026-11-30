@@ -59,6 +59,22 @@ class MatchIdentityTests(unittest.TestCase):
         ))
         self.assertIsNotNone(pair_key("Player One", "Player Two"))
 
+    def test_verified_tennisstats247_name_order_and_abbreviation_aliases(self):
+        self.assertTrue(same_match(
+            "Rares Teodor Pieleanu", "Joshua Charlton",
+            "Teodor Pieleanu Rares", "Joshua Charlton",
+        ))
+        self.assertTrue(same_match(
+            "Mathys Braun", "Jack Loge", "M. Braun", "Jack Loge",
+        ))
+        self.assertTrue(same_match(
+            "Radu Mihai Papoe", "Sergey Fomin", "Mihai Papoe Radu", "Sergey Fomin",
+        ))
+        self.assertTrue(same_match(
+            "Darya Khamutsianskaya", "Jessika Ponchet",
+            "Daria Khomutsianskaya", "Jessika Ponchet",
+        ))
+
     def test_villalon_provider_abbreviations_match_master_names(self):
         self.assertTrue(same_match(
             "Nicolas Villalon Valdes", "Benjamin Perez Mora",
