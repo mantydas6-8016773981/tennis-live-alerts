@@ -2,8 +2,8 @@
   "schema_version": 1,
   "resource": "completed_match_cleanup",
   "provider": "tennisexplorer",
-  "master_sha256": "4b7ce01bb5f61d07faa8183355d9040edf4a8ae030d9e62a179dc396ca297950",
-  "match_count": 47,
+  "master_sha256": "4339251df961ee25b9b327ca1f33f4aa1ef3bbb5a5eae8e658744ed42a7157a5",
+  "match_count": 40,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -29,29 +29,6 @@
       }
     },
     {
-      "match_id": "58242843628d496719d421cb7f2599efd766a357863e7bb779b8b81e31bc75b1",
-      "competitor_a": "Imanol Lopez Morillo",
-      "competitor_b": "Jacopo Bilardo",
-      "identity_key": [
-        "imanol lopez morillo",
-        "jacopo bilardo"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Imanol Lopez Morillo",
-          "Jacopo Bilardo"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "8d270639b2395e83a3dd2f3ec68ecc479df15802a2cb3b27965d507bc68a1580",
       "competitor_a": "Matteo Sciahbasi",
       "competitor_b": "Vardan Manukyan",
@@ -64,29 +41,6 @@
         "competitor_names": [
           "Matteo Sciahbasi",
           "Vardan Manukyan"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "acf5e147f29ac109f953dc48e96f5fc972f6feb487edaa06db56f73e8bc61ec8",
-      "competitor_a": "Miles Jones",
-      "competitor_b": "Matteo Fondriest",
-      "identity_key": [
-        "matteo fondriest",
-        "miles jones"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Miles Jones",
-          "Matteo Fondriest"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true
@@ -167,29 +121,6 @@
       }
     },
     {
-      "match_id": "670a069d6a699f10a6a77f5419661d582bdacaa707e75df3760c39c8785f4cd2",
-      "competitor_a": "Mario Gonzalez Fernande",
-      "competitor_b": "Luka Talan Lopatic",
-      "identity_key": [
-        "luka talan lopatic",
-        "mario gonzalez fernande"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Mario Gonzalez Fernande",
-          "Luka Talan Lopatic"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "1eb0ba2386a43f588c25b8d38bb2287e26bd3d49b00ebb7546fd330269eaa790",
       "competitor_a": "Georgii Kravchenko",
       "competitor_b": "Ryan Peniston",
@@ -225,52 +156,6 @@
         "competitor_names": [
           "Oleksii Krutykh",
           "Federico Arnaboldi"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "89a900a0a9bb5052d1cad467ea2d795880c741d581a2548843bbbf6c23a2e604",
-      "competitor_a": "Oskari Paldanius",
-      "competitor_b": "Denys Molchanov",
-      "identity_key": [
-        "denys molchanov",
-        "oskari paldanius"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Oskari Paldanius",
-          "Denys Molchanov"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f9ab11e3b3aa0bd43b9b046bea6813279410a9e3fc4a226204a364abc3ab2020",
-      "competitor_a": "George Lazarov",
-      "competitor_b": "Filip Misolic",
-      "identity_key": [
-        "filip misolic",
-        "george lazarov"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "George Lazarov",
-          "Filip Misolic"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true
@@ -397,29 +282,6 @@
       }
     },
     {
-      "match_id": "47eb35b5fa30dd3c3220d9a46f1ce160c69b50821979de1a4f15b002fa949e22",
-      "competitor_a": "Carlo Alberto Caniato",
-      "competitor_b": "Jan Hrazdil",
-      "identity_key": [
-        "carlo alberto caniato",
-        "jan hrazdil"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Carlo Alberto Caniato",
-          "Jan Hrazdil"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "60070b79af5e1a8be8ff371acc3e19bafba9d6e997c08a34a95d8536e57aa689",
       "competitor_a": "Lukas Pokorny",
       "competitor_b": "Milos Karol",
@@ -432,29 +294,6 @@
         "competitor_names": [
           "Lukas Pokorny",
           "Milos Karol"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "49c13835732ec2805a6bbb9d866d74194225f3c73075bab203700c3afd7a2360",
-      "competitor_a": "Sebastian Sorger",
-      "competitor_b": "Tomas Lanik",
-      "identity_key": [
-        "sebastian sorger",
-        "tomas lanik"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Sebastian Sorger",
-          "Tomas Lanik"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true

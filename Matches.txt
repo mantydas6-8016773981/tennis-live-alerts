@@ -1,23 +1,16 @@
 Luca Castagnola | Ioannis Kountourakis
-Imanol Lopez Morillo | Jacopo Bilardo
 Matteo Sciahbasi | Vardan Manukyan
-Miles Jones | Matteo Fondriest
 Benjamin Pietri | Tomas Curras Abasolo
 Leo Raquillet | Bruno Pujol Navarro
 Nino Ehrenschneider | Nikita Belozertsev
-Mario Gonzalez Fernande | Luka Talan Lopatic
 Georgii Kravchenko | Ryan Peniston
 Oleksii Krutykh | Federico Arnaboldi
-Oskari Paldanius | Denys Molchanov
-George Lazarov | Filip Misolic
 Yanaki Milev | Aaron Funk
 Juan Cruz Martin Manzan | Mees Rottgering
 Sergey Fomin | Radu Mihai Papoe
 Aziz Ouakaa | Svyatoslav Gulin
 Alec Beckley | Faris Zakaria
-Carlo Alberto Caniato | Jan Hrazdil
 Lukas Pokorny | Milos Karol
-Sebastian Sorger | Tomas Lanik
 Anna-Lena Friedsam | Lisa Pigato
 Robin Catry | Hynek Barton
 Duncan Chan | Andrej Martin

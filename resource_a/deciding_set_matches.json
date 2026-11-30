@@ -2,8 +2,8 @@
   "schema_version": 1,
   "resource": "deciding_set_alerts",
   "provider": "tennisstats247",
-  "master_sha256": "4b7ce01bb5f61d07faa8183355d9040edf4a8ae030d9e62a179dc396ca297950",
-  "match_count": 47,
+  "master_sha256": "4339251df961ee25b9b327ca1f33f4aa1ef3bbb5a5eae8e658744ed42a7157a5",
+  "match_count": 40,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -32,32 +32,6 @@
       }
     },
     {
-      "match_id": "58242843628d496719d421cb7f2599efd766a357863e7bb779b8b81e31bc75b1",
-      "player1": "Imanol Lopez Morillo",
-      "player2": "Jacopo Bilardo",
-      "identity_key": [
-        "imanol lopez morillo",
-        "jacopo bilardo"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Imanol Lopez Morillo",
-          "Jacopo Bilardo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "8d270639b2395e83a3dd2f3ec68ecc479df15802a2cb3b27965d507bc68a1580",
       "player1": "Matteo Sciahbasi",
       "player2": "Vardan Manukyan",
@@ -70,32 +44,6 @@
         "player_names": [
           "Matteo Sciahbasi",
           "Vardan Manukyan"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "acf5e147f29ac109f953dc48e96f5fc972f6feb487edaa06db56f73e8bc61ec8",
-      "player1": "Miles Jones",
-      "player2": "Matteo Fondriest",
-      "identity_key": [
-        "matteo fondriest",
-        "miles jones"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Miles Jones",
-          "Matteo Fondriest"
         ],
         "require_unique_match": true
       },
@@ -188,32 +136,6 @@
       }
     },
     {
-      "match_id": "670a069d6a699f10a6a77f5419661d582bdacaa707e75df3760c39c8785f4cd2",
-      "player1": "Mario Gonzalez Fernande",
-      "player2": "Luka Talan Lopatic",
-      "identity_key": [
-        "luka talan lopatic",
-        "mario gonzalez fernande"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Mario Gonzalez Fernande",
-          "Luka Talan Lopatic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "1eb0ba2386a43f588c25b8d38bb2287e26bd3d49b00ebb7546fd330269eaa790",
       "player1": "Georgii Kravchenko",
       "player2": "Ryan Peniston",
@@ -252,58 +174,6 @@
         "player_names": [
           "Oleksii Krutykh",
           "Federico Arnaboldi"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "89a900a0a9bb5052d1cad467ea2d795880c741d581a2548843bbbf6c23a2e604",
-      "player1": "Oskari Paldanius",
-      "player2": "Denys Molchanov",
-      "identity_key": [
-        "denys molchanov",
-        "oskari paldanius"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Oskari Paldanius",
-          "Denys Molchanov"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "f9ab11e3b3aa0bd43b9b046bea6813279410a9e3fc4a226204a364abc3ab2020",
-      "player1": "George Lazarov",
-      "player2": "Filip Misolic",
-      "identity_key": [
-        "filip misolic",
-        "george lazarov"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "George Lazarov",
-          "Filip Misolic"
         ],
         "require_unique_match": true
       },
@@ -448,32 +318,6 @@
       }
     },
     {
-      "match_id": "47eb35b5fa30dd3c3220d9a46f1ce160c69b50821979de1a4f15b002fa949e22",
-      "player1": "Carlo Alberto Caniato",
-      "player2": "Jan Hrazdil",
-      "identity_key": [
-        "carlo alberto caniato",
-        "jan hrazdil"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Carlo Alberto Caniato",
-          "Jan Hrazdil"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "60070b79af5e1a8be8ff371acc3e19bafba9d6e997c08a34a95d8536e57aa689",
       "player1": "Lukas Pokorny",
       "player2": "Milos Karol",
@@ -486,32 +330,6 @@
         "player_names": [
           "Lukas Pokorny",
           "Milos Karol"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "49c13835732ec2805a6bbb9d866d74194225f3c73075bab203700c3afd7a2360",
-      "player1": "Sebastian Sorger",
-      "player2": "Tomas Lanik",
-      "identity_key": [
-        "sebastian sorger",
-        "tomas lanik"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Sebastian Sorger",
-          "Tomas Lanik"
         ],
         "require_unique_match": true
       },
