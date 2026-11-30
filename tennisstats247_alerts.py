@@ -27,8 +27,16 @@ def load_alert_watchlist():
 
 
 def is_alert_candidate(match):
-    """Require a confirmed/inferred BO3 deciding set and a stable event key."""
-    return bool(str(match.event_key or "").strip()) and is_deciding_set_started(match)
+    """Require an explicitly verified BO3 deciding set and a stable event key.
+
+    Unknown match formats fail closed: a visible third set alone cannot distinguish
+    a BO3 decider from an earlier set in a BO5 match.
+    """
+    return (
+        match.match_format == "BO3"
+        and bool(str(match.event_key or "").strip())
+        and is_deciding_set_started(match)
+    )
 
 
 def fetch_watchlist_matches(watchlist):
@@ -93,8 +101,9 @@ def main():
         if match.match_format == "BO5":
             print("BLOCKED: match is explicitly BO5:", row["line"])
             continue
-        if match.match_format == "unknown":
-            print("FORMAT INFERRED: accepting only if live third set is visible and score is 1-1:", row["line"])
+        if match.match_format != "BO3":
+            print("BLOCKED: match format is not explicitly verified BO3:", row["line"], "| format:", match.match_format)
+            continue
         if not is_alert_candidate(match) or match.event_key in alerted:
             print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
@@ -103,7 +112,7 @@ def main():
             + match.player1 + " vs " + match.player2
             + "\nScore: " + " | ".join(match.set_scores)
             + "\nTournament: " + match.tournament_name
-            + "\nSource: TennisStats247"
+            + "\nSource: TennisStats247 (Resource A)"
         )
         send_telegram_message(token, chat_id, message)
         alerted.add(match.event_key)
