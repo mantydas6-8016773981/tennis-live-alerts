@@ -145,12 +145,21 @@ class TennisStatsSourceTests(unittest.TestCase):
         })
         self.assertTrue(is_deciding_set_started(match))
 
-    def test_unknown_status_with_zero_zero_third_set_is_not_alertable(self):
+    def test_unknown_status_with_zero_zero_third_set_is_alertable(self):
         match = parse_board_html(FIXTURE)[0]
         match = SimpleNamespace(**{
             **match.__dict__,
             "status": "unknown",
             "set_scores": ("4-6", "6-3", "0-0"),
+        })
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_unknown_status_without_third_set_score_is_not_alertable(self):
+        match = parse_board_html(FIXTURE)[0]
+        match = SimpleNamespace(**{
+            **match.__dict__,
+            "status": "unknown",
+            "set_scores": ("4-6", "6-3"),
         })
         self.assertFalse(is_deciding_set_started(match))
 
