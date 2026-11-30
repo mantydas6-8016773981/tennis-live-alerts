@@ -10,14 +10,11 @@ from tennisstats247_alerts import (
 
 
 class AlertSafetyTests(unittest.TestCase):
-    def test_watchlist_fetch_includes_tournament_history(self):
+    def test_watchlist_fetch_uses_live_board_only(self):
         watchlist = [{"key": ("alice", "bob")}]
-        with patch("tennisstats247_alerts.fetch_board", return_value=[]) as fetch:
+        with patch("tennisstats247_alerts.fetch_live_board", return_value=[]) as fetch:
             self.assertEqual(fetch_watchlist_matches(watchlist), [])
-        fetch.assert_called_once_with(
-            wanted_pairs={("alice", "bob")},
-            include_tournament_history=True,
-        )
+        fetch.assert_called_once_with(wanted_pairs={("alice", "bob")})
 
     def make_match(self, **overrides):
         values = dict(
