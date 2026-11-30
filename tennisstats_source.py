@@ -107,7 +107,9 @@ def parse_board_html(html: str, source_url: str = BOARD_URL):
         if not tournament_path or not tournament_name:
             continue
         ids = _h2h_player_ids(card)
-        event_key = "|".join([tournament_path, *ids]) if ids else ""
+        event_key = "|".join([tournament_path, *ids]) if ids else (
+            tournament_path + "|" + "|".join(pair_key(names[0], names[1]) or ())
+        )
         sets, set_scores = _score(card)
         parsed.append(TennisStatsMatch(
             player1=names[0],
@@ -187,7 +189,9 @@ def _match_from_tournament_object(item, tournament_path, source_url):
     ids = tuple(sorted((str(item.get("p1Id", "")), str(item.get("p2Id", "")))))
     ids = tuple(value for value in ids if value)
     match_id = str(item.get("id", "")).strip()
-    event_key = f"{tournament_path}|{match_id}" if match_id else ""
+    event_key = f"{tournament_path}|{match_id}" if match_id else (
+        tournament_path + "|" + "|".join(pair_key(item.get("p1Name"), item.get("p2Name")) or ())
+    )
     return TennisStatsMatch(
         player1=str(item.get("p1Name") or ""),
         player2=str(item.get("p2Name") or ""),
@@ -303,13 +307,37 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
     return found
 
 
+def _is_known_bo5_event(match: TennisStatsMatch) -> bool:
+    """Conservatively exclude men's Grand Slam singles when source format is absent."""
+    event = " ".join((
+        str(getattr(match, "tournament_name", "")),
+        str(getattr(match, "tournament_path", "")),
+    )).casefold()
+    grand_slam = any(term in event for term in (
+        "australian-open", "australian open", "roland-garros", "roland garros",
+        "french-open", "french open", "wimbledon", "us-open", "us open",
+    ))
+    men's_singles = any(term in event for term in ("men", "mens", "male", "singles"))
+    return grand_slam and men's_singles
+
+
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
-    return (
-        match.match_format == "BO3"
-        and match.status == "live"
-        and match.sets == (1, 1)
-        and len(match.set_scores) >= 3
-    )
+    """Detect BO3 deciding sets when TennisStats247 omits numberOfSets.
+
+    Missing format is inferred as BO3 only after a live third set is visible
+    with the match tied 1-1, excluding known men's Grand Slam singles events.
+    Explicit BO5 is always rejected; this supports ITF/Challenger records
+    whose numberOfSets field is null.
+    """
+    if (
+        match.status != "live"
+        or tuple(match.sets) != (1, 1)
+        or len(match.set_scores) < 3
+    ):
+        return False
+    if match.match_format == "BO5" or _is_known_bo5_event(match):
+        return False
+    return match.match_format in {"BO3", "unknown"}
 
 
 def is_confirmed_finished(match: TennisStatsMatch) -> bool:
