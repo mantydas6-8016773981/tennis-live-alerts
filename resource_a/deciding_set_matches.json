@@ -1,0 +1,1233 @@
+{
+  "schema_version": 1,
+  "resource": "deciding_set_alerts",
+  "master_sha256": "ed916fdcd6012ef227739a8ff426633b319d17c0cfa50781d955e0501f201a19",
+  "match_count": 49,
+  "matches": [
+    {
+      "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
+      "player1": "Luca Castagnola",
+      "player2": "Ioannis Kountourakis",
+      "identity_key": [
+        "ioannis kountourakis",
+        "luca castagnola"
+      ],
+      "lookup": {
+        "player_names": [
+          "Luca Castagnola",
+          "Ioannis Kountourakis"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "58242843628d496719d421cb7f2599efd766a357863e7bb779b8b81e31bc75b1",
+      "player1": "Imanol Lopez Morillo",
+      "player2": "Jacopo Bilardo",
+      "identity_key": [
+        "imanol lopez morillo",
+        "jacopo bilardo"
+      ],
+      "lookup": {
+        "player_names": [
+          "Imanol Lopez Morillo",
+          "Jacopo Bilardo"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8d270639b2395e83a3dd2f3ec68ecc479df15802a2cb3b27965d507bc68a1580",
+      "player1": "Matteo Sciahbasi",
+      "player2": "Vardan Manukyan",
+      "identity_key": [
+        "matteo sciahbasi",
+        "vardan manukyan"
+      ],
+      "lookup": {
+        "player_names": [
+          "Matteo Sciahbasi",
+          "Vardan Manukyan"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "acf5e147f29ac109f953dc48e96f5fc972f6feb487edaa06db56f73e8bc61ec8",
+      "player1": "Miles Jones",
+      "player2": "Matteo Fondriest",
+      "identity_key": [
+        "matteo fondriest",
+        "miles jones"
+      ],
+      "lookup": {
+        "player_names": [
+          "Miles Jones",
+          "Matteo Fondriest"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f62f3935da6cc2473850926ad2bd799f06a90c57c204dda2024851f22d6292cb",
+      "player1": "Benjamin Pietri",
+      "player2": "Tomas Curras Abasolo",
+      "identity_key": [
+        "benjamin pietri",
+        "tomas curras abasolo"
+      ],
+      "lookup": {
+        "player_names": [
+          "Benjamin Pietri",
+          "Tomas Curras Abasolo"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "4ec0dfb23de5a12fe9577b3e948f106921385a4c4360f755667e98b8ba4ff43a",
+      "player1": "Leo Raquillet",
+      "player2": "Bruno Pujol Navarro",
+      "identity_key": [
+        "bruno pujol navarro",
+        "leo raquillet"
+      ],
+      "lookup": {
+        "player_names": [
+          "Leo Raquillet",
+          "Bruno Pujol Navarro"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ffbf7f75a6dd1f819853ea494459acc787110ac2780ade38674374db3bffb9a2",
+      "player1": "Nino Ehrenschneider",
+      "player2": "Nikita Belozertsev",
+      "identity_key": [
+        "nikita belozertsev",
+        "nino ehrenschneider"
+      ],
+      "lookup": {
+        "player_names": [
+          "Nino Ehrenschneider",
+          "Nikita Belozertsev"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "670a069d6a699f10a6a77f5419661d582bdacaa707e75df3760c39c8785f4cd2",
+      "player1": "Mario Gonzalez Fernande",
+      "player2": "Luka Talan Lopatic",
+      "identity_key": [
+        "luka talan lopatic",
+        "mario gonzalez fernande"
+      ],
+      "lookup": {
+        "player_names": [
+          "Mario Gonzalez Fernande",
+          "Luka Talan Lopatic"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1eb0ba2386a43f588c25b8d38bb2287e26bd3d49b00ebb7546fd330269eaa790",
+      "player1": "Georgii Kravchenko",
+      "player2": "Ryan Peniston",
+      "identity_key": [
+        "georgii kravchenko",
+        "ryan peniston"
+      ],
+      "lookup": {
+        "player_names": [
+          "Georgii Kravchenko",
+          "Ryan Peniston"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "a2e19d9adc52e5da4656b6737d6e775ab74128e3826b504bb51d439a37d43772",
+      "player1": "Oleksii Krutykh",
+      "player2": "Federico Arnaboldi",
+      "identity_key": [
+        "federico arnaboldi",
+        "oleksii krutykh"
+      ],
+      "lookup": {
+        "player_names": [
+          "Oleksii Krutykh",
+          "Federico Arnaboldi"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "89a900a0a9bb5052d1cad467ea2d795880c741d581a2548843bbbf6c23a2e604",
+      "player1": "Oskari Paldanius",
+      "player2": "Denys Molchanov",
+      "identity_key": [
+        "denys molchanov",
+        "oskari paldanius"
+      ],
+      "lookup": {
+        "player_names": [
+          "Oskari Paldanius",
+          "Denys Molchanov"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "24b57dba62eda06af2c198d5395494535f3761a0d35a415a93085f279faa48da",
+      "player1": "John Sperle",
+      "player2": "Stepan Baum",
+      "identity_key": [
+        "john sperle",
+        "stepan baum"
+      ],
+      "lookup": {
+        "player_names": [
+          "John Sperle",
+          "Stepan Baum"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f9ab11e3b3aa0bd43b9b046bea6813279410a9e3fc4a226204a364abc3ab2020",
+      "player1": "George Lazarov",
+      "player2": "Filip Misolic",
+      "identity_key": [
+        "filip misolic",
+        "george lazarov"
+      ],
+      "lookup": {
+        "player_names": [
+          "George Lazarov",
+          "Filip Misolic"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f7658a6e343dab96b87f90bf06b3d28db79354bdeb09444cd9a2da272b47daa3",
+      "player1": "Hazem Naw",
+      "player2": "Lorenzo Giustino",
+      "identity_key": [
+        "hazem naw",
+        "lorenzo giustino"
+      ],
+      "lookup": {
+        "player_names": [
+          "Hazem Naw",
+          "Lorenzo Giustino"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3a1a6952315636c57c0ba09525b2c125e99548d9f19c89a8d489a28d0c5d56f6",
+      "player1": "Yanaki Milev",
+      "player2": "Aaron Funk",
+      "identity_key": [
+        "aaron funk",
+        "yanaki milev"
+      ],
+      "lookup": {
+        "player_names": [
+          "Yanaki Milev",
+          "Aaron Funk"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "4b68a4729904fb31a61aec89b157850d2ebdff44328f6233fc671fbe80c467bf",
+      "player1": "Juan Cruz Martin Manzan",
+      "player2": "Mees Rottgering",
+      "identity_key": [
+        "juan cruz martin manzan",
+        "mees rottgering"
+      ],
+      "lookup": {
+        "player_names": [
+          "Juan Cruz Martin Manzan",
+          "Mees Rottgering"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8c4a3ad6e5b3487e5dbef781b68ecd0eb0414510ea68ec27cada510442bb8568",
+      "player1": "Sergey Fomin",
+      "player2": "Radu Mihai Papoe",
+      "identity_key": [
+        "radu mihai papoe",
+        "sergey fomin"
+      ],
+      "lookup": {
+        "player_names": [
+          "Sergey Fomin",
+          "Radu Mihai Papoe"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1b37e12506d477d771e4dee1ff1d2398c26d54ae4b23cbc6e414a289bc3f0e65",
+      "player1": "Aziz Ouakaa",
+      "player2": "Svyatoslav Gulin",
+      "identity_key": [
+        "aziz ouakaa",
+        "svyatoslav gulin"
+      ],
+      "lookup": {
+        "player_names": [
+          "Aziz Ouakaa",
+          "Svyatoslav Gulin"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ad1b630df8892290eb0ecb0283c31d9a8c0e929ae09d8d3c4dd7ab7cda0b52e7",
+      "player1": "Alec Beckley",
+      "player2": "Faris Zakaria",
+      "identity_key": [
+        "alec beckley",
+        "faris zakaria"
+      ],
+      "lookup": {
+        "player_names": [
+          "Alec Beckley",
+          "Faris Zakaria"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "47eb35b5fa30dd3c3220d9a46f1ce160c69b50821979de1a4f15b002fa949e22",
+      "player1": "Carlo Alberto Caniato",
+      "player2": "Jan Hrazdil",
+      "identity_key": [
+        "carlo alberto caniato",
+        "jan hrazdil"
+      ],
+      "lookup": {
+        "player_names": [
+          "Carlo Alberto Caniato",
+          "Jan Hrazdil"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "60070b79af5e1a8be8ff371acc3e19bafba9d6e997c08a34a95d8536e57aa689",
+      "player1": "Lukas Pokorny",
+      "player2": "Milos Karol",
+      "identity_key": [
+        "lukas pokorny",
+        "milos karol"
+      ],
+      "lookup": {
+        "player_names": [
+          "Lukas Pokorny",
+          "Milos Karol"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "49c13835732ec2805a6bbb9d866d74194225f3c73075bab203700c3afd7a2360",
+      "player1": "Sebastian Sorger",
+      "player2": "Tomas Lanik",
+      "identity_key": [
+        "sebastian sorger",
+        "tomas lanik"
+      ],
+      "lookup": {
+        "player_names": [
+          "Sebastian Sorger",
+          "Tomas Lanik"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b3abd4d2987038239cdeec43606ae3952bec328afef1662f97f879d88c59c5a0",
+      "player1": "Anna-Lena Friedsam",
+      "player2": "Lisa Pigato",
+      "identity_key": [
+        "anna lena friedsam",
+        "lisa pigato"
+      ],
+      "lookup": {
+        "player_names": [
+          "Anna-Lena Friedsam",
+          "Lisa Pigato"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "778b3fb7f75342b2b92b91f6ae91d44915933fe5c3715cbc20d708beb2da92ba",
+      "player1": "Robin Catry",
+      "player2": "Hynek Barton",
+      "identity_key": [
+        "hynek barton",
+        "robin catry"
+      ],
+      "lookup": {
+        "player_names": [
+          "Robin Catry",
+          "Hynek Barton"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f0cefa67b4ec5c78dc442114baac1983bb1bbfa03608270990d2b5474842893a",
+      "player1": "Duncan Chan",
+      "player2": "Andrej Martin",
+      "identity_key": [
+        "andrej martin",
+        "duncan chan"
+      ],
+      "lookup": {
+        "player_names": [
+          "Duncan Chan",
+          "Andrej Martin"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1398284717811c040d47df58cb4946046a2a7de7afb0126bd8682130490f45f2",
+      "player1": "Adhithya Ganesan",
+      "player2": "Nicolas Hollender",
+      "identity_key": [
+        "adhithya ganesan",
+        "nicolas hollender"
+      ],
+      "lookup": {
+        "player_names": [
+          "Adhithya Ganesan",
+          "Nicolas Hollender"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "11aacdafa996cdefb3ab7b9a989c2e73b645a042b8a791b6e63de57574d8bbf4",
+      "player1": "Luciano Emanuel Ambrogi",
+      "player2": "Brandon Perez",
+      "identity_key": [
+        "brandon perez",
+        "luciano emanuel ambrogi"
+      ],
+      "lookup": {
+        "player_names": [
+          "Luciano Emanuel Ambrogi",
+          "Brandon Perez"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "e06bdc1b086ff644ef88840557ecc1355098753e9c5e21cfd58566da571af911",
+      "player1": "Lorenzo Claverie",
+      "player2": "Alexander Bernard",
+      "identity_key": [
+        "alexander bernard",
+        "lorenzo claverie"
+      ],
+      "lookup": {
+        "player_names": [
+          "Lorenzo Claverie",
+          "Alexander Bernard"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "4b2ccef018be89797babdc58a28d06ad0b891d08bf469d5042b79363f5cfaaf9",
+      "player1": "Alessio Vasquez",
+      "player2": "Boris Arias",
+      "identity_key": [
+        "alessio vasquez",
+        "boris arias"
+      ],
+      "lookup": {
+        "player_names": [
+          "Alessio Vasquez",
+          "Boris Arias"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b6fb2da37cd18f8cf15dc65cdb6500862d05ffc1af7b330a37ffa3d040510b8f",
+      "player1": "Milledge Cossu",
+      "player2": "Ivan Dreycopp",
+      "identity_key": [
+        "ivan dreycopp",
+        "milledge cossu"
+      ],
+      "lookup": {
+        "player_names": [
+          "Milledge Cossu",
+          "Ivan Dreycopp"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "59e2e72e58102313fe6d8d273124149a61ca4b4363c9c393f194a15e2bd97e92",
+      "player1": "Axel Nefve",
+      "player2": "Matias Olivero",
+      "identity_key": [
+        "axel nefve",
+        "matias olivero"
+      ],
+      "lookup": {
+        "player_names": [
+          "Axel Nefve",
+          "Matias Olivero"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3ad2a5c37b0180d84bc5b55ecd82ba77b2257625f5254da6fbce1efc5d74529e",
+      "player1": "Darya Khamutsianskaya",
+      "player2": "Jessika Ponchet",
+      "identity_key": [
+        "darya khamutsianskaya",
+        "jessika ponchet"
+      ],
+      "lookup": {
+        "player_names": [
+          "Darya Khamutsianskaya",
+          "Jessika Ponchet"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ae0d4a150c3ddf469482fd59489f546fbae4aad07cc7c01c86a13e22ee41068c",
+      "player1": "Alexandra Osborne",
+      "player2": "Ana Isabel Martin Moral",
+      "identity_key": [
+        "alexandra osborne",
+        "ana isabel martin moral"
+      ],
+      "lookup": {
+        "player_names": [
+          "Alexandra Osborne",
+          "Ana Isabel Martin Moral"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8510bfe1046c4e7499eb9a152c1957f17ef72191b2d7ac9e960562691287576d",
+      "player1": "Fernanda Labrana",
+      "player2": "Rafaella Bernal",
+      "identity_key": [
+        "fernanda labrana",
+        "rafaella bernal"
+      ],
+      "lookup": {
+        "player_names": [
+          "Fernanda Labrana",
+          "Rafaella Bernal"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ddd75500ea7b65badad080f6c316a765c47b8b6c3705a90a5a46c899b913ef81",
+      "player1": "Marie Vogt",
+      "player2": "Tania Varela",
+      "identity_key": [
+        "marie vogt",
+        "tania varela"
+      ],
+      "lookup": {
+        "player_names": [
+          "Marie Vogt",
+          "Tania Varela"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "402c4a24d4a00f04cb9ee1fc4b5e7801ca5eae83ba845bb81c2a6279a017f36b",
+      "player1": "Tomas Farjat",
+      "player2": "Gray Voelzke",
+      "identity_key": [
+        "gray voelzke",
+        "tomas farjat"
+      ],
+      "lookup": {
+        "player_names": [
+          "Tomas Farjat",
+          "Gray Voelzke"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "61c50c506c3c41a79e52e9e876117654ee9e89bc26f0e4e5608b1c3805ae5258",
+      "player1": "Jesse Flores",
+      "player2": "Patricio Alvarado",
+      "identity_key": [
+        "jesse flores",
+        "patricio alvarado"
+      ],
+      "lookup": {
+        "player_names": [
+          "Jesse Flores",
+          "Patricio Alvarado"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7496bb4e19624bd9e05e5417b4569215cba5f3eb02e7287bd096e33ea7ce5955",
+      "player1": "Fermin Tenti",
+      "player2": "Sergio Luis Hernandez R",
+      "identity_key": [
+        "fermin tenti",
+        "sergio luis hernandez r"
+      ],
+      "lookup": {
+        "player_names": [
+          "Fermin Tenti",
+          "Sergio Luis Hernandez R"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "85add887e6bb55467e21f6614dbfb89e416c2425862fd6e2e8efdbee726b6a9b",
+      "player1": "Federico Aguilar Cardoz",
+      "player2": "Federico Zeballos",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "federico zeballos"
+      ],
+      "lookup": {
+        "player_names": [
+          "Federico Aguilar Cardoz",
+          "Federico Zeballos"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "df821b4180d487c00a9405b7e1e2fb357d8a63f16079f459895767f635c5f38c",
+      "player1": "Wilson Leite",
+      "player2": "Diego Fernandez Flores",
+      "identity_key": [
+        "diego fernandez flores",
+        "wilson leite"
+      ],
+      "lookup": {
+        "player_names": [
+          "Wilson Leite",
+          "Diego Fernandez Flores"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3f96e188c6fea4d8b6cec8c00276885a5ac63bbc3d821141f34526c481df38da",
+      "player1": "Nicolas Villalon Valdes",
+      "player2": "Ignacio Antonio Becerra",
+      "identity_key": [
+        "ignacio antonio becerra",
+        "nicolas villalon valdes"
+      ],
+      "lookup": {
+        "player_names": [
+          "Nicolas Villalon Valdes",
+          "Ignacio Antonio Becerra"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "9fc8df15ce3a5fe5fc407f7c16fe6d618979983ede6c76fbc79dd52b9c06d452",
+      "player1": "Abigail Rencheli",
+      "player2": "Dulce Maria Villarreal",
+      "identity_key": [
+        "abigail rencheli",
+        "dulce maria villarreal"
+      ],
+      "lookup": {
+        "player_names": [
+          "Abigail Rencheli",
+          "Dulce Maria Villarreal"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "334f6460418b628042ad43290726fd4aa90f6a9e4e756b0ee802be0db115ae66",
+      "player1": "Zhibek Kulambayeva",
+      "player2": "Martina Colmegna",
+      "identity_key": [
+        "martina colmegna",
+        "zhibek kulambayeva"
+      ],
+      "lookup": {
+        "player_names": [
+          "Zhibek Kulambayeva",
+          "Martina Colmegna"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "cea5c29d472fb90c58a0654e3075e88ecb02f771b31c48cfe67dcbf83fc21423",
+      "player1": "Lea Ma",
+      "player2": "Polona Hercog",
+      "identity_key": [
+        "lea ma",
+        "polona hercog"
+      ],
+      "lookup": {
+        "player_names": [
+          "Lea Ma",
+          "Polona Hercog"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "afa415b6b818cdff0a93f006ecc88935ee92bac1faf42c5f6ae8ea9427c96e5b",
+      "player1": "Alvaro Guillen Meza",
+      "player2": "Stefan Horia Haita",
+      "identity_key": [
+        "alvaro guillen meza",
+        "stefan horia haita"
+      ],
+      "lookup": {
+        "player_names": [
+          "Alvaro Guillen Meza",
+          "Stefan Horia Haita"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "a63c8506524b3fadb42c1918a380b7058498dccca7856318f5f160f169a8a5f2",
+      "player1": "Breno Braga",
+      "player2": "Maxime Janvier",
+      "identity_key": [
+        "breno braga",
+        "maxime janvier"
+      ],
+      "lookup": {
+        "player_names": [
+          "Breno Braga",
+          "Maxime Janvier"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c6246bce10890741336d4c0a2938ed47c776d31b641fe1afeb40d37fbafab1fb",
+      "player1": "Sonay Kartal",
+      "player2": "Barbora Palicova",
+      "identity_key": [
+        "barbora palicova",
+        "sonay kartal"
+      ],
+      "lookup": {
+        "player_names": [
+          "Sonay Kartal",
+          "Barbora Palicova"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "9f25809845640e779f507116f0af3db237ff01d0663e7bd91a4cda2b70f0d8ec",
+      "player1": "Aran Teixido Garcia",
+      "player2": "Carolina Alves",
+      "identity_key": [
+        "aran teixido garcia",
+        "carolina alves"
+      ],
+      "lookup": {
+        "player_names": [
+          "Aran Teixido Garcia",
+          "Carolina Alves"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8f5d9af791f437f1ba44aabb43556b929fc9f3edc638350be27290fdb0aa69b0",
+      "player1": "Valentina Vargas",
+      "player2": "Laura Pigossi",
+      "identity_key": [
+        "laura pigossi",
+        "valentina vargas"
+      ],
+      "lookup": {
+        "player_names": [
+          "Valentina Vargas",
+          "Laura Pigossi"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    }
+  ]
+}

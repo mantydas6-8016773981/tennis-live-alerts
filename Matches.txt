@@ -4,8 +4,6 @@ Matteo Sciahbasi | Vardan Manukyan
 Miles Jones | Matteo Fondriest
 Benjamin Pietri | Tomas Curras Abasolo
 Leo Raquillet | Bruno Pujol Navarro
-Samir Hamza Reguig | Egor Agafonov
-Mathys Braun | Jack Loge
 Nino Ehrenschneider | Nikita Belozertsev
 Mario Gonzalez Fernande | Luka Talan Lopatic
 Georgii Kravchenko | Ryan Peniston
@@ -15,7 +13,6 @@ John Sperle | Stepan Baum
 George Lazarov | Filip Misolic
 Hazem Naw | Lorenzo Giustino
 Yanaki Milev | Aaron Funk
-Darya Astakhova | Shuai Zhang
 Juan Cruz Martin Manzan | Mees Rottgering
 Sergey Fomin | Radu Mihai Papoe
 Aziz Ouakaa | Svyatoslav Gulin
