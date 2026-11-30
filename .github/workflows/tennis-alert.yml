@@ -17,7 +17,7 @@ on:
       - "test_match_identity.py"
       - "source_name_aliases.json"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/20 * * * *"
 
 permissions:
   contents: write
