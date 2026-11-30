@@ -16,15 +16,15 @@ New lists are submitted through \`NewMatches.txt\`. Before validation or merging
 
 ## Resource A — deciding-set Telegram alerts
 
-`.github/workflows/tennis-alert.yml` polls SkyFair's free `GET /matches?status=live&draw=singles` endpoint every 15 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
+Resource A reads SkyFair's public In-Play page every 15 minutes. It parses only live rows in the Tennis section, matches shortened player labels conservatively against full names in Matches.txt, and alerts when a unique BO3 match is tied 1-1 with a visible current-set score. SkyFair's list rows do not include tournament labels, so the alert uses the tournament name from the master list. Grand Slam events are excluded conservatively because the board does not expose match format. No SkyFair API key is required.
 
 ## Resource B — completed-match cleanup
 
-`.github/workflows/cleanup-completed-matches.yml` uses SportStatsAPI's completed-results endpoint. It verifies both full player names and tournament and removes a row only when the final status, winner and score are complete and consistent. Missing, ambiguous or incomplete records are retained. Add the full API key as `SPORTSTATS_KEY`.
+Resource B uses SportStatsAPI's completed-results endpoint. It verifies both full player names and tournament and removes a row only when final status, winner and score are complete and consistent. Missing, ambiguous or incomplete records are retained. The GitHub Actions secret SPORTSTATS_KEY must contain the complete API key without Bearer, quotes, spaces or placeholder ellipses. The current saved secret is malformed, so Resource B cannot run until it is replaced.
 
 ## Provider limitations
 
-SkyFair's free plan provides live and upcoming matches, but completed-match history is a paid feature. SportStatsAPI remains Resource B because its free plan includes current-season fixtures, results and live scores, up to 15 minutes delayed. Both services have request limits. GitHub schedule timing also adds delay; this is not an instant push feed.
+SkyFair's public in-play page is HTML rather than a documented API. It is accessible from GitHub Actions in the latest probe, but it may omit events or abbreviated names; unmatched or ambiguous watchlist rows are not alerted. GitHub's 15-minute schedule is not an instant push feed. SkyFair's result page returned no completed tennis rows in the last check, so it is not being used for Resource B. SportStatsAPI remains the cleanup source, pending a valid secret.
 
 ## Verification
 

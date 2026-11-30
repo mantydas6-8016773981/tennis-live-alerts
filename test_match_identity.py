@@ -110,6 +110,17 @@ class MatchIdentityTests(unittest.TestCase):
         self.assertEqual(rows[0]["tournament"], "ITF M25 Antalya")
         self.assertEqual(rows[1]["tournament"], "ATP Challenger Temuco")
 
+    def test_known_tournament_aliases_update_existing_row_instead_of_duplicating(self):
+        existing, additions, duplicates = merge_new_matches(
+            ["=== Angers ===", "Manon Leonard | Teodora Kostovic"],
+            ["=== Open In Arte Angers Loire ===", "Manon Leonard | Teodora Kostovic"],
+        )
+        self.assertEqual(additions, [])
+        self.assertEqual(duplicates, 1)
+        self.assertEqual(len(existing), 1)
+        self.assertEqual(existing[0]["tournament"], "Open In Arte Angers Loire")
+        self.assertTrue(same_tournament("Angers", "Open In Arte Angers Loire"))
+
     def test_same_player_pair_can_exist_in_different_tournaments(self):
         rows = parse_rows([
             "ITF M25 Antalya | Player One | Player Two",

@@ -21,6 +21,14 @@ SOURCE_NAME_ALIASES = {
     for alias, canonical in _SOURCE_ALIASES_RAW.items()
 }
 
+# Explicit aliases from older short labels to the verified tournament names.
+_TOURNAMENT_ALIASES = {
+    _normalize_raw("Angers"): _normalize_raw("Open In Arte Angers Loire"),
+    _normalize_raw("Bogota Challenger"): _normalize_raw("Challenger Seguros del Estado (Bogota Challenger)"),
+    _normalize_raw("Quito Open"): _normalize_raw("WTA 125 Quito"),
+    _normalize_raw("Temuco Challenger"): _normalize_raw("Dove Men+Care Challenger de Temuco"),
+}
+
 WATCHLIST_DELIMITER = " | "
 
 
@@ -31,8 +39,9 @@ def normalize_name(value):
 
 
 def normalize_tournament(value):
-    """Normalize a tournament label without guessing aliases."""
-    return _normalize_raw(value)
+    """Normalize a tournament label and apply only explicit known event aliases."""
+    normalized = _normalize_raw(value)
+    return _TOURNAMENT_ALIASES.get(normalized, normalized)
 
 
 def same_tournament(wanted, source):
@@ -135,12 +144,18 @@ def merge_new_matches(existing_lines, incoming_lines):
     """Append unique tournament/player identities; preserve original row order."""
     existing = parse_rows(existing_lines, source_name="Matches.txt")
     incoming = parse_rows(incoming_lines, source_name="NewMatches.txt", reject_duplicates=False)
-    seen = {(row["tournament_key"], row["key"]) for row in existing}
+    existing_by_identity = {(row["tournament_key"], row["key"]): row for row in existing}
+    seen = set(existing_by_identity)
     additions = []
     duplicates = 0
     for row in incoming:
         identity = (row["tournament_key"], row["key"])
         if identity in seen:
+            prior = existing_by_identity.get(identity)
+            if prior and row.get("tournament") and row["tournament"] != prior.get("tournament"):
+                prior["tournament"] = row["tournament"]
+                prior["tournament_key"] = row["tournament_key"]
+                prior["line"] = row["line"]
             duplicates += 1
             continue
         additions.append(row)
