@@ -90,7 +90,7 @@ class TennisExplorerSourceTests(unittest.TestCase):
     def test_results_parser_carries_tournament_heading_into_match_card(self):
         html = """
         <table>
-          <tr><td><a href="/tournament/trnava-challenger/">Trnava challenger</a></td></tr>
+          <tr><td><a href="/trnava-challenger/2026/atp-men/">Trnava challenger</a></td></tr>
           <tr><td class="t-name"><a href="/player/catry/">Catry R.</a></td>
             <td><a href="/match-detail/?id=456">info</a></td></tr>
           <tr><td class="t-name"><a href="/player/barton/">Barton H.</a></td></tr>
@@ -118,7 +118,7 @@ class TennisExplorerSourceTests(unittest.TestCase):
                 if url.endswith("/results/"):
                     return Response("""
                     <table>
-                      <tr><td><a href="/tournament/trnava-challenger/">Trnava challenger</a></td></tr>
+                      <tr><td><a href="/trnava-challenger/2026/atp-men/">Trnava challenger</a></td></tr>
                       <tr><td class="t-name"><a href="/player/catry/">Catry R.</a></td>
                         <td><a href="/match-detail/?id=456">info</a></td></tr>
                       <tr><td class="t-name"><a href="/player/barton/">Barton H.</a></td></tr>
