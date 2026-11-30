@@ -105,7 +105,7 @@ def main():
             print("BLOCKED: match format is not explicitly verified BO3:", row["line"], "| format:", match.match_format)
             continue
         if not is_alert_candidate(match) or match.event_key in alerted:
-            print("NO ALERT:", row["line"], "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
+            print("NO ALERT:", row["line"], "| format:", match.match_format, "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
             "🎾 DECIDING SET STARTED\n\n"
