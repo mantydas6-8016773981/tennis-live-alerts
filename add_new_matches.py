@@ -19,9 +19,10 @@ def main():
         raise SystemExit("NewMatches.txt is missing; nothing was changed.")
 
     incoming_text = INBOX.read_text(encoding="utf-8")
-    archived = archive_incoming_batch(incoming_text)
-    existing_lines = MASTER.read_text(encoding="utf-8").splitlines()
     incoming_lines = incoming_text.splitlines()
+    has_batch_rows = any(line.strip() and not line.strip().startswith("#") for line in incoming_lines)
+    archived = archive_incoming_batch(incoming_text) if has_batch_rows else None
+    existing_lines = MASTER.read_text(encoding="utf-8").splitlines()
 
     # Validation is source-neutral: a provider outage or incomplete board must
     # never prevent the user's exact match list from entering the master list.
@@ -37,7 +38,10 @@ def main():
     compile_match_outputs(MASTER)
     INBOX.write_text(EMPTY_INBOX, encoding="utf-8")
 
-    print("ARCHIVED INCOMING BATCH:", archived.as_posix())
+    if archived:
+        print("ARCHIVED INCOMING BATCH:", archived.as_posix())
+    else:
+        print("NO SUBMITTED MATCH ROWS; NO EMPTY BATCH ARCHIVED.")
     print("EXISTING MATCHES PRESERVED:", len(existing))
     print("NEW MATCHES ADDED:", len(additions))
     print("DUPLICATES SKIPPED:", duplicates)
