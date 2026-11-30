@@ -98,7 +98,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "competitor_a": row["p1"],
             "competitor_b": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "sportstatsapi",
+            "provider": "skyfair",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
@@ -140,7 +140,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     cleanup_doc = {
         "schema_version": SCHEMA_VERSION,
         "resource": "completed_match_cleanup",
-        "provider": "sportstatsapi",
+        "provider": "skyfair",
         "master_sha256": master_digest,
         "match_count": len(cleanup_matches),
         "tournament_groups": _tournament_groups(cleanup_matches, "competitor_a", "competitor_b"),
@@ -157,7 +157,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     print("UNLABELED MATCHES:", len(rows) - specified)
     print("TOURNAMENT GROUPS:", len(alert_doc["tournament_groups"]))
     print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: SKYFAIR")
-    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: SPORTSTATSAPI")
+    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: SKYFAIR")
     print("IDENTICAL COVERAGE:", "PASS")
     print("MASTER SHA256:", master_digest)
     return alert_doc, cleanup_doc
@@ -210,7 +210,7 @@ def load_resource_matches(resource, master_path="Matches.txt"):
         return document
 
     a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair")
-    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "sportstatsapi")
+    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "skyfair")
     if a["master_sha256"] != b["master_sha256"] or [
         (m["match_id"], m["identity_key"], m.get("tournament_key", "")) for m in a["matches"]
     ] != [
