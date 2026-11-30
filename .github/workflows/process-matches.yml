@@ -16,7 +16,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: matches-txt-writer
+  # Compilation only writes generated resource manifests. Keep it independent
+  # from the long-running monitor/cleanup writer lock so manifests cannot starve.
+  group: matches-resource-compiler
   cancel-in-progress: false
 
 jobs:
