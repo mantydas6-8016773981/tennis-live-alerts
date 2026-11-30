@@ -37,25 +37,33 @@ def _tokens(name):
 
 
 def _same_player(source_name, requested_name):
-    """Compare full TE names (surname-first) conservatively, allowing minor suffix truncation."""
+    """Conservatively compare full names, allowing source-only surname extensions."""
     left, right = _tokens(source_name), _tokens(requested_name)
-    if len(left) != len(right):
+    if not right or len(left) < len(right):
         return False
-    for a, b in zip(left, right):
-        if a == b:
-            continue
-        if min(len(a), len(b)) < 5 or not (a.startswith(b) or b.startswith(a)):
+    # A provider may include an extra surname token absent from the watchlist.
+    # Every requested token must still match a distinct source token.
+    remaining = list(left)
+    for wanted in sorted(right, key=len, reverse=True):
+        found = None
+        for index, candidate in enumerate(remaining):
+            if candidate == wanted or (
+                min(len(candidate), len(wanted)) >= 5
+                and (candidate.startswith(wanted) or wanted.startswith(candidate))
+            ):
+                found = index
+                break
+        if found is None:
             return False
+        remaining.pop(found)
     return True
-
 
 def _abbrev_matches(full_name, abbreviated):
     """Match TE full names and surname/initial rows, including compound surnames.
 
-    TE abbreviations may retain only the first surname token (e.g. Villalon N.)
-    even when the master name contains a compound surname (Nicolas Villalon
-    Valdes). Match the surname sequence anywhere among the full-name surname
-    tokens rather than requiring it to be the final token.
+    The listing may include only one surname token or may include an additional
+    surname absent from the master list. This stage is candidate discovery only;
+    the full detail-page names are checked again before accepting a match.
     """
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(abbreviated or "")).strip()
     short = normalize_name(value).split()
@@ -81,16 +89,11 @@ def _abbrev_matches(full_name, abbreviated):
         return False
 
     full_surnames = full[1:]
-    if len(full_surnames) < len(surname):
-        return False
-    for offset in range(len(full_surnames) - len(surname) + 1):
-        candidate = full_surnames[offset:offset + len(surname)]
-        if all(
-            a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a)))
-            for a, b in zip(candidate, surname)
-        ):
-            return True
-    return False
+    return any(
+        a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a)))
+        for a in surname
+        for b in full_surnames
+    )
 
 def parse_results_html(html, base_url=RESULTS_URL):
     """Extract two-row match cards and their detail links from TennisExplorer results."""
