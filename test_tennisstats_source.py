@@ -114,9 +114,16 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(_format_from_number_of_sets(None), "unknown")
         self.assertEqual(_format_from_number_of_sets(0), "unknown")
 
-    def test_unknown_format_never_triggers_alert(self):
+    def test_unknown_format_infers_bo3_from_live_third_set(self):
         match = parse_board_html(FIXTURE)[0]
         self.assertEqual(match.match_format, "unknown")
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_unknown_format_does_not_infer_bo3_for_mens_grand_slam(self):
+        match = parse_board_html(FIXTURE.replace(
+            "/tournaments/men/Chile/temuco/Challenger-Singles/",
+            "/tournaments/men/United-Kingdom/Wimbledon/Mens-Singles/",
+        ).replace("Temuco - Challenger - Singles", "Wimbledon - Mens Singles"))[0]
         self.assertFalse(is_deciding_set_started(match))
 
     def test_finished_requires_finished_status_and_final_score(self):
