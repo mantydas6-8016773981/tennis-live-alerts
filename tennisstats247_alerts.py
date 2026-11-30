@@ -85,6 +85,19 @@ def main():
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
+    if unmatched or ambiguous:
+        warning = (
+            "Incomplete TennisStats247 coverage: "
+            + str(checked) + " of " + str(len(watchlist))
+            + " watched pairs uniquely matched; "
+            + str(unmatched) + " not found; "
+            + str(ambiguous) + " ambiguous."
+        )
+        print("::warning::" + warning)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write("## Watchlist coverage warning\\n\\n" + warning + "\\n")
     print("SOURCE: TennisStats247")
     print(
         "WATCHLIST:", len(watchlist),
