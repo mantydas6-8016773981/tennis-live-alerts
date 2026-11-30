@@ -11,12 +11,12 @@ New lists are submitted through \`NewMatches.txt\`. Before validation or merging
 ## Match Processing: one master, two provider-specific inputs
 
 `Matches.txt` is compiled into two distinct inputs with identical match identities and tournament groups:
-- Resource A uses Live Tennis API for the live singles scoreboard.
+- Resource A uses SkyFair for the live singles scoreboard.
 - Resource B uses SportStatsAPI for completed results and conservative cleanup.
 
 ## Resource A — deciding-set Telegram alerts
 
-`.github/workflows/tennis-alert.yml` polls Live Tennis API's free `GET /matches?status=live&draw=singles` endpoint every 15 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
+`.github/workflows/tennis-alert.yml` polls SkyFair's free `GET /matches?status=live&draw=singles` endpoint every 15 minutes. It sends only for a uniquely identified BO3 match tied 1-1 with a visible third-set score. Add the free API key as the GitHub Actions secret `LIVETENNISAPI_KEY`. The free plan is documented as covering ATP, WTA, Challenger and ITF live scores, with 100 requests/day; actual matches found are reported in each run.
 
 ## Resource B — completed-match cleanup
 
@@ -24,7 +24,7 @@ New lists are submitted through \`NewMatches.txt\`. Before validation or merging
 
 ## Provider limitations
 
-Live Tennis API's free plan provides live and upcoming matches, but completed-match history is a paid feature. SportStatsAPI remains Resource B because its free plan includes current-season fixtures, results and live scores, up to 15 minutes delayed. Both services have request limits. GitHub schedule timing also adds delay; this is not an instant push feed.
+SkyFair's free plan provides live and upcoming matches, but completed-match history is a paid feature. SportStatsAPI remains Resource B because its free plan includes current-season fixtures, results and live scores, up to 15 minutes delayed. Both services have request limits. GitHub schedule timing also adds delay; this is not an instant push feed.
 
 ## Verification
 

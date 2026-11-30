@@ -1,0 +1,55 @@
+import unittest
+from skyfair_source import SkyFairMatch, parse_live_board, source_player_matches, is_deciding_set_started
+
+
+HTML = """
+<html><body>
+<section class="match-list">
+<h2 class="list-title">Cricket</h2>
+<div class="match-row" data-game="wrong"><span class="match-status live">In-Play</span><span class="match-name"><strong>Player A <span class="score">1) 4 - 3 (1)</span> Player B</strong></span></div>
+</section>
+<section class="match-list">
+<h2 class="list-title">Tennis</h2>
+<div class="match-row" data-game="123">
+<a class="match-info" href="/event?id=123"><span class="match-status live">In-Play</span><span class="match-name"><strong>Guillen Meza <span class="score">1) 5 - 4 (1)</span> S Haita</strong></span></a>
+</div>
+<div class="match-row" data-game="124">
+<a class="match-info" href="/event?id=124"><span class="match-status live">In-Play</span><span class="match-name"><strong>Player C <span class="score">v</span> Player D</strong></span></a>
+</div>
+<div class="match-row" data-game="125">
+<a class="match-info" href="/event?id=125"><span class="match-status">14:00</span><span class="match-name"><strong>Player E <span class="score">v</span> Player F</strong></span></a>
+</div>
+</section></body></html>
+"""
+
+
+class SkyFairSourceTests(unittest.TestCase):
+    def test_only_live_tennis_rows_are_parsed(self):
+        matches = parse_live_board(HTML)
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].event_key, "skyfair:123")
+        self.assertEqual((matches[0].player1, matches[0].player2), ("Guillen Meza", "S Haita"))
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(matches[0].set_scores, ("1-1", "5-4"))
+
+    def test_short_names_match_full_names(self):
+        self.assertTrue(source_player_matches("Alvaro Guillen Meza", "Guillen Meza"))
+        self.assertTrue(source_player_matches("Stefan Horia Haita", "S Haita"))
+        self.assertTrue(source_player_matches("Teodora Kostovic", "Te Kostovic"))
+        self.assertTrue(source_player_matches("Manon Leonard", "M Leonard"))
+        self.assertTrue(source_player_matches("Nicolas Jarry", "Jarry"))
+        self.assertFalse(source_player_matches("Nicolas Jarry", "Jarrys"))
+
+    def test_alert_only_when_sets_are_tied_and_third_set_score_visible(self):
+        match = parse_live_board(HTML)[0]
+        self.assertTrue(is_deciding_set_started(match, "Bogota Challenger"))
+        self.assertFalse(is_deciding_set_started(match, "Wimbledon Men"))
+        wrong = SkyFairMatch("A", "B", "", "live", (2, 0), ("2-0", "4-1"), "BO3", "skyfair:wrong")
+        self.assertFalse(is_deciding_set_started(wrong, "Bogota Challenger"))
+
+    def test_unscored_or_upcoming_rows_do_not_trigger(self):
+        self.assertEqual(len(parse_live_board(HTML)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

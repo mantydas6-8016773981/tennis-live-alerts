@@ -5,9 +5,8 @@ from pathlib import Path
 
 import requests
 
-from match_identity import same_match, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
-from livetennisapi_source import fetch_live_matches, is_deciding_set_started
+from skyfair_source import fetch_live_matches, is_deciding_set_started, source_player_matches
 
 HISTORY = Path("alerted_matches.json")
 
@@ -27,16 +26,17 @@ def load_alert_watchlist():
 
 
 def watchlist_row_matches(row, match):
-    return same_match(row["p1"], row["p2"], match.player1, match.player2) and (
-        not row.get("tournament") or same_tournament(row["tournament"], match.tournament_name)
+    return (
+        (source_player_matches(row["p1"], match.player1) and source_player_matches(row["p2"], match.player2))
+        or (source_player_matches(row["p1"], match.player2) and source_player_matches(row["p2"], match.player1))
     )
 
 
-def is_alert_candidate(match):
+def is_alert_candidate(match, tournament=""):
     return (
         match.match_format == "BO3"
         and bool(str(match.event_key or "").strip())
-        and is_deciding_set_started(match)
+        and is_deciding_set_started(match, tournament)
     )
 
 
@@ -86,30 +86,31 @@ def main():
         if len(hits) != 1:
             if not hits:
                 not_on_board += 1
-                print("NOT ON LIVETENNISAPI LIVE BOARD:", row["line"])
+                print("NOT ON SKYFAIR LIVE BOARD:", row["line"])
             else:
                 ambiguous += 1
-                print("SKIP: ambiguous Live Tennis API match:", row["line"], "| candidates:", len(hits))
+                print("SKIP: ambiguous SkyFair match:", row["line"], "| candidates:", len(hits))
             continue
         match = hits[0]
         checked += 1
         alert_id = row["match_id"]
-        if not is_alert_candidate(match) or alert_id in alerted or match.event_key in alerted:
+        if not is_alert_candidate(match, row.get("tournament", "")) or alert_id in alerted or match.event_key in alerted:
             print("NO ALERT:", row["line"], "| format:", match.match_format, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
             "🎾 DECIDING SET STARTED\n\n"
             + match.player1 + " vs " + match.player2
-            + "\nScore: " + " | ".join(match.set_scores)
-            + "\nTournament: " + match.tournament_name
-            + "\nSource: Live Tennis API (Resource A)"
+            + "\nScore: Sets " + str(match.sets[0]) + "-" + str(match.sets[1])
+            + (" | Current set " + match.set_scores[1] if len(match.set_scores) > 1 else "")
+            + "\nTournament: " + row.get("tournament", "Unknown")
+            + "\nSource: SkyFair (Resource A)"
         )
         send_telegram_message(token, chat_id, message)
         alerted.add(alert_id)
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
-    print("RESOURCE A PROVIDER: LIVETENNISAPI")
+    print("RESOURCE A PROVIDER: SKYFAIR")
     print(
         "WATCHLIST:", len(watchlist),
         "| LIVE BOARD MATCHES:", len(board),

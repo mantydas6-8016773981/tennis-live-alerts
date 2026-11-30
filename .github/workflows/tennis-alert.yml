@@ -8,8 +8,8 @@ on:
       - ".github/workflows/tennis-alert.yml"
       - "Matches.txt"
       - "match_processing.py"
-      - "livetennisapi_source.py"
-      - "test_livetennisapi_source.py"
+      - "skyfair_source.py"
+      - "test_skyfair_source.py"
       - "test_sportstatsapi_alerts.py"
       - "test_match_processing.py"
       - "sportstatsapi_alerts.py"
@@ -42,7 +42,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LIVETENNISAPI_KEY: ${{ secrets.LIVETENNISAPI_KEY }}
         run: |
           set -euo pipefail
           python sportstatsapi_alerts.py

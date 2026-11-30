@@ -76,7 +76,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "player1": row["p1"],
             "player2": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "livetennisapi",
+            "provider": "skyfair",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
@@ -131,7 +131,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     alert_doc = {
         "schema_version": SCHEMA_VERSION,
         "resource": "deciding_set_alerts",
-        "provider": "livetennisapi",
+        "provider": "skyfair",
         "master_sha256": master_digest,
         "match_count": len(alert_matches),
         "tournament_groups": _tournament_groups(alert_matches, "player1", "player2"),
@@ -156,7 +156,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     print("TOURNAMENT-LABELED MATCHES:", specified)
     print("UNLABELED MATCHES:", len(rows) - specified)
     print("TOURNAMENT GROUPS:", len(alert_doc["tournament_groups"]))
-    print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: LIVETENNISAPI")
+    print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: SKYFAIR")
     print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: SPORTSTATSAPI")
     print("IDENTICAL COVERAGE:", "PASS")
     print("MASTER SHA256:", master_digest)
@@ -209,7 +209,7 @@ def load_resource_matches(resource, master_path="Matches.txt"):
             raise ValueError("Resource manifest identities/order differ from Matches.txt.")
         return document
 
-    a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "livetennisapi")
+    a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair")
     b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "sportstatsapi")
     if a["master_sha256"] != b["master_sha256"] or [
         (m["match_id"], m["identity_key"], m.get("tournament_key", "")) for m in a["matches"]
