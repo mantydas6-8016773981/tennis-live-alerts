@@ -97,14 +97,18 @@ def _same_tournament_context(wanted, source):
 
     def signature(value):
         tokens = normalize_name(value).split()
-        return {
+        numbers = {token for token in tokens if token.isdigit()}
+        core = {
             token for token in tokens
             if token not in ignored
             and not token.isdigit()
             and not re.fullmatch(r"[mw]\d+", token)
         }
+        return core, numbers
 
-    left, right = signature(wanted), signature(source)
+    (left, left_numbers), (right, right_numbers) = signature(wanted), signature(source)
+    if left_numbers and right_numbers and left_numbers != right_numbers:
+        return False
     return bool(left and right and (left == right or left.issubset(right) or right.issubset(left)))
 
 
