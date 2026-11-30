@@ -1,14 +1,9 @@
-"""Completed-match cleanup: TennisPrediction primary, TennisExplorer fallback."""
+"""Completed-match cleanup using SportStatsAPI as Resource B."""
 from pathlib import Path
 
-from match_processing import compile_match_outputs, load_resource_matches
 from match_identity import normalize_name, same_tournament
-from tennisprediction_source import fetch_matches, is_confirmed_finished
-from tennisexplorer_source import (
-    fetch_matches as fetch_tennisexplorer_matches,
-    is_confirmed_finished as tennisexplorer_is_confirmed_finished,
-    _same_tournament_context,
-)
+from match_processing import compile_match_outputs, load_resource_matches
+from sportstatsapi_source import fetch_recent_results, is_confirmed_finished
 
 MASTER = Path("Matches.txt")
 
@@ -27,67 +22,41 @@ def load_cleanup_watchlist():
     ]
 
 
-def _source_name_matches(wanted, source):
-    source = " ".join(str(source or "").split())
-    variants = {normalize_name(source)}
-    words = source.split()
+def _name_matches(wanted, source):
+    wanted_norm = normalize_name(wanted)
+    source_norm = normalize_name(source)
+    words = " ".join(str(source or "").split()).split()
+    variants = {source_norm}
     if len(words) > 1:
         variants.add(normalize_name(" ".join(reversed(words))))
-    return normalize_name(wanted) in variants
+    return wanted_norm in variants
 
 
-def _verified_for_row(row, candidates, provider):
-    tournament_check = (
-        (lambda value: same_tournament(row["tournament"], value))
-        if provider == "tennisprediction"
-        else (lambda value: _same_tournament_context(row["tournament"], value))
-    )
+def _verified_for_row(row, candidates):
     return [
         match for match in candidates
-        if tournament_check(match.tournament_name)
+        if same_tournament(row["tournament"], match.tournament_name)
         and (
-            (_source_name_matches(row["p1"], match.player1)
-             and _source_name_matches(row["p2"], match.player2))
-            or (_source_name_matches(row["p1"], match.player2)
-                and _source_name_matches(row["p2"], match.player1))
+            (_name_matches(row["p1"], match.player1) and _name_matches(row["p2"], match.player2))
+            or (_name_matches(row["p1"], match.player2) and _name_matches(row["p2"], match.player1))
         )
     ]
 
 
 def fetch_verified_matches(watchlist):
-    """Use TennisPrediction first; query TennisExplorer only for unresolved rows."""
-    grouped = {}
-    providers = {}
-    for match_id, match in fetch_matches(watchlist):
-        grouped.setdefault(match_id, []).append(match)
-        providers[match_id] = "tennisprediction"
-
+    """Return only unique, full-name and tournament verified API matches."""
+    candidates = fetch_recent_results()
     verified = {}
     for row in watchlist:
-        candidates = _verified_for_row(row, grouped.get(row["match_id"], []), "tennisprediction")
-        if len(candidates) == 1:
-            verified[row["match_id"]] = candidates[0]
-
-    fallback_rows = [row for row in watchlist if row["match_id"] not in verified]
-    if fallback_rows:
-        print("TENNISPREDICTION DID NOT VERIFY:", len(fallback_rows), "| trying TennisExplorer fallback.")
-        for match_id, match in fetch_tennisexplorer_matches(fallback_rows):
-            grouped.setdefault(match_id, []).append(match)
-            providers[match_id] = "tennisexplorer"
-
-        for row in fallback_rows:
-            candidates = _verified_for_row(
-                row, grouped.get(row["match_id"], []), "tennisexplorer"
-            )
-            if len(candidates) == 1:
-                verified[row["match_id"]] = candidates[0]
-                print("FALLBACK VERIFIED:", row["line"])
-            else:
-                print("KEEP NOT FOUND OR AMBIGUOUS:", row["line"], "| candidates:", len(candidates))
-
-    print("TENNISPREDICTION VERIFIED:", sum(1 for p in providers.values() if p == "tennisprediction"))
-    print("TENNISEXPLORER FALLBACK VERIFIED:", sum(1 for k in verified if providers.get(k) == "tennisexplorer"))
-    return verified, providers
+        hits = _verified_for_row(row, candidates)
+        if len(hits) == 1:
+            verified[row["match_id"]] = hits[0]
+            print("SPORTSTATSAPI VERIFIED:", row["line"])
+        else:
+            print("KEEP NOT FOUND OR AMBIGUOUS:", row["line"], "| candidates:", len(hits))
+    print("SPORTSTATSAPI CANDIDATES:", len(candidates))
+    print("SPORTSTATSAPI UNIQUELY VERIFIED:", len(verified))
+    return verified
 
 
 def serialize_grouped(rows):
@@ -112,28 +81,22 @@ def main():
     if not watchlist:
         print("Resource B is empty; no cleanup required.")
         return
-    verified, providers = fetch_verified_matches(watchlist)
+    verified = fetch_verified_matches(watchlist)
     kept, removed = [], []
     for row in watchlist:
         match = verified.get(row["match_id"])
-        provider = providers.get(row["match_id"], "tennisprediction")
-        finished = (
-            tennisexplorer_is_confirmed_finished(match)
-            if match is not None and provider == "tennisexplorer"
-            else match is not None and is_confirmed_finished(match)
-        )
-        if match is not None and finished:
-            removed.append((row["line"], match, provider))
+        if match is not None and is_confirmed_finished(match):
+            removed.append((row["line"], match))
         else:
             kept.append(row)
             if match is not None:
                 print("KEEP NOT CONFIRMED FINISHED:", row["line"], "|", match.status, "|", match.set_scores)
-    print("RESOURCE: B (TENNISPREDICTION PRIMARY; TENNISEXPLORER FALLBACK)")
+    print("RESOURCE B PROVIDER: SPORTSTATSAPI")
     print("WATCHLIST BEFORE:", len(watchlist))
-    print("FULL-NAME VERIFIED MATCHES:", len(verified))
+    print("FULL-NAME AND TOURNAMENT VERIFIED:", len(verified))
     print("CONFIRMED FINISHED REMOVALS:", len(removed))
-    for line, match, provider in removed:
-        print("REMOVE:", line, "|", provider, "|", match.status, "|", match.set_scores, "|", match.event_key)
+    for line, match in removed:
+        print("REMOVE:", line, "|", match.status, "|", match.set_scores, "|", match.event_key)
     if removed:
         MASTER.write_text(serialize_grouped(kept), encoding="utf-8")
         compile_match_outputs(MASTER)
