@@ -6,6 +6,7 @@ from tennisexplorer_source import (
     is_complete_final_score,
     parse_match_detail_html,
     parse_results_html,
+    fetch_matches,
 )
 
 
@@ -74,6 +75,47 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertFalse(is_complete_final_score(("6-4", "3-6", "4-3")))
         self.assertFalse(is_complete_final_score(("6-4", "6-2", "0-0")))
         self.assertTrue(is_complete_final_score(("6-4", "6-4", "6-4")))  # valid BO5 final
+
+    def test_detail_parser_extracts_tournament_label(self):
+        html = """
+        <a href="/player/loge/">Loge Jack</a>
+        <a href="/player/braun/">Braun Mathys</a>
+        <a href="/tournament/itf-m25-antalya/">ITF M25 Antalya</a>
+        <div>(6-1, 6-2)</div>
+        """
+        match = parse_match_detail_html(html, "https://www.tennisexplorer.com/match-detail/?id=123")
+        self.assertEqual(match.tournament_name, "ITF M25 Antalya")
+
+    def test_resource_b_rejects_tournament_mismatch(self):
+        class Response:
+            def __init__(self, text, url):
+                self.text, self.url = text, url
+            def raise_for_status(self):
+                return None
+
+        class Session:
+            def get(self, url, **kwargs):
+                if url.endswith("/results/"):
+                    return Response("""
+                    <table>
+                      <tr><td class="t-name"><a href="/player/loge/">Loge J.</a></td>
+                        <td><a href="/match-detail/?id=123">info</a></td></tr>
+                      <tr><td class="t-name"><a href="/player/braun/">Braun M.</a></td></tr>
+                    </table>
+                    """, url)
+                return Response("""
+                    <a href="/player/loge/">Loge Jack</a>
+                    <a href="/player/braun/">Braun Mathys</a>
+                    <a href="/tournament/itf-m25-antalya/">ITF M25 Antalya</a>
+                    <div>(6-1, 6-2)</div>
+                    """, url)
+
+        watchlist = [{
+            "line": "ATP Challenger Temuco | Jack Loge | Mathys Braun",
+            "p1": "Jack Loge", "p2": "Mathys Braun",
+            "tournament": "ATP Challenger Temuco", "match_id": "id-1",
+        }]
+        self.assertEqual(fetch_matches(watchlist, session=Session()), [])
 
 
 if __name__ == "__main__":
