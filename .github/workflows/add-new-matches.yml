@@ -10,6 +10,8 @@ on:
       - "match_processing.py"
       - "match_identity.py"
       - "test_add_new_matches.py"
+      - "backfill_tournaments.py"
+      - ".github/workflows/add-new-matches.yml"
 
 permissions:
   contents: write
