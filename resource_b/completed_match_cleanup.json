@@ -2,8 +2,8 @@
   "schema_version": 1,
   "resource": "completed_match_cleanup",
   "provider": "tennisexplorer",
-  "master_sha256": "4339251df961ee25b9b327ca1f33f4aa1ef3bbb5a5eae8e658744ed42a7157a5",
-  "match_count": 40,
+  "master_sha256": "22e405728d1fa045839a5f042595635c2aa356e6566c702c761e153fc88f8c6a",
+  "match_count": 37,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -397,29 +397,6 @@
       }
     },
     {
-      "match_id": "11aacdafa996cdefb3ab7b9a989c2e73b645a042b8a791b6e63de57574d8bbf4",
-      "competitor_a": "Luciano Emanuel Ambrogi",
-      "competitor_b": "Brandon Perez",
-      "identity_key": [
-        "brandon perez",
-        "luciano emanuel ambrogi"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Luciano Emanuel Ambrogi",
-          "Brandon Perez"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "e06bdc1b086ff644ef88840557ecc1355098753e9c5e21cfd58566da571af911",
       "competitor_a": "Lorenzo Claverie",
       "competitor_b": "Alexander Bernard",
@@ -455,52 +432,6 @@
         "competitor_names": [
           "Alessio Vasquez",
           "Boris Arias"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "b6fb2da37cd18f8cf15dc65cdb6500862d05ffc1af7b330a37ffa3d040510b8f",
-      "competitor_a": "Milledge Cossu",
-      "competitor_b": "Ivan Dreycopp",
-      "identity_key": [
-        "ivan dreycopp",
-        "milledge cossu"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Milledge Cossu",
-          "Ivan Dreycopp"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_match_detail": true
-      },
-      "removal_rule": {
-        "status_must_be_finished": true,
-        "final_score_must_be_complete_and_consistent": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "59e2e72e58102313fe6d8d273124149a61ca4b4363c9c393f194a15e2bd97e92",
-      "competitor_a": "Axel Nefve",
-      "competitor_b": "Matias Olivero",
-      "identity_key": [
-        "axel nefve",
-        "matias olivero"
-      ],
-      "provider": "tennisexplorer",
-      "lookup": {
-        "competitor_names": [
-          "Axel Nefve",
-          "Matias Olivero"
         ],
         "require_unique_match": true,
         "verify_full_names_on_match_detail": true

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "resource": "deciding_set_alerts",
   "provider": "tennisstats247",
-  "master_sha256": "4339251df961ee25b9b327ca1f33f4aa1ef3bbb5a5eae8e658744ed42a7157a5",
-  "match_count": 40,
+  "master_sha256": "22e405728d1fa045839a5f042595635c2aa356e6566c702c761e153fc88f8c6a",
+  "match_count": 37,
   "matches": [
     {
       "match_id": "de1cca02de88ee2695ef84854333ed165be06848a0922700e863a5b17c43666a",
@@ -448,32 +448,6 @@
       }
     },
     {
-      "match_id": "11aacdafa996cdefb3ab7b9a989c2e73b645a042b8a791b6e63de57574d8bbf4",
-      "player1": "Luciano Emanuel Ambrogi",
-      "player2": "Brandon Perez",
-      "identity_key": [
-        "brandon perez",
-        "luciano emanuel ambrogi"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Luciano Emanuel Ambrogi",
-          "Brandon Perez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "e06bdc1b086ff644ef88840557ecc1355098753e9c5e21cfd58566da571af911",
       "player1": "Lorenzo Claverie",
       "player2": "Alexander Bernard",
@@ -512,58 +486,6 @@
         "player_names": [
           "Alessio Vasquez",
           "Boris Arias"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "b6fb2da37cd18f8cf15dc65cdb6500862d05ffc1af7b330a37ffa3d040510b8f",
-      "player1": "Milledge Cossu",
-      "player2": "Ivan Dreycopp",
-      "identity_key": [
-        "ivan dreycopp",
-        "milledge cossu"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Milledge Cossu",
-          "Ivan Dreycopp"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "59e2e72e58102313fe6d8d273124149a61ca4b4363c9c393f194a15e2bd97e92",
-      "player1": "Axel Nefve",
-      "player2": "Matias Olivero",
-      "identity_key": [
-        "axel nefve",
-        "matias olivero"
-      ],
-      "provider": "tennisstats247",
-      "lookup": {
-        "player_names": [
-          "Axel Nefve",
-          "Matias Olivero"
         ],
         "require_unique_match": true
       },
