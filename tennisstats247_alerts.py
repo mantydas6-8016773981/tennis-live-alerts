@@ -42,7 +42,7 @@ def is_alert_candidate(match):
     a BO3 decider from an earlier set in a BO5 match.
     """
     return (
-        match.match_format in {"BO3", "unknown"}
+        match.match_format == "BO3"
         and bool(str(match.event_key or "").strip())
         and is_deciding_set_started(match)
     )
@@ -119,7 +119,9 @@ def main():
         if match.match_format != "BO3":
             print("BLOCKED: match format is not explicitly verified BO3:", row["line"], "| format:", match.match_format)
             continue
-        if not is_alert_candidate(match) or match.event_key in alerted:
+        alert_id = row["match_id"]
+        # Accept legacy event keys during migration, then persist the canonical master ID.
+        if not is_alert_candidate(match) or alert_id in alerted or match.event_key in alerted:
             print("NO ALERT:", row["line"], "| format:", match.match_format, "| status:", match.status, "| sets:", match.sets, "| set scores:", match.set_scores)
             continue
         message = (
@@ -130,7 +132,7 @@ def main():
             + "\nSource: TennisStats247 (Resource A)"
         )
         send_telegram_message(token, chat_id, message)
-        alerted.add(match.event_key)
+        alerted.add(alert_id)
         sent += 1
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
