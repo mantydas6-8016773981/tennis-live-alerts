@@ -5,7 +5,7 @@ from pathlib import Path
 
 import requests
 
-from match_identity import same_match
+from match_identity import same_match, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
 from tennisstats_source import fetch_board, is_deciding_set_started
 
@@ -16,7 +16,8 @@ def load_alert_watchlist():
     """Adapt Resource A's alert-specific schema to the monitor's internal model."""
     return [
         {
-            "line": item["player1"] + " | " + item["player2"],
+            "line": (item.get("tournament_name") + " | " if item.get("tournament_name") else "") + item["player1"] + " | " + item["player2"],
+            "tournament": item.get("tournament_name", ""),
             "p1": item["player1"],
             "p2": item["player2"],
             "key": tuple(item["identity_key"]),
@@ -93,11 +94,18 @@ def main():
     unmatched = 0
     ambiguous = 0
     for row in watchlist:
-        hits = [m for m in board if same_match(row["p1"], row["p2"], m.player1, m.player2)]
+        hits = [
+            m for m in board
+            if same_match(row["p1"], row["p2"], m.player1, m.player2)
+            and (
+                not row.get("tournament")
+                or same_tournament(row["tournament"], getattr(m, "tournament_name", ""))
+            )
+        ]
         if len(hits) != 1:
             unmatched += len(hits) == 0
             ambiguous += len(hits) > 1
-            print("SKIP: no unique source match for", row["line"], "| candidates:", len(hits))
+            print("SKIP: no unique tournament/player match for", row["line"], "| candidates:", len(hits))
             continue
         match = hits[0]
         checked += 1
