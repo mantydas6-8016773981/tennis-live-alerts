@@ -147,6 +147,7 @@ def _abbrev_matches(full_name, abbreviated):
         if not surname:
             continue
         remaining = list(enumerate(full))
+        matched_surnames = 0
         for wanted in sorted(surname, key=len, reverse=True):
             found = next((
                 index for index, candidate in remaining
@@ -155,10 +156,12 @@ def _abbrev_matches(full_name, abbreviated):
                     and (candidate.startswith(wanted) or wanted.startswith(candidate))
                 )
             ), None)
-            if found is None:
-                break
-            remaining = [(index, candidate) for index, candidate in remaining if index != found]
-        else:
+            if found is not None:
+                matched_surnames += 1
+                remaining = [(index, candidate) for index, candidate in remaining if index != found]
+        # Listings may include an extra surname; one surname plus initials
+        # is enough for candidate discovery. Detail-page names are verified later.
+        if matched_surnames:
             given_initials = "".join(full[index][0] for index, _ in remaining)
             if len(initials) == 1 and any(full[index][0] == initials for index, _ in remaining):
                 return True
