@@ -86,6 +86,10 @@ class MatchIdentityTests(unittest.TestCase):
             "Juan Cruz Martin Manzan", "Mees Rottgering",
             "Cruz Martin Manzano Juan", "Mees Rottgering",
         ))
+        self.assertTrue(same_match(
+            "Alvaro Guillen Meza", "Stefan Horia Haita",
+            "Alvaro Guillen Meza", "Horia Haita Stefan",
+        ))
 
     def test_villalon_provider_abbreviations_match_master_names(self):
         self.assertTrue(same_match(
