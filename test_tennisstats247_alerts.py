@@ -38,8 +38,14 @@ class AlertSafetyTests(unittest.TestCase):
     def test_missing_event_id_is_not_alertable(self):
         self.assertFalse(is_alert_candidate(self.make_match(event_key="")))
 
-    def test_unknown_format_with_live_third_set_is_alertable(self):
-        self.assertTrue(is_alert_candidate(self.make_match(match_format="unknown")))
+    def test_unknown_format_with_live_third_set_is_blocked(self):
+        self.assertFalse(is_alert_candidate(self.make_match(match_format="unknown")))
+
+    def test_missing_format_is_blocked(self):
+        self.assertFalse(is_alert_candidate(self.make_match(match_format="")))
+
+    def test_explicit_bo3_decider_remains_alertable(self):
+        self.assertTrue(is_alert_candidate(self.make_match(match_format="BO3")))
 
     def test_explicit_bo5_is_not_alertable(self):
         self.assertFalse(is_alert_candidate(self.make_match(match_format="BO5")))
