@@ -25,7 +25,7 @@ def serialize_master(rows):
                 lines.append("=== " + tournament + " ===")
             active_tournament = tournament
         lines.append(row["p1"] + " | " + row["p2"])
-    return "\\n".join(lines) + ("\\n" if lines else "")
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
 def main():
