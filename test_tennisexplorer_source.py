@@ -32,6 +32,8 @@ class TennisExplorerSourceTests(unittest.TestCase):
         self.assertTrue(_abbrev_matches("Jack Loge", "Loge J. (5)"))
         self.assertTrue(_abbrev_matches("Mathys Braun", "Braun M."))
         self.assertFalse(_abbrev_matches("John Smith", "Loge J."))
+        self.assertTrue(_abbrev_matches("Nicolas Villalon Valdes", "Villalon N."))
+        self.assertTrue(_abbrev_matches("Mario Gonzalez Fernande", "Gonzalez Fernandez M."))
 
     def test_detail_page_extracts_full_names_and_score(self):
         html = """
