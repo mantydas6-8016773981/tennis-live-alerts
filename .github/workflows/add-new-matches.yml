@@ -1,4 +1,4 @@
-name: Add New Tennis Matches
+name: Archive and Process New Tennis Matches
 
 on:
   workflow_dispatch:
@@ -7,47 +7,42 @@ on:
     paths:
       - "NewMatches.txt"
       - "add_new_matches.py"
-      - "tennisstats_source.py"
+      - "match_processing.py"
       - "match_identity.py"
       - "test_add_new_matches.py"
+      - "test_match_processing.py"
 
 permissions:
   contents: write
 
-# Share the same writer lock as cleanup so two jobs never edit Matches.txt
-# concurrently. Alert monitoring is read-only with respect to Matches.txt.
 concurrency:
   group: matches-txt-writer
   cancel-in-progress: false
 
 jobs:
-  merge-new-matches:
+  intake:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install TennisStats247 parser dependencies
-        run: pip install requests beautifulsoup4
-
-      - name: Run match identity and TennisStats247 parser tests
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run identity, intake and processing tests
         run: |
-          python3 -m unittest -v test_match_identity.py
-          python3 -m unittest -v test_tennisstats_source.py
-          python3 -m unittest -v test_add_new_matches.py
-
-      - name: Validate and append new matches
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_add_new_matches.py
+          python -m unittest -v test_match_processing.py
+      - name: Archive batch, update master and compile both resource inputs
         run: python3 add_new_matches.py
-
-      - name: Commit updated master list and cleared inbox
+      - name: Commit master, archived batch, inbox and compiled resource inputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt NewMatches.txt
+          git add Matches.txt NewMatches.txt incoming resource_a resource_b
           if ! git diff --cached --quiet; then
-            git commit -m "Append new tennis matches to master watchlist"
+            git commit -m "Archive and process incoming tennis matches"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
-            echo "No changes; master watchlist unchanged."
+            echo "No changes; master and resource inputs unchanged."
           fi
