@@ -61,6 +61,15 @@ class FakeSession:
         return FakeResponse(TOURNAMENT_FIXTURE, url)
 
 
+class FakeDivergentScoreSession:
+    def get(self, url, **kwargs):
+        if url == "https://www.tennisstats247.com/":
+            # Live board has advanced to 2-1 in set three while the
+            # tournament's embedded object below remains stale at 5-3.
+            return FakeResponse(FIXTURE.replace("(5-3)", "(2-1)"), url)
+        return FakeResponse(TOURNAMENT_FIXTURE, url)
+
+
 class TennisStatsSourceTests(unittest.TestCase):
     def test_extracts_board_card(self):
         matches = parse_board_html(FIXTURE)
@@ -86,6 +95,19 @@ class TennisStatsSourceTests(unittest.TestCase):
         )
         match = parse_board_html(action_live)[0]
         self.assertEqual(match.status, "live")
+    def test_live_board_third_set_score_overrides_stale_tournament_score(self):
+        wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
+        matches = fetch_board(
+            session=FakeDivergentScoreSession(),
+            wanted_pairs=wanted,
+            include_tournament_history=True,
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].status, "live")
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(matches[0].set_scores, ("4-6", "6-3", "2-1"))
+        self.assertTrue(is_deciding_set_started(matches[0]))
+
     def test_tournament_history_contains_final_score_and_format(self):
         wanted = {pair_key("Nicolas Villalon Valdes", "Benjamin Perez Mora")}
         matches = fetch_board(
