@@ -265,21 +265,46 @@ def parse_result_board(html):
     return results
 
 
-def fetch_recent_results(session=requests):
-    """Fetch SkyFair tennis results for today and yesterday (site-local dates)."""
+def fetch_recent_results(session=requests, sleep=time.sleep):
+    """Fetch today/yesterday results with bounded retries for transient provider failures."""
     combined, seen = [], set()
     for day in ("today", "yesterday"):
         url = BASE_URL + "?tab=result&day=" + day + "&sport=tennis"
-        response = session.get(
-            url,
-            headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
-            timeout=30,
-        )
-        if response.status_code == 403:
-            raise RuntimeError("SkyFair denied the tennis results page (403).")
-        if response.status_code == 429:
-            raise RuntimeError("SkyFair rate-limited the tennis results request (429).")
-        response.raise_for_status()
+        response = None
+        last_error = None
+        for attempt in range(3):
+            try:
+                response = session.get(
+                    url,
+                    headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+                    timeout=30,
+                )
+            except requests.RequestException as exc:
+                last_error = exc
+                if attempt == 2:
+                    raise RuntimeError(
+                        "SkyFair " + day + " results request failed after 3 attempts: " + str(exc)
+                    ) from exc
+                print("SKYFAIR RESULTS RETRY:", day, "| network error | attempt", attempt + 1)
+                sleep(2 ** attempt)
+                continue
+
+            if response.status_code == 403:
+                raise RuntimeError("SkyFair denied the tennis results page (403).")
+            if response.status_code in (429, 500, 502, 503, 504):
+                last_error = RuntimeError("HTTP " + str(response.status_code))
+                if attempt == 2:
+                    if response.status_code == 429:
+                        raise RuntimeError("SkyFair rate-limited the " + day + " results request after 3 attempts (429).")
+                    response.raise_for_status()
+                print("SKYFAIR RESULTS RETRY:", day, "| HTTP", response.status_code, "| attempt", attempt + 1)
+                sleep(2 ** attempt)
+                continue
+            response.raise_for_status()
+            break
+        else:
+            raise RuntimeError("SkyFair " + day + " results request failed: " + str(last_error))
+
         soup = BeautifulSoup(response.text, "html.parser")
         if not soup.title or "result" not in soup.title.get_text(" ", strip=True).casefold():
             raise RuntimeError("SkyFair returned an unexpected page instead of the Result board.")
