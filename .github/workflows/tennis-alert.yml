@@ -13,6 +13,9 @@ on:
       - "test_skyfair_alerts.py"
       - "test_match_processing.py"
       - "skyfair_alerts.py"
+      - "tennisstats247_alerts.py"
+      - "tennisstats_source.py"
+      - "test_tennisstats247_alerts.py"
       - "match_identity.py"
       - "test_match_identity.py"
       - "source_name_aliases.json"
@@ -38,13 +41,13 @@ jobs:
         run: pip install requests beautifulsoup4
       - name: Run all tests
         run: python -m unittest discover -v
-      - name: Check for deciding-set alerts
+      - name: Check for deciding-set alerts (TennisStats247)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          python skyfair_alerts.py
+          python tennisstats247_alerts.py
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
