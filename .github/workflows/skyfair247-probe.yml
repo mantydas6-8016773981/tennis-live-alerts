@@ -172,3 +172,45 @@ jobs:
                             "KEYS",sorted(row.keys()))
           print("ROUTE_AND_SETTLEMENT_PROBE_COMPLETE")
           PY
+
+      - name: Inspect all tennis market types and completion market payloads
+        run: |
+          python - <<'PY'
+          import requests, collections
+          base="https://sky.api247.live"
+          h={"User-Agent":"Mozilla/5.0","Accept":"application/json, text/plain, */*","Origin":"https://www.faire247.live","Referer":"https://www.faire247.live/d/dash/inplay","Content-Type":"application/json"}
+          s=requests.Session()
+          events=s.get(base+"/api8/tennisData",headers=h,timeout=20).json()
+          names=collections.Counter()
+          completed=[]
+          for e in events:
+              if not isinstance(e,dict): continue
+              r=s.post(base+"/api8/getEventData",json={"eventId":e.get("eventId")},headers=h,timeout=20)
+              if r.status_code!=200: continue
+              data=r.json()
+              rows=data if isinstance(data,list) else [data]
+              for row in rows:
+                  if not isinstance(row,dict): continue
+                  name=row.get("marketName","")
+                  names[name]+=1
+                  if "complet" in str(name).lower() or "result" in str(name).lower() or "winner" in str(name).lower():
+                      print("COMPLETION_MARKET",e.get("runnerName1"),"vs",e.get("runnerName2"),"EVENT_ID",e.get("eventId"),"ROW",row)
+                      completed.append(row)
+          print("ALL_TENNIS_MARKET_TYPES",dict(names))
+          print("COMPLETION_RESULT_MARKET_ROWS",len(completed))
+          for route in ("/api8/events","/api8/getskyfairallevents"):
+              try:
+                  r=s.get(base+route,headers=h,timeout=15)
+                  print("ALT_ROUTE_GET",route,"HTTP",r.status_code,"BYTES",len(r.content),"CONTENT_TYPE",r.headers.get("content-type"))
+                  if r.ok:
+                      try:
+                          d=r.json()
+                          print("ALT_ROUTE_SHAPE",route,type(d).__name__,"COUNT",len(d) if hasattr(d,"__len__") else "NA")
+                          if isinstance(d,list) and d and isinstance(d[0],dict):
+                              print("ALT_ROUTE_KEYS",route,sorted(d[0].keys()))
+                      except Exception:
+                          print("ALT_ROUTE_PREVIEW",route,r.text[:300])
+              except Exception as ex:
+                  print("ALT_ROUTE_ERROR",route,type(ex).__name__,str(ex)[:200])
+          print("MARKET_TYPE_INSPECTION_COMPLETE")
+          PY
