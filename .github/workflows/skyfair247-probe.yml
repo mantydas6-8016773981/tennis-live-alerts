@@ -67,7 +67,7 @@ jobs:
                               hits.append(v)
                   for h in hits[:100]:
                       print("FEED_REF:", h)
-                  for term in ["completedMatch", "matchResult", "resultData", "scoreboard", "setScore", "gameScore", "scoreData", "getResult", "result"]:
+                  for term in ["io.connect", "io(", "socket.on", "socket.emit", "new WebSocket", "score1", "score2", "set1", "set2", "set3", "game1", "game2", "winnerName", "matchWinner", "resultWinner", "Completed Match"]:
                       matches = list(re.finditer(re.escape(term), body, re.I))
                       if matches:
                           print("CALL_CONTEXT_TERM:", term, "COUNT:", len(matches))
