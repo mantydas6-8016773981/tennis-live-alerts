@@ -25,7 +25,7 @@ jobs:
           page=s.get("https://www.faire247.live/d/dash/inplay",timeout=20)
           print("PAGE_STATUS",page.status_code,"BYTES",len(page.content))
           page.raise_for_status()
-          scripts=[x.strip("\"'") for x in re.findall(r"src=([^ >]+)",page.text,re.I)]
+          scripts=re.findall(r"""src=["']([^"']+)["']""",page.text,re.I)
           print("SCRIPT_COUNT",len(scripts))
           for raw in scripts:
               u=urljoin(page.url,raw)
@@ -140,7 +140,7 @@ jobs:
           s=requests.Session()
           h={"User-Agent":"Mozilla/5.0","Accept":"application/json, text/plain, */*","Origin":"https://www.faire247.live","Referer":"https://www.faire247.live/d/dash/inplay"}
           page=s.get("https://www.faire247.live/d/dash/inplay",headers=h,timeout=20)
-          scripts=[x.strip("\\"'") for x in re.findall(r"src=([^ >]+)",page.text,re.I)]
+          scripts=re.findall(r"""src=["']([^"']+)["']""",page.text,re.I)
           routes=set()
           for raw in scripts:
               r=s.get(urljoin(page.url,raw),headers=h,timeout=20)
