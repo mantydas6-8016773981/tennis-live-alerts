@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair",
-  "master_sha256": "9f05f41dbe0487d27df8b9ecd589b67aaf92290f9b2ec0d78f5bf37ec1cea3c3",
-  "match_count": 41,
+  "master_sha256": "4c0233eba379600b861821ea96f724bf99cee33c538cb947378db9c30673e0a2",
+  "match_count": 39,
   "tournament_groups": [
     {
       "tournament_name": "Additional Matches (Tournament Unspecified)",
@@ -39,7 +39,6 @@
     {
       "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
       "match_ids": [
-        "086b3d01855a5dcbf3fea03d9d872dd0e46c6bfe72fd634ba63d19939d8fd429",
         "2cf8467912161c511d6152a73c9bed0a8d8abded16a3ea21b25d9ca9ba8908fb",
         "45c7b3f28c3b5157b81253c89b671ef8cdc89c836a590a47776cc3b4112f4570",
         "6fb23ae7d4277178c8da1218fe725e77960191dda20204a3861bb763e7cded46",
@@ -52,8 +51,7 @@
       "match_ids": [
         "2c0c5fc36617118544f9a688ecae8eca5869daada18afc934dec60c0e3a90da9",
         "8818b37897eb816104d54373b75c7f8624b39994cd4b50537ace62e2e5b0b648",
-        "973adfe7a2de4978908f3b3beb275fb1a637b87510cbbe411830e28f21b368d3",
-        "dba0f038fff02032d38eeefc2bc40cfe271c141ff9b99a53fc924aad8e2edbe4"
+        "973adfe7a2de4978908f3b3beb275fb1a637b87510cbbe411830e28f21b368d3"
       ]
     },
     {
@@ -629,36 +627,6 @@
       }
     },
     {
-      "match_id": "086b3d01855a5dcbf3fea03d9d872dd0e46c6bfe72fd634ba63d19939d8fd429",
-      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
-      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
-      "tournament_key": "atp challenger soma bay 2 egypt",
-      "competitor_a": "Jelle Sels",
-      "competitor_b": "Samir Hamza Reguig",
-      "identity_key": [
-        "jelle sels",
-        "samir hamza reguig"
-      ],
-      "provider": "skyfair",
-      "lookup": {
-        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Jelle Sels",
-          "Samir Hamza Reguig"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "45c7b3f28c3b5157b81253c89b671ef8cdc89c836a590a47776cc3b4112f4570",
       "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
       "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
@@ -796,36 +764,6 @@
         "competitor_names": [
           "Oskari Paldanius",
           "Ivan Ivanov"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "dba0f038fff02032d38eeefc2bc40cfe271c141ff9b99a53fc924aad8e2edbe4",
-      "tournament_name": "ATP Challenger Trnava",
-      "tournament_group": "ATP Challenger Trnava",
-      "tournament_key": "atp challenger trnava",
-      "competitor_a": "Petr Brunclik",
-      "competitor_b": "Michael Savano",
-      "identity_key": [
-        "michael savano",
-        "petr brunclik"
-      ],
-      "provider": "skyfair",
-      "lookup": {
-        "tournament_name": "ATP Challenger Trnava",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Petr Brunclik",
-          "Michael Savano"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

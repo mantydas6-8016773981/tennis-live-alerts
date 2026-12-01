@@ -23,7 +23,6 @@ Yaroslav Demin | Ioannis Xilas
 === ATP Challenger Soma Bay 2, Egypt ===
 Adrian Oetzbach | Paul Jubb
 Giles Hussey | Wojciech Marek
-Jelle Sels | Samir Hamza Reguig
 Kacper Szymkowiak | Leo Borg
 Petr Bar Biryukov | Viktor Durasovic
 Yurii Dzhavakian | Matyas Cerny
@@ -31,7 +30,6 @@ Yurii Dzhavakian | Matyas Cerny
 === ATP Challenger Trnava ===
 Max Wiskandt | Dominik Recek
 Oskari Paldanius | Ivan Ivanov
-Petr Brunclik | Michael Savano
 Vadym Ursu | Stepan Baum
 
 === Chisinau Indoors ===
