@@ -1,57 +1,17 @@
-name: Completed Match Cleanup (Resource B)
+name: Skyfair247 Resource B — PAUSED pending results feed
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "cleanup_completed_matches.py"
-      - "skyfair_source.py"
-      - "test_skyfair_source.py"
-      - "test_resource_b_cleanup.py"
-      - "Matches.txt"
-      - "match_processing.py"
-      - "test_match_processing.py"
-      - "match_identity.py"
-      - "test_match_identity.py"
-      - ".github/workflows/cleanup-completed-matches.yml"
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
-  contents: write
-
-concurrency:
-  group: matches-txt-writer
-  cancel-in-progress: false
+  contents: read
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run all tests
-        run: python -m unittest discover -v
-      - name: Run Resource B completed-match cleanup
-        run: python cleanup_completed_matches.py
-      - name: Save confirmed changes
+      - name: Safety check
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt resource_a resource_b
-          if ! git diff --cached --quiet; then
-            git commit -m "Apply verified completed-match cleanup"
-            for attempt in 1 2 3 4; do
-              git pull --rebase origin main
-              if git push; then exit 0; fi
-              sleep $((attempt * 2))
-            done
-            exit 1
-          else
-            echo "No confirmed finished matches; master unchanged."
-          fi
+          echo "Resource B is paused for provider migration."
+          echo "No explicit completed-match winner feed has been verified from Skyfair247."
+          echo "Matches.txt will not be modified by automatic cleanup."
