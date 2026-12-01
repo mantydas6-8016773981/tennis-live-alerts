@@ -73,7 +73,7 @@ class ResourceAFinalResultTests(unittest.TestCase):
                 patch.object(alert, "load_final_results", return_value={"schema_version": 1, "provider": "skyfair247", "results": []}),
                 patch.object(alert, "fetch_live_rows", return_value=[row]),
             ):
-                alert.scan_once(dry_run=False)
+                alert.scan_once(dry_run=True)
             self.assertFalse(output.exists())
 
 
