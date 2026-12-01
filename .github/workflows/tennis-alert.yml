@@ -41,13 +41,13 @@ jobs:
         run: pip install requests beautifulsoup4
       - name: Run all tests
         run: python -m unittest discover -v
-      - name: Check for deciding-set alerts (TennisStats247)
+      - name: Check for deciding-set alerts (SkyFair)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          python tennisstats247_alerts.py
+          python skyfair_alerts.py
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
