@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urlparse
 
@@ -121,17 +122,40 @@ def parse_live_board(html):
                 seen.add(match.event_key.split(":", 1)[-1])
     return parsed
 
-def fetch_live_matches(session=requests):
-    response = session.get(
-        BASE_URL + "?tab=in-play",
-        headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
-        timeout=30,
-    )
-    if response.status_code == 403:
-        raise RuntimeError("SkyFair denied the public in-play page (403).")
-    if response.status_code == 429:
-        raise RuntimeError("SkyFair rate-limited the in-play request (429).")
-    response.raise_for_status()
+def fetch_live_matches(session=requests, sleep=time.sleep):
+    """Fetch the live board with bounded retries for transient network/provider failures."""
+    response = None
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = session.get(
+                BASE_URL + "?tab=in-play",
+                headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+                timeout=30,
+            )
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt == 2:
+                raise RuntimeError("SkyFair in-play request failed after 3 attempts: " + str(exc)) from exc
+            print("SKYFAIR RETRY: network error on attempt", attempt + 1)
+            sleep(2 ** attempt)
+            continue
+
+        if response.status_code == 403:
+            raise RuntimeError("SkyFair denied the public in-play page (403).")
+        if response.status_code in (429, 500, 502, 503, 504):
+            last_error = RuntimeError("HTTP " + str(response.status_code))
+            if attempt == 2:
+                if response.status_code == 429:
+                    raise RuntimeError("SkyFair rate-limited the in-play request after 3 attempts (429).")
+                response.raise_for_status()
+            print("SKYFAIR RETRY: transient HTTP", response.status_code, "on attempt", attempt + 1)
+            sleep(2 ** attempt)
+            continue
+        response.raise_for_status()
+        break
+    else:
+        raise RuntimeError("SkyFair in-play request failed: " + str(last_error))
     soup = BeautifulSoup(response.text, "html.parser")
     tennis_heading = any(
         heading.get_text(" ", strip=True).casefold() == "tennis"
