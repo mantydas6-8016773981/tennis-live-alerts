@@ -24,6 +24,26 @@ HTML = """
 
 
 class SkyFairSourceTests(unittest.TestCase):
+    def test_live_request_bypasses_provider_and_cdn_cache(self):
+        class FakeResponse:
+            status_code = 200
+            text = HTML
+            headers = {"Date": "Tue, 01 Dec 2026 10:00:00 GMT", "Age": "0", "X-Cache": "Miss"}
+            def raise_for_status(self):
+                return None
+        class FakeSession:
+            def __init__(self):
+                self.args = None
+            def get(self, *args, **kwargs):
+                self.args = (args, kwargs)
+                return FakeResponse()
+        session = FakeSession()
+        fetch_live_matches(session=session, sleep=lambda seconds: None)
+        args, kwargs = session.args
+        self.assertIn("_ts=", args[0])
+        self.assertEqual(kwargs["headers"]["Cache-Control"], "no-cache, no-store, max-age=0")
+        self.assertEqual(kwargs["headers"]["Pragma"], "no-cache")
+
     def test_live_feed_retries_transient_http_failure(self):
         class FakeResponse:
             def __init__(self, status_code, text):
