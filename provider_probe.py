@@ -56,6 +56,12 @@ def inspect_page(name, url, session):
         print(f"TENNISSTATS247 PARSED MATCHES={len(parsed)}")
         for match in parsed[:30]:
             print("TENNISSTATS247 MATCH:", match.status, match.tournament_name, "|", match.player1, "vs", match.player2, "| sets:", match.sets, "| scores:", match.set_scores, "| format:", match.match_format)
+        from tennisstats247_alerts import load_alert_watchlist, fetch_watchlist_matches, is_alert_candidate
+        watchlist = load_alert_watchlist()
+        matched = fetch_watchlist_matches(watchlist)
+        print(f"TENNISSTATS247 WATCHLIST={len(watchlist)} ENRICHED_MATCHES={len(matched)}")
+        for match in matched:
+            print("TENNISSTATS247 WATCHED:", match.status, match.tournament_name, "|", match.player1, "vs", match.player2, "| sets:", match.sets, "| scores:", match.set_scores, "| format:", match.match_format, "| DECIDER:", is_alert_candidate(match))
     tables = soup.find_all("table")
     print(f"TABLE_COUNT={len(tables)}")
     for index, table in enumerate(tables[:8], 1):
