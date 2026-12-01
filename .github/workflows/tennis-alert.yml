@@ -36,7 +36,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install requests beautifulsoup4
-      - name: Run all tests
+      - name: Run all tests (push/manual runs only)
+        if: github.event_name != 'schedule'
         run: python -m unittest discover -v
       - name: Poll SkyFair live-score board and send Telegram alerts
         env:
@@ -44,10 +45,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub cron has a 5-minute minimum. Poll once per minute during this run.
+          # GitHub cron has a 5-minute minimum. Keep scheduled runs short
+          # and poll immediately, then once per minute for three more checks.
           poll_failures=0
-          for poll in 1 2 3 4 5; do
-            echo "SKYFAIR RESOURCE A POLL $poll/5"
+          for poll in 1 2 3 4; do
+            echo "SKYFAIR RESOURCE A POLL $poll/4"
             if python skyfair_alerts.py; then
               echo "SKYFAIR POLL $poll COMPLETED"
             else
@@ -55,7 +57,7 @@ jobs:
               poll_failures=$((poll_failures + 1))
               echo "::warning::SkyFair poll $poll failed with exit code $poll_status; subsequent polls will continue."
             fi
-            if [ "$poll" -lt 5 ]; then sleep 60; fi
+            if [ "$poll" -lt 4 ]; then sleep 60; fi
           done
           if [ "$poll_failures" -gt 0 ]; then
             echo "::error::$poll_failures SkyFair poll(s) failed. Inspect provider and Telegram logs."
