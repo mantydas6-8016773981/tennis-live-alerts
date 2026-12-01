@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://skyxch.vip/in-play"
+BASE_URL = "https://fair247.live/in-play"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
 
