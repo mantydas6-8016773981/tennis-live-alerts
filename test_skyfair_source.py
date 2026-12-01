@@ -55,6 +55,20 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].set_scores, ("1-1", "5-4"))
 
 
+    def test_legacy_live_row_without_score_has_unknown_format(self):
+        html = """
+        <html><body><section class="match-list">
+        <h2 class="list-title">Tennis</h2>
+        <div class="match-row" data-game="126">
+        <a class="match-info" href="/event?id=126"><span class="match-status live">In-Play</span>
+        <span class="match-name"><strong>Player A <span class="score">v</span> Player B</strong></span></a>
+        </div></section></body></html>
+        """
+        match = parse_live_board(html)[0]
+        self.assertEqual(match.match_format, "unknown")
+        self.assertEqual(match.set_scores, ())
+        self.assertFalse(is_deciding_set_started(match, "Challenger"))
+
     def test_current_heading_and_event_link_layout(self):
         html = """
         <html><body>
