@@ -131,3 +131,44 @@ jobs:
           print("GUEST_SOCKET_EVENT_COUNTS",counts)
           print("GUEST_SOCKET_PROBE_COMPLETE")
           PY
+
+      - name: Inventory public tennis and settlement API routes
+        run: |
+          python - <<'PY'
+          import re, requests
+          from urllib.parse import urljoin
+          s=requests.Session()
+          h={"User-Agent":"Mozilla/5.0","Accept":"application/json, text/plain, */*","Origin":"https://www.faire247.live","Referer":"https://www.faire247.live/d/dash/inplay"}
+          page=s.get("https://www.faire247.live/d/dash/inplay",headers=h,timeout=20)
+          scripts=[x.strip("\\"'") for x in re.findall(r"src=([^ >]+)",page.text,re.I)]
+          routes=set()
+          for raw in scripts:
+              r=s.get(urljoin(page.url,raw),headers=h,timeout=20)
+              if r.status_code!=200 or len(r.content)>8000000: continue
+              body=r.text
+              for m in re.finditer(r"/api[0-9]+/[A-Za-z0-9_]+",body):
+                  route=m.group(0)
+                  if any(t in route.lower() for t in ("tennis","event","result","complete","score","winner")):
+                      routes.add(route)
+          print("PUBLIC_RELEVANT_API_ROUTES",sorted(routes))
+          base="https://sky.api247.live"
+          events=s.get(base+"/api8/tennisData",headers=h,timeout=20).json()
+          print("TENNIS_ROWS",len(events))
+          if events and isinstance(events[0],dict):
+              print("TENNISeVENT_ROW_KEYS",sorted(events[0].keys()))
+          live=[x for x in events if isinstance(x,dict) and str(x.get("isInPlay"))=="1"]
+          for e in live[:25]:
+              r=s.post(base+"/api8/getEventData",json={"eventId":e.get("eventId")},headers=h,timeout=20)
+              if r.status_code!=200: 
+                  print("DETAIL_ERROR",e.get("eventId"),r.status_code); continue
+              data=r.json()
+              rows=data if isinstance(data,list) else [data]
+              for row in rows:
+                  if isinstance(row,dict):
+                      print("MARKET_ROW",e.get("runnerName1"),"vs",e.get("runnerName2"),
+                            "MARKET",row.get("marketName"),"MATCH_STATUS",row.get("matchStatus"),
+                            "STATUS",row.get("status"),"RUNNER1_STATUS",row.get("runner1Status"),
+                            "RUNNER2_STATUS",row.get("runner2Status"),
+                            "KEYS",sorted(row.keys()))
+          print("ROUTE_AND_SETTLEMENT_PROBE_COMPLETE")
+          PY
