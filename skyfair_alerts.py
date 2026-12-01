@@ -113,7 +113,7 @@ def main():
         if len(hits) != 1:
             if not hits:
                 not_on_board += 1
-                print("NOT ON SKYFAIR LIVE BOARD:", row["line"])
+                print("NOT CURRENTLY VISIBLE ON SKYFAIR LIVE BOARD (may be upcoming or finished):", row["line"])
             else:
                 ambiguous += 1
                 print("SKIP: ambiguous SkyFair match:", row["line"], "| candidates:", len(hits))
@@ -142,6 +142,19 @@ def main():
         print("TELEGRAM CONFIRMED SENT:", row["line"], "|", match.event_key)
     HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
     print("RESOURCE A PROVIDER: SKYFAIR")
+    scored_rows = sum(
+        1 for match in board
+        if match.match_format == "BO3" and len(match.set_scores) == 2
+    )
+    print(
+        "SKYFAIR LIVE FEED SNAPSHOT:",
+        "live rows =", len(board),
+        "| rows with visible scores =", scored_rows,
+        "| watched matches currently matched =", checked,
+        "| watched matches not currently visible =", not_on_board,
+        "| ambiguous watched matches =", ambiguous,
+        "| confirmed Telegram alerts =", sent,
+    )
     print(
         "WATCHLIST:", len(watchlist),
         "| LIVE BOARD MATCHES:", len(board),
