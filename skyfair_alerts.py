@@ -110,6 +110,17 @@ def main():
         raise SystemExit("SKYFAIR LIVE BOARD FAILED; no absence/finished conclusion is valid: " + repr(exc))
 
     assigned, ambiguous = assign_source_matches(watchlist, board)
+    matched_event_objects = {id(match) for matches in assigned.values() for match in matches}
+    for match in board:
+        if id(match) not in matched_event_objects:
+            print(
+                "UNMATCHED SKYFAIR LIVE EVENT:",
+                repr(match.player1), "vs", repr(match.player2),
+                "| sets:", getattr(match, "sets", ()),
+                "| set_scores:", getattr(match, "set_scores", ()),
+                "| format:", getattr(match, "match_format", "unknown"),
+                "| event:", getattr(match, "event_key", ""),
+            )
     alerted = _load_history()
     sent = checked = not_visible = ambiguous_count = 0
 
