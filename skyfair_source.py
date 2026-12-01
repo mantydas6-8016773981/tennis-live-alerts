@@ -138,8 +138,11 @@ def fetch_live_matches(session=requests):
             for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
         }
         if "in-play" in page_title and other_sport_headings.intersection({"cricket", "soccer", "football"}):
-            print("SKYFAIR STATUS: no Tennis section on the current In-Play board; 0 live tennis rows exposed.")
-            return []
+            raise RuntimeError(
+                "SkyFair In-Play board loaded, but its Tennis section is absent. "
+                "This is a provider/feed-coverage failure, not proof that zero watched matches are live. "
+                "No alerts or cleanup decisions can be verified from this response."
+            )
         preview = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:240]
         raise RuntimeError("SkyFair response is not a recognisable In-Play board; page text starts: " + preview)
     matches = parse_live_board(response.text)
