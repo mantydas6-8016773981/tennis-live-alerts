@@ -24,6 +24,46 @@ HTML = """
 
 
 class SkyFairSourceTests(unittest.TestCase):
+    def test_live_feed_retries_transient_http_failure(self):
+        class FakeResponse:
+            def __init__(self, status_code, text):
+                self.status_code = status_code
+                self.text = text
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise RuntimeError("HTTP " + str(self.status_code))
+        class FakeSession:
+            def __init__(self):
+                self.responses = [FakeResponse(503, ""), FakeResponse(200, HTML)]
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return self.responses.pop(0)
+        session = FakeSession()
+        matches = fetch_live_matches(session=session, sleep=lambda seconds: None)
+        self.assertEqual(session.calls, 2)
+        self.assertEqual(len(matches), 2)
+
+    def test_live_feed_retries_transient_network_failure(self):
+        import requests
+        class FakeResponse:
+            status_code = 200
+            text = HTML
+            def raise_for_status(self):
+                return None
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    raise requests.ConnectionError("temporary disconnect")
+                return FakeResponse()
+        session = FakeSession()
+        matches = fetch_live_matches(session=session, sleep=lambda seconds: None)
+        self.assertEqual(session.calls, 2)
+        self.assertEqual(len(matches), 2)
+
     def test_navigation_tennis_link_is_not_mistaken_for_live_tennis_section(self):
         html = """
         <html><head><title>In-Play | SkyFair</title></head><body>
