@@ -89,6 +89,14 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(found[0]["id"], 123456)
         self.assertEqual(found[0]["numberOfSets"], 2)
 
+
+    def test_unrecognised_html_is_not_misreported_as_empty_live_board(self):
+        class FakeBlockedSession:
+            def get(self, url, **kwargs):
+                return FakeResponse("<html><title>Access denied</title><body>blocked</body></html>", url)
+        with self.assertRaisesRegex(RuntimeError, "not a recognisable tennis board"):
+            fetch_live_board(session=FakeBlockedSession())
+
     def test_extracts_board_card(self):
         matches = parse_board_html(FIXTURE)
         self.assertEqual(len(matches), 1)
