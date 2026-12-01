@@ -51,8 +51,10 @@ def fetch_verified_matches(watchlist):
     try:
         candidates = fetch_recent_results()
     except Exception as exc:
-        print("SKYFAIR RESULT FETCH FAILED; retaining all unverified matches:", repr(exc))
-        return {}
+        raise RuntimeError(
+            "SKYFAIR RESULT FETCH FAILED; Resource B aborted without changing Matches.txt: "
+            + repr(exc)
+        ) from exc
     assigned, ambiguous = {}, set()
     for result in candidates:
         owners = [row for row in watchlist if _same_pair(row, result)]
