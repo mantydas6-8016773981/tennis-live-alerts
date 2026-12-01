@@ -51,16 +51,16 @@ def _event_id_from_link(link):
 
 
 def _parse_generic_live_link(link):
-    text = re.sub(r"\\s+", " ", link.get_text(" ", strip=True))
-    if not re.search(r"\\b(in[ -]?play|live)\\b", text, re.IGNORECASE):
+    text = re.sub(r"\s+", " ", link.get_text(" ", strip=True))
+    if not re.search(r"\b(in[ -]?play|live)\b", text, re.IGNORECASE):
         return None
     event_id = _event_id_from_link(link)
-    match = re.search(r"(.+?)\\s+(\\d+)\\)\\s*(\\d+)\\s*[-:]\\s*(\\d+)\\s*\\((\\d+)\\)\\s+(.+)$", text, re.IGNORECASE)
+    match = re.search(r"(.+?)\s+(\d+)\)\s*(\d+)\s*[-:]\s*(\d+)\s*\((\d+)\)\s+(.+)$", text, re.IGNORECASE)
     if not match:
         # Some SkyFair mirror rows identify an event as In-Play but omit the
         # score on the board. Keep the live event for pair coverage, while
         # leaving format/score unknown so it can never trigger a decider alert.
-        names = re.match(r"^(?:in[ -]?play|live)\\s+(.+?)\\s+v\\s+(.+?)$", text, re.IGNORECASE)
+        names = re.match(r"^(?:in[ -]?play|live)\s+(.+?)\s+v\s+(.+?)$", text, re.IGNORECASE)
         if not names or not event_id:
             return None
         return SkyFairMatch(
@@ -68,9 +68,9 @@ def _parse_generic_live_link(link):
             (0, 0), (), "unknown", "skyfair:" + event_id
         )
     prefix, sets1, games1, games2, sets2, suffix = match.groups()
-    player1 = re.sub(r"^.*?\\b(?:in[ -]?play|live)\\b\\s*", "", prefix, flags=re.IGNORECASE).strip(" :-")
+    player1 = re.sub(r"^.*?\b(?:in[ -]?play|live)\b\s*", "", prefix, flags=re.IGNORECASE).strip(" :-")
     suffix_tokens = suffix.strip(" :-").split()
-    while suffix_tokens and re.fullmatch(r"(?:\\d+(?:\\.\\d+)?){1,}", suffix_tokens[-1]):
+    while suffix_tokens and re.fullmatch(r"(?:\d+(?:\.\d+)?){1,}", suffix_tokens[-1]):
         suffix_tokens.pop()
     player2 = " ".join(suffix_tokens).strip(" :-")
     if not player1 or not player2 or not event_id:
