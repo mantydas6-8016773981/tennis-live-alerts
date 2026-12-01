@@ -42,8 +42,9 @@ class ResourceBCleanupTests(unittest.TestCase):
         self.assertEqual(fetch_verified_matches([row()]), {})
 
     @patch("cleanup_completed_matches.fetch_recent_results", side_effect=RuntimeError("SkyFair HTTP 503"))
-    def test_skyfair_outage_fails_closed_and_retains_matches(self, fetch):
-        self.assertEqual(fetch_verified_matches([row()]), {})
+    def test_skyfair_outage_fails_closed_and_aborts_cleanup(self, fetch):
+        with self.assertRaisesRegex(RuntimeError, "Resource B aborted"):
+            fetch_verified_matches([row()])
 
     @patch("cleanup_completed_matches.fetch_recent_results")
     def test_reversed_player_order_verified(self, fetch):
