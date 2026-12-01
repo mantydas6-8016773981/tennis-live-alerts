@@ -53,6 +53,11 @@ def inspect_page(name, url, session):
         print("SCRIPT_URL:", src)
 
     if name.startswith("skyfair_"):
+        from skyfair_source import parse_live_board
+        parsed_skyfair = parse_live_board(body)
+        print(f"SKYFAIR PARSED LIVE TENNIS ROWS={len(parsed_skyfair)}")
+        for match in parsed_skyfair:
+            print("SKYFAIR PARSED:", match.status, match.player1, "vs", match.player2, "| sets:", match.sets, "| score:", match.set_scores, "| format:", match.match_format, "| id:", match.event_key)
         print("SKYFAIR_HEADINGS:", [compact(h.get_text(" ", strip=True), 80) for h in soup.find_all(["h1", "h2", "h3", "h4"])[:30]])
         for tag in soup.select("script[src]")[:20]:
             print("SKYFAIR_SCRIPT:", urljoin(response.url, tag.get("src", "")))
