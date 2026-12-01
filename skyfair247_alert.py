@@ -6,7 +6,6 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -80,18 +79,21 @@ def find_watchlist_match(row, watchlist):
     source_pair = pair_key(row.get("runnerName1"), row.get("runnerName2"))
     if not source_pair:
         return None
-    candidates = [item for item in watchlist
-                  if pair_key(item["player1"], item["player2"]) == source_pair]
-    if len(candidates) == 1:
-        return candidates[0]
-    if len(candidates) > 1:
-        tournament_matches = [
+
+    candidates = [
+        item for item in watchlist
+        if pair_key(item["player1"], item["player2"]) == source_pair
+    ]
+    source_tournament = str(row.get("CompetionName") or "").strip()
+    if source_tournament:
+        candidates = [
             item for item in candidates
-            if same_tournament(item.get("tournament_name", ""), row.get("CompetionName", ""))
+            if same_tournament(item.get("tournament_name", ""), source_tournament)
         ]
-        if len(tournament_matches) == 1:
-            return tournament_matches[0]
-    return None
+
+    # Fail closed: only alert when the player pair and, when supplied by the
+    # feed, the tournament identify exactly one watchlist entry.
+    return candidates[0] if len(candidates) == 1 else None
 
 
 def scan_once(dry_run=False):
