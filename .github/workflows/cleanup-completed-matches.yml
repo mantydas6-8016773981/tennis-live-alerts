@@ -1,7 +1,9 @@
-name: Skyfair247 Resource B — Results feed verification
+name: Skyfair247 Resource B — Completion evidence monitor
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     branches: [main]
     paths:
@@ -10,21 +12,29 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: skyfair247-resource-b-cleanup
+  cancel-in-progress: false
+
 jobs:
-  verify-results-feed:
+  inspect-completion-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Probe Skyfair247 tennis results endpoint safely
+      - name: Inspect Skyfair247 score and match-end-time evidence
         run: |
           python - <<'PY'
           import json
+          import re
           import urllib.error
           import urllib.request
 
-          url = "https://sky.api247.live/api8/tennisData"
+          URL = "https://sky.api247.live/api8/getskyfairallevents/2"
+          SCORE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
+          FINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
+
           request = urllib.request.Request(
-              url,
+              URL,
               headers={
                   "User-Agent": "Mozilla/5.0",
                   "Accept": "application/json",
@@ -34,62 +44,61 @@ jobs:
               },
           )
           try:
-              with urllib.request.urlopen(request, timeout=20) as response:
+              with urllib.request.urlopen(request, timeout=25) as response:
                   status = response.status
-                  raw = response.read()
+                  payload = json.load(response)
           except urllib.error.HTTPError as error:
-              print("RESULTS_FEED_HTTP_STATUS", error.code)
-              print("RESULTS_FEED_VERIFIED", "NO")
-              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+              print("SCORE_FEED_HTTP_STATUS", error.code)
+              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
               raise SystemExit(0)
           except Exception as error:
-              print("RESULTS_FEED_ERROR", type(error).__name__, str(error)[:240])
-              print("RESULTS_FEED_VERIFIED", "NO")
-              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+              print("SCORE_FEED_ERROR", type(error).__name__, str(error)[:240])
+              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
               raise SystemExit(0)
 
-          print("RESULTS_FEED_HTTP_STATUS", status)
-          try:
-              payload = json.loads(raw)
-          except Exception:
-              print("RESULTS_FEED_JSON", "INVALID")
-              print("RESULTS_FEED_VERIFIED", "NO")
-              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+          print("SCORE_FEED_HTTP_STATUS", status)
+          if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
+              print("SCORE_FEED_SCHEMA_VALID NO")
+              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
               raise SystemExit(0)
 
-          print("RESULTS_FEED_JSON", "VALID")
-          print("PAYLOAD_TYPE", type(payload).__name__)
-          if isinstance(payload, dict):
-              print("TOP_LEVEL_KEYS", sorted(payload.keys())[:60])
-          elif isinstance(payload, list):
-              print("TOP_LEVEL_RECORDS", len(payload))
+          rows = [row for row in payload["2"] if isinstance(row, dict)]
+          print("SCORE_FEED_SCHEMA_VALID YES")
+          print("SCORE_FEED_ROWS", len(rows))
+          if rows:
+              print("SAMPLE_FIELDS", sorted({key for row in rows[:20] for key in row.keys()}))
 
-          records = []
-          def walk(value, path="$", depth=0):
-              if depth > 4:
-                  return
-              if isinstance(value, list):
-                  if value and isinstance(value[0], dict):
-                      records.append((path, value))
-                  for i, item in enumerate(value[:3]):
-                      walk(item, f"{path}[{i}]", depth + 1)
-              elif isinstance(value, dict):
-                  for key, item in list(value.items())[:80]:
-                      walk(item, f"{path}.{key}", depth + 1)
+          terminal_rows = []
+          for row in rows:
+              match = SCORE.fullmatch(str(row.get("score") or ""))
+              if not match:
+                  continue
+              left_sets, left_games, right_games, right_sets = map(int, match.groups())
+              if (left_sets, right_sets) not in FINAL_SET_COUNTS:
+                  continue
+              terminal_rows.append(row)
 
-          walk(payload)
-          print("RECORD_ARRAYS_FOUND", len(records))
-          winner_evidence = False
-          for path, items in records[:12]:
-              print("RECORD_ARRAY", path, "COUNT", len(items))
-              keys = sorted({key for item in items[:10] for key in item})
-              print("SAMPLE_FIELDS", keys[:100])
-              winner_fields = [key for key in keys if any(term in key.casefold() for term in ("winner", "result", "status", "score"))]
-              print("RESULT_CANDIDATE_FIELDS", winner_fields)
-              if any(any(term in key.casefold() for term in ("winner", "result")) for key in keys):
-                  winner_evidence = True
+          print("TERMINAL_SCORE_ROWS", len(terminal_rows))
+          time_keys = set()
+          for row in terminal_rows:
+              candidates = {
+                  key: value for key, value in row.items()
+                  if any(token in key.casefold() for token in ("end", "finish", "complete", "resulttime", "settle", "time", "date"))
+                  and value not in (None, "", 0, "0")
+              }
+              time_keys.update(candidates)
+              print("TERMINAL_CANDIDATE", json.dumps({
+                  "eventName": row.get("eventName"),
+                  "runnerName1": row.get("runnerName1"),
+                  "runnerName2": row.get("runnerName2"),
+                  "CompetionName": row.get("CompetionName"),
+                  "score": row.get("score"),
+                  "isInPlay": row.get("isInPlay"),
+                  "time_fields": candidates,
+              }, ensure_ascii=False, sort_keys=True))
 
-          print("EXPLICIT_WINNER_FIELD_PRESENT", "YES" if winner_evidence else "NO")
-          print("RESULTS_FEED_VERIFIED", "NO — field presence alone is not proof of reliable completed winners")
-          print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+          print("NONEMPTY_TIME_FIELD_NAMES_ON_TERMINAL_ROWS", sorted(time_keys))
+          print("MATCH_END_TIME_FIELD_VERIFIED NO")
+          print("AUTO_REMOVAL_ENABLED NO")
+          print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
           PY
