@@ -14,8 +14,8 @@ from match_processing import compile_match_outputs, load_resource_matches
 FEED_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
 MASTER_PATH = Path("Matches.txt")
 AUDIT_PATH = Path("resource_b/completed_results.json")
-SCORE_RE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
-PLAIN_SCORE_RE = re.compile(r"^\\s*(\\d+)\\s*-\\s*(\\d+)\\s*$")
+SCORE_RE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
+PLAIN_SCORE_RE = re.compile(r"^\s*(\d+)\s*-\s*(\d+)\s*$")
 FINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
 
 
@@ -123,7 +123,7 @@ def remove_exact_rows(records):
     kept = []
     current_tournament = ""
     removed_keys = set()
-    section_re = re.compile(r"^===\\s*(.*?)\\s*===$")
+    section_re = re.compile(r"^===\s*(.*?)\s*===$")
     for raw in lines:
         stripped = raw.strip()
         section = section_re.fullmatch(stripped)
@@ -157,7 +157,7 @@ def remove_exact_rows(records):
         print("RESOURCE_B_KEEP_MISSING_MASTER_IDENTITIES", len(missing))
     if not removed_keys:
         return 0, lines
-    MASTER_PATH.write_text("\\n".join(kept).rstrip() + "\\n", encoding="utf-8")
+    MASTER_PATH.write_text("\n".join(kept).rstrip() + "\n", encoding="utf-8")
     return len(removed_keys), kept
 
 
@@ -199,7 +199,7 @@ def main():
             item["removed_at_utc"] = timestamp
             audit["removed_matches"].append(item)
     AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    AUDIT_PATH.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    AUDIT_PATH.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     compile_match_outputs(str(MASTER_PATH))
     # Reloading both resources validates identical coverage and the new master hash.
