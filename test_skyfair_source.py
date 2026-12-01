@@ -1,5 +1,5 @@
 import unittest
-from skyfair_source import SkyFairMatch, parse_live_board, source_player_matches, is_deciding_set_started
+from skyfair_source import SkyFairMatch, parse_live_board, source_player_matches, is_deciding_set_started, fetch_live_matches
 
 
 HTML = """
@@ -24,6 +24,27 @@ HTML = """
 
 
 class SkyFairSourceTests(unittest.TestCase):
+    def test_navigation_tennis_link_is_not_mistaken_for_live_tennis_section(self):
+        html = """
+        <html><head><title>In-Play | SkyFair</title></head><body>
+        <nav><a href="/sports?type=2">Tennis</a></nav>
+        <h2>Cricket</h2><h2>Soccer</h2>
+        </body></html>
+        """
+
+        class FakeResponse:
+            status_code = 200
+            text = html
+
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+
+        self.assertEqual(fetch_live_matches(session=FakeSession()), [])
+
     def test_only_live_tennis_rows_are_parsed(self):
         matches = parse_live_board(HTML)
         self.assertEqual(len(matches), 2)
