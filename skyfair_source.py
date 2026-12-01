@@ -163,9 +163,9 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
         raise RuntimeError("SkyFair in-play request failed: " + str(last_error))
     print(
         "SKYFAIR RESPONSE FRESHNESS:",
-        "Date =", response.headers.get("Date", "unreported"),
-        "| Age =", response.headers.get("Age", "unreported"),
-        "| Cache =", response.headers.get("X-Cache", "unreported"),
+        "Date =", getattr(response, "headers", {}).get("Date", "unreported"),
+        "| Age =", getattr(response, "headers", {}).get("Age", "unreported"),
+        "| Cache =", getattr(response, "headers", {}).get("X-Cache", "unreported"),
     )
     soup = BeautifulSoup(response.text, "html.parser")
     tennis_heading = any(
