@@ -1,0 +1,72 @@
+name: Skyfair247 Feed Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/skyfair247-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect Skyfair247 public page and JavaScript feed references
+        run: |
+          python - <<'PY'
+          import re
+          import requests
+          from urllib.parse import urljoin, urlparse
+
+          page = "https://www.faire247.live/d/dash/inplay"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml,application/javascript,*/*",
+          }
+          s = requests.Session()
+          s.headers.update(headers)
+          r = s.get(page, timeout=15)
+          print("PAGE_STATUS:", r.status_code)
+          print("PAGE_FINAL_URL:", r.url)
+          print("PAGE_BYTES:", len(r.content))
+          print("PAGE_CONTENT_TYPE:", r.headers.get("content-type"))
+          r.raise_for_status()
+          scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', r.text, re.I)
+          print("SCRIPT_COUNT:", len(scripts))
+          print("PAGE_TITLE:", re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S).group(1).strip() if re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S) else "none")
+          seen = set()
+          for raw in scripts:
+              u = urljoin(r.url, raw)
+              if urlparse(u).netloc != urlparse(page).netloc and not urlparse(u).netloc.endswith("faire247.live"):
+                  continue
+              if u in seen:
+                  continue
+              seen.add(u)
+              try:
+                  js = s.get(u, timeout=15)
+                  print("\\nASSET:", u, "| STATUS:", js.status_code, "| BYTES:", len(js.content))
+                  if js.status_code != 200 or len(js.content) > 8_000_000:
+                      continue
+                  body = js.text
+                  patterns = [
+                      r'https?://[^"\\'\\s<>]{1,220}',
+                      r'wss?://[^"\\'\\s<>]{1,220}',
+                      r'(?:(?:/api|api/)[^"\\'\\s<>]{1,180})',
+                      r'[^"\\'\\s<>]{0,80}(?:inplay|in-play|liveevent|live-event|scoreboard|socket\.io|websocket)[^"\\'\\s<>]{0,100}',
+                  ]
+                  hits = []
+                  for pat in patterns:
+                      for m in re.findall(pat, body, re.I):
+                          v = m[:240]
+                          if v not in hits:
+                              hits.append(v)
+                  for h in hits[:100]:
+                      print("FEED_REF:", h)
+              except Exception as e:
+                  print("ASSET_ERROR:", type(e).__name__, str(e)[:180])
+          print("\\nPROBE_COMPLETE")
+          PY
