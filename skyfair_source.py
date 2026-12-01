@@ -128,14 +128,20 @@ def fetch_live_matches(session=requests):
         for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
     )
     if not tennis_heading:
-        tennis_heading = any(
-            node.get_text(" ", strip=True).casefold() == "tennis"
-            for node in soup.select("a, span, div")
-            if len(node.get_text(" ", strip=True)) <= 20
-        )
-    if not tennis_heading:
+        # A navigation link labelled "Tennis" is not proof that the live board
+        # contains a Tennis section. When the normal In-Play board is present
+        # but currently lists other sports only, report zero exposed tennis
+        # rows instead of claiming that a Tennis section was found.
+        page_title = soup.title.get_text(" ", strip=True).casefold() if soup.title else ""
+        other_sport_headings = {
+            heading.get_text(" ", strip=True).casefold()
+            for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
+        }
+        if "in-play" in page_title and other_sport_headings.intersection({"cricket", "soccer", "football"}):
+            print("SKYFAIR STATUS: no Tennis section on the current In-Play board; 0 live tennis rows exposed.")
+            return []
         preview = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:240]
-        raise RuntimeError("SkyFair response is not a recognisable Tennis board; page text starts: " + preview)
+        raise RuntimeError("SkyFair response is not a recognisable In-Play board; page text starts: " + preview)
     matches = parse_live_board(response.text)
     print("SKYFAIR LIVE TENNIS ROWS:", len(matches))
     if not matches:
