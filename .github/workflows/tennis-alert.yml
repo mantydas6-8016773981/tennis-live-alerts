@@ -49,11 +49,22 @@ jobs:
           set -euo pipefail
           # GitHub scheduled workflows have a 5-minute minimum. Keep this job
           # active and re-check the live board once per minute between schedules.
+          poll_failures=0
           for poll in 1 2 3 4 5; do
             echo "RESOURCE A LIVE POLL $poll/5"
-            python skyfair_alerts.py
+            if python skyfair_alerts.py; then
+              echo "RESOURCE A POLL $poll COMPLETED"
+            else
+              poll_status=$?
+              poll_failures=$((poll_failures + 1))
+              echo "::warning::Resource A poll $poll failed with exit code $poll_status; later polls will still run."
+            fi
             if [ "$poll" -lt 5 ]; then sleep 60; fi
           done
+          if [ "$poll_failures" -gt 0 ]; then
+            echo "::error::$poll_failures Resource A poll(s) failed. Review provider/Telegram logs."
+            exit 1
+          fi
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"

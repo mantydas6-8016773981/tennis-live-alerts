@@ -41,6 +41,10 @@ class ResourceBCleanupTests(unittest.TestCase):
     def test_missing_result_is_retained(self, fetch):
         self.assertEqual(fetch_verified_matches([row()]), {})
 
+    @patch("cleanup_tennisstats247_matches.fetch_recent_results", side_effect=RuntimeError("SkyFair HTTP 503"))
+    def test_skyfair_outage_fails_closed_and_retains_matches(self, fetch):
+        self.assertEqual(fetch_verified_matches([row()]), {})
+
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
     def test_reversed_player_order_verified(self, fetch):
         fetch.return_value = [FakeResult("Maxime Janvier", "Breno Braga", "Breno Braga")]

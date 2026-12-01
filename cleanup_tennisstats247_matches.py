@@ -50,7 +50,14 @@ def _same_pair(row, result):
 
 def fetch_verified_matches(watchlist):
     """SkyFair fallback: require a unique full player pair and explicit Winner record."""
-    candidates = fetch_recent_results()
+    try:
+        candidates = fetch_recent_results()
+    except Exception as exc:
+        # SkyFair is a fallback, not a reason to discard independent
+        # TennisExplorer confirmations or fail the entire cleanup run.
+        # No SkyFair-derived removals are allowed when its feed is unavailable.
+        print("SKYFAIR RESULT FETCH FAILED; retaining unverified matches:", repr(exc))
+        return {}
     assigned, ambiguous = {}, set()
     for result in candidates:
         owners = [row for row in watchlist if _same_pair(row, result)]
