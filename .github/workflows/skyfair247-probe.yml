@@ -78,6 +78,37 @@ jobs:
           print("\\nPROBE_COMPLETE")
           PY
 
+      - name: Probe event detail payload for live score and result fields
+        run: |
+          python - <<'PY'
+          import json, requests
+          base = "https://sky.api247.live"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept": "application/json, text/plain, */*",
+              "Origin": "https://www.faire247.live",
+              "Referer": "https://www.faire247.live/d/dash/inplay",
+              "Content-Type": "application/json",
+              "Cache-Control": "no-cache",
+          }
+          events = requests.get(base + "/api8/tennisData", headers=headers, timeout=20).json()
+          live = next((x for x in events if str(x.get("isInPlay")) == "1"), None)
+          if not live:
+              raise SystemExit("NO_LIVE_TENNIS_EVENT")
+          print("PROBE_EVENT:", json.dumps({k:live.get(k) for k in ("runnerName1","runnerName2","eventId","marketId","isInPlay")}))
+          r = requests.post(base + "/api8/getEventData", json={"eventId":live["eventId"]}, headers=headers, timeout=20)
+          print("EVENT_DETAIL_STATUS:", r.status_code, "TYPE:", r.headers.get("content-type"), "BYTES:", len(r.content))
+          print("EVENT_DETAIL_PREVIEW:", r.text[:8000])
+          r.raise_for_status()
+          data = r.json()
+          rows = data if isinstance(data,list) else data.get("data",[]) if isinstance(data,dict) else []
+          print("EVENT_DETAIL_ROWS:",len(rows))
+          for row in rows[:30]:
+              if isinstance(row,dict):
+                  print("MARKET_ROW:",json.dumps(row,ensure_ascii=False)[:1800])
+          print("EVENT_DETAIL_PROBE_COMPLETE")
+          PY
+
       - name: Verify public tennis API and response structure
         run: |
           python - <<'PY'
