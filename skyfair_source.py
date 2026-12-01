@@ -9,6 +9,8 @@ from urllib.parse import parse_qs, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from match_identity import normalize_name
+
 BASE_URL = "https://fair247.live/in-play"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
@@ -201,9 +203,16 @@ def source_player_matches(watchlist_name, source_label):
     def words(value):
         return re.findall(r"[a-z0-9]+", str(value or "").casefold())
 
-    wanted = words(watchlist_name)
+    wanted = words(normalize_name(watchlist_name))
     raw_source = str(source_label or "").strip()
-    if "," in raw_source:
+    # Apply only explicit, reviewed provider aliases. This handles provider
+    # name-order variants (for example "Teodor Pieleanu Rares") without
+    # weakening the conservative abbreviated-name matcher.
+    canonical_source = normalize_name(raw_source)
+    raw_normalized = " ".join(words(raw_source))
+    if canonical_source != raw_normalized:
+        source = words(canonical_source)
+    elif "," in raw_source:
         # Some scoreboards use "Surname, Initial" (for example,
         # "Castagnola, L"). Convert that to the same token order as the
         # canonical full name before applying the conservative matcher.
