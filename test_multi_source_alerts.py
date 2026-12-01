@@ -50,5 +50,5 @@ class MultiSourceAlertTests(unittest.TestCase):
         )
         self.assertTrue(is_source_candidate("skyfair", match, "Challenger"))
 
-if __tests__ == "__main__":
+if __name__ == "__main__":
     unittest.main()
