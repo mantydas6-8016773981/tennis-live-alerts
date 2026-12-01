@@ -22,7 +22,7 @@ Resource B fetches SkyFair's Result page for today and yesterday, filtered to te
 
 ## Provider limitations
 
-SkyFair's public pages are HTML rather than a documented API. Resource A runs every 15 minutes and is not an instant push feed. Resource B checks today's and yesterday's tennis result pages only. Both resources depend on SkyFair's page availability and its published coverage.
+SkyFair's public pages are HTML rather than a documented API. Resource A runs every 5 minutes and is not an instant push feed. Resource B checks today's and yesterday's tennis result pages only. Both resources depend on SkyFair's page availability and its published coverage.
 
 ## Verification
 
