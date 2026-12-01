@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "cleanup_tennisstats247_matches.py"
+      - "tennisexplorer_source.py"
+      - "test_tennisexplorer_source.py"
       - "skyfair_source.py"
       - "test_skyfair_source.py"
       - "test_resource_b_cleanup.py"
