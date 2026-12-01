@@ -75,3 +75,40 @@ jobs:
                   print("ASSET_ERROR:", type(e).__name__, str(e)[:180])
           print("\\nPROBE_COMPLETE")
           PY
+
+      - name: Verify public tennis API and response structure
+        run: |
+          python - <<'PY'
+          import json, requests
+          url = "https://sky.api247.live/api8/tennisData"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept": "application/json, text/plain, */*",
+              "Origin": "https://www.faire247.live",
+              "Referer": "https://www.faire247.live/d/dash/inplay",
+              "Cache-Control": "no-cache",
+          }
+          response = requests.get(url, headers=headers, timeout=20)
+          print("TENNIS_API_STATUS:", response.status_code)
+          print("TENNIS_API_CONTENT_TYPE:", response.headers.get("content-type"))
+          print("TENNIS_API_BYTES:", len(response.content))
+          print("TENNIS_API_CACHE_AGE:", response.headers.get("Age", "unreported"))
+          response.raise_for_status()
+          data = response.json()
+          print("JSON_TOP_LEVEL_TYPE:", type(data).__name__)
+          if isinstance(data, dict):
+              print("JSON_TOP_LEVEL_KEYS:", sorted(data.keys())[:80])
+              rows = next((v for v in data.values() if isinstance(v, list)), [])
+          elif isinstance(data, list):
+              rows = data
+          else:
+              rows = []
+          print("TENNIS_EVENT_COUNT:", len(rows))
+          for row in rows[:5]:
+              if isinstance(row, dict):
+                  safe = {k: v for k, v in row.items() if not any(x in k.casefold() for x in ("token", "password", "secret", "cookie", "auth"))}
+                  print("EVENT_SAMPLE:", json.dumps(safe, ensure_ascii=False)[:1800])
+              else:
+                  print("EVENT_SAMPLE_TYPE:", type(row).__name__)
+          print("API_PROBE_COMPLETE")
+          PY
