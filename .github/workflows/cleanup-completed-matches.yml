@@ -16,7 +16,7 @@ on:
       - "test_match_identity.py"
       - ".github/workflows/cleanup-completed-matches.yml"
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
