@@ -306,5 +306,6 @@
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     }
-  ]
+  ],
+  "import_batch": "2026-12-02"
 }
