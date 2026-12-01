@@ -30,6 +30,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,13 +44,14 @@ jobs:
         if: github.event_name != 'schedule'
         run: python -m unittest discover -v
       - name: Poll SkyFair live-score board and send Telegram alerts
+        timeout-minutes: 3
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub cron has a 5-minute minimum. Bound each request in the
-          # adapter and use eight short-interval checks within each run.
+          # GitHub cron has a 5-minute minimum. Keep this job bounded so
+          # scheduled runs do not pile up behind an overlong monitor.
           poll_failures=0
           for poll in 1 2 3 4 5 6 7 8; do
             echo "SKYFAIR RESOURCE A POLL $poll/8"
@@ -60,13 +62,14 @@ jobs:
               poll_failures=$((poll_failures + 1))
               echo "::warning::SkyFair poll $poll failed with exit code $poll_status; subsequent polls will continue."
             fi
-            if [ "$poll" -lt 8 ]; then sleep 20; fi
+            if [ "$poll" -lt 8 ]; then sleep 15; fi
           done
           if [ "$poll_failures" -gt 0 ]; then
             echo "::error::$poll_failures SkyFair poll(s) failed. Inspect provider and Telegram logs."
             exit 1
           fi
       - name: Save alert history
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
