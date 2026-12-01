@@ -136,7 +136,7 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
                     "Cache-Control": "no-cache, no-store, max-age=0",
                     "Pragma": "no-cache",
                 },
-                timeout=8,
+                timeout=5,
             )
         except requests.RequestException as exc:
             last_error = exc
