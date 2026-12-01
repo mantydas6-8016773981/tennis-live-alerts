@@ -171,13 +171,20 @@ def source_player_matches(watchlist_name, source_label):
         return False
     if len(source) == 1:
         return source[0] == wanted[-1]
-    if len(source) == 2:
-        first = source[0]
-        # Providers use either a surname pair (e.g. "Guillen Meza") or first-name initial/prefix + surname.
-        surname_pair = len(wanted) >= 2 and first == wanted[-2]
-        first_name_prefix = wanted[0].startswith(first) and len(first) <= len(wanted[0])
-        return surname_pair or first_name_prefix
-    return source == wanted[-len(source):]
+    first = source[0]
+    # Providers use surname tails (e.g. "Guillen Meza") or an initial/
+    # abbreviated first name followed by one or more surname tokens
+    # (e.g. "J Martin Manzano", "Ol Prihodko").
+    surname_tail = source == wanted[-len(source):]
+    if len(source) >= 2:
+        first_name_prefix = (
+            wanted[0].startswith(first)
+            and len(first) <= len(wanted[0])
+            and source[1:] == wanted[-(len(source) - 1):]
+        )
+        surname_pair = len(source) == 2 and len(wanted) >= 2 and first == wanted[-2]
+        return surname_tail or first_name_prefix or surname_pair
+    return source[0] == wanted[-1]
 
 
 def is_deciding_set_started(match, tournament_name=""):
