@@ -11,7 +11,6 @@ from bs4 import BeautifulSoup
 
 TARGETS = {
     "flashscore_live": "https://www.flashscore.com/tennis/",
-    "tennisexplorer_results": "https://www.tennisexplorer.com/results/",
     "skyfair_mirror_inplay": "https://fair247.live/in-play?tab=in-play",
     "skyfair_alt_inplay": "https://skyxch.vip/in-play?tab=in-play",
 }
