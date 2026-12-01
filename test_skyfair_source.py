@@ -71,6 +71,20 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].sets, (1, 1))
         self.assertEqual(matches[0].set_scores, ("1-1", "3-2"))
 
+    def test_live_event_without_visible_score_is_kept_but_unverified(self):
+        html = """
+        <html><body><h2>Tennis</h2>
+        <a href="/event?id=555">In-Play Aid McHugh v R Pieleanu</a>
+        </body></html>
+        """
+        matches = parse_live_board(html)
+        self.assertEqual(len(matches), 1)
+        self.assertEqual((matches[0].player1, matches[0].player2), ("Aid McHugh", "R Pieleanu"))
+        self.assertEqual(matches[0].status, "live")
+        self.assertEqual(matches[0].match_format, "unknown")
+        self.assertEqual(matches[0].set_scores, ())
+        self.assertFalse(is_deciding_set_started(matches[0], "Chisinau Challenger"))
+
     def test_short_names_match_full_names(self):
         self.assertTrue(source_player_matches("Alvaro Guillen Meza", "Guillen Meza"))
         self.assertTrue(source_player_matches("Stefan Horia Haita", "S Haita"))
