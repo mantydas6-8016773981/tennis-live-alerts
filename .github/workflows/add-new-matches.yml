@@ -11,6 +11,7 @@ on:
       - "match_identity.py"
       - "source_name_aliases.json"
       - "test_add_new_matches.py"
+      - "test_match_processing.py"
       - ".github/workflows/add-new-matches.yml"
 
 permissions:
