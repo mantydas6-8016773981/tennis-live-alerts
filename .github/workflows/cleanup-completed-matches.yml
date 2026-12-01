@@ -1,17 +1,95 @@
-name: Skyfair247 Resource B — PAUSED pending results feed
+name: Skyfair247 Resource B — Results feed verification
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-completed-matches.yml"
 
 permissions:
   contents: read
 
 jobs:
-  cleanup:
+  verify-results-feed:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Safety check
+      - name: Probe Skyfair247 tennis results endpoint safely
         run: |
-          echo "Resource B is paused for provider migration."
-          echo "No explicit completed-match winner feed has been verified from Skyfair247."
-          echo "Matches.txt will not be modified by automatic cleanup."
+          python - <<'PY'
+          import json
+          import urllib.error
+          import urllib.request
+
+          url = "https://sky.api247.live/api8/tennisData"
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "User-Agent": "Mozilla/5.0",
+                  "Accept": "application/json",
+                  "Origin": "https://www.faire247.live",
+                  "Referer": "https://www.faire247.live/d/dash/inplay",
+                  "Cache-Control": "no-cache",
+              },
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  status = response.status
+                  raw = response.read()
+          except urllib.error.HTTPError as error:
+              print("RESULTS_FEED_HTTP_STATUS", error.code)
+              print("RESULTS_FEED_VERIFIED", "NO")
+              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+              raise SystemExit(0)
+          except Exception as error:
+              print("RESULTS_FEED_ERROR", type(error).__name__, str(error)[:240])
+              print("RESULTS_FEED_VERIFIED", "NO")
+              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+              raise SystemExit(0)
+
+          print("RESULTS_FEED_HTTP_STATUS", status)
+          try:
+              payload = json.loads(raw)
+          except Exception:
+              print("RESULTS_FEED_JSON", "INVALID")
+              print("RESULTS_FEED_VERIFIED", "NO")
+              print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+              raise SystemExit(0)
+
+          print("RESULTS_FEED_JSON", "VALID")
+          print("PAYLOAD_TYPE", type(payload).__name__)
+          if isinstance(payload, dict):
+              print("TOP_LEVEL_KEYS", sorted(payload.keys())[:60])
+          elif isinstance(payload, list):
+              print("TOP_LEVEL_RECORDS", len(payload))
+
+          records = []
+          def walk(value, path="$", depth=0):
+              if depth > 4:
+                  return
+              if isinstance(value, list):
+                  if value and isinstance(value[0], dict):
+                      records.append((path, value))
+                  for i, item in enumerate(value[:3]):
+                      walk(item, f"{path}[{i}]", depth + 1)
+              elif isinstance(value, dict):
+                  for key, item in list(value.items())[:80]:
+                      walk(item, f"{path}.{key}", depth + 1)
+
+          walk(payload)
+          print("RECORD_ARRAYS_FOUND", len(records))
+          winner_evidence = False
+          for path, items in records[:12]:
+              print("RECORD_ARRAY", path, "COUNT", len(items))
+              keys = sorted({key for item in items[:10] for key in item})
+              print("SAMPLE_FIELDS", keys[:100])
+              winner_fields = [key for key in keys if any(term in key.casefold() for term in ("winner", "result", "status", "score"))]
+              print("RESULT_CANDIDATE_FIELDS", winner_fields)
+              if any(any(term in key.casefold() for term in ("winner", "result")) for key in keys):
+                  winner_evidence = True
+
+          print("EXPLICIT_WINNER_FIELD_PRESENT", "YES" if winner_evidence else "NO")
+          print("RESULTS_FEED_VERIFIED", "NO — field presence alone is not proof of reliable completed winners")
+          print("RESOURCE_B_ACTION", "KEEP_ALL_MATCHES")
+          PY
