@@ -129,8 +129,13 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
     for attempt in range(3):
         try:
             response = session.get(
-                BASE_URL + "?tab=in-play",
-                headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+                BASE_URL + "?tab=in-play&_ts=" + str(time.time_ns()),
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "text/html,application/xhtml+xml",
+                    "Cache-Control": "no-cache, no-store, max-age=0",
+                    "Pragma": "no-cache",
+                },
                 timeout=30,
             )
         except requests.RequestException as exc:
@@ -156,6 +161,12 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
         break
     else:
         raise RuntimeError("SkyFair in-play request failed: " + str(last_error))
+    print(
+        "SKYFAIR RESPONSE FRESHNESS:",
+        "Date =", response.headers.get("Date", "unreported"),
+        "| Age =", response.headers.get("Age", "unreported"),
+        "| Cache =", response.headers.get("X-Cache", "unreported"),
+    )
     soup = BeautifulSoup(response.text, "html.parser")
     tennis_heading = any(
         heading.get_text(" ", strip=True).casefold() == "tennis"
