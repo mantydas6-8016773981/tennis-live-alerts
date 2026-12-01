@@ -10,9 +10,9 @@ on:
       - "match_processing.py"
       - "skyfair_source.py"
       - "test_skyfair_source.py"
-      - "test_sportstatsapi_alerts.py"
+      - "test_skyfair_alerts.py"
       - "test_match_processing.py"
-      - "sportstatsapi_alerts.py"
+      - "skyfair_alerts.py"
       - "match_identity.py"
       - "test_match_identity.py"
       - "source_name_aliases.json"
@@ -44,7 +44,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          python sportstatsapi_alerts.py
+          python skyfair_alerts.py
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
