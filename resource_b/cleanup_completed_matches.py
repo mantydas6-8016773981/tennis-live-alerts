@@ -156,9 +156,9 @@ def remove_exact_rows(records):
     if missing:
         print("RESOURCE_B_KEEP_MISSING_MASTER_IDENTITIES", len(missing))
     if not removed_keys:
-        return 0, lines
+        return []
     MASTER_PATH.write_text("\n".join(kept).rstrip() + "\n", encoding="utf-8")
-    return len(removed_keys), kept
+    return [targets[key] for key in removed_keys]
 
 
 def main():
@@ -188,14 +188,15 @@ def main():
         print("RESOURCE_B_ACTION ALREADY_PROCESSED")
         return
 
-    removed, _ = remove_exact_rows(fresh)
-    if not removed:
+    removed_records = remove_exact_rows(fresh)
+    if not removed_records:
         print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
         return
 
     timestamp = datetime.now(timezone.utc).isoformat()
+    removed_event_ids = {item["event_id"] for item in removed_records}
     for item in fresh:
-        if item["event_id"] not in known:
+        if item["event_id"] in removed_event_ids and item["event_id"] not in known:
             item["removed_at_utc"] = timestamp
             audit["removed_matches"].append(item)
     AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -205,7 +206,7 @@ def main():
     # Reloading both resources validates identical coverage and the new master hash.
     load_resource_matches("alert")
     load_resource_matches("cleanup")
-    print("RESOURCE_B_REMOVED_MATCHES", removed)
+    print("RESOURCE_B_REMOVED_MATCHES", len(removed_records))
     print("RESOURCE_B_REMAINING_MASTER_MATCHES", len(load_resource_matches("cleanup")))
     print("RESOURCE_B_ACTION CLEANUP_COMPLETE")
 
