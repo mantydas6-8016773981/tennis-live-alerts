@@ -59,7 +59,10 @@ def _parse_generic_live_link(link):
         return None
     prefix, sets1, games1, games2, sets2, suffix = match.groups()
     player1 = re.sub(r"^.*?\b(?:in[ -]?play|live)\b\s*", "", prefix, flags=re.IGNORECASE).strip(" :-")
-    player2 = suffix.strip(" :-")
+    suffix_tokens = suffix.strip(" :-").split()
+    while suffix_tokens and re.fullmatch(r"(?:\d+(?:\.\d+)?){1,}", suffix_tokens[-1]):
+        suffix_tokens.pop()
+    player2 = " ".join(suffix_tokens).strip(" :-")
     event_id = _event_id_from_link(link)
     if not player1 or not player2 or not event_id:
         return None
