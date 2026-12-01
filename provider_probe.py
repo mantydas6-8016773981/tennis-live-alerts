@@ -13,6 +13,8 @@ TARGETS = {
     "flashscore_live": "https://www.flashscore.com/tennis/",
     "tennisexplorer_results": "https://www.tennisexplorer.com/results/",
     "tennisstats247_live": "https://www.tennisstats247.com/",
+    "skyfair_mirror_inplay": "https://fair247.live/in-play?tab=in-play",
+    "skyfair_alt_inplay": "https://skyxch.vip/in-play?tab=in-play",
 }
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -50,6 +52,12 @@ def inspect_page(name, url, session):
     for src in scripts[:12]:
         print("SCRIPT_URL:", src)
 
+    if name.startswith("skyfair_"):
+        print("SKYFAIR_HEADINGS:", [compact(h.get_text(" ", strip=True), 80) for h in soup.find_all(["h1", "h2", "h3", "h4"])[:30]])
+        for tag in soup.select("script[src]")[:20]:
+            print("SKYFAIR_SCRIPT:", urljoin(response.url, tag.get("src", "")))
+        print("SKYFAIR_VISIBLE_TEXT:", compact(soup.get_text(" ", strip=True), 1800))
+        print("SKYFAIR_MATCH_LINKS:", [compact(a.get_text(" ", strip=True), 180) + " || " + str(a.get("href")) for a in soup.find_all("a") if re.search(r"tennis|in.play|live|\d+\)\s*\d+", a.get_text(" ", strip=True), re.I)][:40])
     if name == "tennisstats247_live":
         from tennisstats_source import parse_board_html
         parsed = parse_board_html(body, response.url)
