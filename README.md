@@ -1,27 +1,23 @@
-# Tennis match intake, alerting and cleanup
+# Tennis watchlist — fresh Skyfair247 restart
 
-## Master list and incoming archive
+## Fresh watchlist
+- `Matches.txt` is the new empty master watchlist.
+- The previous watchlist is preserved at `incoming/archive/pre-skyfair247-reset-2026-12-01.txt`.
+- `alerted_matches.json` has been reset so old match/event IDs cannot suppress alerts for the new list.
+- Submit the new list through `NewMatches.txt`; use tournament headings and `Player One | Player Two` rows.
 
-`Matches.txt` is the single authoritative match list. Each row uses:
+## Provider migration status
+The selected provider is Skyfair247 (`https://www.faire247.live/d/dash/inplay`). Its public API host `https://sky.api247.live` exposes a tennis event listing at `/api8/tennisData`, with fixtures and odds.
 
-`Full Player One | Full Player Two`
+**Important feed limitation:** the verified public listing does not expose set/game scores, and the tested `/api8/getEventData` response did not expose them either. No explicit completed-match winner/results feed has been verified. Odds are not a safe substitute for scores or winners.
 
-New lists are submitted through `NewMatches.txt`. Before validation or merging, the exact submitted text is archived under `incoming/batches/<sha256>.txt`. The archive is immutable/idempotent.
-
-## Resource A — SkyFair deciding-set Telegram alerts
-
-Resource A polls SkyFair's public Tennis In-Play board every 5 minutes. It matches live rows conservatively against the full player names in `Matches.txt` and alerts when a unique BO3 match is tied 1-1 and a current third-set score is visible. The alert is sent once per master match/event. Grand Slam events are excluded conservatively when match format cannot be verified.
-
-The live alert monitor uses SkyFair only; no second live-score provider is queried.
+## Resource A — deciding-set Telegram alerts
+Paused pending a verified live score endpoint. It must supply player pairing, match status, set count and current-set score before a 1–1 BO3 deciding-set alert can be sent. Telegram secrets remain configured; no credentials need to be re-entered.
 
 ## Resource B — completed-match cleanup
+Paused pending a verified explicit winner endpoint. It must uniquely identify both players and the winner. Until then, no automation may remove matches from the master list.
 
-Resource B uses SkyFair results only. A match is removed only after a unique player-pair match and an explicit, verified SkyFair Winner record. If SkyFair is unavailable, results are missing, or identity is ambiguous, the match is retained.
+## Automation safety
+The Resource A and Resource B scheduled workflows have been disabled. The manual workflows now report the exact missing feed requirement and do not query the old provider or alter the watchlist. Intake remains available for the new list.
 
-## Intake and tournament identity
-
-Every newly submitted match must include a tournament heading or a three-column tournament/player/player row. Tournament names are never guessed from player names. Legacy rows remain in the master list; tournament names are not backfilled from an external live-score provider.
-
-## Provider limitations and verification
-
-SkyFair's public pages are HTML rather than a documented API. Resource A runs every 5 minutes and is not an instant push feed. Resource B depends on SkyFair result coverage. A green workflow run proves the job completed, not that every match was found. Check logs for source health, unique match matching, confirmed removals, and identical compiled master hashes.
+A successful provider listing request is not proof of score or result coverage. Do not re-enable either production workflow until its required fields are verified against real matches.
