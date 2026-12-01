@@ -29,6 +29,7 @@ jobs:
           from playwright.async_api import async_playwright
 
           TARGETS = [
+            "https://www.faire247.live/d/dash/fullmarket/2/36376306/1.266213532",
             "https://www.faire247.live/d/dash/fullmarket/2/36384401/1.266304425",
             "https://www.faire247.live/d/dash/inplay"
           ]
