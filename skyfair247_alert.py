@@ -1,4 +1,4 @@
-"""Skyfair247 live tennis deciding-set Telegram monitor."""
+""""Skyfair247 live tennis deciding-set Telegram monitor."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ from match_identity import pair_key, same_tournament
 
 FEED_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
 STATE_PATH = Path("resource_a/alerted_events.json")
-SCORE_RE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
+SCORE_RE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
 
 
 def fetch_live_rows():
@@ -126,19 +126,19 @@ def scan_once(dry_run=False):
     print("DECIDING_SET_WATCHLIST_MATCHES", len(eligible))
     for event_id, row, matched, left_games, right_games in eligible:
         message = (
-            "🎾 DECIDING SET STARTED\n"
-            f"{row.get('runnerName1')} vs {row.get('runnerName2')}\n"
-            f"Tournament: {row.get('CompetionName') or matched.get('tournament_name')}\n"
-            f"Score: 1-1 sets | {left_games}-{right_games} games\n"
+            "🎾 DECIDING SET STARTED\\n"
+            f"{row.get('runnerName1')} vs {row.get('runnerName2')}\\n"
+            f"Score: 1-1 sets | {left_games}-{right_games} games\\n"
+            f"Tournament: {row.get('CompetionName') or matched.get('tournament_name')}\\n"
         )
         if dry_run:
-            print("DRY_RUN_ALERT", message.replace("\n", " | "))
+            print("DRY_RUN_ALERT", message.replace("\\n", " | "))
         else:
             telegram_send(message)
             sent.add(event_id)
             state["sent_event_ids"] = sorted(sent)
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
             print("TELEGRAM_SENT_EVENT", event_id)
     return len(eligible)
 
@@ -159,3 +159,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+"
