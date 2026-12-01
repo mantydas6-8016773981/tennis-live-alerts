@@ -8,12 +8,14 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+from datetime import datetime, timezone
 
 from match_processing import load_resource_matches
 from match_identity import pair_key, same_tournament
 
 FEED_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
 STATE_PATH = Path("resource_a/alerted_events.json")
+FINAL_RESULTS_PATH = Path("resource_a/final_results.json")
 SCORE_RE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
 
 
@@ -96,13 +98,27 @@ def find_watchlist_match(row, watchlist):
     return candidates[0] if len(candidates) == 1 else None
 
 
+def load_final_results():
+    if not FINAL_RESULTS_PATH.exists():
+        return {"schema_version": 1, "provider": "skyfair247", "results": []}
+    data = json.loads(FINAL_RESULTS_PATH.read_text(encoding="utf-8"))
+    if (data.get("schema_version") != 1 or data.get("provider") != "skyfair247"
+            or not isinstance(data.get("results"), list)):
+        raise RuntimeError("Resource A final-results file is invalid; refusing to overwrite it.")
+    return data
+
+
 def scan_once(dry_run=False):
     watchlist = load_resource_matches("alert")
     state = load_state()
     sent = set(str(x) for x in state["sent_event_ids"])
+    final_doc = load_final_results()
+    final_by_event = {str(item.get("event_id")): item for item in final_doc["results"]}
     rows = fetch_live_rows()
     seen_live = 0
     eligible = []
+    new_final_results = []
+
     for row in rows:
         if not isinstance(row, dict) or str(row.get("sportId")) != "2" or not is_live(row.get("isInPlay")):
             continue
@@ -111,16 +127,54 @@ def scan_once(dry_run=False):
         if not parsed:
             continue
         left_sets, left_games, right_games, right_sets = parsed
+        event_id = str(row.get("eventId") or "").strip()
+        matched = find_watchlist_match(row, watchlist)
+        tournament = str(row.get("CompetionName") or "").strip()
+
+        # Resource A declares a result only when the in-play feed itself shows
+        # one of the four terminal best-of-three set counts.
+        if (left_sets, right_sets) in {(2, 0), (0, 2), (2, 1), (1, 2)}:
+            if not event_id or not matched or not tournament:
+                print("RESOURCE_A_KEEP_UNVERIFIED_FINAL_ROW", event_id or "NO_EVENT_ID",
+                      row.get("runnerName1"), row.get("runnerName2"), tournament, row.get("score"))
+                continue
+            winner = row.get("runnerName1") if left_sets > right_sets else row.get("runnerName2")
+            record = {
+                "event_id": event_id,
+                "match_id": matched["match_id"],
+                "tournament_name": matched["tournament_name"],
+                "feed_tournament": tournament,
+                "player1": matched["player1"],
+                "player2": matched["player2"],
+                "feed_player1": str(row.get("runnerName1") or "").strip(),
+                "feed_player2": str(row.get("runnerName2") or "").strip(),
+                "set_score": f"{left_sets}-{right_sets}",
+                "raw_score": str(row.get("score") or "").strip(),
+                "winner": str(winner or "").strip(),
+                "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+            }
+            prior = final_by_event.get(event_id)
+            if prior:
+                if any(prior.get(key) != record.get(key) for key in
+                       ("match_id", "set_score", "winner", "feed_player1", "feed_player2")):
+                    print("RESOURCE_A_KEEP_CONFLICTING_FINAL_RESULT", event_id)
+                continue
+            final_doc["results"].append(record)
+            final_by_event[event_id] = record
+            new_final_results.append(record)
+            print("RESOURCE_A_FINAL_RESULT", json.dumps(record, ensure_ascii=False, sort_keys=True))
+            continue
+
         if (left_sets, right_sets) != (1, 1):
             continue
-        event_id = str(row.get("eventId") or "").strip()
-        if not event_id or event_id in sent:
-            continue
-        matched = find_watchlist_match(row, watchlist)
-        if not matched:
+        if not event_id or event_id in sent or not matched:
             continue
         eligible.append((event_id, row, matched, left_games, right_games))
 
+    if new_final_results and not dry_run:
+        FINAL_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        FINAL_RESULTS_PATH.write_text(json.dumps(final_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("RESOURCE_A_FINAL_RESULTS_ADDED", 0 if dry_run else len(new_final_results))
     print("WATCHLIST_MATCHES", len(watchlist))
     print("LIVE_TENNIS_ROWS", seen_live)
     print("DECIDING_SET_WATCHLIST_MATCHES", len(eligible))
