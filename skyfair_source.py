@@ -103,7 +103,8 @@ def parse_live_board(html):
             if len(direct_text) < 2 or not event_id:
                 continue
             sets, set_scores = score if score else ((0, 0), ())
-            parsed.append(SkyFairMatch(direct_text[0], direct_text[-1], "", "live", sets, set_scores, "BO3", "skyfair:" + event_id))
+            match_format = "BO3" if score else "unknown"
+            parsed.append(SkyFairMatch(direct_text[0], direct_text[-1], "", "live", sets, set_scores, match_format, "skyfair:" + event_id))
             seen.add(event_id)
     heading_tags = {"h1", "h2", "h3", "h4", "h5", "h6"}
     for heading in soup.find_all(list(heading_tags)):
