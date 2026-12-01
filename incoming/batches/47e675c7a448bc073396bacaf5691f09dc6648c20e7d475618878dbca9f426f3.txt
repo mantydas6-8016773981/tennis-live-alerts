@@ -1,0 +1,42 @@
+# Combined watchlist: both batches supplied by user
+# Tournament names were not included in the source lists; all entries are kept together
+# under an explicit unspecified-tournament heading, not assigned to a guessed event.
+=== Tennis — Tournament not specified ===
+Nikita Mashtakov | Pierluigi Basile
+Lui Maxted | Cannon Kingsley
+Philip Henning | Petros Tsitsipas
+Kilian Feldbausch | Tuncay Duran
+Georgii Kravchenko | Ryan Peniston
+Marwan Ehab | Iván Marrero Curbelo
+Aliona Falei | Alice Soulie
+Ryan Dickerson | Bruno Fernandez
+Diego Fernandez Flores | Victor Braga
+Facundo Mena | Matteo Covato
+Johan Nikles | Stefan Kozlov
+Paulo Andre Saraiva Dos | Alafia Ayeni
+Fermin Tenti | Murkel Dellien
+Anastasia Zolotareva | Laura Samson
+Ipek Oz | Bianca Jolie Fernandez
+Julia Riera | Justina Gonzalez Daniel
+Fernanda Labrana | Lourdes Ayala
+Pavlos Tsitsipas | Dimitris Sakellaridis
+Luciano Emanuel Ambrogi | Samuel Heredia
+Lorenzo Claverie | Patricio Alvarado
+Ignacio Monzon | Tomas Farjat
+Benjamin Torrealba | Lucio Ratti
+Ivan Dreycopp | Bautista De La Pena
+Gonzalo Villanueva | Federico Aguilar Cardoz
+Ayana Akli | Diletta Cherubini
+Daria Egorova | Darja Semenistaja
+Varvara Lepchenko | Abigail Rencheli
+Tatjana Maria | Sol Ailin Larraya Guidi
+Javier Barranco Cosano | Ignacio Antonio Becerra
+Thomas Fancutt | Igor Marcondes
+Preston Brown | Matias Soto
+Clervie Ngounoue | Clara Burel
+Juan Sebastian Gomez | Felipe Meligeni Alves
+Juan Sebastian Osorio | Miguel Tobon
+Radu David Turcanu | Andrey Chepelev
+Marie Vogt | Camila Romero
+Miriana Tona | Despina Papamichail
+Vivian Wolff | Valeriya Strakhova

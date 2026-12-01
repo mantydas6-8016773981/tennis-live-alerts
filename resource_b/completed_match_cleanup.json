@@ -2,8 +2,1193 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "da39d4f31fce72e47049d50e6e8a2be14c936b8dd80c209c5f1f806b661ae754",
-  "match_count": 0,
-  "tournament_groups": [],
-  "matches": []
+  "master_sha256": "5dd3ed686e931d9bf1e85994ef21a4d45293f648657ef6c9c324a6f38dc316b0",
+  "match_count": 38,
+  "tournament_groups": [
+    {
+      "tournament_name": "Tennis — Tournament not specified",
+      "match_ids": [
+        "0123c820b999fd6e646727fcc210f780aa24124933c13bffcc53d5adbbf5e382",
+        "035f24f6431e622808052d33732222ac1899c0d1aeb1d69cc24a54606ee39e7b",
+        "0bf4a02b1a24e6664548a449b83140898db1120b336d73fd2797968fcb77591d",
+        "178e2489eb6e1e1946611a9eb8fe12aef5ef06af44b426c19808494697895d36",
+        "23eb6202e4ca8e711021aaaa9beed5564001e92de014147c5bf2d7b8390edcba",
+        "2525fd50312949619e84705c85285d437fc7fe99a34a9cb8a208c66f8add4eb2",
+        "2ed6b35d3647078007f54cf536ad8991847240c5841bba0a1b2483c6ae7d7b87",
+        "361b8d39b45890799a2af7cfb58a915d6168f8a2969c28dfd6cc34cce03a5535",
+        "381ce6d0c6cdf954d2f9e11a29d642910b6ad0ac4be2c27c2d2128504f2267c0",
+        "395ed45e98f6503b6a4ce9403ff92fd01a737a1f5cf5e27548c611c86bfe4c65",
+        "4cf6d1889966396360ebd7797201b703130886b736d1907d44924f465b55e95b",
+        "4f25bf36469d4d6d2706a4870d48d5f6d6ff32677e2b2b8651cd0e28d68d44bd",
+        "5d4986dc6db6e9afdebd1ce8c2ddef436001797a7f24e84897d699e056984241",
+        "685c84f297260b8f16d6f5a77d5d35c3fb8aeaf6efb9de3a3bcd2ce970461eaf",
+        "72ee13ff5432ff1d887174f8f4c514b6bb2f18d17be1f70e86a63d132e981052",
+        "7afb407b58c189b3e3e2edc96bbbb2eea25fe6ff5f36ad296d1423eeaa7933d0",
+        "839f50492c0c5e7a0ec560c7b0a4fc051374485ca537c123761f8571f97d61c7",
+        "8a32c42f991678bc6f397d26ccdacd8ec38e2d85235dff35981df5b13fc3b2b9",
+        "8db3382d71a0bb1ac85918337130a58a3e8727bacfc5b9903ae5754acd836271",
+        "8de4c2699f8a102f3c171c23353e193d5d32806e9e8b6b0a155eebbfe24d7d29",
+        "904b56cffdbcdab2b4b84886982774d4b3606af4b1c518ca137f06fff6505b36",
+        "91be2495e14efcfafa796a9bca20948baac24f3a5d179d0dfa82af37fec15317",
+        "a0df9b39316757e4aaed4175102efcca15d5ea6ce576f13e83a6f6ad62709acb",
+        "a120f69b2f1d0f2e1c4f2d09f99f5ce1d74d4c3b8f27a5b87156a3c85691d8a9",
+        "a92b0915b823a84e5c1e18e01490df38783579b9fc053aa2f0956aa4d9a41d93",
+        "ac93599d1c4c72395bafc7ff2e2b9d32283d30fee97fdf787391a7af9e4f810c",
+        "ad6f900ad34acd3ced160d867147194e9f81a80ecba182ec71a6b7735c1f6d92",
+        "ad79f5830cf8e95a1543231e6706f644740dc26ed868fef7431ddd8c08b9280f",
+        "ae4c515fdaf2668c24cb6cdd486573331524b0666d1980ead282d983f7573362",
+        "b089069a31410758c3d05ceeb382a8f66a450eb32a74cd64d150bb2c6baf8b25",
+        "b1873dcaf509100e48185e16b75f21bcb21d492d9a8341ec16fcc79fc9fe124d",
+        "bbfd1a997eec548da7afd6b04dee0bf79193e5e7a2fd99c842298f49ecbf886a",
+        "bf4f8665afbe9d2b951e1a45e84852229db068d36642217c93bf6018b370de20",
+        "bfdffb925b9716624035f621f9fa1f8a15973f3ac7ced82bc0bbdc4cbb134feb",
+        "cf1a7745c1c00115d63d7f2cce1131643441cf6ac334bdb0730d8fab269b2a4e",
+        "d334c0e874ca621be88aa3fb2dc8c410a06cbe7a9eadcbadb9c36aa27d57f1de",
+        "e4b7d88fb8b9a326b4e0ea96c7c31651a78570e6b875b1b8ff7bc7a25ba65280",
+        "e89062236f905c2e4d8a5f8bf17b41d395a9cd5d6af7e02927fc2b90b55c3125"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "cf1a7745c1c00115d63d7f2cce1131643441cf6ac334bdb0730d8fab269b2a4e",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Nikita Mashtakov",
+      "competitor_b": "Pierluigi Basile",
+      "identity_key": [
+        "nikita mashtakov",
+        "pierluigi basile"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Nikita Mashtakov",
+          "Pierluigi Basile"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "5d4986dc6db6e9afdebd1ce8c2ddef436001797a7f24e84897d699e056984241",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Lui Maxted",
+      "competitor_b": "Cannon Kingsley",
+      "identity_key": [
+        "cannon kingsley",
+        "lui maxted"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lui Maxted",
+          "Cannon Kingsley"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "395ed45e98f6503b6a4ce9403ff92fd01a737a1f5cf5e27548c611c86bfe4c65",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Philip Henning",
+      "competitor_b": "Petros Tsitsipas",
+      "identity_key": [
+        "petros tsitsipas",
+        "philip henning"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Philip Henning",
+          "Petros Tsitsipas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8a32c42f991678bc6f397d26ccdacd8ec38e2d85235dff35981df5b13fc3b2b9",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Kilian Feldbausch",
+      "competitor_b": "Tuncay Duran",
+      "identity_key": [
+        "kilian feldbausch",
+        "tuncay duran"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Kilian Feldbausch",
+          "Tuncay Duran"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "91be2495e14efcfafa796a9bca20948baac24f3a5d179d0dfa82af37fec15317",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Georgii Kravchenko",
+      "competitor_b": "Ryan Peniston",
+      "identity_key": [
+        "georgii kravchenko",
+        "ryan peniston"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Georgii Kravchenko",
+          "Ryan Peniston"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e89062236f905c2e4d8a5f8bf17b41d395a9cd5d6af7e02927fc2b90b55c3125",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Marwan Ehab",
+      "competitor_b": "Iván Marrero Curbelo",
+      "identity_key": [
+        "ivan marrero curbelo",
+        "marwan ehab"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Marwan Ehab",
+          "Iván Marrero Curbelo"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "ad79f5830cf8e95a1543231e6706f644740dc26ed868fef7431ddd8c08b9280f",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Aliona Falei",
+      "competitor_b": "Alice Soulie",
+      "identity_key": [
+        "alice soulie",
+        "aliona falei"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Aliona Falei",
+          "Alice Soulie"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "0123c820b999fd6e646727fcc210f780aa24124933c13bffcc53d5adbbf5e382",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Ryan Dickerson",
+      "competitor_b": "Bruno Fernandez",
+      "identity_key": [
+        "bruno fernandez",
+        "ryan dickerson"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ryan Dickerson",
+          "Bruno Fernandez"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "bfdffb925b9716624035f621f9fa1f8a15973f3ac7ced82bc0bbdc4cbb134feb",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Diego Fernandez Flores",
+      "competitor_b": "Victor Braga",
+      "identity_key": [
+        "diego fernandez flores",
+        "victor braga"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Diego Fernandez Flores",
+          "Victor Braga"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "685c84f297260b8f16d6f5a77d5d35c3fb8aeaf6efb9de3a3bcd2ce970461eaf",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Facundo Mena",
+      "competitor_b": "Matteo Covato",
+      "identity_key": [
+        "facundo mena",
+        "matteo covato"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Facundo Mena",
+          "Matteo Covato"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e4b7d88fb8b9a326b4e0ea96c7c31651a78570e6b875b1b8ff7bc7a25ba65280",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Johan Nikles",
+      "competitor_b": "Stefan Kozlov",
+      "identity_key": [
+        "johan nikles",
+        "stefan kozlov"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Johan Nikles",
+          "Stefan Kozlov"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "23eb6202e4ca8e711021aaaa9beed5564001e92de014147c5bf2d7b8390edcba",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Paulo Andre Saraiva Dos",
+      "competitor_b": "Alafia Ayeni",
+      "identity_key": [
+        "alafia ayeni",
+        "paulo andre saraiva dos"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Paulo Andre Saraiva Dos",
+          "Alafia Ayeni"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "a120f69b2f1d0f2e1c4f2d09f99f5ce1d74d4c3b8f27a5b87156a3c85691d8a9",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Fermin Tenti",
+      "competitor_b": "Murkel Dellien",
+      "identity_key": [
+        "fermin tenti",
+        "murkel dellien"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Fermin Tenti",
+          "Murkel Dellien"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "ad6f900ad34acd3ced160d867147194e9f81a80ecba182ec71a6b7735c1f6d92",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Anastasia Zolotareva",
+      "competitor_b": "Laura Samson",
+      "identity_key": [
+        "anastasia zolotareva",
+        "laura samson"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Anastasia Zolotareva",
+          "Laura Samson"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2525fd50312949619e84705c85285d437fc7fe99a34a9cb8a208c66f8add4eb2",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Ipek Oz",
+      "competitor_b": "Bianca Jolie Fernandez",
+      "identity_key": [
+        "bianca jolie fernandez",
+        "ipek oz"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ipek Oz",
+          "Bianca Jolie Fernandez"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8db3382d71a0bb1ac85918337130a58a3e8727bacfc5b9903ae5754acd836271",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Julia Riera",
+      "competitor_b": "Justina Gonzalez Daniel",
+      "identity_key": [
+        "julia riera",
+        "justina gonzalez daniel"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Julia Riera",
+          "Justina Gonzalez Daniel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "381ce6d0c6cdf954d2f9e11a29d642910b6ad0ac4be2c27c2d2128504f2267c0",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Fernanda Labrana",
+      "competitor_b": "Lourdes Ayala",
+      "identity_key": [
+        "fernanda labrana",
+        "lourdes ayala"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Fernanda Labrana",
+          "Lourdes Ayala"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "ac93599d1c4c72395bafc7ff2e2b9d32283d30fee97fdf787391a7af9e4f810c",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Pavlos Tsitsipas",
+      "competitor_b": "Dimitris Sakellaridis",
+      "identity_key": [
+        "dimitris sakellaridis",
+        "pavlos tsitsipas"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Pavlos Tsitsipas",
+          "Dimitris Sakellaridis"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b1873dcaf509100e48185e16b75f21bcb21d492d9a8341ec16fcc79fc9fe124d",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Luciano Emanuel Ambrogi",
+      "competitor_b": "Samuel Heredia",
+      "identity_key": [
+        "luciano emanuel ambrogi",
+        "samuel heredia"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Luciano Emanuel Ambrogi",
+          "Samuel Heredia"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b089069a31410758c3d05ceeb382a8f66a450eb32a74cd64d150bb2c6baf8b25",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Lorenzo Claverie",
+      "competitor_b": "Patricio Alvarado",
+      "identity_key": [
+        "lorenzo claverie",
+        "patricio alvarado"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lorenzo Claverie",
+          "Patricio Alvarado"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d334c0e874ca621be88aa3fb2dc8c410a06cbe7a9eadcbadb9c36aa27d57f1de",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Ignacio Monzon",
+      "competitor_b": "Tomas Farjat",
+      "identity_key": [
+        "ignacio monzon",
+        "tomas farjat"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ignacio Monzon",
+          "Tomas Farjat"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "ae4c515fdaf2668c24cb6cdd486573331524b0666d1980ead282d983f7573362",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Benjamin Torrealba",
+      "competitor_b": "Lucio Ratti",
+      "identity_key": [
+        "benjamin torrealba",
+        "lucio ratti"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Benjamin Torrealba",
+          "Lucio Ratti"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "839f50492c0c5e7a0ec560c7b0a4fc051374485ca537c123761f8571f97d61c7",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Ivan Dreycopp",
+      "competitor_b": "Bautista De La Pena",
+      "identity_key": [
+        "bautista de la pena",
+        "ivan dreycopp"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ivan Dreycopp",
+          "Bautista De La Pena"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "72ee13ff5432ff1d887174f8f4c514b6bb2f18d17be1f70e86a63d132e981052",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Gonzalo Villanueva",
+      "competitor_b": "Federico Aguilar Cardoz",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "gonzalo villanueva"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Gonzalo Villanueva",
+          "Federico Aguilar Cardoz"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "4f25bf36469d4d6d2706a4870d48d5f6d6ff32677e2b2b8651cd0e28d68d44bd",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Ayana Akli",
+      "competitor_b": "Diletta Cherubini",
+      "identity_key": [
+        "ayana akli",
+        "diletta cherubini"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ayana Akli",
+          "Diletta Cherubini"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "035f24f6431e622808052d33732222ac1899c0d1aeb1d69cc24a54606ee39e7b",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Daria Egorova",
+      "competitor_b": "Darja Semenistaja",
+      "identity_key": [
+        "daria egorova",
+        "darja semenistaja"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Daria Egorova",
+          "Darja Semenistaja"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "178e2489eb6e1e1946611a9eb8fe12aef5ef06af44b426c19808494697895d36",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Varvara Lepchenko",
+      "competitor_b": "Abigail Rencheli",
+      "identity_key": [
+        "abigail rencheli",
+        "varvara lepchenko"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Varvara Lepchenko",
+          "Abigail Rencheli"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "0bf4a02b1a24e6664548a449b83140898db1120b336d73fd2797968fcb77591d",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Tatjana Maria",
+      "competitor_b": "Sol Ailin Larraya Guidi",
+      "identity_key": [
+        "sol ailin larraya guidi",
+        "tatjana maria"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Tatjana Maria",
+          "Sol Ailin Larraya Guidi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "a0df9b39316757e4aaed4175102efcca15d5ea6ce576f13e83a6f6ad62709acb",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Javier Barranco Cosano",
+      "competitor_b": "Ignacio Antonio Becerra",
+      "identity_key": [
+        "ignacio antonio becerra",
+        "javier barranco cosano"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Javier Barranco Cosano",
+          "Ignacio Antonio Becerra"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "bf4f8665afbe9d2b951e1a45e84852229db068d36642217c93bf6018b370de20",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Thomas Fancutt",
+      "competitor_b": "Igor Marcondes",
+      "identity_key": [
+        "igor marcondes",
+        "thomas fancutt"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Thomas Fancutt",
+          "Igor Marcondes"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "7afb407b58c189b3e3e2edc96bbbb2eea25fe6ff5f36ad296d1423eeaa7933d0",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Preston Brown",
+      "competitor_b": "Matias Soto",
+      "identity_key": [
+        "matias soto",
+        "preston brown"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Preston Brown",
+          "Matias Soto"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "4cf6d1889966396360ebd7797201b703130886b736d1907d44924f465b55e95b",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Clervie Ngounoue",
+      "competitor_b": "Clara Burel",
+      "identity_key": [
+        "clara burel",
+        "clervie ngounoue"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Clervie Ngounoue",
+          "Clara Burel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "bbfd1a997eec548da7afd6b04dee0bf79193e5e7a2fd99c842298f49ecbf886a",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Juan Sebastian Gomez",
+      "competitor_b": "Felipe Meligeni Alves",
+      "identity_key": [
+        "felipe meligeni alves",
+        "juan sebastian gomez"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Juan Sebastian Gomez",
+          "Felipe Meligeni Alves"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8de4c2699f8a102f3c171c23353e193d5d32806e9e8b6b0a155eebbfe24d7d29",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Juan Sebastian Osorio",
+      "competitor_b": "Miguel Tobon",
+      "identity_key": [
+        "juan sebastian osorio",
+        "miguel tobon"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Juan Sebastian Osorio",
+          "Miguel Tobon"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2ed6b35d3647078007f54cf536ad8991847240c5841bba0a1b2483c6ae7d7b87",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Radu David Turcanu",
+      "competitor_b": "Andrey Chepelev",
+      "identity_key": [
+        "andrey chepelev",
+        "radu david turcanu"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Radu David Turcanu",
+          "Andrey Chepelev"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "a92b0915b823a84e5c1e18e01490df38783579b9fc053aa2f0956aa4d9a41d93",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Marie Vogt",
+      "competitor_b": "Camila Romero",
+      "identity_key": [
+        "camila romero",
+        "marie vogt"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Marie Vogt",
+          "Camila Romero"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "361b8d39b45890799a2af7cfb58a915d6168f8a2969c28dfd6cc34cce03a5535",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Miriana Tona",
+      "competitor_b": "Despina Papamichail",
+      "identity_key": [
+        "despina papamichail",
+        "miriana tona"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Miriana Tona",
+          "Despina Papamichail"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "904b56cffdbcdab2b4b84886982774d4b3606af4b1c518ca137f06fff6505b36",
+      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_group": "Tennis — Tournament not specified",
+      "tournament_key": "tennis tournament not specified",
+      "competitor_a": "Vivian Wolff",
+      "competitor_b": "Valeriya Strakhova",
+      "identity_key": [
+        "valeriya strakhova",
+        "vivian wolff"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Tennis — Tournament not specified",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Vivian Wolff",
+          "Valeriya Strakhova"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    }
+  ]
 }
