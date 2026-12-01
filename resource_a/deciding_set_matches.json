@@ -2,59 +2,94 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "5dd3ed686e931d9bf1e85994ef21a4d45293f648657ef6c9c324a6f38dc316b0",
+  "master_sha256": "870c3a01c3000a7f452d011adaa233d7961b5c79f03f465905f352032528c064",
   "match_count": 38,
   "tournament_groups": [
     {
-      "tournament_name": "Tennis — Tournament not specified",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
       "match_ids": [
-        "0123c820b999fd6e646727fcc210f780aa24124933c13bffcc53d5adbbf5e382",
-        "035f24f6431e622808052d33732222ac1899c0d1aeb1d69cc24a54606ee39e7b",
-        "0bf4a02b1a24e6664548a449b83140898db1120b336d73fd2797968fcb77591d",
-        "178e2489eb6e1e1946611a9eb8fe12aef5ef06af44b426c19808494697895d36",
-        "23eb6202e4ca8e711021aaaa9beed5564001e92de014147c5bf2d7b8390edcba",
-        "2525fd50312949619e84705c85285d437fc7fe99a34a9cb8a208c66f8add4eb2",
-        "2ed6b35d3647078007f54cf536ad8991847240c5841bba0a1b2483c6ae7d7b87",
-        "361b8d39b45890799a2af7cfb58a915d6168f8a2969c28dfd6cc34cce03a5535",
-        "381ce6d0c6cdf954d2f9e11a29d642910b6ad0ac4be2c27c2d2128504f2267c0",
-        "395ed45e98f6503b6a4ce9403ff92fd01a737a1f5cf5e27548c611c86bfe4c65",
-        "4cf6d1889966396360ebd7797201b703130886b736d1907d44924f465b55e95b",
-        "4f25bf36469d4d6d2706a4870d48d5f6d6ff32677e2b2b8651cd0e28d68d44bd",
-        "5d4986dc6db6e9afdebd1ce8c2ddef436001797a7f24e84897d699e056984241",
-        "685c84f297260b8f16d6f5a77d5d35c3fb8aeaf6efb9de3a3bcd2ce970461eaf",
-        "72ee13ff5432ff1d887174f8f4c514b6bb2f18d17be1f70e86a63d132e981052",
-        "7afb407b58c189b3e3e2edc96bbbb2eea25fe6ff5f36ad296d1423eeaa7933d0",
-        "839f50492c0c5e7a0ec560c7b0a4fc051374485ca537c123761f8571f97d61c7",
-        "8a32c42f991678bc6f397d26ccdacd8ec38e2d85235dff35981df5b13fc3b2b9",
-        "8db3382d71a0bb1ac85918337130a58a3e8727bacfc5b9903ae5754acd836271",
-        "8de4c2699f8a102f3c171c23353e193d5d32806e9e8b6b0a155eebbfe24d7d29",
-        "904b56cffdbcdab2b4b84886982774d4b3606af4b1c518ca137f06fff6505b36",
-        "91be2495e14efcfafa796a9bca20948baac24f3a5d179d0dfa82af37fec15317",
-        "a0df9b39316757e4aaed4175102efcca15d5ea6ce576f13e83a6f6ad62709acb",
-        "a120f69b2f1d0f2e1c4f2d09f99f5ce1d74d4c3b8f27a5b87156a3c85691d8a9",
-        "a92b0915b823a84e5c1e18e01490df38783579b9fc053aa2f0956aa4d9a41d93",
-        "ac93599d1c4c72395bafc7ff2e2b9d32283d30fee97fdf787391a7af9e4f810c",
-        "ad6f900ad34acd3ced160d867147194e9f81a80ecba182ec71a6b7735c1f6d92",
-        "ad79f5830cf8e95a1543231e6706f644740dc26ed868fef7431ddd8c08b9280f",
-        "ae4c515fdaf2668c24cb6cdd486573331524b0666d1980ead282d983f7573362",
-        "b089069a31410758c3d05ceeb382a8f66a450eb32a74cd64d150bb2c6baf8b25",
-        "b1873dcaf509100e48185e16b75f21bcb21d492d9a8341ec16fcc79fc9fe124d",
-        "bbfd1a997eec548da7afd6b04dee0bf79193e5e7a2fd99c842298f49ecbf886a",
-        "bf4f8665afbe9d2b951e1a45e84852229db068d36642217c93bf6018b370de20",
-        "bfdffb925b9716624035f621f9fa1f8a15973f3ac7ced82bc0bbdc4cbb134feb",
-        "cf1a7745c1c00115d63d7f2cce1131643441cf6ac334bdb0730d8fab269b2a4e",
-        "d334c0e874ca621be88aa3fb2dc8c410a06cbe7a9eadcbadb9c36aa27d57f1de",
-        "e4b7d88fb8b9a326b4e0ea96c7c31651a78570e6b875b1b8ff7bc7a25ba65280",
-        "e89062236f905c2e4d8a5f8bf17b41d395a9cd5d6af7e02927fc2b90b55c3125"
+        "2e121825d80a89cb36348bf33f4692c48443837b9cd11630ad3fe9a9864a726a",
+        "2ea57b9dbd4b55df8409a175c3dbc28b3af07a30dcffdfb712b365ec34ebfb0b",
+        "49129acca5cf9bb747ed00977f282a258fd73de3fb04cc319b148760e486e640",
+        "4d01ad33818aa1c80fe5435aa768c17f137e773f5f086241266d0a4571d500aa",
+        "83302aa68e28b6c0e1d7baeb86373b67d398512730991e3179b5b394f1fd195c",
+        "9f8a60b1620c907f8211a6a112a5ab083b9d44455641927a6035652fabdaa370",
+        "c3f42d8505d5769dbd24b322450bbb541ed488e305072700463b13975ef93251",
+        "dd66f7df2c3c52099f4a8137428b5825480c88318ae5dcef48854947c5a84140",
+        "f778a003eb55ba33db6795e7341750d5b4498b79acaf92ab64e2f5795f73e01a"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Chisinau 2 — Moldova",
+      "match_ids": [
+        "8881181f23c522d74ab120e5f392a2ed141035bf81c29082ffb07a4be3884a4e"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
+      "match_ids": [
+        "0d3de74d09da65ab9be7677126e768fbd050385be5369d3d88d5ba54d3fe7ea4",
+        "3faab9b14693f411525c5696125074afd59447e410f3339221373ec664d6b1d5",
+        "71a0afbe6ee8fc18be8da7a38a572281acdad09d3ce4ca9be02893fa8d453c5f",
+        "e843802d9ac9628a3c55d78119addd3d4ecddb32514b87645255584b4ec7b5d2"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Soma Bay — Egypt",
+      "match_ids": [
+        "4e6a48dca62d8dcea0509326c7debb26e5b7d0948d129faae2820ea9f0a58674"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "match_ids": [
+        "0023651eab0085b60aa19ee81b30c1315d0fa65b3ba885bc187f0c58f709ce0c",
+        "13ef5fb6e76fd9e99be6c4ccc27eb7140118db6603f9d993b602ee44957d0bd8",
+        "15691defc5adc30c7eae653330f2b140832cd9e6d0dba1bff52769e58f317564",
+        "27cc9f0dad62e512dc17c742aa68e9ba34e4114157a23826d71a1f85e9dea777",
+        "2ca34a696ff3a9f804930c9a9b46753146d1e0c79de949fa976300e3a1f26c54",
+        "3734b101513177061bfff17453ffa8907e4262cc68aae4bdb6ecb345cc5c7283",
+        "7a8fad40bb615a6a8d710cccb8df4870316428ee5a798e0b571da1a4964f4289",
+        "7f2546cabe6033ff7c7768f1537f7bdd038265a2789c5fb962c77997ba3c92a3",
+        "f706d8b9312c7cd03d1963f0b53f19bba8190a92d41a6d71e8a19748ad328ab3"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Trnava — Slovakia",
+      "match_ids": [
+        "74579303ca92b2f153139b288101d1ba14b85b876f9a518c3d3953eba7307542"
+      ]
+    },
+    {
+      "tournament_name": "Open Angers Loire Trélazé — WTA 125, France",
+      "match_ids": [
+        "46f8d4dbe2e976224a17c932518debe2b4cfcd4e8ad9869390d271e2dc604357",
+        "ff4b65f7d7b6de0ba62604eaa596eba948a60278bdf1c9e8f40bd5fec8dc2cf5"
+      ]
+    },
+    {
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "match_ids": [
+        "2d472d0121622c5fda024865cd7d53af5cd86f32db727317e5b85939a8afb554",
+        "54822e81944f60f632210e3bb4501bcd40005c7af144bb785f8add59800a22fe",
+        "6322aea2be3c9cad51c46bf7bca7efa157ede514d8d3f57f93a202a8f06c2b11",
+        "8983f49472493ec9c471f9fa1f97adf933e7e0dff14eae8bbd2bd74140192ab5",
+        "b79f86ea4e35e2b95f8e42899bd7eebc2d81f391610b5e29b8cc9eb495b631a5",
+        "c081951fd042552e164ac8dc4fe068d15613215a29d9010ff5c22a2c55f34c56",
+        "c57258b770ab68aae055f3b654b0863169d0cde642a4e3477c1f50cddc31278d",
+        "c8f34364e40feddbd94b07a89f70bb0f678c5c55c9edee1b2f644046153142e9",
+        "e1069df2c9d55df2a359a306c65c4fff1fb75cb3de6d3cc1646e0c29343abfd2",
+        "f5be0026ad55f609280eb9c7c10145c165c36c4658253c6cdea9533ea1488d40",
+        "fda8872b8a156fd2c2dea7d66a649dcd85bab58d2dc20c2f4c996bee0dc6dda8"
       ]
     }
   ],
   "matches": [
     {
-      "match_id": "cf1a7745c1c00115d63d7f2cce1131643441cf6ac334bdb0730d8fab269b2a4e",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "3faab9b14693f411525c5696125074afd59447e410f3339221373ec664d6b1d5",
+      "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
       "player1": "Nikita Mashtakov",
       "player2": "Pierluigi Basile",
       "identity_key": [
@@ -63,7 +98,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Nikita Mashtakov",
@@ -82,41 +117,10 @@
       }
     },
     {
-      "match_id": "5d4986dc6db6e9afdebd1ce8c2ddef436001797a7f24e84897d699e056984241",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Lui Maxted",
-      "player2": "Cannon Kingsley",
-      "identity_key": [
-        "cannon kingsley",
-        "lui maxted"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lui Maxted",
-          "Cannon Kingsley"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "395ed45e98f6503b6a4ce9403ff92fd01a737a1f5cf5e27548c611c86bfe4c65",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "e843802d9ac9628a3c55d78119addd3d4ecddb32514b87645255584b4ec7b5d2",
+      "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
       "player1": "Philip Henning",
       "player2": "Petros Tsitsipas",
       "identity_key": [
@@ -125,7 +129,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Philip Henning",
@@ -144,41 +148,10 @@
       }
     },
     {
-      "match_id": "8a32c42f991678bc6f397d26ccdacd8ec38e2d85235dff35981df5b13fc3b2b9",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Kilian Feldbausch",
-      "player2": "Tuncay Duran",
-      "identity_key": [
-        "kilian feldbausch",
-        "tuncay duran"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Kilian Feldbausch",
-          "Tuncay Duran"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "91be2495e14efcfafa796a9bca20948baac24f3a5d179d0dfa82af37fec15317",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "0d3de74d09da65ab9be7677126e768fbd050385be5369d3d88d5ba54d3fe7ea4",
+      "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
       "player1": "Georgii Kravchenko",
       "player2": "Ryan Peniston",
       "identity_key": [
@@ -187,7 +160,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Georgii Kravchenko",
@@ -206,382 +179,10 @@
       }
     },
     {
-      "match_id": "e89062236f905c2e4d8a5f8bf17b41d395a9cd5d6af7e02927fc2b90b55c3125",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Marwan Ehab",
-      "player2": "Iván Marrero Curbelo",
-      "identity_key": [
-        "ivan marrero curbelo",
-        "marwan ehab"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Marwan Ehab",
-          "Iván Marrero Curbelo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ad79f5830cf8e95a1543231e6706f644740dc26ed868fef7431ddd8c08b9280f",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Aliona Falei",
-      "player2": "Alice Soulie",
-      "identity_key": [
-        "alice soulie",
-        "aliona falei"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Aliona Falei",
-          "Alice Soulie"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "0123c820b999fd6e646727fcc210f780aa24124933c13bffcc53d5adbbf5e382",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Ryan Dickerson",
-      "player2": "Bruno Fernandez",
-      "identity_key": [
-        "bruno fernandez",
-        "ryan dickerson"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ryan Dickerson",
-          "Bruno Fernandez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "bfdffb925b9716624035f621f9fa1f8a15973f3ac7ced82bc0bbdc4cbb134feb",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Diego Fernandez Flores",
-      "player2": "Victor Braga",
-      "identity_key": [
-        "diego fernandez flores",
-        "victor braga"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Diego Fernandez Flores",
-          "Victor Braga"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "685c84f297260b8f16d6f5a77d5d35c3fb8aeaf6efb9de3a3bcd2ce970461eaf",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Facundo Mena",
-      "player2": "Matteo Covato",
-      "identity_key": [
-        "facundo mena",
-        "matteo covato"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Facundo Mena",
-          "Matteo Covato"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "e4b7d88fb8b9a326b4e0ea96c7c31651a78570e6b875b1b8ff7bc7a25ba65280",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Johan Nikles",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "johan nikles",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Johan Nikles",
-          "Stefan Kozlov"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "23eb6202e4ca8e711021aaaa9beed5564001e92de014147c5bf2d7b8390edcba",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Paulo Andre Saraiva Dos",
-      "player2": "Alafia Ayeni",
-      "identity_key": [
-        "alafia ayeni",
-        "paulo andre saraiva dos"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Paulo Andre Saraiva Dos",
-          "Alafia Ayeni"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "a120f69b2f1d0f2e1c4f2d09f99f5ce1d74d4c3b8f27a5b87156a3c85691d8a9",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Fermin Tenti",
-      "player2": "Murkel Dellien",
-      "identity_key": [
-        "fermin tenti",
-        "murkel dellien"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Fermin Tenti",
-          "Murkel Dellien"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ad6f900ad34acd3ced160d867147194e9f81a80ecba182ec71a6b7735c1f6d92",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Anastasia Zolotareva",
-      "player2": "Laura Samson",
-      "identity_key": [
-        "anastasia zolotareva",
-        "laura samson"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Anastasia Zolotareva",
-          "Laura Samson"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2525fd50312949619e84705c85285d437fc7fe99a34a9cb8a208c66f8add4eb2",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Ipek Oz",
-      "player2": "Bianca Jolie Fernandez",
-      "identity_key": [
-        "bianca jolie fernandez",
-        "ipek oz"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ipek Oz",
-          "Bianca Jolie Fernandez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "8db3382d71a0bb1ac85918337130a58a3e8727bacfc5b9903ae5754acd836271",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Julia Riera",
-      "player2": "Justina Gonzalez Daniel",
-      "identity_key": [
-        "julia riera",
-        "justina gonzalez daniel"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Julia Riera",
-          "Justina Gonzalez Daniel"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "381ce6d0c6cdf954d2f9e11a29d642910b6ad0ac4be2c27c2d2128504f2267c0",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Fernanda Labrana",
-      "player2": "Lourdes Ayala",
-      "identity_key": [
-        "fernanda labrana",
-        "lourdes ayala"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Fernanda Labrana",
-          "Lourdes Ayala"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ac93599d1c4c72395bafc7ff2e2b9d32283d30fee97fdf787391a7af9e4f810c",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "71a0afbe6ee8fc18be8da7a38a572281acdad09d3ce4ca9be02893fa8d453c5f",
+      "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5 — Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
       "player1": "Pavlos Tsitsipas",
       "player2": "Dimitris Sakellaridis",
       "identity_key": [
@@ -590,7 +191,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Hersonissos 5 — Greece",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Pavlos Tsitsipas",
@@ -609,23 +210,23 @@
       }
     },
     {
-      "match_id": "b1873dcaf509100e48185e16b75f21bcb21d492d9a8341ec16fcc79fc9fe124d",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Luciano Emanuel Ambrogi",
-      "player2": "Samuel Heredia",
+      "match_id": "74579303ca92b2f153139b288101d1ba14b85b876f9a518c3d3953eba7307542",
+      "tournament_name": "ATP Challenger Trnava — Slovakia",
+      "tournament_group": "ATP Challenger Trnava — Slovakia",
+      "tournament_key": "atp challenger trnava slovakia",
+      "player1": "Lui Maxted",
+      "player2": "Cannon Kingsley",
       "identity_key": [
-        "luciano emanuel ambrogi",
-        "samuel heredia"
+        "cannon kingsley",
+        "lui maxted"
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Trnava — Slovakia",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Luciano Emanuel Ambrogi",
-          "Samuel Heredia"
+          "Lui Maxted",
+          "Cannon Kingsley"
         ],
         "require_unique_match": true
       },
@@ -640,23 +241,23 @@
       }
     },
     {
-      "match_id": "b089069a31410758c3d05ceeb382a8f66a450eb32a74cd64d150bb2c6baf8b25",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Lorenzo Claverie",
-      "player2": "Patricio Alvarado",
+      "match_id": "8881181f23c522d74ab120e5f392a2ed141035bf81c29082ffb07a4be3884a4e",
+      "tournament_name": "ATP Challenger Chisinau 2 — Moldova",
+      "tournament_group": "ATP Challenger Chisinau 2 — Moldova",
+      "tournament_key": "atp challenger chisinau 2 moldova",
+      "player1": "Kilian Feldbausch",
+      "player2": "Tuncay Duran",
       "identity_key": [
-        "lorenzo claverie",
-        "patricio alvarado"
+        "kilian feldbausch",
+        "tuncay duran"
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Chisinau 2 — Moldova",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Lorenzo Claverie",
-          "Patricio Alvarado"
+          "Kilian Feldbausch",
+          "Tuncay Duran"
         ],
         "require_unique_match": true
       },
@@ -671,23 +272,23 @@
       }
     },
     {
-      "match_id": "d334c0e874ca621be88aa3fb2dc8c410a06cbe7a9eadcbadb9c36aa27d57f1de",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Ignacio Monzon",
-      "player2": "Tomas Farjat",
+      "match_id": "4e6a48dca62d8dcea0509326c7debb26e5b7d0948d129faae2820ea9f0a58674",
+      "tournament_name": "ATP Challenger Soma Bay — Egypt",
+      "tournament_group": "ATP Challenger Soma Bay — Egypt",
+      "tournament_key": "atp challenger soma bay egypt",
+      "player1": "Marwan Ehab",
+      "player2": "Iván Marrero Curbelo",
       "identity_key": [
-        "ignacio monzon",
-        "tomas farjat"
+        "ivan marrero curbelo",
+        "marwan ehab"
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Soma Bay — Egypt",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Ignacio Monzon",
-          "Tomas Farjat"
+          "Marwan Ehab",
+          "Iván Marrero Curbelo"
         ],
         "require_unique_match": true
       },
@@ -702,23 +303,23 @@
       }
     },
     {
-      "match_id": "ae4c515fdaf2668c24cb6cdd486573331524b0666d1980ead282d983f7573362",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Benjamin Torrealba",
-      "player2": "Lucio Ratti",
+      "match_id": "46f8d4dbe2e976224a17c932518debe2b4cfcd4e8ad9869390d271e2dc604357",
+      "tournament_name": "Open Angers Loire Trélazé — WTA 125, France",
+      "tournament_group": "Open Angers Loire Trélazé — WTA 125, France",
+      "tournament_key": "open angers loire trelaze wta 125 france",
+      "player1": "Aliona Falei",
+      "player2": "Alice Soulie",
       "identity_key": [
-        "benjamin torrealba",
-        "lucio ratti"
+        "alice soulie",
+        "aliona falei"
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "Open Angers Loire Trélazé — WTA 125, France",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Benjamin Torrealba",
-          "Lucio Ratti"
+          "Aliona Falei",
+          "Alice Soulie"
         ],
         "require_unique_match": true
       },
@@ -733,289 +334,10 @@
       }
     },
     {
-      "match_id": "839f50492c0c5e7a0ec560c7b0a4fc051374485ca537c123761f8571f97d61c7",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Ivan Dreycopp",
-      "player2": "Bautista De La Pena",
-      "identity_key": [
-        "bautista de la pena",
-        "ivan dreycopp"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ivan Dreycopp",
-          "Bautista De La Pena"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "72ee13ff5432ff1d887174f8f4c514b6bb2f18d17be1f70e86a63d132e981052",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Gonzalo Villanueva",
-      "player2": "Federico Aguilar Cardoz",
-      "identity_key": [
-        "federico aguilar cardoz",
-        "gonzalo villanueva"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Gonzalo Villanueva",
-          "Federico Aguilar Cardoz"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "4f25bf36469d4d6d2706a4870d48d5f6d6ff32677e2b2b8651cd0e28d68d44bd",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Ayana Akli",
-      "player2": "Diletta Cherubini",
-      "identity_key": [
-        "ayana akli",
-        "diletta cherubini"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ayana Akli",
-          "Diletta Cherubini"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "035f24f6431e622808052d33732222ac1899c0d1aeb1d69cc24a54606ee39e7b",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Daria Egorova",
-      "player2": "Darja Semenistaja",
-      "identity_key": [
-        "daria egorova",
-        "darja semenistaja"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Daria Egorova",
-          "Darja Semenistaja"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "178e2489eb6e1e1946611a9eb8fe12aef5ef06af44b426c19808494697895d36",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Varvara Lepchenko",
-      "player2": "Abigail Rencheli",
-      "identity_key": [
-        "abigail rencheli",
-        "varvara lepchenko"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Varvara Lepchenko",
-          "Abigail Rencheli"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "0bf4a02b1a24e6664548a449b83140898db1120b336d73fd2797968fcb77591d",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Tatjana Maria",
-      "player2": "Sol Ailin Larraya Guidi",
-      "identity_key": [
-        "sol ailin larraya guidi",
-        "tatjana maria"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Tatjana Maria",
-          "Sol Ailin Larraya Guidi"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "a0df9b39316757e4aaed4175102efcca15d5ea6ce576f13e83a6f6ad62709acb",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Javier Barranco Cosano",
-      "player2": "Ignacio Antonio Becerra",
-      "identity_key": [
-        "ignacio antonio becerra",
-        "javier barranco cosano"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Javier Barranco Cosano",
-          "Ignacio Antonio Becerra"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "bf4f8665afbe9d2b951e1a45e84852229db068d36642217c93bf6018b370de20",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Thomas Fancutt",
-      "player2": "Igor Marcondes",
-      "identity_key": [
-        "igor marcondes",
-        "thomas fancutt"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Thomas Fancutt",
-          "Igor Marcondes"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "7afb407b58c189b3e3e2edc96bbbb2eea25fe6ff5f36ad296d1423eeaa7933d0",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
-      "player1": "Preston Brown",
-      "player2": "Matias Soto",
-      "identity_key": [
-        "matias soto",
-        "preston brown"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Preston Brown",
-          "Matias Soto"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_deciding_set_started",
-        "sets_won": [
-          1,
-          1
-        ],
-        "third_set_score_must_be_visible": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "4cf6d1889966396360ebd7797201b703130886b736d1907d44924f465b55e95b",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "ff4b65f7d7b6de0ba62604eaa596eba948a60278bdf1c9e8f40bd5fec8dc2cf5",
+      "tournament_name": "Open Angers Loire Trélazé — WTA 125, France",
+      "tournament_group": "Open Angers Loire Trélazé — WTA 125, France",
+      "tournament_key": "open angers loire trelaze wta 125 france",
       "player1": "Clervie Ngounoue",
       "player2": "Clara Burel",
       "identity_key": [
@@ -1024,7 +346,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "Open Angers Loire Trélazé — WTA 125, France",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Clervie Ngounoue",
@@ -1043,10 +365,475 @@
       }
     },
     {
-      "match_id": "bbfd1a997eec548da7afd6b04dee0bf79193e5e7a2fd99c842298f49ecbf886a",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "27cc9f0dad62e512dc17c742aa68e9ba34e4114157a23826d71a1f85e9dea777",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Ryan Dickerson",
+      "player2": "Bruno Fernandez",
+      "identity_key": [
+        "bruno fernandez",
+        "ryan dickerson"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ryan Dickerson",
+          "Bruno Fernandez"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2ca34a696ff3a9f804930c9a9b46753146d1e0c79de949fa976300e3a1f26c54",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Diego Fernandez Flores",
+      "player2": "Victor Braga",
+      "identity_key": [
+        "diego fernandez flores",
+        "victor braga"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Diego Fernandez Flores",
+          "Victor Braga"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f706d8b9312c7cd03d1963f0b53f19bba8190a92d41a6d71e8a19748ad328ab3",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Paulo Andre Saraiva Dos",
+      "player2": "Alafia Ayeni",
+      "identity_key": [
+        "alafia ayeni",
+        "paulo andre saraiva dos"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Paulo Andre Saraiva Dos",
+          "Alafia Ayeni"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7a8fad40bb615a6a8d710cccb8df4870316428ee5a798e0b571da1a4964f4289",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Benjamin Torrealba",
+      "player2": "Lucio Ratti",
+      "identity_key": [
+        "benjamin torrealba",
+        "lucio ratti"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Benjamin Torrealba",
+          "Lucio Ratti"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7f2546cabe6033ff7c7768f1537f7bdd038265a2789c5fb962c77997ba3c92a3",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Ivan Dreycopp",
+      "player2": "Bautista De La Pena",
+      "identity_key": [
+        "bautista de la pena",
+        "ivan dreycopp"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ivan Dreycopp",
+          "Bautista De La Pena"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "15691defc5adc30c7eae653330f2b140832cd9e6d0dba1bff52769e58f317564",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Gonzalo Villanueva",
+      "player2": "Federico Aguilar Cardoz",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "gonzalo villanueva"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Gonzalo Villanueva",
+          "Federico Aguilar Cardoz"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3734b101513177061bfff17453ffa8907e4262cc68aae4bdb6ecb345cc5c7283",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Javier Barranco Cosano",
+      "player2": "Ignacio Antonio Becerra",
+      "identity_key": [
+        "ignacio antonio becerra",
+        "javier barranco cosano"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Javier Barranco Cosano",
+          "Ignacio Antonio Becerra"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "13ef5fb6e76fd9e99be6c4ccc27eb7140118db6603f9d993b602ee44957d0bd8",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Thomas Fancutt",
+      "player2": "Igor Marcondes",
+      "identity_key": [
+        "igor marcondes",
+        "thomas fancutt"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Thomas Fancutt",
+          "Igor Marcondes"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0023651eab0085b60aa19ee81b30c1315d0fa65b3ba885bc187f0c58f709ce0c",
+      "tournament_name": "ATP Challenger Temuco — Chile",
+      "tournament_group": "ATP Challenger Temuco — Chile",
+      "tournament_key": "atp challenger temuco chile",
+      "player1": "Preston Brown",
+      "player2": "Matias Soto",
+      "identity_key": [
+        "matias soto",
+        "preston brown"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Temuco — Chile",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Preston Brown",
+          "Matias Soto"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2e121825d80a89cb36348bf33f4692c48443837b9cd11630ad3fe9a9864a726a",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Facundo Mena",
+      "player2": "Matteo Covato",
+      "identity_key": [
+        "facundo mena",
+        "matteo covato"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Facundo Mena",
+          "Matteo Covato"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "dd66f7df2c3c52099f4a8137428b5825480c88318ae5dcef48854947c5a84140",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Johan Nikles",
+      "player2": "Stefan Kozlov",
+      "identity_key": [
+        "johan nikles",
+        "stefan kozlov"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Johan Nikles",
+          "Stefan Kozlov"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "83302aa68e28b6c0e1d7baeb86373b67d398512730991e3179b5b394f1fd195c",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Fermin Tenti",
+      "player2": "Murkel Dellien",
+      "identity_key": [
+        "fermin tenti",
+        "murkel dellien"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Fermin Tenti",
+          "Murkel Dellien"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "4d01ad33818aa1c80fe5435aa768c17f137e773f5f086241266d0a4571d500aa",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Luciano Emanuel Ambrogi",
+      "player2": "Samuel Heredia",
+      "identity_key": [
+        "luciano emanuel ambrogi",
+        "samuel heredia"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Luciano Emanuel Ambrogi",
+          "Samuel Heredia"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c3f42d8505d5769dbd24b322450bbb541ed488e305072700463b13975ef93251",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Lorenzo Claverie",
+      "player2": "Patricio Alvarado",
+      "identity_key": [
+        "lorenzo claverie",
+        "patricio alvarado"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Lorenzo Claverie",
+          "Patricio Alvarado"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2ea57b9dbd4b55df8409a175c3dbc28b3af07a30dcffdfb712b365ec34ebfb0b",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
+      "player1": "Ignacio Monzon",
+      "player2": "Tomas Farjat",
+      "identity_key": [
+        "ignacio monzon",
+        "tomas farjat"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ignacio Monzon",
+          "Tomas Farjat"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "49129acca5cf9bb747ed00977f282a258fd73de3fb04cc319b148760e486e640",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
       "player1": "Juan Sebastian Gomez",
       "player2": "Felipe Meligeni Alves",
       "identity_key": [
@@ -1055,7 +842,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Juan Sebastian Gomez",
@@ -1074,10 +861,10 @@
       }
     },
     {
-      "match_id": "8de4c2699f8a102f3c171c23353e193d5d32806e9e8b6b0a155eebbfe24d7d29",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "9f8a60b1620c907f8211a6a112a5ab083b9d44455641927a6035652fabdaa370",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
       "player1": "Juan Sebastian Osorio",
       "player2": "Miguel Tobon",
       "identity_key": [
@@ -1086,7 +873,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Juan Sebastian Osorio",
@@ -1105,10 +892,10 @@
       }
     },
     {
-      "match_id": "2ed6b35d3647078007f54cf536ad8991847240c5841bba0a1b2483c6ae7d7b87",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "f778a003eb55ba33db6795e7341750d5b4498b79acaf92ab64e2f5795f73e01a",
+      "tournament_name": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_group": "ATP Challenger Bogota 2 — Colombia",
+      "tournament_key": "atp challenger bogota 2 colombia",
       "player1": "Radu David Turcanu",
       "player2": "Andrey Chepelev",
       "identity_key": [
@@ -1117,7 +904,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "ATP Challenger Bogota 2 — Colombia",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Radu David Turcanu",
@@ -1136,10 +923,258 @@
       }
     },
     {
-      "match_id": "a92b0915b823a84e5c1e18e01490df38783579b9fc053aa2f0956aa4d9a41d93",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "b79f86ea4e35e2b95f8e42899bd7eebc2d81f391610b5e29b8cc9eb495b631a5",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Anastasia Zolotareva",
+      "player2": "Laura Samson",
+      "identity_key": [
+        "anastasia zolotareva",
+        "laura samson"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Anastasia Zolotareva",
+          "Laura Samson"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c57258b770ab68aae055f3b654b0863169d0cde642a4e3477c1f50cddc31278d",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Ipek Oz",
+      "player2": "Bianca Jolie Fernandez",
+      "identity_key": [
+        "bianca jolie fernandez",
+        "ipek oz"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ipek Oz",
+          "Bianca Jolie Fernandez"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "54822e81944f60f632210e3bb4501bcd40005c7af144bb785f8add59800a22fe",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Julia Riera",
+      "player2": "Justina Gonzalez Daniel",
+      "identity_key": [
+        "julia riera",
+        "justina gonzalez daniel"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Julia Riera",
+          "Justina Gonzalez Daniel"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c8f34364e40feddbd94b07a89f70bb0f678c5c55c9edee1b2f644046153142e9",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Fernanda Labrana",
+      "player2": "Lourdes Ayala",
+      "identity_key": [
+        "fernanda labrana",
+        "lourdes ayala"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Fernanda Labrana",
+          "Lourdes Ayala"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2d472d0121622c5fda024865cd7d53af5cd86f32db727317e5b85939a8afb554",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Ayana Akli",
+      "player2": "Diletta Cherubini",
+      "identity_key": [
+        "ayana akli",
+        "diletta cherubini"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ayana Akli",
+          "Diletta Cherubini"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8983f49472493ec9c471f9fa1f97adf933e7e0dff14eae8bbd2bd74140192ab5",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Daria Egorova",
+      "player2": "Darja Semenistaja",
+      "identity_key": [
+        "daria egorova",
+        "darja semenistaja"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Daria Egorova",
+          "Darja Semenistaja"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c081951fd042552e164ac8dc4fe068d15613215a29d9010ff5c22a2c55f34c56",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Varvara Lepchenko",
+      "player2": "Abigail Rencheli",
+      "identity_key": [
+        "abigail rencheli",
+        "varvara lepchenko"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Varvara Lepchenko",
+          "Abigail Rencheli"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f5be0026ad55f609280eb9c7c10145c165c36c4658253c6cdea9533ea1488d40",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
+      "player1": "Tatjana Maria",
+      "player2": "Sol Ailin Larraya Guidi",
+      "identity_key": [
+        "sol ailin larraya guidi",
+        "tatjana maria"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Tatjana Maria",
+          "Sol Ailin Larraya Guidi"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_deciding_set_started",
+        "sets_won": [
+          1,
+          1
+        ],
+        "third_set_score_must_be_visible": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "6322aea2be3c9cad51c46bf7bca7efa157ede514d8d3f57f93a202a8f06c2b11",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
       "player1": "Marie Vogt",
       "player2": "Camila Romero",
       "identity_key": [
@@ -1148,7 +1183,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Marie Vogt",
@@ -1167,10 +1202,10 @@
       }
     },
     {
-      "match_id": "361b8d39b45890799a2af7cfb58a915d6168f8a2969c28dfd6cc34cce03a5535",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "fda8872b8a156fd2c2dea7d66a649dcd85bab58d2dc20c2f4c996bee0dc6dda8",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
       "player1": "Miriana Tona",
       "player2": "Despina Papamichail",
       "identity_key": [
@@ -1179,7 +1214,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Miriana Tona",
@@ -1198,10 +1233,10 @@
       }
     },
     {
-      "match_id": "904b56cffdbcdab2b4b84886982774d4b3606af4b1c518ca137f06fff6505b36",
-      "tournament_name": "Tennis — Tournament not specified",
-      "tournament_group": "Tennis — Tournament not specified",
-      "tournament_key": "tennis tournament not specified",
+      "match_id": "e1069df2c9d55df2a359a306c65c4fff1fb75cb3de6d3cc1646e0c29343abfd2",
+      "tournament_name": "WTA 125 Quito Open — Ecuador",
+      "tournament_group": "WTA 125 Quito Open — Ecuador",
+      "tournament_key": "wta 125 quito open ecuador",
       "player1": "Vivian Wolff",
       "player2": "Valeriya Strakhova",
       "identity_key": [
@@ -1210,7 +1245,7 @@
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Tennis — Tournament not specified",
+        "tournament_name": "WTA 125 Quito Open — Ecuador",
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Vivian Wolff",
