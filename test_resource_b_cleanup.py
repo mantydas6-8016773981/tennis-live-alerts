@@ -47,6 +47,20 @@ class ResourceBCleanupTests(unittest.TestCase):
         self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
 
     @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    def test_abbreviated_result_names_verified_when_pair_is_unique(self, fetch):
+        fetch.return_value = [FakeResult("B Braga", "M Janvier", "B Braga")]
+        self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
+
+    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    def test_short_surname_only_result_is_ambiguous_when_not_unique(self, fetch):
+        fetch.return_value = [FakeResult("Braga", "Janvier", "Braga")]
+        rows = [
+            row(match_id="id1"),
+            row(p1="Andre Braga", p2="Maxime Janvier", tournament="Other Event", match_id="id2"),
+        ]
+        self.assertEqual(fetch_verified_matches(rows), {})
+
+    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
     def test_same_pair_in_two_tournaments_is_ambiguous(self, fetch):
         fetch.return_value = [FakeResult()]
         rows = [row(match_id="id1"), row(tournament="Other Event", match_id="id2")]
