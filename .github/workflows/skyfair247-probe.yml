@@ -215,27 +215,29 @@ jobs:
           print("MARKET_TYPE_INSPECTION_COMPLETE")
           PY
 
-      - name: Inspect user-supplied tennis event 36380433
+      - name: Inspect both user-supplied tennis events 36380433 and 36384401
         run: |
           python - <<'PY'
           import json, requests
           base="https://sky.api247.live"
           h={"User-Agent":"Mozilla/5.0","Accept":"application/json, text/plain, */*","Origin":"https://www.faire247.live","Referer":"https://www.faire247.live/d/dash/inplay","Content-Type":"application/json","Cache-Control":"no-cache"}
           s=requests.Session()
-          event_id="36380433"
+          event_ids=["36380433", "36384401"]
           try:
               fixtures=s.get(base+"/api8/tennisData",headers=h,timeout=20)
               print("FIXTURES_HTTP",fixtures.status_code)
               fixtures.raise_for_status()
               rows=fixtures.json()
-              matches=[x for x in rows if isinstance(x,dict) and str(x.get("eventId"))==event_id]
-              print("TARGET_FIXTURE_MATCHES",len(matches))
-              for item in matches:
-                  print("TARGET_FIXTURE",json.dumps(item,ensure_ascii=False)[:5000])
-              detail=s.post(base+"/api8/getEventData",json={"eventId":event_id},headers=h,timeout=20)
-              print("TARGET_DETAIL_HTTP",detail.status_code)
-              print("TARGET_DETAIL_CONTENT_TYPE",detail.headers.get("content-type"))
-              print("TARGET_DETAIL_BODY",detail.text[:16000])
+              for event_id in event_ids:
+                  print("\\nTARGET_EVENT_ID",event_id)
+                  matches=[x for x in rows if isinstance(x,dict) and str(x.get("eventId"))==event_id]
+                  print("TARGET_FIXTURE_MATCHES",len(matches))
+                  for item in matches:
+                      print("TARGET_FIXTURE",json.dumps(item,ensure_ascii=False)[:5000])
+                  detail=s.post(base+"/api8/getEventData",json={"eventId":event_id},headers=h,timeout=20)
+                  print("TARGET_DETAIL_HTTP",detail.status_code)
+                  print("TARGET_DETAIL_CONTENT_TYPE",detail.headers.get("content-type"))
+                  print("TARGET_DETAIL_BODY",detail.text[:16000])
           except Exception as exc:
               print("TARGET_EVENT_PROBE_ERROR",type(exc).__name__,str(exc)[:500])
               raise
