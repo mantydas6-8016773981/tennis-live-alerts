@@ -42,14 +42,13 @@ jobs:
           seen = set()
           for raw in scripts:
               u = urljoin(r.url, raw)
-              if urlparse(u).netloc != urlparse(page).netloc and not urlparse(u).netloc.endswith("faire247.live"):
-                  continue
+              # Include CDN-hosted bundles; score clients are often served off-domain.
               if u in seen:
                   continue
               seen.add(u)
               try:
                   js = s.get(u, timeout=15)
-                  print("\\nASSET:", u, "| STATUS:", js.status_code, "| BYTES:", len(js.content))
+                  print("\\nASSET:", u, "| HOST:", urlparse(u).netloc, "| STATUS:", js.status_code, "| BYTES:", len(js.content))
                   if js.status_code != 200 or len(js.content) > 8_000_000:
                       continue
                   body = js.text
@@ -67,7 +66,7 @@ jobs:
                               hits.append(v)
                   for h in hits[:100]:
                       print("FEED_REF:", h)
-                  for term in ["io.connect", "io(", "socket.on", "socket.emit", "new WebSocket", "score1", "score2", "set1", "set2", "set3", "game1", "game2", "winnerName", "matchWinner", "resultWinner", "Completed Match"]:
+                  for term in ["io.connect", "io(", "socket.on", "socket.emit", "new WebSocket", "score1", "score2", "set1", "set2", "set3", "game1", "game2", "winnerName", "matchWinner", "resultWinner", "Completed Match", "tennisData", "getEventData", "eventId", "runnerName1", "runnerName2"]:
                       matches = list(re.finditer(re.escape(term), body, re.I))
                       if matches:
                           print("CALL_CONTEXT_TERM:", term, "COUNT:", len(matches))
@@ -92,20 +91,24 @@ jobs:
               "Cache-Control": "no-cache",
           }
           events = requests.get(base + "/api8/tennisData", headers=headers, timeout=20).json()
-          live = next((x for x in events if str(x.get("isInPlay")) == "1"), None)
-          if not live:
+          live_events = [x for x in events if isinstance(x,dict) and str(x.get("isInPlay")) == "1"]
+          if not live_events:
               raise SystemExit("NO_LIVE_TENNIS_EVENT")
-          print("PROBE_EVENT:", json.dumps({k:live.get(k) for k in ("runnerName1","runnerName2","eventId","marketId","isInPlay")}))
-          r = requests.post(base + "/api8/getEventData", json={"eventId":live["eventId"]}, headers=headers, timeout=20)
-          print("EVENT_DETAIL_STATUS:", r.status_code, "TYPE:", r.headers.get("content-type"), "BYTES:", len(r.content))
-          print("EVENT_DETAIL_PREVIEW:", r.text[:8000])
-          r.raise_for_status()
-          data = r.json()
-          rows = data if isinstance(data,list) else data.get("data",[]) if isinstance(data,dict) else []
-          print("EVENT_DETAIL_ROWS:",len(rows))
-          for row in rows[:30]:
-              if isinstance(row,dict):
-                  print("MARKET_ROW:",json.dumps(row,ensure_ascii=False)[:1800])
+          print("LIVE_EVENT_COUNT:", len(live_events))
+          for live in live_events[:12]:
+              print("PROBE_EVENT:", json.dumps({k:live.get(k) for k in ("runnerName1","runnerName2","eventId","marketId","isInPlay")}))
+              r = requests.post(base + "/api8/getEventData", json={"eventId":live["eventId"]}, headers=headers, timeout=20)
+              print("EVENT_DETAIL_STATUS:", r.status_code, "TYPE:", r.headers.get("content-type"), "BYTES:", len(r.content))
+              r.raise_for_status()
+              try:
+                  data = r.json()
+              except Exception:
+                  print("EVENT_DETAIL_NON_JSON_PREVIEW:", r.text[:2000])
+                  continue
+              rows = data if isinstance(data,list) else data.get("data",[]) if isinstance(data,dict) else []
+              print("EVENT_DETAIL_TOP_KEYS:", sorted(data.keys())[:100] if isinstance(data,dict) else "list")
+              print("EVENT_DETAIL_ROWS:",len(rows))
+              print("EVENT_DETAIL_PREVIEW:", json.dumps(data,ensure_ascii=False)[:5000])
           print("EVENT_DETAIL_PROBE_COMPLETE")
           PY
 
