@@ -47,7 +47,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          python skyfair_alerts.py
+          # GitHub scheduled workflows have a 5-minute minimum. Keep this job
+          # active and re-check the live board once per minute between schedules.
+          for poll in 1 2 3 4 5; do
+            echo "RESOURCE A LIVE POLL $poll/5"
+            python skyfair_alerts.py
+            if [ "$poll" -lt 5 ]; then sleep 60; fi
+          done
       - name: Save alert history
         run: |
           git config user.name "github-actions[bot]"
