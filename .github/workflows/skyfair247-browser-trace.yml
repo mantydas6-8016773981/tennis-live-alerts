@@ -1,0 +1,98 @@
+name: Skyfair247 Browser Score Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/skyfair247-browser-trace.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture scoreboard page network and live socket frames
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          cat > /tmp/trace.py <<'PY'
+          import asyncio, json, re
+          from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+          from playwright.async_api import async_playwright
+
+          TARGETS = [
+            "https://www.faire247.live/d/dash/fullmarket/2/36384401/1.266304425",
+            "https://www.faire247.live/d/dash/inplay"
+          ]
+          def safe_url(url):
+            try:
+              p=urlparse(url)
+              q=[(k, ("REDACTED" if any(x in k.lower() for x in ("token","auth","key","session")) else v)) for k,v in parse_qsl(p.query,keep_blank_values=True)]
+              return urlunparse((p.scheme,p.netloc,p.path,p.params,urlencode(q),p.fragment))
+            except Exception: return url[:300]
+          def score_keys(obj):
+            found=[]
+            def walk(x,path="$"):
+              if isinstance(x,dict):
+                for k,v in x.items():
+                  if re.search(r"score|set|game|point|tennis|winner|result",str(k),re.I):
+                    found.append(path+"."+str(k)+"="+str(v)[:180])
+                  walk(v,path+"."+str(k))
+              elif isinstance(x,list):
+                for i,v in enumerate(x[:10]): walk(v,path+f"[{i}]")
+            walk(obj)
+            return found[:60]
+          async def main():
+            async with async_playwright() as p:
+              browser=await p.chromium.launch(headless=True)
+              context=await browser.new_context(viewport={"width":1440,"height":1000})
+              page=await context.new_page()
+              seen=set()
+              page.on("request",lambda r: print("REQUEST",r.method,safe_url(r.url)) if any(x in r.url.lower() for x in ("api","socket","score","tennis","event")) else None)
+              page.on("response",lambda r: asyncio.create_task(inspect_response(r)) if any(x in r.url.lower() for x in ("api","score","tennis","event")) else None)
+              async def inspect_response(r):
+                try:
+                  ct=r.headers.get("content-type","")
+                  if "json" in ct:
+                    data=await r.json()
+                    keys=score_keys(data)
+                    if keys:
+                      print("SCORE_JSON_URL",safe_url(r.url))
+                      for k in keys: print("SCORE_JSON_FIELD",k)
+                except Exception: pass
+              page.on("websocket",lambda ws: attach_ws(ws))
+              def attach_ws(ws):
+                print("WEBSOCKET",safe_url(ws.url))
+                ws.on("framereceived",lambda frame: inspect_frame(frame))
+              def inspect_frame(frame):
+                try:
+                  raw=frame if isinstance(frame,str) else frame.decode("utf-8","ignore")
+                  obj=json.loads(raw)
+                  keys=score_keys(obj)
+                  if keys:
+                    print("SCORE_SOCKET_FRAME",json.dumps(keys,ensure_ascii=False)[:6000])
+                  elif len(raw)<300: print("SOCKET_FRAME",raw[:300])
+                except Exception:
+                  raw=frame if isinstance(frame,str) else ""
+                  if raw and len(raw)<300: print("SOCKET_FRAME_RAW",raw[:300])
+              for target in TARGETS:
+                print("NAVIGATE",target)
+                try:
+                  await page.goto(target,wait_until="domcontentloaded",timeout=45000)
+                  await page.wait_for_timeout(25000)
+                  txt=await page.locator("body").inner_text(timeout=10000)
+                  print("PAGE_TITLE",await page.title())
+                  print("BODY_TEXT",re.sub(r"\s+"," ",txt)[:5000])
+                except Exception as e: print("NAV_ERROR",type(e).__name__,str(e)[:400])
+              await browser.close()
+          asyncio.run(main())
+          PY
+          python /tmp/trace.py
