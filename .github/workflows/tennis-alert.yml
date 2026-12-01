@@ -50,20 +50,35 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub cron has a 5-minute minimum. Keep this job bounded so
-          # scheduled runs do not pile up behind an overlong monitor.
+          # GitHub cron has a 5-minute minimum. Use most of each run for
+          # monitoring, targeting one poll every 15 seconds without overlap.
+          poll_window_seconds=160
+          poll_interval_seconds=15
+          poll_started=$SECONDS
+          poll_count=0
           poll_failures=0
-          for poll in 1 2 3 4 5 6 7 8; do
-            echo "SKYFAIR RESOURCE A POLL $poll/8"
+          while (( SECONDS - poll_started < poll_window_seconds )); do
+            poll_count=$((poll_count + 1))
+            cycle_started=$SECONDS
+            echo "SKYFAIR RESOURCE A POLL $poll_count | elapsed $((cycle_started - poll_started))s"
             if python skyfair_alerts.py; then
-              echo "SKYFAIR POLL $poll COMPLETED"
+              echo "SKYFAIR POLL $poll_count COMPLETED"
             else
               poll_status=$?
               poll_failures=$((poll_failures + 1))
-              echo "::warning::SkyFair poll $poll failed with exit code $poll_status; subsequent polls will continue."
+              echo "::warning::SkyFair poll $poll_count failed with exit code $poll_status; subsequent polls will continue."
             fi
-            if [ "$poll" -lt 8 ]; then sleep 15; fi
+            cycle_elapsed=$((SECONDS - cycle_started))
+            sleep_for=$((poll_interval_seconds - cycle_elapsed))
+            if (( sleep_for > 0 )); then
+              if (( SECONDS - poll_started + sleep_for < poll_window_seconds )); then
+                sleep "$sleep_for"
+              else
+                break
+              fi
+            fi
           done
+          echo "SKYFAIR POLLING WINDOW FINISHED | polls: $poll_count | failures: $poll_failures"
           if [ "$poll_failures" -gt 0 ]; then
             echo "::error::$poll_failures SkyFair poll(s) failed. Inspect provider and Telegram logs."
             exit 1
