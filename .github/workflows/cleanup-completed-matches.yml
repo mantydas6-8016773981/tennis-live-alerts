@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/cleanup-completed-matches.yml"
       - "resource_b/cleanup_completed_matches.py"
+      - "test_cleanup_completed_matches.py"
   workflow_run:
     workflows: ["Skyfair247 Live Tennis Deciding-Set Alerts"]
     types: [completed]
@@ -35,6 +36,7 @@ jobs:
           python -m py_compile resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_match_processing.py
+          python -m unittest -v test_cleanup_completed_matches.py
       - name: Consume Resource A final results and clean exact completed matches
         run: python resource_b/cleanup_completed_matches.py
       - name: Commit master list and rebuild both resources
