@@ -16,7 +16,7 @@ The live alert monitor uses SkyFair only; no second live-score provider is queri
 
 ## Resource B — completed-match cleanup
 
-Resource B uses TennisExplorer as its primary independent results source and SkyFair as a secondary source. A match is removed only after the adapter verifies a completed match, both players, tournament context where available, and a complete final score or an explicit unique SkyFair Winner record. Missing, duplicate, invalid or ambiguous results are retained.
+Resource B uses SkyFair results only. A match is removed only after a unique player-pair match and an explicit, verified SkyFair Winner record. If SkyFair is unavailable, results are missing, or identity is ambiguous, the match is retained.
 
 ## Intake and tournament identity
 
@@ -24,4 +24,4 @@ Every newly submitted match must include a tournament heading or a three-column 
 
 ## Provider limitations and verification
 
-SkyFair's public pages are HTML rather than a documented API. Resource A runs every 5 minutes and is not an instant push feed. Resource B depends on TennisExplorer and SkyFair result coverage. A green workflow run proves the job completed, not that every match was found. Check logs for source health, unique match matching, confirmed removals, and identical compiled master hashes.
+SkyFair's public pages are HTML rather than a documented API. Resource A runs every 5 minutes and is not an instant push feed. Resource B depends on SkyFair result coverage. A green workflow run proves the job completed, not that every match was found. Check logs for source health, unique match matching, confirmed removals, and identical compiled master hashes.
