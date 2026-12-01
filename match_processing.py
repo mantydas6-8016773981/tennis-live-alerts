@@ -76,7 +76,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "player1": row["p1"],
             "player2": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "skyfair",
+            "provider": "skyfair247",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
@@ -98,7 +98,7 @@ def compile_match_outputs(master_path="Matches.txt"):
             "competitor_a": row["p1"],
             "competitor_b": row["p2"],
             "identity_key": list(row["key"]),
-            "provider": "skyfair",
+            "provider": "skyfair247",
             "lookup": {
                 "tournament_name": tournament,
                 "require_tournament_match_when_provided": bool(tournament),
@@ -132,7 +132,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     alert_doc = {
         "schema_version": SCHEMA_VERSION,
         "resource": "deciding_set_alerts",
-        "provider": "skyfair",
+        "provider": "skyfair247",
         "master_sha256": master_digest,
         "match_count": len(alert_matches),
         "tournament_groups": _tournament_groups(alert_matches, "player1", "player2"),
@@ -141,7 +141,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     cleanup_doc = {
         "schema_version": SCHEMA_VERSION,
         "resource": "completed_match_cleanup",
-        "provider": "skyfair",
+        "provider": "skyfair247",
         "master_sha256": master_digest,
         "match_count": len(cleanup_matches),
         "tournament_groups": _tournament_groups(cleanup_matches, "competitor_a", "competitor_b"),
