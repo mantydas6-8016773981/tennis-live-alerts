@@ -4,7 +4,6 @@ Radu David Turcanu | Andrey Chepelev
 Valerio Aboian | Mateus Alves
 Lucas Andrade Da Silva | Johan Alexander Rodriguez
 Adhithya Ganesan | Franco Agamenone
-Pedro Sakamoto | Sergio Luis Hernandez R
 === Quito Open ===
 Vivian Wolff | Valeriya Strakhova
 Mell Reasco Gonzalez | Alexandra Osborne
@@ -12,6 +11,3 @@ Mell Reasco Gonzalez | Alexandra Osborne
 Alice Tubello | Oceane Dodin
 === Temuco Challenger ===
 Axel Nefve | Victor Pagotto
-Alessio Vasquez | Thomas Menzel
-Federico Agustin Gomez | Joao Victor Couto Loureiro
-Nicolas Kicker | Benjamin Perez
