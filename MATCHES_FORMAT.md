@@ -1,6 +1,6 @@
 # Matches.txt format
 
-`Matches.txt` is the single master watchlist. Resource A (SkyFair) and Resource B (TennisExplorer with SkyFair fallback) are compiled from it; do not edit the generated JSON files by hand.
+`Matches.txt` is the single master watchlist. Resource A (SkyFair live alerts) and Resource B (SkyFair completed-result cleanup) are compiled from it; do not edit the generated JSON files by hand.
 
 ## Preferred format: group rows by tournament
 
