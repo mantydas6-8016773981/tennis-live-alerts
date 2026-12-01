@@ -12,7 +12,6 @@ from bs4 import BeautifulSoup
 TARGETS = {
     "flashscore_live": "https://www.flashscore.com/tennis/",
     "tennisexplorer_results": "https://www.tennisexplorer.com/results/",
-    "tennisstats247_live": "https://www.tennisstats247.com/",
     "skyfair_mirror_inplay": "https://fair247.live/in-play?tab=in-play",
     "skyfair_alt_inplay": "https://skyxch.vip/in-play?tab=in-play",
 }
@@ -63,18 +62,6 @@ def inspect_page(name, url, session):
             print("SKYFAIR_SCRIPT:", urljoin(response.url, tag.get("src", "")))
         print("SKYFAIR_VISIBLE_TEXT:", compact(soup.get_text(" ", strip=True), 1800))
         print("SKYFAIR_MATCH_LINKS:", [compact(a.get_text(" ", strip=True), 180) + " || " + str(a.get("href")) for a in soup.find_all("a") if re.search(r"tennis|in.play|live|\d+\)\s*\d+", a.get_text(" ", strip=True), re.I)][:40])
-    if name == "tennisstats247_live":
-        from tennisstats_source import parse_board_html
-        parsed = parse_board_html(body, response.url)
-        print(f"TENNISSTATS247 PARSED MATCHES={len(parsed)}")
-        for match in parsed[:30]:
-            print("TENNISSTATS247 MATCH:", match.status, match.tournament_name, "|", match.player1, "vs", match.player2, "| sets:", match.sets, "| scores:", match.set_scores, "| format:", match.match_format)
-        from tennisstats247_alerts import load_alert_watchlist, fetch_watchlist_matches, is_alert_candidate
-        watchlist = load_alert_watchlist()
-        matched = fetch_watchlist_matches(watchlist)
-        print(f"TENNISSTATS247 WATCHLIST={len(watchlist)} ENRICHED_MATCHES={len(matched)}")
-        for match in matched:
-            print("TENNISSTATS247 WATCHED:", match.status, match.tournament_name, "|", match.player1, "vs", match.player2, "| sets:", match.sets, "| scores:", match.set_scores, "| format:", match.match_format, "| DECIDER:", is_alert_candidate(match))
     tables = soup.find_all("table")
     print(f"TABLE_COUNT={len(tables)}")
     for index, table in enumerate(tables[:8], 1):

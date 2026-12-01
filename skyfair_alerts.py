@@ -1,16 +1,13 @@
-"""Multi-source Resource A: merge live tennis scores and alert once on BO3 deciders."""
+"""SkyFair-only Resource A: alert once when a BO3 deciding set starts."""
 import json
 import os
 from pathlib import Path
 
 import requests
 
-from match_identity import pair_key
 from match_processing import compile_match_outputs, load_resource_matches
-from skyfair_source import fetch_live_matches, is_deciding_set_started as skyfair_decider
+from skyfair_source import fetch_live_matches, is_deciding_set_started
 from skyfair_source import source_player_matches
-from tennisstats_source import fetch_live_board
-from tennisstats_source import is_deciding_set_started as tennisstats_decider
 
 HISTORY = Path("alerted_matches.json")
 
@@ -30,35 +27,25 @@ def load_alert_watchlist():
     ]
 
 
-def _same_pair(row, match, source):
-    if source == "skyfair":
-        return (
-            (source_player_matches(row["p1"], match.player1)
-             and source_player_matches(row["p2"], match.player2))
-            or (source_player_matches(row["p1"], match.player2)
-                and source_player_matches(row["p2"], match.player1))
-        )
-    return pair_key(row["p1"], row["p2"]) == pair_key(match.player1, match.player2)
+def _same_pair(row, match):
+    return (
+        (source_player_matches(row["p1"], match.player1)
+         and source_player_matches(row["p2"], match.player2))
+        or (source_player_matches(row["p1"], match.player2)
+            and source_player_matches(row["p2"], match.player1))
+    )
 
 
-def assign_source_matches(watchlist, board, source):
-    """Assign each provider event to exactly one master row; reject ambiguity."""
+def assign_source_matches(watchlist, board):
+    """Assign each SkyFair event to exactly one master row; reject ambiguity."""
     assigned, ambiguous = {}, set()
     for match in board:
-        owners = [row for row in watchlist if _same_pair(row, match, source)]
+        owners = [row for row in watchlist if _same_pair(row, match)]
         if len(owners) == 1:
             assigned.setdefault(owners[0]["match_id"], []).append(match)
         elif len(owners) > 1:
             ambiguous.update(row["match_id"] for row in owners)
     return assigned, ambiguous
-
-
-def is_source_candidate(source, match, tournament=""):
-    if source == "skyfair":
-        return skyfair_decider(match, tournament)
-    if source == "tennisstats247":
-        return tennisstats_decider(match)
-    return False
 
 
 def send_telegram_message(token, chat_id, message, session=requests):
@@ -93,7 +80,7 @@ def _load_history():
 
 
 def _save_history(alerted):
-    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
+    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\\n", encoding="utf-8")
 
 
 def _score_text(match):
@@ -113,104 +100,66 @@ def main():
     if not token or not chat_id:
         raise SystemExit("Missing Telegram bot token or chat ID; no alerts sent.")
 
-    wanted_pairs = {tuple(row["key"]) for row in watchlist}
-    boards, healthy, failures = {}, [], {}
-    # Providers are independent: one provider outage must not suppress the other.
-    for source, fetcher, args in (
-        ("skyfair", fetch_live_matches, {}),
-        ("tennisstats247", fetch_live_board, {"wanted_pairs": wanted_pairs}),
-    ):
-        try:
-            boards[source] = fetcher(**args)
-            healthy.append(source)
-            print("PROVIDER HEALTH:", source, "OK | live rows:", len(boards[source]))
-        except Exception as exc:
-            failures[source] = str(exc)
-            print("PROVIDER HEALTH:", source, "FAILED |", repr(exc))
+    try:
+        board = fetch_live_matches()
+        print("PROVIDER HEALTH: skyfair OK | live rows:", len(board))
+    except Exception as exc:
+        raise SystemExit("SKYFAIR LIVE BOARD FAILED; no absence/finished conclusion is valid: " + repr(exc))
 
-    if not healthy:
-        raise SystemExit("ALL LIVE SCORE PROVIDERS FAILED; no absence/finished conclusion is valid.")
-
-    assigned = {}
-    ambiguous_by_source = {}
-    for source in healthy:
-        source_assigned, source_ambiguous = assign_source_matches(watchlist, boards[source], source)
-        assigned[source] = source_assigned
-        ambiguous_by_source[source] = source_ambiguous
-
+    assigned, ambiguous = assign_source_matches(watchlist, board)
     alerted = _load_history()
     sent = checked = not_visible = ambiguous_count = 0
+
     for row in watchlist:
-        match_hits = []
-        row_ambiguous = False
-        for source in healthy:
-            if row["match_id"] in ambiguous_by_source[source]:
-                row_ambiguous = True
-                print("SOURCE MATCH AMBIGUOUS; OTHER PROVIDERS WILL STILL BE USED:", source, "|", row["line"])
-                continue
-            hits = assigned[source].get(row["match_id"], [])
-            if len(hits) > 1:
-                row_ambiguous = True
-                print("SOURCE HAS MULTIPLE MATCH HITS; OTHER PROVIDERS WILL STILL BE USED:", source, "|", row["line"])
-            elif len(hits) == 1:
-                match_hits.append((source, hits[0]))
-        if not match_hits:
-            if row_ambiguous:
-                ambiguous_count += 1
-                print("SKIP: NO PROVIDER COULD UNIQUELY IDENTIFY THIS MATCH:", row["line"])
-            else:
-                not_visible += 1
-                print("NOT VISIBLE ON ANY HEALTHY LIVE BOARD:", row["line"])
+        if row["match_id"] in ambiguous:
+            ambiguous_count += 1
+            print("SKIP: SKYFAIR MATCH IDENTITY AMBIGUOUS:", row["line"])
             continue
-        checked += 1
-        candidates = [
-            (source, match) for source, match in match_hits
-            if is_source_candidate(source, match, row.get("tournament", ""))
-        ]
-        event_keys = {str(getattr(match, "event_key", "")) for _, match in match_hits}
-        if row["match_id"] in alerted or any(key and key in alerted for key in event_keys):
-            print("SKIP ALREADY ALERTED:", row["line"])
-            continue
-        if not candidates:
-            details = " ; ".join(
-                source + ": sets=" + str(getattr(match, "sets", ()))
-                + ", set_scores=" + str(getattr(match, "set_scores", ()))
-                for source, match in match_hits
-            )
-            print("NO VERIFIED DECIDER:", row["line"], "|", details)
+        hits = assigned.get(row["match_id"], [])
+        if len(hits) != 1:
+            not_visible += 1
+            print("NOT VISIBLE ON SKYFAIR LIVE BOARD:", row["line"], "| hits:", len(hits))
             continue
 
-        # One trusted provider is sufficient. If both report the decider, include both in the alert.
-        source_names = ", ".join(source for source, _ in candidates)
-        primary_source, primary = candidates[0]
+        checked += 1
+        match = hits[0]
+        event_key = str(getattr(match, "event_key", "") or "")
+        if row["match_id"] in alerted or (event_key and event_key in alerted):
+            print("SKIP ALREADY ALERTED:", row["line"])
+            continue
+        if not is_deciding_set_started(match, row.get("tournament", "")):
+            print(
+                "NO VERIFIED DECIDER:", row["line"],
+                "| sets:", getattr(match, "sets", ()),
+                "| set_scores:", getattr(match, "set_scores", ()),
+            )
+            continue
+
         message = (
-            "🎾 DECIDING SET STARTED\n\n"
+            "🎾 DECIDING SET STARTED\\n\\n"
             + row["p1"] + " vs " + row["p2"]
-            + "\nScore: " + _score_text(primary)
-            + "\nTournament: " + (row.get("tournament") or "Unspecified")
-            + "\nVerified source: " + source_names
+            + "\\nScore: " + _score_text(match)
+            + "\\nTournament: " + (row.get("tournament") or "Unspecified")
+            + "\\nVerified source: SkyFair"
         )
-        # Persist the idempotency key immediately after Telegram's positive API acknowledgement.
         send_telegram_message(token, chat_id, message)
         alerted.add(row["match_id"])
-        alerted.update(key for key in event_keys if key)
+        if event_key:
+            alerted.add(event_key)
         _save_history(alerted)
         sent += 1
-        print("TELEGRAM CONFIRMED SENT:", row["line"], "| sources:", source_names)
+        print("TELEGRAM CONFIRMED SENT:", row["line"], "| source: skyfair")
 
     _save_history(alerted)
     print(
         "RESOURCE A SUMMARY:",
         "watchlist =", len(watchlist),
-        "| healthy providers =", ",".join(healthy),
-        "| failed providers =", ",".join(failures) if failures else "none",
+        "| provider = skyfair",
         "| matched watched events =", checked,
         "| not visible =", not_visible,
         "| ambiguous =", ambiguous_count,
         "| alerts API-confirmed =", sent,
     )
-    for source, reason in failures.items():
-        print("PROVIDER FAILURE DETAIL:", source, "|", reason)
 
 
 if __name__ == "__main__":

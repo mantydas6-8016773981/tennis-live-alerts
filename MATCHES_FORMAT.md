@@ -1,6 +1,6 @@
 # Matches.txt format
 
-`Matches.txt` is the single master watchlist. Resource A (TennisStats247) and Resource B (TennisExplorer) are compiled independently from it; do not edit the generated JSON files by hand.
+`Matches.txt` is the single master watchlist. Resource A (SkyFair) and Resource B (TennisExplorer with SkyFair fallback) are compiled from it; do not edit the generated JSON files by hand.
 
 ## Preferred format: group rows by tournament
 
@@ -25,14 +25,14 @@ A tournament section applies to subsequent two-column player rows until another 
 
 ## Mandatory tournament identity
 
-Every **new** match must include its tournament name. Use a tournament section or a three-column row. New two-column rows without a tournament are rejected by intake. Tournament names are not guessed from player names.
+Every new match must include its tournament name. Use a tournament section or a three-column row. New two-column rows without a tournament are rejected by intake. Tournament names are not guessed from player names.
 
-Older two-column rows already in the master are temporarily retained while they are safely backfilled from source records. They are explicitly counted as unresolved and are not considered tournament-grouped. The goal is zero unlabeled rows; a single "Tournament not specified" bucket is not an acceptable final state.
+Existing legacy rows are retained as written; no TennisStats247 lookup or automated provider-based tournament backfill is performed.
 
 ## Matching and safety
 
 - Tournament labels are compared conservatively after normalization.
-- A supplied tournament must match the source tournament; missing or mismatched source tournament metadata is not accepted.
+- A supplied tournament must match source tournament metadata when the source publishes it.
 - Both resources receive the same master match identities, but in their own provider-specific schemas.
 - The same player pair may appear in different tournaments and receives a distinct match ID.
-- Resource B removes a row only after full player-name verification, tournament verification when provided, and a complete final score.
+- Resource B removes a row only after player-name verification, tournament verification when provided, and a complete final score or a unique explicit SkyFair winner record.

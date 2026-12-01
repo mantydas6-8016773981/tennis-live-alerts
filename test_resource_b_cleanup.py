@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import requests
-from cleanup_tennisstats247_matches import fetch_verified_matches
+from cleanup_completed_matches import fetch_verified_matches
 from skyfair_source import fetch_recent_results
 
 
@@ -22,40 +22,40 @@ def row(p1="Breno Braga", p2="Maxime Janvier", tournament="Temuco Challenger", m
 
 
 class ResourceBCleanupTests(unittest.TestCase):
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_explicit_winner_and_unique_player_pair_verified(self, fetch):
         fetch.return_value = [FakeResult()]
         self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_winner_not_in_player_pair_rejected(self, fetch):
         fetch.return_value = [FakeResult(winner="Other Player")]
         self.assertEqual(fetch_verified_matches([row()]), {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_duplicate_result_rows_are_ambiguous(self, fetch):
         fetch.return_value = [FakeResult(), FakeResult(date="2026/11/29 10:00")]
         self.assertEqual(fetch_verified_matches([row()]), {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results", return_value=[])
+    @patch("cleanup_completed_matches.fetch_recent_results", return_value=[])
     def test_missing_result_is_retained(self, fetch):
         self.assertEqual(fetch_verified_matches([row()]), {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results", side_effect=RuntimeError("SkyFair HTTP 503"))
+    @patch("cleanup_completed_matches.fetch_recent_results", side_effect=RuntimeError("SkyFair HTTP 503"))
     def test_skyfair_outage_fails_closed_and_retains_matches(self, fetch):
         self.assertEqual(fetch_verified_matches([row()]), {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_reversed_player_order_verified(self, fetch):
         fetch.return_value = [FakeResult("Maxime Janvier", "Breno Braga", "Breno Braga")]
         self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_abbreviated_result_names_verified_when_pair_is_unique(self, fetch):
         fetch.return_value = [FakeResult("B Braga", "M Janvier", "B Braga")]
         self.assertEqual(list(fetch_verified_matches([row()])), ["id1"])
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_short_surname_only_result_is_ambiguous_when_not_unique(self, fetch):
         fetch.return_value = [FakeResult("Braga", "Janvier", "Braga")]
         rows = [
@@ -64,7 +64,7 @@ class ResourceBCleanupTests(unittest.TestCase):
         ]
         self.assertEqual(fetch_verified_matches(rows), {})
 
-    @patch("cleanup_tennisstats247_matches.fetch_recent_results")
+    @patch("cleanup_completed_matches.fetch_recent_results")
     def test_same_pair_in_two_tournaments_is_ambiguous(self, fetch):
         fetch.return_value = [FakeResult()]
         rows = [row(match_id="id1"), row(tournament="Other Event", match_id="id2")]

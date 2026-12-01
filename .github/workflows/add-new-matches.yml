@@ -10,7 +10,6 @@ on:
       - "match_processing.py"
       - "match_identity.py"
       - "test_add_new_matches.py"
-      - "backfill_tournaments.py"
       - ".github/workflows/add-new-matches.yml"
 
 permissions:
@@ -35,8 +34,6 @@ jobs:
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_add_new_matches.py
           python -m unittest -v test_match_processing.py
-      - name: Backfill legacy tournament names from unique TennisStats247 records
-        run: python3 backfill_tournaments.py
       - name: Archive batch, update master and compile both resource inputs
         run: python3 add_new_matches.py
       - name: Commit master, archived batch, inbox and compiled resource inputs
