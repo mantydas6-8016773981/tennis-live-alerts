@@ -3,7 +3,7 @@ from pathlib import Path
 
 from match_identity import normalize_name
 from match_processing import compile_match_outputs, load_resource_matches
-from skyfair_source import fetch_recent_results, is_confirmed_finished_result
+from skyfair_source import fetch_recent_results, is_confirmed_finished_result, source_player_matches
 
 MASTER = Path("Matches.txt")
 
@@ -23,13 +23,23 @@ def load_cleanup_watchlist():
 
 
 def _name_matches(wanted, source):
+    """Match full, reversed, surname-tail, and abbreviated provider labels."""
     wanted_norm = normalize_name(wanted)
     source_norm = normalize_name(source)
-    words = " ".join(str(source or "").split()).split()
+    if not wanted_norm or not source_norm:
+        return False
+    words = source_norm.split()
     variants = {source_norm}
     if len(words) > 1:
         variants.add(normalize_name(" ".join(reversed(words))))
-    return wanted_norm in variants
+    if wanted_norm in variants:
+        return True
+    # Result cards sometimes shorten first names to initials or truncate them.
+    # Check both directions because either the watchlist or provider may be shorter.
+    return (
+        source_player_matches(wanted_norm, source_norm)
+        or source_player_matches(source_norm, wanted_norm)
+    )
 
 
 def _same_pair(row, result):
