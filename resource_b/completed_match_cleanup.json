@@ -2,8 +2,309 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "match_count": 0,
-  "tournament_groups": [],
-  "matches": []
+  "master_sha256": "6f6359df9045fe0f441efdab67a4f894fbbaead5405806857ae7fa5b336a52a4",
+  "match_count": 9,
+  "tournament_groups": [
+    {
+      "tournament_name": "Angers",
+      "match_ids": [
+        "cef1bb855cc075ea8c2dc2e44299a287e15e5a598a5956f491d3e9dd1399de6c"
+      ]
+    },
+    {
+      "tournament_name": "Bogota Challenger",
+      "match_ids": [
+        "77ef2ef1712b1dc83e6af1b0063311715f60c18990ad97dca88c8eb414002bc7",
+        "bcbc163ab0269a1c54a79dd8d68c07f4c57706879fddbeed4b16cb51bff2bf6b",
+        "be1e7aefc18f58460852c59a2126e3b880d7efaa8f2270f9c9d2e0746a7da541",
+        "d0e5ba4fe05ee825da4adb0a2ec5cb258e9f61a9bba31129c393014e4e9689ba",
+        "d7f86c3cbd35e1fca1c10553390f80d93223f095ab7baea503e2fad690c573b6"
+      ]
+    },
+    {
+      "tournament_name": "Quito Open",
+      "match_ids": [
+        "00eb2593db4f8085f6335276fa117a688e81b45965292ce26da59bb28a0b5586",
+        "c63595baba6dfaecc7418ce9c08fd05315e9e95868f9e22f1d757dcc9a9e8c84"
+      ]
+    },
+    {
+      "tournament_name": "Temuco Challenger",
+      "match_ids": [
+        "7c65427655d4a5d4899676f88a7af7b64d2a734dd9be0ae9d1ea0b939864e95a"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "be1e7aefc18f58460852c59a2126e3b880d7efaa8f2270f9c9d2e0746a7da541",
+      "tournament_name": "Bogota Challenger",
+      "tournament_group": "Bogota Challenger",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "identity_key": [
+        "juan sebastian osorio",
+        "miguel tobon"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Juan Sebastian Osorio",
+      "competitor_b": "Miguel Tobon",
+      "lookup": {
+        "tournament_name": "Bogota Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Juan Sebastian Osorio",
+          "Miguel Tobon"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "77ef2ef1712b1dc83e6af1b0063311715f60c18990ad97dca88c8eb414002bc7",
+      "tournament_name": "Bogota Challenger",
+      "tournament_group": "Bogota Challenger",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "identity_key": [
+        "andrey chepelev",
+        "radu david turcanu"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Radu David Turcanu",
+      "competitor_b": "Andrey Chepelev",
+      "lookup": {
+        "tournament_name": "Bogota Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Radu David Turcanu",
+          "Andrey Chepelev"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d0e5ba4fe05ee825da4adb0a2ec5cb258e9f61a9bba31129c393014e4e9689ba",
+      "tournament_name": "Bogota Challenger",
+      "tournament_group": "Bogota Challenger",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "identity_key": [
+        "mateus alves",
+        "valerio aboian"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Valerio Aboian",
+      "competitor_b": "Mateus Alves",
+      "lookup": {
+        "tournament_name": "Bogota Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Valerio Aboian",
+          "Mateus Alves"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d7f86c3cbd35e1fca1c10553390f80d93223f095ab7baea503e2fad690c573b6",
+      "tournament_name": "Bogota Challenger",
+      "tournament_group": "Bogota Challenger",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "identity_key": [
+        "johan alexander rodriguez rodriguez",
+        "lucas andrade da silva"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Lucas Andrade Da Silva",
+      "competitor_b": "Johan Alexander Rodriguez Rodriguez",
+      "lookup": {
+        "tournament_name": "Bogota Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lucas Andrade Da Silva",
+          "Johan Alexander Rodriguez Rodriguez"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "bcbc163ab0269a1c54a79dd8d68c07f4c57706879fddbeed4b16cb51bff2bf6b",
+      "tournament_name": "Bogota Challenger",
+      "tournament_group": "Bogota Challenger",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "identity_key": [
+        "adhithya ganesan",
+        "franco agamenone"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Adhithya Ganesan",
+      "competitor_b": "Franco Agamenone",
+      "lookup": {
+        "tournament_name": "Bogota Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Adhithya Ganesan",
+          "Franco Agamenone"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "c63595baba6dfaecc7418ce9c08fd05315e9e95868f9e22f1d757dcc9a9e8c84",
+      "tournament_name": "Quito Open",
+      "tournament_group": "Quito Open",
+      "tournament_key": "wta 125 quito",
+      "identity_key": [
+        "valeriya strakhova",
+        "vivian wolff"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Vivian Wolff",
+      "competitor_b": "Valeriya Strakhova",
+      "lookup": {
+        "tournament_name": "Quito Open",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Vivian Wolff",
+          "Valeriya Strakhova"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "00eb2593db4f8085f6335276fa117a688e81b45965292ce26da59bb28a0b5586",
+      "tournament_name": "Quito Open",
+      "tournament_group": "Quito Open",
+      "tournament_key": "wta 125 quito",
+      "identity_key": [
+        "alexandra osborne",
+        "mell reasco gonzalez"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Mell Reasco Gonzalez",
+      "competitor_b": "Alexandra Osborne",
+      "lookup": {
+        "tournament_name": "Quito Open",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Mell Reasco Gonzalez",
+          "Alexandra Osborne"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "cef1bb855cc075ea8c2dc2e44299a287e15e5a598a5956f491d3e9dd1399de6c",
+      "tournament_name": "Angers",
+      "tournament_group": "Angers",
+      "tournament_key": "open in arte angers loire",
+      "identity_key": [
+        "alice tubello",
+        "oceane dodin"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Alice Tubello",
+      "competitor_b": "Oceane Dodin",
+      "lookup": {
+        "tournament_name": "Angers",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Alice Tubello",
+          "Oceane Dodin"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "7c65427655d4a5d4899676f88a7af7b64d2a734dd9be0ae9d1ea0b939864e95a",
+      "tournament_name": "Temuco Challenger",
+      "tournament_group": "Temuco Challenger",
+      "tournament_key": "dove men care challenger de temuco",
+      "identity_key": [
+        "axel nefve",
+        "victor pagotto"
+      ],
+      "provider": "skyfair247",
+      "competitor_a": "Axel Nefve",
+      "competitor_b": "Victor Pagotto",
+      "lookup": {
+        "tournament_name": "Temuco Challenger",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Axel Nefve",
+          "Victor Pagotto"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    }
+  ]
 }
