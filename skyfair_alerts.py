@@ -80,7 +80,7 @@ def _load_history():
 
 
 def _save_history(alerted):
-    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\\n", encoding="utf-8")
+    HISTORY.write_text(json.dumps(sorted(alerted), indent=2) + "\n", encoding="utf-8")
 
 
 def _score_text(match):
@@ -136,11 +136,11 @@ def main():
             continue
 
         message = (
-            "🎾 DECIDING SET STARTED\\n\\n"
+            "🎾 DECIDING SET STARTED\n\n"
             + row["p1"] + " vs " + row["p2"]
-            + "\\nScore: " + _score_text(match)
-            + "\\nTournament: " + (row.get("tournament") or "Unspecified")
-            + "\\nVerified source: SkyFair"
+            + "\nScore: " + _score_text(match)
+            + "\nTournament: " + (row.get("tournament") or "Unspecified")
+            + "\nVerified source: SkyFair"
         )
         send_telegram_message(token, chat_id, message)
         alerted.add(row["match_id"])
