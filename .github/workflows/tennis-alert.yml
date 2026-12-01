@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "skyfair247_alert.py"
+      - "test_resource_a_final_results.py"
       - "match_processing.py"
       - "match_identity.py"
       - "resource_a/deciding_set_matches.json"
@@ -29,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test Resource A final-result handoff
+        run: python -m unittest -v test_resource_a_final_results.py
       - name: Verify feed and match matching without sending alerts
         run: python skyfair247_alert.py --dry-run
       - name: Monitor live scores and send deciding-set Telegram alerts
