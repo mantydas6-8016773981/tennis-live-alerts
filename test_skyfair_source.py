@@ -159,6 +159,21 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].set_scores, ())
         self.assertFalse(is_deciding_set_started(matches[0], "Chisinau Challenger"))
 
+
+    def test_paldanius_ivanov_live_third_set_score_is_parsed(self):
+        html = """
+        <html><body><h2>Tennis</h2>
+        <a href="/event?id=pal-ivan">In-Play Paldanius, O 1) 0 - 0 (1) Ivanov, I</a>
+        </body></html>
+        """
+        match = parse_live_board(html)[0]
+        self.assertEqual((match.player1, match.player2), ("Paldanius, O", "Ivanov, I"))
+        self.assertEqual(match.sets, (1, 1))
+        self.assertEqual(match.set_scores, ("1-1", "0-0"))
+        self.assertTrue(is_deciding_set_started(match, "ATP Challenger Trnava"))
+        self.assertTrue(source_player_matches("Oskari Paldanius", match.player1))
+        self.assertTrue(source_player_matches("Ivan Ivanov", match.player2))
+
     def test_short_names_match_full_names(self):
         self.assertTrue(source_player_matches("Alvaro Guillen Meza", "Guillen Meza"))
         self.assertTrue(source_player_matches("Stefan Horia Haita", "S Haita"))
