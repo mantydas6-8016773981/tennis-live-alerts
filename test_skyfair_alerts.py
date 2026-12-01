@@ -28,6 +28,14 @@ class SkyFairAlertTests(unittest.TestCase):
         self.assertEqual(assigned, {})
         self.assertEqual(ambiguous, {"id1", "id2"})
 
+
+    def test_paldanius_ivanov_pair_matches_master_watchlist(self):
+        match = SimpleNamespace(player1="Paldanius, O", player2="Ivanov, I")
+        watch = row("pal-ivan", "Oskari Paldanius", "Ivan Ivanov")
+        assigned, ambiguous = assign_source_matches([watch], [match])
+        self.assertFalse(ambiguous)
+        self.assertEqual(len(assigned["pal-ivan"]), 1)
+
     def test_skyfair_bo3_decider_candidate(self):
         match = SimpleNamespace(
             status="live", match_format="BO3", sets=(1, 1),
