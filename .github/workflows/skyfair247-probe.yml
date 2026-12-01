@@ -85,3 +85,49 @@ jobs:
           print("SCORE_RESULT_KEYS_FOUND",sorted(score_keys))
           print("PUBLIC_API_PROBE_COMPLETE")
           PY
+
+      - name: Test public guest realtime socket
+        run: |
+          python -m pip install --quiet "python-socketio[client]"
+          python - <<'PY'
+          import json, time, socketio
+          sio=socketio.Client(logger=False, engineio_logger=False, reconnection=False)
+          counts={"guestEvent":0,"clientEvent":0}
+          def inspect(name, payload):
+              counts[name]+=1
+              try:
+                  obj=json.loads(payload) if isinstance(payload,str) else payload
+              except Exception:
+                  obj={"raw_type":type(payload).__name__}
+              if isinstance(obj,dict):
+                  print("SOCKET_EVENT",name,"KEYS",sorted(obj.keys())[:80],
+                        "MESSAGE_TYPE",obj.get("messageType"),
+                        "EVENT_ID",obj.get("eventId"),
+                        "SPORT_ID",obj.get("sportId"),
+                        "PLAYER1",obj.get("runnerName1"),
+                        "PLAYER2",obj.get("runnerName2"))
+              else:
+                  print("SOCKET_EVENT",name,"PAYLOAD_TYPE",type(obj).__name__)
+          @sio.event
+          def connect():
+              print("GUEST_SOCKET_CONNECTED",True)
+          @sio.event
+          def connect_error(data):
+              print("GUEST_SOCKET_CONNECT_ERROR",str(data)[:300])
+          @sio.event
+          def disconnect():
+              print("GUEST_SOCKET_DISCONNECTED",True)
+          sio.on("guestEvent",lambda data:inspect("guestEvent",data))
+          sio.on("clientEvent",lambda data:inspect("clientEvent",data))
+          try:
+              sio.connect("https://sky.api247.live?id=",transports=["websocket"],
+                          socketio_path="pubsub/socket.io",wait_timeout=12)
+              print("GUEST_SOCKET_WAIT_SECONDS",25)
+              time.sleep(25)
+          except Exception as exc:
+              print("GUEST_SOCKET_PROBE_ERROR",type(exc).__name__,str(exc)[:400])
+          finally:
+              if sio.connected: sio.disconnect()
+          print("GUEST_SOCKET_EVENT_COUNTS",counts)
+          print("GUEST_SOCKET_PROBE_COMPLETE")
+          PY
