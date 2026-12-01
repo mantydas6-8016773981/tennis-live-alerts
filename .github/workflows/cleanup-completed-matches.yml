@@ -9,6 +9,9 @@ on:
     paths:
       - ".github/workflows/cleanup-completed-matches.yml"
       - "resource_b/cleanup_completed_matches.py"
+  workflow_run:
+    workflows: ["Skyfair247 Live Tennis Deciding-Set Alerts"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -19,6 +22,7 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
