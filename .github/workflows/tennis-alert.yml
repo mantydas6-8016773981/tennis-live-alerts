@@ -9,13 +9,13 @@ on:
       - "Matches.txt"
       - "match_processing.py"
       - "skyfair_source.py"
+      - "tennisstats_source.py"
       - "test_skyfair_source.py"
       - "test_skyfair_alerts.py"
+      - "test_tennisstats_source.py"
+      - "test_multi_source_alerts.py"
       - "test_match_processing.py"
       - "skyfair_alerts.py"
-      - "tennisstats247_alerts.py"
-      - "tennisstats_source.py"
-      - "test_tennisstats247_alerts.py"
       - "match_identity.py"
       - "test_match_identity.py"
       - "source_name_aliases.json"
@@ -41,28 +41,27 @@ jobs:
         run: pip install requests beautifulsoup4
       - name: Run all tests
         run: python -m unittest discover -v
-      - name: Check for deciding-set alerts (SkyFair)
+      - name: Poll independent live-score providers and send Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub scheduled workflows have a 5-minute minimum. Keep this job
-          # active and re-check the live board once per minute between schedules.
+          # GitHub cron has a 5-minute minimum. Poll once per minute during this run.
           poll_failures=0
           for poll in 1 2 3 4 5; do
-            echo "RESOURCE A LIVE POLL $poll/5"
+            echo "RESOURCE A MULTI-SOURCE POLL $poll/5"
             if python skyfair_alerts.py; then
               echo "RESOURCE A POLL $poll COMPLETED"
             else
               poll_status=$?
               poll_failures=$((poll_failures + 1))
-              echo "::warning::Resource A poll $poll failed with exit code $poll_status; later polls will still run."
+              echo "::warning::Resource A poll $poll failed with exit code $poll_status; subsequent polls will continue."
             fi
             if [ "$poll" -lt 5 ]; then sleep 60; fi
           done
           if [ "$poll_failures" -gt 0 ]; then
-            echo "::error::$poll_failures Resource A poll(s) failed. Review provider/Telegram logs."
+            echo "::error::$poll_failures Resource A poll(s) failed. Inspect provider and Telegram logs."
             exit 1
           fi
       - name: Save alert history
@@ -71,7 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add alerted_matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update Resource A alert history"
+            git commit -m "Update multi-source alert history"
             for attempt in 1 2 3 4; do
               git pull --rebase origin main
               if git push; then exit 0; fi
