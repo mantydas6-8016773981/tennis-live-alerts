@@ -129,7 +129,7 @@ def scan_once(dry_run=False):
             "🎾 DECIDING SET STARTED\n"
             f"{row.get('runnerName1')} vs {row.get('runnerName2')}\n"
             f"Tournament: {row.get('CompetionName') or matched.get('tournament_name')}\n"
-            f"Score: 1 set each | {left_games}-{right_games} games\n"
+            f"Score: 1-1 sets | {left_games}-{right_games} games\n"
         )
         if dry_run:
             print("DRY_RUN_ALERT", message.replace("\n", " | "))
