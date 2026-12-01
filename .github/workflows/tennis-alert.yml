@@ -48,11 +48,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub cron has a 5-minute minimum. Poll five times per run,
-          # 45 seconds apart, while keeping the run comfortably below 5 minutes.
+          # GitHub cron has a 5-minute minimum. Bound each request in the
+          # adapter and use eight short-interval checks within each run.
           poll_failures=0
-          for poll in 1 2 3 4 5; do
-            echo "SKYFAIR RESOURCE A POLL $poll/5"
+          for poll in 1 2 3 4 5 6 7 8; do
+            echo "SKYFAIR RESOURCE A POLL $poll/8"
             if python skyfair_alerts.py; then
               echo "SKYFAIR POLL $poll COMPLETED"
             else
@@ -60,7 +60,7 @@ jobs:
               poll_failures=$((poll_failures + 1))
               echo "::warning::SkyFair poll $poll failed with exit code $poll_status; subsequent polls will continue."
             fi
-            if [ "$poll" -lt 5 ]; then sleep 45; fi
+            if [ "$poll" -lt 8 ]; then sleep 20; fi
           done
           if [ "$poll_failures" -gt 0 ]; then
             echo "::error::$poll_failures SkyFair poll(s) failed. Inspect provider and Telegram logs."
