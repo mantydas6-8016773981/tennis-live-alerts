@@ -315,5 +315,6 @@
         "send_once_per_event": true
       }
     }
-  ]
+  ],
+  "import_batch": "2026-12-02"
 }
