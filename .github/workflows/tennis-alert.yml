@@ -11,7 +11,6 @@ on:
       - "skyfair_source.py"
       - "tennisstats_source.py"
       - "test_skyfair_source.py"
-      - "test_skyfair_alerts.py"
       - "test_tennisstats_source.py"
       - "test_multi_source_alerts.py"
       - "test_match_processing.py"
