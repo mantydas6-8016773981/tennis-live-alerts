@@ -1,6 +1,10 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
+
+import requests
 from cleanup_tennisstats247_matches import fetch_verified_matches
+from skyfair_source import fetch_recent_results
 
 
 class FakeResult:
@@ -47,6 +51,22 @@ class ResourceBCleanupTests(unittest.TestCase):
         fetch.return_value = [FakeResult()]
         rows = [row(match_id="id1"), row(tournament="Other Event", match_id="id2")]
         self.assertEqual(fetch_verified_matches(rows), {})
+
+    def test_results_fetch_retries_transient_http_failure(self):
+        class Response:
+            def __init__(self, status, html):
+                self.status_code, self.text = status, html
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise requests.HTTPError(str(self.status_code))
+        html = "<html><title>Result Board</title><body></body></html>"
+        session = SimpleNamespace(get=unittest.mock.Mock(side_effect=[
+            Response(503, ""), Response(200, html), Response(200, html)
+        ]))
+        sleeps = []
+        self.assertEqual(fetch_recent_results(session=session, sleep=sleeps.append), [])
+        self.assertEqual(session.get.call_count, 3)
+        self.assertEqual(sleeps, [1])
 
 
 if __name__ == "__main__":
