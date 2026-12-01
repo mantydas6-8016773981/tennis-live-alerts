@@ -6,8 +6,11 @@ from pathlib import Path
 import requests
 
 from match_processing import compile_match_outputs, load_resource_matches
-from skyfair_source import fetch_live_matches, is_deciding_set_started
-from skyfair_source import source_player_matches
+from skyfair_source import (
+    fetch_live_matches,
+    is_deciding_set_started,
+    source_player_matches,
+)
 
 HISTORY = Path("alerted_matches.json")
 
