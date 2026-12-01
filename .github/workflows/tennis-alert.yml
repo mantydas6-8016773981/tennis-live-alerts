@@ -1,17 +1,52 @@
-name: Skyfair247 Resource A — PAUSED pending score feed
+name: Skyfair247 Live Tennis Deciding-Set Alerts
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "skyfair247_alert.py"
+      - "match_processing.py"
+      - "match_identity.py"
+      - "resource_a/deciding_set_matches.json"
+      - ".github/workflows/tennis-alert.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: skyfair247-live-tennis-alerts
+  cancel-in-progress: false
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - name: Safety check
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify feed and match matching without sending alerts
+        run: python skyfair247_alert.py --dry-run
+      - name: Monitor live scores and send deciding-set Telegram alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POLL_MINUTES: "4"
+          POLL_INTERVAL_SECONDS: "30"
+        run: python skyfair247_alert.py
+      - name: Persist sent-event IDs to prevent duplicate alerts
         run: |
-          echo "Resource A is paused for provider migration."
-          echo "Skyfair247 public tennisData provides fixtures and odds, not verified set/game scores."
-          echo "No deciding-set alerts will be generated until a real score feed is integrated and tested."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resource_a/alerted_events.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Skyfair247 deciding-set alerts sent"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No new deciding-set alerts; sent-event state unchanged."
+          fi
