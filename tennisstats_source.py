@@ -316,10 +316,20 @@ def _enrich_with_tournament_data(matches, client):
 
 
 def fetch_live_board(session=None, wanted_pairs=None):
-    """Fetch only the current live-board cards; never replace their scores with stale detail data."""
+    """Fetch only the current live-board cards; reject unrecognised/blocked HTML."""
     client = session or requests.Session()
     response = client.get(BOARD_URL, headers={"User-Agent": USER_AGENT}, timeout=30)
     response.raise_for_status()
+    # A successful HTTP response is not enough: a block page or redesign can
+    # otherwise look like a valid empty live board and silently hide watched matches.
+    soup = BeautifulSoup(response.text, "html.parser")
+    if not soup.select_one("a.tournament-link[href]"):
+        preview = re.sub(r"\\s+", " ", soup.get_text(" ", strip=True))[:220]
+        raise RuntimeError(
+            "TennisStats247 response is not a recognisable tennis board "
+            "(no tournament links); refusing to treat it as an empty live feed. "
+            "Page text starts: " + preview
+        )
     matches = parse_board_html(response.text, response.url)
     if wanted_pairs is None:
         return matches
