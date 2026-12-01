@@ -59,7 +59,7 @@ class MatchIdentityTests(unittest.TestCase):
         ))
         self.assertIsNotNone(pair_key("Player One", "Player Two"))
 
-    def test_verified_tennisstats247_name_order_and_abbreviation_aliases(self):
+    def test_provider_name_order_and_abbreviation_aliases(self):
         self.assertTrue(same_match(
             "Rares Teodor Pieleanu", "Joshua Charlton",
             "Teodor Pieleanu Rares", "Joshua Charlton",
