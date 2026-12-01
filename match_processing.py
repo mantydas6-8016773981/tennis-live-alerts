@@ -157,8 +157,8 @@ def compile_match_outputs(master_path="Matches.txt"):
     print("TOURNAMENT-LABELED MATCHES:", specified)
     print("UNLABELED MATCHES:", len(rows) - specified)
     print("TOURNAMENT GROUPS:", len(alert_doc["tournament_groups"]))
-    print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: SKYFAIR")
-    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: SKYFAIR")
+    print("RESOURCE A MATCHES:", len(alert_matches), "| PROVIDER: SKYFAIR247")
+    print("RESOURCE B MATCHES:", len(cleanup_matches), "| PROVIDER: SKYFAIR247")
     print("IDENTICAL COVERAGE:", "PASS")
     print("MASTER SHA256:", master_digest)
     return alert_doc, cleanup_doc
@@ -210,8 +210,8 @@ def load_resource_matches(resource, master_path="Matches.txt"):
             raise ValueError("Resource manifest identities/order differ from Matches.txt.")
         return document
 
-    a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair")
-    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "skyfair")
+    a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair247")
+    b = read_and_validate(CLEANUP_OUTPUT, "completed_match_cleanup", "skyfair247")
     if a["master_sha256"] != b["master_sha256"] or [
         (m["match_id"], m["identity_key"], m.get("tournament_key", "")) for m in a["matches"]
     ] != [
