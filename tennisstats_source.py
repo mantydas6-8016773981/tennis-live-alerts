@@ -402,17 +402,17 @@ def fetch_board(session=None, wanted_pairs=None, include_tournament_history=Fals
 
 
 def _is_known_bo5_event(match: TennisStatsMatch) -> bool:
-    """Conservatively exclude men's Grand Slam singles when source format is absent."""
-    event = " ".join((
-        str(getattr(match, "tournament_name", "")),
-        str(getattr(match, "tournament_path", "")),
-    )).casefold()
+    """Exclude men's Grand Slam singles without accidentally excluding women's BO3."""
+    name = str(getattr(match, "tournament_name", "")).casefold()
+    path = str(getattr(match, "tournament_path", "")).casefold()
+    event = name + " " + path
     grand_slam = any(term in event for term in (
         "australian-open", "australian open", "roland-garros", "roland garros",
         "french-open", "french open", "wimbledon", "us-open", "us open",
     ))
-    mens_singles = any(term in event for term in ("men", "mens", "male", "singles"))
-    return grand_slam and mens_singles
+    women = bool(re.search(r"\\bwomen(?:'s)?\\b|\\bwomens\\b", event) or "/women/" in path)
+    men = bool(re.search(r"\\bmen(?:'s)?\\b|\\bmens\\b", event) or "/men/" in path)
+    return grand_slam and men and not women
 
 
 def is_deciding_set_started(match: TennisStatsMatch) -> bool:
