@@ -55,7 +55,7 @@ def send_telegram_message(token, chat_id, message, session=requests):
     response = session.post(
         "https://api.telegram.org/bot" + token + "/sendMessage",
         data={"chat_id": chat_id, "text": message},
-        timeout=20,
+        timeout=8,
     )
     try:
         payload = response.json()
