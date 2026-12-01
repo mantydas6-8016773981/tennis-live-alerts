@@ -2,9 +2,15 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair",
-  "master_sha256": "230d2512839d09377a69865e2d302eb9636d1be2826c22d32283afdcf2b5eb94",
-  "match_count": 43,
+  "master_sha256": "f3ae1f4d0a247d09ff583fba04dabe94ce76ade5e7dbfb3c41b6f34625bc7156",
+  "match_count": 44,
   "tournament_groups": [
+    {
+      "tournament_name": "Additional Matches (Tournament Unspecified)",
+      "match_ids": [
+        "3514f5271bbf70afdcafaca82e3f361fd5799f4bc83701e21377bc027583aef1"
+      ]
+    },
     {
       "tournament_name": "ATP Challenger Chisinau 2",
       "match_ids": [
@@ -1363,6 +1369,36 @@
         "competitor_names": [
           "Tatjana Maria",
           "Sol Ailin Larraya Guidi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "3514f5271bbf70afdcafaca82e3f361fd5799f4bc83701e21377bc027583aef1",
+      "tournament_name": "Additional Matches (Tournament Unspecified)",
+      "tournament_group": "Additional Matches (Tournament Unspecified)",
+      "tournament_key": "additional matches tournament unspecified",
+      "competitor_a": "Radu Albot",
+      "competitor_b": "Cem Ilkel",
+      "identity_key": [
+        "cem ilkel",
+        "radu albot"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Additional Matches (Tournament Unspecified)",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Radu Albot",
+          "Cem Ilkel"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
