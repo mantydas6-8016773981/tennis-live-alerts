@@ -2,8 +2,1378 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair",
-  "master_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "match_count": 0,
-  "tournament_groups": [],
-  "matches": []
+  "master_sha256": "230d2512839d09377a69865e2d302eb9636d1be2826c22d32283afdcf2b5eb94",
+  "match_count": 43,
+  "tournament_groups": [
+    {
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "match_ids": [
+        "6d9dfeec22cd3a810e25acc01c4398eb4327ac58f65ff2b51e503c4b43483035",
+        "a054b373d89e02dd17f08173efd293bc63da11d1f6f83e0bac3755af0cd15c0d",
+        "b66bfc45a936554b36850db0592a1bd533b181f92df37f398493fcbf23d6d7bc",
+        "e5fcdfb90c5c275bd4c4ae02bdf0137ec3f32ce27c808d988146cf8f9233afe9",
+        "f7e96d77c321d86bfba129aaad6d93518ef53315dc35f7b7c71683dd2913698d"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "match_ids": [
+        "0d3de74d09da65ab9be7677126e768fbd050385be5369d3d88d5ba54d3fe7ea4",
+        "11d4808b0ae69d617ef5395d4ed28d08c631ded79d827fd1947f9f4b0b33e034",
+        "50966d3e2c3b1ffbf2ee622c4f7bf070f7749d57144dae5af0372d180bd4ecc0",
+        "51ddf8124c38db12a964d0d1d37ef7490b359a75e17691070fbf82cfb3dd8922",
+        "9de7c321ac77d4a64ee42538ef3de12de55e769c6071b06bbb8ab97c7b567566",
+        "b90c7330eccfceb666e67d401a45cdc916fd651afbef04e16aa8708147a70411",
+        "bdf8557ececa2919538c4519ae20f0cd164f7cb891363cb7463c67f44872b52d",
+        "daf2405d797abf2587ad8109e1395df810bf392e912f057d6add56521c1de779",
+        "e843802d9ac9628a3c55d78119addd3d4ecddb32514b87645255584b4ec7b5d2",
+        "f523ec5237eaa77e64d0734aece9cb90378f3e4fcf006483d10b1cd39926d6a0"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "match_ids": [
+        "086b3d01855a5dcbf3fea03d9d872dd0e46c6bfe72fd634ba63d19939d8fd429",
+        "2cf8467912161c511d6152a73c9bed0a8d8abded16a3ea21b25d9ca9ba8908fb",
+        "45c7b3f28c3b5157b81253c89b671ef8cdc89c836a590a47776cc3b4112f4570",
+        "6fb23ae7d4277178c8da1218fe725e77960191dda20204a3861bb763e7cded46",
+        "7aa145d47d06cfe958242c832f6257a0f16fbc7943d583497315a35d761d4ea1",
+        "7c6949abb73d43957fca4f8f16e7bb22e6c38afd4ac34c2dd884ce7eec0031ca",
+        "8701b1d3d5e8a251b825462903b7036e70f0a706c6f0e9915812a23f4fcdb454"
+      ]
+    },
+    {
+      "tournament_name": "ATP Challenger Trnava",
+      "match_ids": [
+        "2c0c5fc36617118544f9a688ecae8eca5869daada18afc934dec60c0e3a90da9",
+        "8818b37897eb816104d54373b75c7f8624b39994cd4b50537ace62e2e5b0b648",
+        "973adfe7a2de4978908f3b3beb275fb1a637b87510cbbe411830e28f21b368d3",
+        "dba0f038fff02032d38eeefc2bc40cfe271c141ff9b99a53fc924aad8e2edbe4"
+      ]
+    },
+    {
+      "tournament_name": "Chisinau Indoors",
+      "match_ids": [
+        "53d8bf8064e1564f7c71fe7ed690ff8e1cac119efddb7ec0446357841917beae",
+        "90bfdec4ad099f25ff6bf66cf23bf1fadc796ff016e2e9c1fc0400eb01e9d1dc"
+      ]
+    },
+    {
+      "tournament_name": "Open In Arte Angers Loire",
+      "match_ids": [
+        "054ecbec54f527a3e71468352497c8dc7ae83579a5b251783e1bf9e1c5fb664c",
+        "544ccad2f836463e48d867ab1d9e3275c2a1adb7bf0a4b526d8d4be5a0d044b3",
+        "7d63ae5a962daf6a8287a6e0d4056edc785598f89bf781732cc90a8ca5daff29",
+        "8567528189a0f330971078cc52ae70d3228d0f3858cbfd2172f1779f75e60d28",
+        "db5dc61dc39516e71d324dff3ec5cdef6d229f64319c611ea25e353fab4cd050"
+      ]
+    },
+    {
+      "tournament_name": "WTA 125 Quito",
+      "match_ids": [
+        "065af253ec1fc7ac3840bf38a30f42d1e6f1d56f50df782cb91ae84ea672ee30",
+        "17ef9431ebceb33c2217161fa4b2d25c32457cbc1daf175d239ee5ae48cd25cd",
+        "68bde3af64353f0fc228cd78b89c821167292997eae21c460363fd9c6fe3a148",
+        "6a6e35201a90cdba1fefc1c3ba11dd94b2cc2a69fc3bea4dcf66fdd5b21c1a69",
+        "8e393bcbd3eade96c53219bf98306d82b935c8a3b2ed802f40c44f5dd686e521",
+        "95ef76f4249923694ac9154f07f769342d0adb83cdb434e61467fffa642087cb",
+        "afecc28c83534280328a9f580d3996d8f40395e086d90e11bd2cb5f76f807541",
+        "b1ba838730290b82d75411c661b5d0b719fb512e16e2635aa7b2d93f3c884bca",
+        "c63595baba6dfaecc7418ce9c08fd05315e9e95868f9e22f1d757dcc9a9e8c84",
+        "d09397aa8d5536f6a4294a50fae91f067c17d107534d1bb2c020876ca6681e55"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "11d4808b0ae69d617ef5395d4ed28d08c631ded79d827fd1947f9f4b0b33e034",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Yaroslav Demin",
+      "competitor_b": "Ioannis Xilas",
+      "identity_key": [
+        "ioannis xilas",
+        "yaroslav demin"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Yaroslav Demin",
+          "Ioannis Xilas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e843802d9ac9628a3c55d78119addd3d4ecddb32514b87645255584b4ec7b5d2",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Philip Henning",
+      "competitor_b": "Petros Tsitsipas",
+      "identity_key": [
+        "petros tsitsipas",
+        "philip henning"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Philip Henning",
+          "Petros Tsitsipas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "51ddf8124c38db12a964d0d1d37ef7490b359a75e17691070fbf82cfb3dd8922",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Alexander Vasilev",
+      "competitor_b": "Andres Martin",
+      "identity_key": [
+        "alexander vasilev",
+        "andres martin"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Alexander Vasilev",
+          "Andres Martin"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "bdf8557ececa2919538c4519ae20f0cd164f7cb891363cb7463c67f44872b52d",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Michael Geerts",
+      "competitor_b": "Jacopo Vasami",
+      "identity_key": [
+        "jacopo vasami",
+        "michael geerts"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Michael Geerts",
+          "Jacopo Vasami"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "f523ec5237eaa77e64d0734aece9cb90378f3e4fcf006483d10b1cd39926d6a0",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Oleksii Krutykh",
+      "competitor_b": "Federico Arnaboldi",
+      "identity_key": [
+        "federico arnaboldi",
+        "oleksii krutykh"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oleksii Krutykh",
+          "Federico Arnaboldi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "0d3de74d09da65ab9be7677126e768fbd050385be5369d3d88d5ba54d3fe7ea4",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Georgii Kravchenko",
+      "competitor_b": "Ryan Peniston",
+      "identity_key": [
+        "georgii kravchenko",
+        "ryan peniston"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Georgii Kravchenko",
+          "Ryan Peniston"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "daf2405d797abf2587ad8109e1395df810bf392e912f057d6add56521c1de779",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Sergey Fomin",
+      "competitor_b": "Radu Mihai Papoe",
+      "identity_key": [
+        "radu mihai papoe",
+        "sergey fomin"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Sergey Fomin",
+          "Radu Mihai Papoe"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "50966d3e2c3b1ffbf2ee622c4f7bf070f7749d57144dae5af0372d180bd4ecc0",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Benjamin Pietri",
+      "competitor_b": "Tomas Curras Abasolo",
+      "identity_key": [
+        "benjamin pietri",
+        "tomas curras abasolo"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Benjamin Pietri",
+          "Tomas Curras Abasolo"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "9de7c321ac77d4a64ee42538ef3de12de55e769c6071b06bbb8ab97c7b567566",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Leo Raquillet",
+      "competitor_b": "Bruno Pujol Navarro",
+      "identity_key": [
+        "bruno pujol navarro",
+        "leo raquillet"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Leo Raquillet",
+          "Bruno Pujol Navarro"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b90c7330eccfceb666e67d401a45cdc916fd651afbef04e16aa8708147a70411",
+      "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_group": "ATP Challenger Hersonissos 5, Greece",
+      "tournament_key": "atp challenger hersonissos 5 greece",
+      "competitor_a": "Luca Castagnola",
+      "competitor_b": "Ioannis Kountourakis",
+      "identity_key": [
+        "ioannis kountourakis",
+        "luca castagnola"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Hersonissos 5, Greece",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Luca Castagnola",
+          "Ioannis Kountourakis"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "6d9dfeec22cd3a810e25acc01c4398eb4327ac58f65ff2b51e503c4b43483035",
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "tournament_group": "ATP Challenger Chisinau 2",
+      "tournament_key": "atp challenger chisinau 2",
+      "competitor_a": "Aidan McHugh",
+      "competitor_b": "Rares Teodor Pieleanu",
+      "identity_key": [
+        "aidan mchugh",
+        "rares teodor pieleanu"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Chisinau 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Aidan McHugh",
+          "Rares Teodor Pieleanu"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e5fcdfb90c5c275bd4c4ae02bdf0137ec3f32ce27c808d988146cf8f9233afe9",
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "tournament_group": "ATP Challenger Chisinau 2",
+      "tournament_key": "atp challenger chisinau 2",
+      "competitor_a": "Oleg Prihodko",
+      "competitor_b": "Johannus Monday",
+      "identity_key": [
+        "johannus monday",
+        "oleg prihodko"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Chisinau 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oleg Prihodko",
+          "Johannus Monday"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "f7e96d77c321d86bfba129aaad6d93518ef53315dc35f7b7c71683dd2913698d",
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "tournament_group": "ATP Challenger Chisinau 2",
+      "tournament_key": "atp challenger chisinau 2",
+      "competitor_a": "Niklas Guttau",
+      "competitor_b": "Thomas Faurel",
+      "identity_key": [
+        "niklas guttau",
+        "thomas faurel"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Chisinau 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Niklas Guttau",
+          "Thomas Faurel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "a054b373d89e02dd17f08173efd293bc63da11d1f6f83e0bac3755af0cd15c0d",
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "tournament_group": "ATP Challenger Chisinau 2",
+      "tournament_key": "atp challenger chisinau 2",
+      "competitor_a": "Patrick Schoen",
+      "competitor_b": "Luka Talan Lopatic",
+      "identity_key": [
+        "luka talan lopatic",
+        "patrick schoen"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Chisinau 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Patrick Schoen",
+          "Luka Talan Lopatic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b66bfc45a936554b36850db0592a1bd533b181f92df37f398493fcbf23d6d7bc",
+      "tournament_name": "ATP Challenger Chisinau 2",
+      "tournament_group": "ATP Challenger Chisinau 2",
+      "tournament_key": "atp challenger chisinau 2",
+      "competitor_a": "Lorenzo Rottoli",
+      "competitor_b": "Gabi Adrian Boitan",
+      "identity_key": [
+        "gabi adrian boitan",
+        "lorenzo rottoli"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Chisinau 2",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lorenzo Rottoli",
+          "Gabi Adrian Boitan"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "90bfdec4ad099f25ff6bf66cf23bf1fadc796ff016e2e9c1fc0400eb01e9d1dc",
+      "tournament_name": "Chisinau Indoors",
+      "tournament_group": "Chisinau Indoors",
+      "tournament_key": "chisinau indoors",
+      "competitor_a": "Benito Sanchez Martinez",
+      "competitor_b": "Aleksandre Bakshi",
+      "identity_key": [
+        "aleksandre bakshi",
+        "benito sanchez martinez"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Chisinau Indoors",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Benito Sanchez Martinez",
+          "Aleksandre Bakshi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "53d8bf8064e1564f7c71fe7ed690ff8e1cac119efddb7ec0446357841917beae",
+      "tournament_name": "Chisinau Indoors",
+      "tournament_group": "Chisinau Indoors",
+      "tournament_key": "chisinau indoors",
+      "competitor_a": "Kilian Feldbausch",
+      "competitor_b": "Tuncay Duran",
+      "identity_key": [
+        "kilian feldbausch",
+        "tuncay duran"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Chisinau Indoors",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Kilian Feldbausch",
+          "Tuncay Duran"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "6fb23ae7d4277178c8da1218fe725e77960191dda20204a3861bb763e7cded46",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Petr Bar Biryukov",
+      "competitor_b": "Viktor Durasovic",
+      "identity_key": [
+        "petr bar biryukov",
+        "viktor durasovic"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Petr Bar Biryukov",
+          "Viktor Durasovic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "7c6949abb73d43957fca4f8f16e7bb22e6c38afd4ac34c2dd884ce7eec0031ca",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Peter Makk",
+      "competitor_b": "Matteo Sciahbasi",
+      "identity_key": [
+        "matteo sciahbasi",
+        "peter makk"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Peter Makk",
+          "Matteo Sciahbasi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8701b1d3d5e8a251b825462903b7036e70f0a706c6f0e9915812a23f4fcdb454",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Giles Hussey",
+      "competitor_b": "Wojciech Marek",
+      "identity_key": [
+        "giles hussey",
+        "wojciech marek"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Giles Hussey",
+          "Wojciech Marek"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "086b3d01855a5dcbf3fea03d9d872dd0e46c6bfe72fd634ba63d19939d8fd429",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Jelle Sels",
+      "competitor_b": "Samir Hamza Reguig",
+      "identity_key": [
+        "jelle sels",
+        "samir hamza reguig"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Jelle Sels",
+          "Samir Hamza Reguig"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2cf8467912161c511d6152a73c9bed0a8d8abded16a3ea21b25d9ca9ba8908fb",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Adrian Oetzbach",
+      "competitor_b": "Paul Jubb",
+      "identity_key": [
+        "adrian oetzbach",
+        "paul jubb"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Adrian Oetzbach",
+          "Paul Jubb"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "7aa145d47d06cfe958242c832f6257a0f16fbc7943d583497315a35d761d4ea1",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Yurii Dzhavakian",
+      "competitor_b": "Matyas Cerny",
+      "identity_key": [
+        "matyas cerny",
+        "yurii dzhavakian"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Yurii Dzhavakian",
+          "Matyas Cerny"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "45c7b3f28c3b5157b81253c89b671ef8cdc89c836a590a47776cc3b4112f4570",
+      "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_group": "ATP Challenger Soma Bay 2, Egypt",
+      "tournament_key": "atp challenger soma bay 2 egypt",
+      "competitor_a": "Kacper Szymkowiak",
+      "competitor_b": "Leo Borg",
+      "identity_key": [
+        "kacper szymkowiak",
+        "leo borg"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Soma Bay 2, Egypt",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Kacper Szymkowiak",
+          "Leo Borg"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2c0c5fc36617118544f9a688ecae8eca5869daada18afc934dec60c0e3a90da9",
+      "tournament_name": "ATP Challenger Trnava",
+      "tournament_group": "ATP Challenger Trnava",
+      "tournament_key": "atp challenger trnava",
+      "competitor_a": "Max Wiskandt",
+      "competitor_b": "Dominik Recek",
+      "identity_key": [
+        "dominik recek",
+        "max wiskandt"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Trnava",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Max Wiskandt",
+          "Dominik Recek"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "dba0f038fff02032d38eeefc2bc40cfe271c141ff9b99a53fc924aad8e2edbe4",
+      "tournament_name": "ATP Challenger Trnava",
+      "tournament_group": "ATP Challenger Trnava",
+      "tournament_key": "atp challenger trnava",
+      "competitor_a": "Petr Brunclik",
+      "competitor_b": "Michael Savano",
+      "identity_key": [
+        "michael savano",
+        "petr brunclik"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Trnava",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Petr Brunclik",
+          "Michael Savano"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "973adfe7a2de4978908f3b3beb275fb1a637b87510cbbe411830e28f21b368d3",
+      "tournament_name": "ATP Challenger Trnava",
+      "tournament_group": "ATP Challenger Trnava",
+      "tournament_key": "atp challenger trnava",
+      "competitor_a": "Oskari Paldanius",
+      "competitor_b": "Ivan Ivanov",
+      "identity_key": [
+        "ivan ivanov",
+        "oskari paldanius"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Trnava",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oskari Paldanius",
+          "Ivan Ivanov"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8818b37897eb816104d54373b75c7f8624b39994cd4b50537ace62e2e5b0b648",
+      "tournament_name": "ATP Challenger Trnava",
+      "tournament_group": "ATP Challenger Trnava",
+      "tournament_key": "atp challenger trnava",
+      "competitor_a": "Vadym Ursu",
+      "competitor_b": "Stepan Baum",
+      "identity_key": [
+        "stepan baum",
+        "vadym ursu"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "ATP Challenger Trnava",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Vadym Ursu",
+          "Stepan Baum"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "7d63ae5a962daf6a8287a6e0d4056edc785598f89bf781732cc90a8ca5daff29",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Samira De Stefano",
+      "competitor_b": "Mina Hodzic",
+      "identity_key": [
+        "mina hodzic",
+        "samira de stefano"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Samira De Stefano",
+          "Mina Hodzic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "544ccad2f836463e48d867ab1d9e3275c2a1adb7bf0a4b526d8d4be5a0d044b3",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Rositsa Dencheva",
+      "competitor_b": "Weronika Falkowska",
+      "identity_key": [
+        "rositsa dencheva",
+        "weronika falkowska"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Rositsa Dencheva",
+          "Weronika Falkowska"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "db5dc61dc39516e71d324dff3ec5cdef6d229f64319c611ea25e353fab4cd050",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Lidia Encheva",
+      "competitor_b": "Greet Minnen",
+      "identity_key": [
+        "greet minnen",
+        "lidia encheva"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lidia Encheva",
+          "Greet Minnen"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "054ecbec54f527a3e71468352497c8dc7ae83579a5b251783e1bf9e1c5fb664c",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Elsa Jacquemot",
+      "competitor_b": "Liv Boulard",
+      "identity_key": [
+        "elsa jacquemot",
+        "liv boulard"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Elsa Jacquemot",
+          "Liv Boulard"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8567528189a0f330971078cc52ae70d3228d0f3858cbfd2172f1779f75e60d28",
+      "tournament_name": "Open In Arte Angers Loire",
+      "tournament_group": "Open In Arte Angers Loire",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Clervie Ngounoue",
+      "competitor_b": "Clara Burel",
+      "identity_key": [
+        "clara burel",
+        "clervie ngounoue"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "Open In Arte Angers Loire",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Clervie Ngounoue",
+          "Clara Burel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "95ef76f4249923694ac9154f07f769342d0adb83cdb434e61467fffa642087cb",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Valentina Vargas",
+      "competitor_b": "Laura Pigossi",
+      "identity_key": [
+        "laura pigossi",
+        "valentina vargas"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Valentina Vargas",
+          "Laura Pigossi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "afecc28c83534280328a9f580d3996d8f40395e086d90e11bd2cb5f76f807541",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Miriana Tona",
+      "competitor_b": "Despina Papamichail",
+      "identity_key": [
+        "despina papamichail",
+        "miriana tona"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Miriana Tona",
+          "Despina Papamichail"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b1ba838730290b82d75411c661b5d0b719fb512e16e2635aa7b2d93f3c884bca",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Julia Riera",
+      "competitor_b": "Justina Gonzalez Daniel",
+      "identity_key": [
+        "julia riera",
+        "justina gonzalez daniel"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Julia Riera",
+          "Justina Gonzalez Daniel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8e393bcbd3eade96c53219bf98306d82b935c8a3b2ed802f40c44f5dd686e521",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Ipek Oz",
+      "competitor_b": "Bianca Jolie Fernandez",
+      "identity_key": [
+        "bianca jolie fernandez",
+        "ipek oz"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ipek Oz",
+          "Bianca Jolie Fernandez"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "17ef9431ebceb33c2217161fa4b2d25c32457cbc1daf175d239ee5ae48cd25cd",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Varvara Lepchenko",
+      "competitor_b": "Abigail Rencheli",
+      "identity_key": [
+        "abigail rencheli",
+        "varvara lepchenko"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Varvara Lepchenko",
+          "Abigail Rencheli"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "68bde3af64353f0fc228cd78b89c821167292997eae21c460363fd9c6fe3a148",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Ayana Akli",
+      "competitor_b": "Diletta Cherubini",
+      "identity_key": [
+        "ayana akli",
+        "diletta cherubini"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ayana Akli",
+          "Diletta Cherubini"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "6a6e35201a90cdba1fefc1c3ba11dd94b2cc2a69fc3bea4dcf66fdd5b21c1a69",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Daria Egorova",
+      "competitor_b": "Darja Semenistaja",
+      "identity_key": [
+        "daria egorova",
+        "darja semenistaja"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Daria Egorova",
+          "Darja Semenistaja"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "c63595baba6dfaecc7418ce9c08fd05315e9e95868f9e22f1d757dcc9a9e8c84",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Vivian Wolff",
+      "competitor_b": "Valeriya Strakhova",
+      "identity_key": [
+        "valeriya strakhova",
+        "vivian wolff"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Vivian Wolff",
+          "Valeriya Strakhova"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d09397aa8d5536f6a4294a50fae91f067c17d107534d1bb2c020876ca6681e55",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Anastasia Zolotareva",
+      "competitor_b": "Laura Samson",
+      "identity_key": [
+        "anastasia zolotareva",
+        "laura samson"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Anastasia Zolotareva",
+          "Laura Samson"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "065af253ec1fc7ac3840bf38a30f42d1e6f1d56f50df782cb91ae84ea672ee30",
+      "tournament_name": "WTA 125 Quito",
+      "tournament_group": "WTA 125 Quito",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Tatjana Maria",
+      "competitor_b": "Sol Ailin Larraya Guidi",
+      "identity_key": [
+        "sol ailin larraya guidi",
+        "tatjana maria"
+      ],
+      "provider": "skyfair",
+      "lookup": {
+        "tournament_name": "WTA 125 Quito",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Tatjana Maria",
+          "Sol Ailin Larraya Guidi"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source_publishes_tournament_name": false,
+        "source_publishes_final_score": false,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    }
+  ]
 }
