@@ -30,7 +30,7 @@ jobs:
           import urllib.request
 
           URL = "https://sky.api247.live/api8/getskyfairallevents/2"
-          SCORE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
+          SCORE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
           FINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
 
           request = urllib.request.Request(
