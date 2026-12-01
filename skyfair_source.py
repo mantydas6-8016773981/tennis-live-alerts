@@ -91,9 +91,9 @@ def parse_live_board(html):
             direct_text = [str(node).strip() for node in strong.find_all(string=True, recursive=False) if str(node).strip()]
             event_id = str(row.get("data-game") or "").strip()
             score = _parse_score(score_node.get_text(" ", strip=True))
-            if len(direct_text) < 2 or not event_id or not score:
+            if len(direct_text) < 2 or not event_id:
                 continue
-            sets, set_scores = score
+            sets, set_scores = score if score else ((0, 0), ())
             parsed.append(SkyFairMatch(direct_text[0], direct_text[-1], "", "live", sets, set_scores, "BO3", "skyfair:" + event_id))
             seen.add(event_id)
     heading_tags = {"h1", "h2", "h3", "h4", "h5", "h6"}
