@@ -162,6 +162,10 @@ class SkyFairSourceTests(unittest.TestCase):
     def test_short_names_match_full_names(self):
         self.assertTrue(source_player_matches("Alvaro Guillen Meza", "Guillen Meza"))
         self.assertTrue(source_player_matches("Stefan Horia Haita", "S Haita"))
+        self.assertTrue(source_player_matches("Rares Teodor Pieleanu", "Teodor Pieleanu Rares"))
+        self.assertTrue(source_player_matches("Stefan Horia Haita", "Horia Haita Stefan"))
+        self.assertTrue(source_player_matches("Darya Khamutsianskaya", "Daria Khomutsianskaya"))
+        self.assertTrue(source_player_matches("Nicolas Villalon Valdes", "Villalon, N"))
         self.assertTrue(source_player_matches("Teodora Kostovic", "Te Kostovic"))
         self.assertTrue(source_player_matches("Manon Leonard", "M Leonard"))
         self.assertTrue(source_player_matches("Nicolas Jarry", "Jarry"))
