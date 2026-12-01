@@ -132,11 +132,11 @@ def main():
         raise SystemExit("ALL LIVE SCORE PROVIDERS FAILED; no absence/finished conclusion is valid.")
 
     assigned = {}
-    ambiguous = set()
+    ambiguous_by_source = {}
     for source in healthy:
         source_assigned, source_ambiguous = assign_source_matches(watchlist, boards[source], source)
         assigned[source] = source_assigned
-        ambiguous.update(source_ambiguous)
+        ambiguous_by_source[source] = source_ambiguous
 
     alerted = _load_history()
     sent = checked = not_visible = ambiguous_count = 0
@@ -144,21 +144,23 @@ def main():
         match_hits = []
         row_ambiguous = False
         for source in healthy:
-            if row["match_id"] in ambiguous:
+            if row["match_id"] in ambiguous_by_source[source]:
                 row_ambiguous = True
+                print("SOURCE MATCH AMBIGUOUS; OTHER PROVIDERS WILL STILL BE USED:", source, "|", row["line"])
                 continue
             hits = assigned[source].get(row["match_id"], [])
             if len(hits) > 1:
                 row_ambiguous = True
+                print("SOURCE HAS MULTIPLE MATCH HITS; OTHER PROVIDERS WILL STILL BE USED:", source, "|", row["line"])
             elif len(hits) == 1:
                 match_hits.append((source, hits[0]))
-        if row_ambiguous:
-            ambiguous_count += 1
-            print("SKIP AMBIGUOUS PROVIDER MATCH:", row["line"])
-            continue
         if not match_hits:
-            not_visible += 1
-            print("NOT VISIBLE ON ANY HEALTHY LIVE BOARD:", row["line"])
+            if row_ambiguous:
+                ambiguous_count += 1
+                print("SKIP: NO PROVIDER COULD UNIQUELY IDENTIFY THIS MATCH:", row["line"])
+            else:
+                not_visible += 1
+                print("NOT VISIBLE ON ANY HEALTHY LIVE BOARD:", row["line"])
             continue
         checked += 1
         candidates = [
