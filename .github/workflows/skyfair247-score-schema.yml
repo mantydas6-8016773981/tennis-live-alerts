@@ -1,0 +1,39 @@
+name: Skyfair247 Score Schema Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/skyfair247-score-schema.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect live tennis score payload schema
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url = "https://sky.api247.live/api8/getskyfairallevents/2"
+          req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+          with urllib.request.urlopen(req, timeout=25) as r:
+              payload=json.load(r)
+          print("ROOT_TYPE",type(payload).__name__)
+          if isinstance(payload,dict):
+              print("ROOT_KEYS",list(payload.keys())[:30])
+              rows=payload.get("2", payload.get("data", payload))
+          else:
+              rows=payload
+          if isinstance(rows,dict):
+              rows=list(rows.values())
+          if not isinstance(rows,list):
+              raise SystemExit("Unexpected tennis feed shape; refusing to guess")
+          print("ROW_COUNT",len(rows))
+          for i,row in enumerate(rows[:20]):
+              if not isinstance(row,dict): continue
+              print("ROW",i,json.dumps(row,ensure_ascii=False,sort_keys=True)[:2500])
+          PY
