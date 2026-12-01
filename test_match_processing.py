@@ -23,10 +23,10 @@ class MatchProcessingTests(unittest.TestCase):
                                  [x["competitor_a"] for x in b["matches"]])
                 self.assertIn("alert_rule", a["matches"][0])
                 self.assertIn("removal_rule", b["matches"][0])
-                self.assertEqual(a["provider"], "skyfair")
-                self.assertEqual(b["provider"], "skyfair")
-                self.assertEqual(a["matches"][0]["provider"], "skyfair")
-                self.assertEqual(b["matches"][0]["provider"], "skyfair")
+                self.assertEqual(a["provider"], "skyfair247")
+                self.assertEqual(b["provider"], "skyfair247")
+                self.assertEqual(a["matches"][0]["provider"], "skyfair247")
+                self.assertEqual(b["matches"][0]["provider"], "skyfair247")
                 self.assertEqual(len(load_resource_matches("alert", master)), 2)
                 self.assertEqual(len(load_resource_matches("cleanup", master)), 2)
             finally:
@@ -100,4 +100,4 @@ class MatchProcessingTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
-# This suite is also the gate for the Compile Both Match Resources workflow.
+# This suite is also the gate for the Skyfair247 resource compilation workflow.
