@@ -21,22 +21,17 @@ PLAIN_SCORE_RE = re.compile(r"^\s*(\d+)\s*-\s*(\d+)\s*$")
 FINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
 
 
-def fetch_rows():
-    request = urllib.request.Request(
-        FEED_URL,
-        headers={
-            "User-Agent": "Mozilla/5.0",
-            "Accept": "application/json",
-            "Origin": "https://www.faire247.live",
-            "Referer": "https://www.faire247.live/d/dash/inplay",
-            "Cache-Control": "no-cache",
-        },
-    )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        payload = json.load(response)
-    if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
-        raise RuntimeError("Skyfair247 in-play tennis feed schema changed; no matches were removed.")
-    return [row for row in payload["2"] if isinstance(row, dict)]
+FINAL_RESULTS_PATH = Path("resource_a/final_results.json")
+
+
+def load_resource_a_results():
+    if not FINAL_RESULTS_PATH.exists():
+        return []
+    data = json.loads(FINAL_RESULTS_PATH.read_text(encoding="utf-8"))
+    if (data.get("schema_version") != 1 or data.get("provider") != "skyfair247"
+            or not isinstance(data.get("results"), list)):
+        raise RuntimeError("Resource A final-results handoff is invalid; no matches were removed.")
+    return data["results"]
 
 
 def parse_terminal_score(value):
@@ -64,35 +59,32 @@ def load_audit():
     return data
 
 
-def resolve_candidates(rows, watchlist):
-    """Require a unique exact player pair AND matching tournament from the provider."""
-    by_pair = {}
-    for item in watchlist:
-        by_pair.setdefault(pair_key(item["competitor_a"], item["competitor_b"]), []).append(item)
-
+def resolve_candidates(results, watchlist):
+    """Validate Resource A's final-result handoff against Resource B's exact master identity."""
+    by_id = {item["match_id"]: item for item in watchlist}
     found = {}
-    for row in rows:
-        if str(row.get("sportId", "2")) != "2":
+    for source in results:
+        event_id = str(source.get("event_id") or "").strip()
+        match_id = str(source.get("match_id") or "").strip()
+        player1 = str(source.get("feed_player1") or "").strip()
+        player2 = str(source.get("feed_player2") or "").strip()
+        tournament = str(source.get("feed_tournament") or "").strip()
+        terminal = parse_terminal_score(source.get("raw_score"))
+        item = by_id.get(match_id)
+        if not event_id or not item or not player1 or not player2 or not tournament or not terminal:
+            print("RESOURCE_B_KEEP_INVALID_RESOURCE_A_RESULT", event_id or "NO_EVENT_ID", match_id)
             continue
-        terminal = parse_terminal_score(row.get("score"))
-        if not terminal:
-            continue
-        event_id = str(row.get("eventId") or "").strip()
-        player1 = str(row.get("runnerName1") or "").strip()
-        player2 = str(row.get("runnerName2") or "").strip()
-        tournament = str(row.get("CompetionName") or "").strip()
-        source_pair = pair_key(player1, player2)
-        if not event_id or not source_pair or not tournament:
-            print("KEEP_UNVERIFIED_TERMINAL_ROW", event_id or "NO_EVENT_ID", player1, player2, tournament, row.get("score"))
-            continue
-        pair_candidates = by_pair.get(source_pair, [])
-        matches = [item for item in pair_candidates if same_tournament(item.get("tournament_name", ""), tournament)]
-        if len(matches) != 1:
-            print("KEEP_AMBIGUOUS_OR_UNMATCHED_RESULT", event_id, player1, player2, tournament, row.get("score"))
-            continue
-        item = matches[0]
         left_sets, right_sets, raw_score = terminal
-        winner = player1 if left_sets > right_sets else player2
+        expected_set_score = f"{left_sets}-{right_sets}"
+        expected_winner = player1 if left_sets > right_sets else player2
+        if (pair_key(player1, player2) != pair_key(item["competitor_a"], item["competitor_b"])
+                or not same_tournament(item.get("tournament_name", ""), tournament)
+                or source.get("set_score") != expected_set_score
+                or source.get("winner") != expected_winner
+                or pair_key(source.get("player1"), source.get("player2")) != pair_key(item["competitor_a"], item["competitor_b"])
+                or not same_tournament(item.get("tournament_name", ""), source.get("tournament_name", ""))):
+            print("RESOURCE_B_KEEP_IDENTITY_OR_RESULT_MISMATCH", event_id, item["competitor_a"], item["competitor_b"])
+            continue
         record = {
             "event_id": event_id,
             "match_id": item["match_id"],
@@ -101,17 +93,16 @@ def resolve_candidates(rows, watchlist):
             "player2": item["competitor_b"],
             "feed_player1": player1,
             "feed_player2": player2,
-            "set_score": f"{left_sets}-{right_sets}",
+            "set_score": expected_set_score,
             "raw_score": raw_score,
-            "winner": winner,
+            "winner": expected_winner,
         }
-        prior = found.get(item["match_id"])
-        if prior and (prior["event_id"] != event_id or prior["set_score"] != record["set_score"] or prior["winner"] != winner):
-            found[item["match_id"]] = None
-            print("KEEP_CONFLICTING_FINAL_ROWS", item["competitor_a"], item["competitor_b"], tournament)
-        elif item["match_id"] not in found:
-            found[item["match_id"]] = record
-
+        prior = found.get(match_id)
+        if prior and (prior["event_id"] != event_id or prior["set_score"] != expected_set_score or prior["winner"] != expected_winner):
+            found[match_id] = None
+            print("RESOURCE_B_KEEP_CONFLICTING_RESOURCE_A_RESULTS", item["competitor_a"], item["competitor_b"])
+        elif match_id not in found:
+            found[match_id] = record
     return [record for record in found.values() if record is not None]
 
 
@@ -169,9 +160,9 @@ def main():
         raise FileNotFoundError("Matches.txt is missing; Resource B will not create an empty master list.")
 
     watchlist = load_resource_matches("cleanup")
-    rows = fetch_rows()
-    print("RESOURCE_B_FEED_ROWS", len(rows))
-    candidates = resolve_candidates(rows, watchlist)
+    results = load_resource_a_results()
+    print("RESOURCE_B_RESOURCE_A_FINAL_RESULTS", len(results))
+    candidates = resolve_candidates(results, watchlist)
     print("RESOURCE_B_VERIFIED_FINAL_RESULTS", len(candidates))
     if not candidates:
         print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
