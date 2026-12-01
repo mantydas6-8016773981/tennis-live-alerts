@@ -30,7 +30,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,15 +44,15 @@ jobs:
         if: github.event_name != 'schedule'
         run: python -m unittest discover -v
       - name: Poll SkyFair live-score board and send Telegram alerts
-        timeout-minutes: 5
+        timeout-minutes: 4
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          # GitHub cron has a 5-minute minimum. Keep the polling window
-          # close to that limit, with a 10-second target interval.
-          poll_window_seconds=270
+          # GitHub cron has a 5-minute minimum. Leave time for setup and
+          # history persistence before the next scheduled run.
+          poll_window_seconds=225
           poll_interval_seconds=10
           poll_started=$SECONDS
           poll_count=0
