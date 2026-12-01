@@ -12,7 +12,7 @@ New lists are submitted through `NewMatches.txt`. Before validation or merging, 
 
 Resource A polls SkyFair's public Tennis In-Play board every 5 minutes. It matches live rows conservatively against the full player names in `Matches.txt` and alerts when a unique BO3 match is tied 1-1 and a current third-set score is visible. The alert is sent once per master match/event. Grand Slam events are excluded conservatively when match format cannot be verified.
 
-**TennisStats247 has been removed from the alerting system.** It is not queried as a fallback or used for tournament backfill.
+The live alert monitor uses SkyFair only; no second live-score provider is queried.
 
 ## Resource B — completed-match cleanup
 
@@ -20,7 +20,7 @@ Resource B uses TennisExplorer as its primary independent results source and Sky
 
 ## Intake and tournament identity
 
-Every newly submitted match must include a tournament heading or a three-column tournament/player/player row. Tournament names are never guessed from player names. Legacy rows remain in the master list; the system does not query TennisStats247 to backfill them.
+Every newly submitted match must include a tournament heading or a three-column tournament/player/player row. Tournament names are never guessed from player names. Legacy rows remain in the master list; tournament names are not backfilled from an external live-score provider.
 
 ## Provider limitations and verification
 
