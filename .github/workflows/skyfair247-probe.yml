@@ -67,6 +67,10 @@ jobs:
                               hits.append(v)
                   for h in hits[:100]:
                       print("FEED_REF:", h)
+                  if "tennisData" in body:
+                      print("TENNI_DATA_CONTEXT:")
+                      for m in list(re.finditer("tennisData", body, re.I))[:8]:
+                          print(body[max(0,m.start()-900):min(len(body),m.end()+1200)])
               except Exception as e:
                   print("ASSET_ERROR:", type(e).__name__, str(e)[:180])
           print("\\nPROBE_COMPLETE")
