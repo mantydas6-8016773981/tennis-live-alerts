@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -33,12 +34,47 @@ def _parse_score(value):
     return (sets1, sets2), (f"{sets1}-{sets2}", f"{games1}-{games2}")
 
 
+def _event_id_from_link(link):
+    href = str(link.get("href") or "")
+    query = parse_qs(urlparse(href).query)
+    event_id = (query.get("id") or query.get("eventId") or [""])[0]
+    if not event_id:
+        event_id = str(link.get("data-game") or "").strip()
+    if not event_id:
+        for parent in link.parents:
+            event_id = str(parent.get("data-game") or "").strip()
+            if event_id:
+                break
+            if parent.name in ("section", "body"):
+                break
+    return event_id
+
+
+def _parse_generic_live_link(link):
+    text = re.sub(r"\s+", " ", link.get_text(" ", strip=True))
+    if not re.search(r"\b(in[ -]?play|live)\b", text, re.IGNORECASE):
+        return None
+    match = re.search(r"(.+?)\s+(\d+)\)\s*(\d+)\s*[-:]\s*(\d+)\s*\((\d+)\)\s+(.+)$", text, re.IGNORECASE)
+    if not match:
+        return None
+    prefix, sets1, games1, games2, sets2, suffix = match.groups()
+    player1 = re.sub(r"^.*?\b(?:in[ -]?play|live)\b\s*", "", prefix, flags=re.IGNORECASE).strip(" :-")
+    player2 = suffix.strip(" :-")
+    event_id = _event_id_from_link(link)
+    if not player1 or not player2 or not event_id:
+        return None
+    score = _parse_score(f"{sets1}) {games1} - {games2} ({sets2})")
+    if not score:
+        return None
+    sets, set_scores = score
+    return SkyFairMatch(player1, player2, "", "live", sets, set_scores, "BO3", "skyfair:" + event_id)
+
+
 def parse_live_board(html):
-    """Parse only rows inside the Tennis section, never other sports or upcoming fixtures."""
+    """Parse live tennis rows using legacy classes or current heading/link structure."""
     soup = BeautifulSoup(html, "html.parser")
-    parsed = []
-    sections = soup.select("section.match-list")
-    for section in sections:
+    parsed, seen = [], set()
+    for section in soup.select("section.match-list"):
         heading = section.select_one("h2.list-title")
         if not heading or "tennis" not in heading.get_text(" ", strip=True).casefold():
             continue
@@ -49,37 +85,32 @@ def parse_live_board(html):
             score_node = strong.select_one("span.score") if strong else None
             if not status or not info or not strong or not score_node:
                 continue
-            direct_text = [
-                str(node).strip()
-                for node in strong.find_all(string=True, recursive=False)
-                if str(node).strip()
-            ]
-            if len(direct_text) < 2:
-                continue
-            player1, player2 = direct_text[0], direct_text[-1]
-            if not player1 or not player2:
-                continue
-            score = _parse_score(score_node.get_text(" ", strip=True))
-            sets, set_scores = score if score else ((0, 0), ())
+            direct_text = [str(node).strip() for node in strong.find_all(string=True, recursive=False) if str(node).strip()]
             event_id = str(row.get("data-game") or "").strip()
-            if not event_id:
+            score = _parse_score(score_node.get_text(" ", strip=True))
+            if len(direct_text) < 2 or not event_id or not score:
                 continue
-            parsed.append(SkyFairMatch(
-                player1=player1,
-                player2=player2,
-                tournament_name="",
-                status="live",
-                sets=sets,
-                set_scores=set_scores,
-                match_format="BO3",
-                event_key="skyfair:" + event_id,
-            ))
+            sets, set_scores = score
+            parsed.append(SkyFairMatch(direct_text[0], direct_text[-1], "", "live", sets, set_scores, "BO3", "skyfair:" + event_id))
+            seen.add(event_id)
+    heading_tags = {"h1", "h2", "h3", "h4", "h5", "h6"}
+    for heading in soup.find_all(list(heading_tags)):
+        if heading.get_text(" ", strip=True).casefold() != "tennis":
+            continue
+        for node in heading.next_elements:
+            if getattr(node, "name", None) in heading_tags:
+                break
+            if getattr(node, "name", None) != "a":
+                continue
+            match = _parse_generic_live_link(node)
+            if match and match.event_key.split(":", 1)[-1] not in seen:
+                parsed.append(match)
+                seen.add(match.event_key.split(":", 1)[-1])
     return parsed
-
 
 def fetch_live_matches(session=requests):
     response = session.get(
-        BASE_URL,
+        BASE_URL + "?tab=in-play",
         headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
         timeout=30,
     )
@@ -89,19 +120,24 @@ def fetch_live_matches(session=requests):
         raise RuntimeError("SkyFair rate-limited the in-play request (429).")
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
-    tennis_sections = [
-        section for section in soup.select("section.match-list")
-        if (section.select_one("h2.list-title") and
-            "tennis" in section.select_one("h2.list-title").get_text(" ", strip=True).casefold())
-    ]
-    if not tennis_sections:
-        raise RuntimeError("SkyFair page loaded but the Tennis section is missing; refusing to treat it as a valid feed.")
+    tennis_heading = any(
+        heading.get_text(" ", strip=True).casefold() == "tennis"
+        for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
+    )
+    if not tennis_heading:
+        tennis_heading = any(
+            node.get_text(" ", strip=True).casefold() == "tennis"
+            for node in soup.select("a, span, div")
+            if len(node.get_text(" ", strip=True)) <= 20
+        )
+    if not tennis_heading:
+        preview = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:240]
+        raise RuntimeError("SkyFair response is not a recognisable Tennis board; page text starts: " + preview)
     matches = parse_live_board(response.text)
     print("SKYFAIR LIVE TENNIS ROWS:", len(matches))
     if not matches:
         print("SKYFAIR STATUS: Tennis section found; there are currently no live tennis rows.")
     return matches
-
 
 def source_player_matches(watchlist_name, source_label):
     """Match full watchlist names to SkyFair's shortened surname/initial labels conservatively."""
