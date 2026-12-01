@@ -5,6 +5,7 @@ from match_identity import pair_key
 from tennisstats_source import (
     parse_board_html,
     fetch_board,
+    fetch_live_board,
     _format_from_number_of_sets,
     _format_from_tournament_metadata,
     is_deciding_set_started,
