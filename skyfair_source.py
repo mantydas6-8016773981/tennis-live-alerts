@@ -201,7 +201,16 @@ def source_player_matches(watchlist_name, source_label):
     def words(value):
         return re.findall(r"[a-z0-9]+", str(value or "").casefold())
 
-    wanted, source = words(watchlist_name), words(source_label)
+    wanted = words(watchlist_name)
+    raw_source = str(source_label or "").strip()
+    if "," in raw_source:
+        # Some scoreboards use "Surname, Initial" (for example,
+        # "Castagnola, L"). Convert that to the same token order as the
+        # canonical full name before applying the conservative matcher.
+        surname, given = raw_source.split(",", 1)
+        source = words(given) + words(surname)
+    else:
+        source = words(raw_source)
     if not wanted or not source or source[-1] != wanted[-1] or len(source) > len(wanted):
         return False
     if len(source) == 1:
