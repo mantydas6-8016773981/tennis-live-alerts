@@ -126,7 +126,7 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
     """Fetch the live board with bounded retries for transient network/provider failures."""
     response = None
     last_error = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             response = session.get(
                 BASE_URL + "?tab=in-play&_ts=" + str(time.time_ns()),
@@ -136,31 +136,31 @@ def fetch_live_matches(session=requests, sleep=time.sleep):
                     "Cache-Control": "no-cache, no-store, max-age=0",
                     "Pragma": "no-cache",
                 },
-                timeout=30,
+                timeout=8,
             )
         except requests.RequestException as exc:
             last_error = exc
-            if attempt == 2:
-                raise RuntimeError("SkyFair in-play request failed after 3 attempts: " + str(exc)) from exc
+            if attempt == 1:
+                raise RuntimeError("SkyFair in-play request failed after 2 attempts: " + str(exc)) from exc
             print("SKYFAIR RETRY: network error on attempt", attempt + 1)
-            sleep(2 ** attempt)
+            sleep(1)
             continue
 
         if response.status_code == 403:
             raise RuntimeError("SkyFair denied the public in-play page (403).")
         if response.status_code in (429, 500, 502, 503, 504):
             last_error = RuntimeError("HTTP " + str(response.status_code))
-            if attempt == 2:
+            if attempt == 1:
                 if response.status_code == 429:
-                    raise RuntimeError("SkyFair rate-limited the in-play request after 3 attempts (429).")
+                    raise RuntimeError("SkyFair rate-limited the in-play request after 2 attempts (429).")
                 response.raise_for_status()
             print("SKYFAIR RETRY: transient HTTP", response.status_code, "on attempt", attempt + 1)
-            sleep(2 ** attempt)
+            sleep(1)
             continue
         response.raise_for_status()
         break
     else:
-        raise RuntimeError("SkyFair in-play request failed: " + str(last_error))
+        raise RuntimeError("SkyFair in-play request failed after 2 attempts: " + str(last_error))
     print(
         "SKYFAIR RESPONSE FRESHNESS:",
         "Date =", getattr(response, "headers", {}).get("Date", "unreported"),
