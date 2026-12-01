@@ -13,138 +13,67 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Inspect Skyfair247 public page and JavaScript feed references
+      - name: Inspect application feed and realtime socket contract
         run: |
           python - <<'PY'
-          import re
-          import requests
-          from urllib.parse import urljoin, urlparse
-
-          page = "https://www.faire247.live/d/dash/inplay"
-          headers = {
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-              "Accept": "text/html,application/xhtml+xml,application/javascript,*/*",
-          }
-          s = requests.Session()
-          s.headers.update(headers)
-          r = s.get(page, timeout=15)
-          print("PAGE_STATUS:", r.status_code)
-          print("PAGE_FINAL_URL:", r.url)
-          print("PAGE_BYTES:", len(r.content))
-          print("PAGE_CONTENT_TYPE:", r.headers.get("content-type"))
-          r.raise_for_status()
-          scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', r.text, re.I)
-          print("SCRIPT_COUNT:", len(scripts))
-          title = re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S)
-          print("PAGE_TITLE:", title.group(1).strip() if title else "none")
-          seen = set()
+          import re, requests
+          from urllib.parse import urljoin
+          s=requests.Session()
+          s.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/javascript,*/*"})
+          page=s.get("https://www.faire247.live/d/dash/inplay",timeout=20)
+          print("PAGE_STATUS",page.status_code,"BYTES",len(page.content))
+          page.raise_for_status()
+          scripts=re.findall(r'<script[^>]+src=["\\']([^"\\']+)',page.text,re.I)
+          print("SCRIPT_COUNT",len(scripts))
           for raw in scripts:
-              u = urljoin(r.url, raw)
-              # Include CDN-hosted bundles; score clients are often served off-domain.
-              if u in seen:
-                  continue
-              seen.add(u)
-              try:
-                  js = s.get(u, timeout=15)
-                  print("\\nASSET:", u, "| HOST:", urlparse(u).netloc, "| STATUS:", js.status_code, "| BYTES:", len(js.content))
-                  if js.status_code != 200 or len(js.content) > 8_000_000:
-                      continue
-                  body = js.text
-                  patterns = [
-                      r'https?://[^\s"<>]{1,220}',
-                      r'wss?://[^\s"<>]{1,220}',
-                      r'(?:/api|api/)[^\s"<>]{1,180}',
-                      r'[^\s"<>]{0,80}(?:inplay|in-play|liveevent|live-event|scoreboard|socket\.io|websocket)[^\s"<>]{0,100}',
-                  ]
-                  hits = []
-                  for pat in patterns:
-                      for m in re.findall(pat, body, re.I):
-                          v = m[:240]
-                          if v not in hits:
-                              hits.append(v)
-                  for h in hits[:100]:
-                      print("FEED_REF:", h)
-                  for term in ["io.connect", "io(", "socket.on", "socket.emit", "new WebSocket", "score1", "score2", "set1", "set2", "set3", "game1", "game2", "winnerName", "matchWinner", "resultWinner", "Completed Match", "tennisData", "getEventData", "eventId", "runnerName1", "runnerName2"]:
-                      matches = list(re.finditer(re.escape(term), body, re.I))
-                      if matches:
-                          print("CALL_CONTEXT_TERM:", term, "COUNT:", len(matches))
-                          for m in matches[:5]:
-                              print(body[max(0,m.start()-1800):min(len(body),m.end()+2200)])
-              except Exception as e:
-                  print("ASSET_ERROR:", type(e).__name__, str(e)[:180])
-          print("\\nPROBE_COMPLETE")
+              u=urljoin(page.url,raw)
+              r=s.get(u,timeout=20)
+              print("\\nBUNDLE",u,"STATUS",r.status_code,"BYTES",len(r.content))
+              if r.status_code!=200 or len(r.content)>8000000: continue
+              body=r.text
+              if "tennisData" not in body and "getEventData" not in body and "Completed Match" not in body: continue
+              # Print all configured API/socket base URLs.
+              urls=sorted(set(re.findall(r'https?://[^"\\'\\s<>]{1,180}',body)))
+              for x in urls:
+                  if "api247" in x or "socket" in x: print("SERVICE_URL",x[:220])
+              # App-specific realtime and tennis score handling; avoid dumping whole minified bundles.
+              terms=["Completed Match","tennisData","getEventData","socket.on","socket.emit","io(","new WebSocket","score1","score2","set1","set2","set3","winnerName","matchWinner","resultWinner","scoreBoard","tennisScore"]
+              for term in terms:
+                  ms=list(re.finditer(re.escape(term),body,re.I))
+                  if ms:
+                      print("TERM",term,"COUNT",len(ms))
+                      for m in ms[:4]:
+                          print("CTX",body[max(0,m.start()-900):min(len(body),m.end()+1300)])
+          print("APP_CONTRACT_INSPECTION_COMPLETE")
           PY
 
-      - name: Probe event detail payload for live score and result fields
+      - name: Probe public tennis fixtures and event detail fields
         run: |
           python - <<'PY'
           import json, requests
-          base = "https://sky.api247.live"
-          headers = {
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-              "Accept": "application/json, text/plain, */*",
-              "Origin": "https://www.faire247.live",
-              "Referer": "https://www.faire247.live/d/dash/inplay",
-              "Content-Type": "application/json",
-              "Cache-Control": "no-cache",
-          }
-          events = requests.get(base + "/api8/tennisData", headers=headers, timeout=20).json()
-          live_events = [x for x in events if isinstance(x,dict) and str(x.get("isInPlay")) == "1"]
-          if not live_events:
-              raise SystemExit("NO_LIVE_TENNIS_EVENT")
-          print("LIVE_EVENT_COUNT:", len(live_events))
-          for live in live_events[:12]:
-              print("PROBE_EVENT:", json.dumps({k:live.get(k) for k in ("runnerName1","runnerName2","eventId","marketId","isInPlay")}))
-              r = requests.post(base + "/api8/getEventData", json={"eventId":live["eventId"]}, headers=headers, timeout=20)
-              print("EVENT_DETAIL_STATUS:", r.status_code, "TYPE:", r.headers.get("content-type"), "BYTES:", len(r.content))
+          base="https://sky.api247.live"
+          h={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"application/json, text/plain, */*","Origin":"https://www.faire247.live","Referer":"https://www.faire247.live/d/dash/inplay","Content-Type":"application/json","Cache-Control":"no-cache"}
+          s=requests.Session()
+          events=s.get(base+"/api8/tennisData",headers=h,timeout=20).json()
+          print("TENNIS_EVENT_COUNT",len(events))
+          live=[x for x in events if isinstance(x,dict) and str(x.get("isInPlay"))=="1"]
+          print("LIVE_TENNIS_EVENT_COUNT",len(live))
+          score_keys=set()
+          result_keys=set()
+          for e in live[:20]:
+              r=s.post(base+"/api8/getEventData",json={"eventId":e["eventId"]},headers=h,timeout=20)
+              print("DETAIL",e.get("runnerName1"),"vs",e.get("runnerName2"),"HTTP",r.status_code)
               r.raise_for_status()
-              try:
-                  data = r.json()
-              except Exception:
-                  print("EVENT_DETAIL_NON_JSON_PREVIEW:", r.text[:2000])
-                  continue
-              rows = data if isinstance(data,list) else data.get("data",[]) if isinstance(data,dict) else []
-              print("EVENT_DETAIL_TOP_KEYS:", sorted(data.keys())[:100] if isinstance(data,dict) else "list")
-              print("EVENT_DETAIL_ROWS:",len(rows))
-              print("EVENT_DETAIL_PREVIEW:", json.dumps(data,ensure_ascii=False)[:5000])
-          print("EVENT_DETAIL_PROBE_COMPLETE")
-          PY
-
-      - name: Verify public tennis API and response structure
-        run: |
-          python - <<'PY'
-          import json, requests
-          url = "https://sky.api247.live/api8/tennisData"
-          headers = {
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-              "Accept": "application/json, text/plain, */*",
-              "Origin": "https://www.faire247.live",
-              "Referer": "https://www.faire247.live/d/dash/inplay",
-              "Cache-Control": "no-cache",
-          }
-          response = requests.get(url, headers=headers, timeout=20)
-          print("TENNIS_API_STATUS:", response.status_code)
-          print("TENNIS_API_CONTENT_TYPE:", response.headers.get("content-type"))
-          print("TENNIS_API_BYTES:", len(response.content))
-          print("TENNIS_API_CACHE_AGE:", response.headers.get("Age", "unreported"))
-          response.raise_for_status()
-          data = response.json()
-          print("JSON_TOP_LEVEL_TYPE:", type(data).__name__)
-          if isinstance(data, dict):
-              print("JSON_TOP_LEVEL_KEYS:", sorted(data.keys())[:80])
-              rows = next((v for v in data.values() if isinstance(v, list)), [])
-          elif isinstance(data, list):
-              rows = data
-          else:
-              rows = []
-          print("TENNIS_EVENT_COUNT:", len(rows))
-          for row in rows[:5]:
-              if isinstance(row, dict):
-                  safe = {k: v for k, v in row.items() if not any(x in k.casefold() for x in ("token", "password", "secret", "cookie", "auth"))}
-                  print("EVENT_SAMPLE:", json.dumps(safe, ensure_ascii=False)[:1800])
-              else:
-                  print("EVENT_SAMPLE_TYPE:", type(row).__name__)
-          print("API_PROBE_COMPLETE")
+              data=r.json()
+              rows=data if isinstance(data,list) else [data]
+              for row in rows:
+                  if isinstance(row,dict):
+                      score_keys.update(k for k in row if any(t in k.lower() for t in ("score","set","game","point","result","winner")))
+                      for v in row.values():
+                          if isinstance(v,dict):
+                              score_keys.update(k for k in v if any(t in k.lower() for t in ("score","set","game","point","result","winner")))
+          print("SCORE_RESULT_KEYS_FOUND",sorted(score_keys))
+          print("PUBLIC_API_PROBE_COMPLETE")
           PY
