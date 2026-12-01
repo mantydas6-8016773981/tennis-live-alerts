@@ -8,6 +8,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from match_identity import pair_key, normalize_tournament, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
 
