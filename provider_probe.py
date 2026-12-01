@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 TARGETS = {
     "flashscore_live": "https://www.flashscore.com/tennis/",
     "tennisexplorer_results": "https://www.tennisexplorer.com/results/",
+    "tennisstats247_live": "https://www.tennisstats247.com/",
 }
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -49,6 +50,12 @@ def inspect_page(name, url, session):
     for src in scripts[:12]:
         print("SCRIPT_URL:", src)
 
+    if name == "tennisstats247_live":
+        from tennisstats_source import parse_board_html
+        parsed = parse_board_html(body, response.url)
+        print(f"TENNISSTATS247 PARSED MATCHES={len(parsed)}")
+        for match in parsed[:30]:
+            print("TENNISSTATS247 MATCH:", match.status, match.tournament_name, "|", match.player1, "vs", match.player2, "| sets:", match.sets, "| scores:", match.set_scores, "| format:", match.match_format)
     tables = soup.find_all("table")
     print(f"TABLE_COUNT={len(tables)}")
     for index, table in enumerate(tables[:8], 1):
