@@ -37,7 +37,8 @@ jobs:
           r.raise_for_status()
           scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', r.text, re.I)
           print("SCRIPT_COUNT:", len(scripts))
-          print("PAGE_TITLE:", re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S).group(1).strip() if re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S) else "none")
+          title = re.search(r'<title[^>]*>(.*?)</title>', r.text, re.I|re.S)
+          print("PAGE_TITLE:", title.group(1).strip() if title else "none")
           seen = set()
           for raw in scripts:
               u = urljoin(r.url, raw)
@@ -53,10 +54,10 @@ jobs:
                       continue
                   body = js.text
                   patterns = [
-                      r'https?://[^"\\'\\s<>]{1,220}',
-                      r'wss?://[^"\\'\\s<>]{1,220}',
-                      r'(?:(?:/api|api/)[^"\\'\\s<>]{1,180})',
-                      r'[^"\\'\\s<>]{0,80}(?:inplay|in-play|liveevent|live-event|scoreboard|socket\.io|websocket)[^"\\'\\s<>]{0,100}',
+                      r'https?://[^\s"<>]{1,220}',
+                      r'wss?://[^\s"<>]{1,220}',
+                      r'(?:/api|api/)[^\s"<>]{1,180}',
+                      r'[^\s"<>]{0,80}(?:inplay|in-play|liveevent|live-event|scoreboard|socket\.io|websocket)[^\s"<>]{0,100}',
                   ]
                   hits = []
                   for pat in patterns:
