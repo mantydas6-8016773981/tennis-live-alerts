@@ -43,7 +43,8 @@ class SkyFairSourceTests(unittest.TestCase):
             def get(self, *args, **kwargs):
                 return FakeResponse()
 
-        self.assertEqual(fetch_live_matches(session=FakeSession()), [])
+        with self.assertRaisesRegex(RuntimeError, "Tennis section is absent"):
+            fetch_live_matches(session=FakeSession())
 
     def test_only_live_tennis_rows_are_parsed(self):
         matches = parse_live_board(HTML)
