@@ -1,0 +1,51 @@
+name: Daily Watchlist Integrity Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 0 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "Matches.txt"
+      - "resource_a/**"
+      - "resource_b/**"
+      - "match_identity.py"
+      - "match_processing.py"
+      - "test_match_identity.py"
+      - "test_match_processing.py"
+      - ".github/workflows/watchlist-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watchlist-integrity-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run identity and compilation regression tests
+        run: |
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_match_processing.py
+      - name: Verify both live resource manifests against the master list
+        run: |
+          python - <<'PY'
+          from match_processing import load_resource_matches
+          alert = load_resource_matches("alert")
+          cleanup = load_resource_matches("cleanup")
+          assert len(alert) == len(cleanup), "Resource match counts differ"
+          assert len(alert) == 38, f"Expected 38 watchlist matches, found {len(alert)}"
+          print("MASTER / RESOURCE A / RESOURCE B: PASS")
+          print("MATCH COUNT:", len(alert))
+          print("PROVIDER:", "skyfair247")
+          print("AUTOMATED ALERTING:", "still paused until score feed verification")
+          PY
