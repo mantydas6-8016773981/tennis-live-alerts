@@ -32,6 +32,23 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertEqual(matches[0].sets, (1, 1))
         self.assertEqual(matches[0].set_scores, ("1-1", "5-4"))
 
+
+    def test_current_heading_and_event_link_layout(self):
+        html = """
+        <html><body>
+        <h2>Tennis</h2>
+        <a href="/event?id=98765">In-Play I Marcondes 1) 3 - 2 (1) Gu Justo</a>
+        <h2>Basketball</h2>
+        <a href="/event?id=98766">In-Play Other Player 1) 3 - 2 (1) Another Player</a>
+        </body></html>
+        """
+        matches = parse_live_board(html)
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].event_key, "skyfair:98765")
+        self.assertEqual((matches[0].player1, matches[0].player2), ("I Marcondes", "Gu Justo"))
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertEqual(matches[0].set_scores, ("1-1", "3-2"))
+
     def test_short_names_match_full_names(self):
         self.assertTrue(source_player_matches("Alvaro Guillen Meza", "Guillen Meza"))
         self.assertTrue(source_player_matches("Stefan Horia Haita", "S Haita"))
