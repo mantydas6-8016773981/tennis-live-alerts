@@ -1,4 +1,4 @@
-name: Skyfair247 Resource B — Completion evidence monitor
+name: Skyfair247 Resource B — Automatic Final-Score Cleanup
 
 on:
   workflow_dispatch:
@@ -8,97 +8,40 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/cleanup-completed-matches.yml"
+      - "resource_b/cleanup_completed_matches.py"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: skyfair247-resource-b-cleanup
+  group: matches-txt-writer
   cancel-in-progress: false
 
 jobs:
-  inspect-completion-evidence:
+  cleanup:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Inspect Skyfair247 score and match-end-time evidence
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate identity and resource compilation
         run: |
-          python - <<'PY'
-          import json
-          import re
-          import urllib.error
-          import urllib.request
-
-          URL = "https://sky.api247.live/api8/getskyfairallevents/2"
-          SCORE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
-          FINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
-
-          request = urllib.request.Request(
-              URL,
-              headers={
-                  "User-Agent": "Mozilla/5.0",
-                  "Accept": "application/json",
-                  "Origin": "https://www.faire247.live",
-                  "Referer": "https://www.faire247.live/d/dash/inplay",
-                  "Cache-Control": "no-cache",
-              },
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=25) as response:
-                  status = response.status
-                  payload = json.load(response)
-          except urllib.error.HTTPError as error:
-              print("SCORE_FEED_HTTP_STATUS", error.code)
-              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
-              raise SystemExit(0)
-          except Exception as error:
-              print("SCORE_FEED_ERROR", type(error).__name__, str(error)[:240])
-              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
-              raise SystemExit(0)
-
-          print("SCORE_FEED_HTTP_STATUS", status)
-          if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
-              print("SCORE_FEED_SCHEMA_VALID NO")
-              print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
-              raise SystemExit(0)
-
-          rows = [row for row in payload["2"] if isinstance(row, dict)]
-          print("SCORE_FEED_SCHEMA_VALID YES")
-          print("SCORE_FEED_ROWS", len(rows))
-          if rows:
-              print("SAMPLE_FIELDS", sorted({key for row in rows[:20] for key in row.keys()}))
-
-          terminal_rows = []
-          for row in rows:
-              match = SCORE.fullmatch(str(row.get("score") or ""))
-              if not match:
-                  continue
-              left_sets, left_games, right_games, right_sets = map(int, match.groups())
-              if (left_sets, right_sets) not in FINAL_SET_COUNTS:
-                  continue
-              terminal_rows.append(row)
-
-          print("TERMINAL_SCORE_ROWS", len(terminal_rows))
-          time_keys = set()
-          for row in terminal_rows:
-              candidates = {
-                  key: value for key, value in row.items()
-                  if any(token in key.casefold() for token in ("end", "finish", "complete", "resulttime", "settle", "time", "date"))
-                  and value not in (None, "", 0, "0")
-              }
-              time_keys.update(candidates)
-              print("TERMINAL_CANDIDATE", json.dumps({
-                  "eventName": row.get("eventName"),
-                  "runnerName1": row.get("runnerName1"),
-                  "runnerName2": row.get("runnerName2"),
-                  "CompetionName": row.get("CompetionName"),
-                  "score": row.get("score"),
-                  "isInPlay": row.get("isInPlay"),
-                  "time_fields": candidates,
-              }, ensure_ascii=False, sort_keys=True))
-
-          print("NONEMPTY_TIME_FIELD_NAMES_ON_TERMINAL_ROWS", sorted(time_keys))
-          print("MATCH_END_TIME_FIELD_VERIFIED NO")
-          print("AUTO_REMOVAL_ENABLED NO")
-          print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
-          PY
+          python -m py_compile resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
+          python -m unittest -v test_match_identity.py
+          python -m unittest -v test_match_processing.py
+      - name: Detect terminal set score and clean exact completed matches
+        run: python resource_b/cleanup_completed_matches.py
+      - name: Commit master list and rebuild both resources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Matches.txt resource_a resource_b
+          if ! git diff --cached --quiet; then
+            git commit -m "Remove verified completed tennis matches"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No verified terminal results; all watchlist matches retained."
+          fi
