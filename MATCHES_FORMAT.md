@@ -27,7 +27,7 @@ A tournament section applies to subsequent two-column player rows until another 
 
 Every new match must include its tournament name. Use a tournament section or a three-column row. New two-column rows without a tournament are rejected by intake. Tournament names are not guessed from player names.
 
-Existing legacy rows are retained as written; no TennisStats247 lookup or automated provider-based tournament backfill is performed.
+Existing legacy rows are retained as written; no automated provider-based tournament backfill is performed.
 
 ## Matching and safety
 
