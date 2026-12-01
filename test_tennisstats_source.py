@@ -256,6 +256,13 @@ class TennisStatsSourceTests(unittest.TestCase):
         self.assertEqual(match.match_format, "unknown")
         self.assertTrue(is_deciding_set_started(match))
 
+    def test_unknown_format_allows_womens_grand_slam_bo3(self):
+        match = parse_board_html(FIXTURE.replace(
+            "/tournaments/men/Chile/temuco/Challenger-Singles/",
+            "/tournaments/women/France/Roland-Garros/Womens-Singles/",
+        ))[0]
+        self.assertTrue(is_deciding_set_started(match))
+
     def test_unknown_format_does_not_infer_bo3_for_mens_grand_slam(self):
         match = parse_board_html(FIXTURE.replace(
             "/tournaments/men/Chile/temuco/Challenger-Singles/",
