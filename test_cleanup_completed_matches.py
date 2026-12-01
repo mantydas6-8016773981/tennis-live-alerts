@@ -37,6 +37,7 @@ class ResourceBCleanupTests(unittest.TestCase):
             "feed_player1": "Player One",
             "feed_player2": "Player Two",
             "feed_tournament": "ATP Challenger Temuco — Chile",
+            "tournament_name": "ATP Challenger Temuco — Chile",
             "player1": "Player One",
             "player2": "Player Two",
             "set_score": "2-1",
