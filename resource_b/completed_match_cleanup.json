@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "resource": "completed_match_cleanup",
-  "provider": "skyfair",
+  "provider": "skyfair247",
   "master_sha256": "da39d4f31fce72e47049d50e6e8a2be14c936b8dd80c209c5f1f806b661ae754",
   "match_count": 0,
   "tournament_groups": [],
