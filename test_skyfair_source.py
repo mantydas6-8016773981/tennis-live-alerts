@@ -170,6 +170,9 @@ class SkyFairSourceTests(unittest.TestCase):
         self.assertTrue(source_player_matches("Oleg Prihodko", "Ol Prihodko"))
         self.assertTrue(source_player_matches("Johannus Monday", "Joh Monday"))
         self.assertTrue(source_player_matches("Rares Teodor Pieleanu", "R Pieleanu"))
+        self.assertTrue(source_player_matches("Luca Castagnola", "Castagnola, L"))
+        self.assertTrue(source_player_matches("Ioannis Kountourakis", "Kountourakis, I"))
+        self.assertTrue(source_player_matches("Alexandre Muller", "Muller, A"))
 
     def test_alert_only_when_sets_are_tied_and_third_set_score_visible(self):
         match = parse_live_board(HTML)[0]
