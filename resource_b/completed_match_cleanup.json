@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "2c90238c265d82aa8357fa055a8548e6271fd23e1b2c42c2acd1db6826c7e030",
-  "match_count": 13,
+  "master_sha256": "6e27bd3331327a7f9328fde95fbd2a145953ca7a62368435899670c0d4714f40",
+  "match_count": 9,
   "tournament_groups": [
     {
       "tournament_name": "Angers",
@@ -14,7 +14,6 @@
     {
       "tournament_name": "Bogota Challenger",
       "match_ids": [
-        "2377d9676513e32f19c80ea87174c8eb71ca2bbd13c75e118e8f9db53dc5489c",
         "4ec37e7a974d8e45962b865fc95b23d3341708b7def39ada99943dd60771f752",
         "77ef2ef1712b1dc83e6af1b0063311715f60c18990ad97dca88c8eb414002bc7",
         "bcbc163ab0269a1c54a79dd8d68c07f4c57706879fddbeed4b16cb51bff2bf6b",
@@ -32,10 +31,7 @@
     {
       "tournament_name": "Temuco Challenger",
       "match_ids": [
-        "7c65427655d4a5d4899676f88a7af7b64d2a734dd9be0ae9d1ea0b939864e95a",
-        "b0737cde9a3a40b19079457e06915b9779cdcc9b0e7418957975ca2689d70d47",
-        "bf4e3b094785b56b5eaa47b391ead2351d16626a6add457932d4c141df7ecda4",
-        "d680aff90bb5261e0921dc010f8225a7f63ffbecd8d982aa478876117e3b5b7b"
+        "7c65427655d4a5d4899676f88a7af7b64d2a734dd9be0ae9d1ea0b939864e95a"
       ]
     }
   ],
@@ -191,36 +187,6 @@
       }
     },
     {
-      "match_id": "2377d9676513e32f19c80ea87174c8eb71ca2bbd13c75e118e8f9db53dc5489c",
-      "tournament_name": "Bogota Challenger",
-      "tournament_group": "Bogota Challenger",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Pedro Sakamoto",
-      "competitor_b": "Sergio Luis Hernandez R",
-      "identity_key": [
-        "pedro sakamoto",
-        "sergio luis hernandez r"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Pedro Sakamoto",
-          "Sergio Luis Hernandez R"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "c63595baba6dfaecc7418ce9c08fd05315e9e95868f9e22f1d757dcc9a9e8c84",
       "tournament_name": "Quito Open",
       "tournament_group": "Quito Open",
@@ -328,96 +294,6 @@
         "competitor_names": [
           "Axel Nefve",
           "Victor Pagotto"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "b0737cde9a3a40b19079457e06915b9779cdcc9b0e7418957975ca2689d70d47",
-      "tournament_name": "Temuco Challenger",
-      "tournament_group": "Temuco Challenger",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Alessio Vasquez",
-      "competitor_b": "Thomas Menzel",
-      "identity_key": [
-        "alessio vasquez",
-        "thomas menzel"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Alessio Vasquez",
-          "Thomas Menzel"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "d680aff90bb5261e0921dc010f8225a7f63ffbecd8d982aa478876117e3b5b7b",
-      "tournament_name": "Temuco Challenger",
-      "tournament_group": "Temuco Challenger",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Federico Agustin Gomez",
-      "competitor_b": "Joao Victor Couto Loureiro",
-      "identity_key": [
-        "federico agustin gomez",
-        "joao victor couto loureiro"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Agustin Gomez",
-          "Joao Victor Couto Loureiro"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "bf4e3b094785b56b5eaa47b391ead2351d16626a6add457932d4c141df7ecda4",
-      "tournament_name": "Temuco Challenger",
-      "tournament_group": "Temuco Challenger",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Nicolas Kicker",
-      "competitor_b": "Benjamin Perez",
-      "identity_key": [
-        "benjamin perez",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Nicolas Kicker",
-          "Benjamin Perez"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
