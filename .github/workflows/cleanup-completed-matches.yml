@@ -35,13 +35,13 @@ jobs:
           python -m py_compile resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_match_processing.py
-      - name: Detect terminal set score and clean exact completed matches
+      - name: Consume Resource A final results and clean exact completed matches
         run: python resource_b/cleanup_completed_matches.py
       - name: Commit master list and rebuild both resources
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt resource_a resource_b
+          git add Matches.txt resource_a/*.json resource_b/*.json
           if ! git diff --cached --quiet; then
             git commit -m "Remove verified completed tennis matches"
             git pull --rebase origin main
