@@ -165,7 +165,7 @@ def _diagnostic_record(record):
         handle.write(line + "\n")
 
 
-def possible_changed_fixtures(item, board):
+def same_tournament_single_player_collisions(item, board):
     """Find same-tournament feed rows sharing exactly one watched player.
 
     This is a review signal only: it must never replace a match identity,
@@ -188,6 +188,9 @@ def possible_changed_fixtures(item, board):
                 "feed_player2": source.player2,
                 "feed_status": source.status,
                 "raw_score": source.raw_score,
+                "event_name": (source.raw_payload or {}).get("eventName", ""),
+                "market_start_time": (source.raw_payload or {}).get("marketStartTime", ""),
+                "is_in_play": (source.raw_payload or {}).get("isInPlay"),
                 "shared_watched_players": 1,
             })
     return found
@@ -274,14 +277,20 @@ def diagnose_watchlist(watchlist, board):
             matched_total += 1
         else:
             outcome = "FAIL_GATES_REJECTED"
-        mismatch_candidates = possible_changed_fixtures(item, board) if outcome != "MATCHED" else []
-        if mismatch_candidates:
+        exact_pair_present = any(
+            same_tournament(tournament, source.tournament_name)
+            and pairs_compatible(p1, p2, source.player1, source.player2)
+            for source in board
+        )
+        if not exact_pair_present:
+            collisions = same_tournament_single_player_collisions(item, board)
             _diagnostic_record({
-                "event":"POSSIBLE_STALE_OR_CHANGED_FIXTURE",
+                "event":"SOURCE_COVERAGE_GAP",
                 "match":f"{p1} vs {p2}",
                 "tournament":tournament,
-                "action":"REVIEW_ONLY_KEEP_WATCHLIST_ROW",
-                "candidates":mismatch_candidates
+                "exact_pair_present":False,
+                "action":"KEEP_WATCHLIST_ROW_AND_WAIT_FOR_EXACT_PAIR",
+                "same_tournament_single_player_collisions":collisions
             })
         _diagnostic_record({
             "event":"WATCHLIST_ITEM_RESULT","match":f"{p1} vs {p2}",
