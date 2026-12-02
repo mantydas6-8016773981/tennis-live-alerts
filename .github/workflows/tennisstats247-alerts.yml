@@ -9,6 +9,8 @@ on:
     paths:
       - "tennisstats247_alerts.py"
       - "tennisstats_source.py"
+      - "match_identity.py"
+      - "source_name_aliases.json"
       - "test_tennisstats247.py"
       - ".github/workflows/tennisstats247-alerts.yml"
 
