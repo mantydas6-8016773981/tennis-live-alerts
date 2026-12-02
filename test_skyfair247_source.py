@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from skyfair247_source import fetch_board, parse_skyfair_lines, is_deciding_set_started, is_confirmed_finished
+from skyfair247_source import fetch_board, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
 
 class SkyfairSnapshotTests(unittest.TestCase):
     def test_stable_key_does_not_depend_on_row_order(self):
@@ -21,6 +21,40 @@ class SkyfairSnapshotTests(unittest.TestCase):
         done = parse_skyfair_lines(["A Player | B Player | finished | 2-1 | 6-4,3-6,6-3 | ATP Test"])[0]
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
+
+    def test_live_api_parses_set_count_from_parentheses(self):
+        rows = [
+            {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+             "eventId":"123","isInPlay":1,"score":"(1) 0 - 0 (1)"},
+            {"runnerName1":"C Player","runnerName2":"D Player","CompetionName":"WTA Test",
+             "eventId":"124","isInPlay":1,"score":"(0) 3 - 6 (0)"},
+        ]
+        matches = parse_live_rows(rows)
+        self.assertEqual(matches[0].sets, (1, 1))
+        self.assertTrue(is_deciding_set_started(matches[0]))
+        self.assertFalse(is_deciding_set_started(matches[1]))
+
+    def test_live_api_requires_terminal_set_count_for_cleanup(self):
+        rows = [
+            {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+             "eventId":"123","isInPlay":0,"score":"(2) 6 - 4 (1)"},
+            {"runnerName1":"C Player","runnerName2":"D Player","CompetionName":"WTA Test",
+             "eventId":"124","isInPlay":0,"score":""},
+            {"runnerName1":"E Player","runnerName2":"F Player","CompetionName":"ATP Test 2",
+             "eventId":"125","isInPlay":1,"score":"(2) 6 - 4 (1)"},
+        ]
+        matches = parse_live_rows(rows)
+        self.assertTrue(is_confirmed_finished(matches[0]))
+        self.assertFalse(is_confirmed_finished(matches[1]))
+        self.assertFalse(is_confirmed_finished(matches[2]))
+
+    def test_unknown_live_score_does_not_create_deciding_or_finished(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"123","isInPlay":0,"score":"score pending"}
+        match = parse_live_rows([row])[0]
+        self.assertFalse(is_confirmed_finished(match))
+        self.assertFalse(is_deciding_set_started(match))
+
     def test_missing_snapshot_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(FileNotFoundError):
