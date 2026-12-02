@@ -91,6 +91,16 @@ class MatchIdentityTests(unittest.TestCase):
             "Alvaro Guillen Meza", "Horia Haita Stefan",
         ))
 
+    def test_verified_tennisstats247_abbreviations_and_name_order(self):
+        self.assertTrue(same_match(
+            "Michal Milko", "Matthew William Donald",
+            "M. Milko", "Matthew Donald",
+        ))
+        self.assertTrue(same_match(
+            "Carlos Maria Zarate", "Matt Kuhar",
+            "Maria Zarate Carlos", "Matt Kuhar",
+        ))
+
     def test_villalon_provider_abbreviations_match_master_names(self):
         self.assertTrue(same_match(
             "Nicolas Villalon Valdes", "Benjamin Perez Mora",
