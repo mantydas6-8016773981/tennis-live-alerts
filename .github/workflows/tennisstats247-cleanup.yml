@@ -10,6 +10,8 @@ on:
       - "tennisstats247_cleanup.py"
       - "tennisstats_source.py"
       - "test_tennisstats247.py"
+      - "add_new_matches.py"
+      - "test_add_new_matches.py"
       - ".github/workflows/tennisstats247-cleanup.yml"
 
 permissions:
@@ -31,7 +33,7 @@ jobs:
       - name: Install source parser and HTTP client
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - name: Test TennisStats247 source and cleanup safety
-        run: python -m unittest -v test_tennisstats247.py
+        run: python -m unittest -v test_tennisstats247.py test_add_new_matches.py
       - name: Clean only confirmed-finished watchlist entries
         run: python tennisstats247_cleanup.py
       - name: Commit watchlist cleanup
