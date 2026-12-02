@@ -131,6 +131,35 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertTrue(is_deciding_set_started(match))
 
 
+
+    def test_raw_row_diagnostics_explain_skipped_identity_fields(self):
+        output = io.StringIO()
+        rows = [
+            {"runnerName1":"Nicolas Jarry","runnerName2":"Ignacio Monzon","eventId":"j1",
+             "isInPlay":0,"score":"(0) 0 - 0 (0)"},
+            {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+             "eventId":"ok1","isInPlay":1,"score":"(1) 0 - 0 (1)"},
+        ]
+        with patch("sys.stdout", output):
+            matches = parse_live_rows(rows)
+        diagnostics = [line for line in output.getvalue().splitlines()
+                       if line.startswith("SKYFAIR_RAW_ROW_DIAG ")]
+        import json
+        records = [json.loads(line.split(" ", 1)[1]) for line in diagnostics]
+        self.assertEqual(len(records), 2)
+        self.assertEqual(records[0]["outcome"], "SKIPPED_IDENTITY")
+        self.assertEqual(records[0]["reason"], "MISSING_TOURNAMENT")
+        self.assertEqual(records[0]["player1"], "Nicolas Jarry")
+        self.assertEqual(records[0]["player2"], "Ignacio Monzon")
+        self.assertEqual(records[1]["outcome"], "IDENTITY_ACCEPTED")
+        self.assertEqual(len(matches), 1)
+
+    def test_raw_row_diagnostics_report_non_object_rows(self):
+        output = io.StringIO()
+        with patch("sys.stdout", output):
+            self.assertEqual(parse_live_rows([None]), [])
+        self.assertIn('"outcome": "SKIPPED_NON_OBJECT"', output.getvalue())
+
     def test_unknown_api_schema_is_reported_as_recoverable_feed_error(self):
         with patch("skyfair247_source.urllib.request.urlopen",
                    return_value=io.BytesIO(b'{"unexpected":[]}')):
