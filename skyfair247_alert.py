@@ -1,12 +1,43 @@
 """Resource A: one Telegram alert when a watched Skyfair247 match enters set three."""
 from __future__ import annotations
 import json, os, sys, time, urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
-from match_identity import pair_key, same_tournament
+from match_identity import pair_key, same_tournament, normalize_name, normalize_tournament
 from match_processing import load_resource_matches
 from skyfair247_source import fetch_live_board, is_deciding_set_started
 
 STATE_PATH = Path("resource_a/alerted_events.json")
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def log_run_timing(stage, started_at=None):
+    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
+    github_started = os.environ.get("GITHUB_RUN_STARTED_AT", "")
+    scheduled_estimate = ""
+    if created:
+        try:
+            stamp = datetime.fromisoformat(created.replace("Z", "+00:00"))
+            minute = (stamp.minute // 5) * 5
+            scheduled_estimate = stamp.replace(minute=minute, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+        except ValueError:
+            pass
+    print("RUN_TIMING", json.dumps({
+        "stage": stage,
+        "event_name": os.environ.get("GITHUB_EVENT_NAME", ""),
+        "cron": os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
+        "github_run_id": os.environ.get("GITHUB_RUN_ID", ""),
+        "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+        "github_event_created_at_utc": created,
+        "scheduled_at_estimate_utc": scheduled_estimate,
+        "github_run_started_at_utc": github_started,
+        "script_started_at_utc": started_at or "",
+        "script_ended_at_utc": utc_now() if stage == "ENDED" else "",
+    }, ensure_ascii=False, sort_keys=True))
+
 
 def load_state():
     if not STATE_PATH.exists():
@@ -21,6 +52,7 @@ def load_state():
     data["schema_version"] = 2
     return data
 
+
 def telegram_send(message):
     token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
@@ -34,6 +66,7 @@ def telegram_send(message):
         raise RuntimeError("Telegram rejected the alert.")
     return True
 
+
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
     candidates = [item for item in watchlist
@@ -41,8 +74,94 @@ def find_watchlist_match(source, watchlist):
                   and same_tournament(item.get("tournament_name", ""), source.tournament_name)]
     return candidates[0] if len(candidates) == 1 else None
 
+
+def _surname(value):
+    tokens = normalize_name(value).split()
+    return tokens[-1] if tokens else ""
+
+
+def _candidate_rows(item, board):
+    surnames = {_surname(item["player1"]), _surname(item["player2"])} - {""}
+    found = []
+    for source in board:
+        feed_names = (normalize_name(source.player1), normalize_name(source.player2))
+        if any(any(surname == token for token in name.split()) for surname in surnames for name in feed_names):
+            found.append(source)
+    return found
+
+
+def diagnose_watchlist(watchlist, board):
+    """Trace every master entry without changing matching or alert eligibility."""
+    print("DIAGNOSTIC_WATCHLIST_TRACE_BEGIN", len(watchlist))
+    for item in watchlist:
+        p1, p2 = item["player1"], item["player2"]
+        tournament = item.get("tournament_name", "")
+        candidates = _candidate_rows(item, board)
+        feed_found = bool(candidates)
+        print("DIAG_FEED_FOUND", json.dumps({
+            "match": f"{p1} vs {p2}", "tournament": tournament,
+            "pass": feed_found, "candidate_count": len(candidates)
+        }, ensure_ascii=False, sort_keys=True))
+        for source in candidates:
+            raw = source.raw_payload
+            name_match = pair_key(p1, p2) == pair_key(source.player1, source.player2)
+            tournament_match = same_tournament(tournament, source.tournament_name)
+            status_accepted = source.status == "live"
+            print("DIAG_RAW_FEED_CANDIDATE", json.dumps({
+                "watchlist_match": f"{p1} vs {p2}",
+                "feed_player1": source.player1,
+                "feed_player2": source.player2,
+                "feed_tournament": source.tournament_name,
+                "normalized_feed_pair": pair_key(source.player1, source.player2),
+                "normalized_watchlist_pair": pair_key(p1, p2),
+                "feed_status_internal": source.status,
+                "raw_status_fields": {k: raw.get(k) for k in (
+                    "isInPlay", "status", "matchStatus", "eventStatus", "score"
+                ) if k in raw},
+                "event_id": source.source_event_id,
+                "raw_payload": raw,
+                "name_normalized_pass": name_match,
+                "tournament_match_pass": tournament_match,
+                "status_accepted_pass": status_accepted,
+            }, ensure_ascii=False, sort_keys=True))
+        name_pass = any(pair_key(p1, p2) == pair_key(s.player1, s.player2) for s in candidates)
+        print("DIAG_NAME_NORMALIZED", json.dumps({
+            "match": f"{p1} vs {p2}", "pass": name_pass,
+            "watchlist_normalized": pair_key(p1, p2),
+            "candidate_pairs": [pair_key(s.player1, s.player2) for s in candidates]
+        }, ensure_ascii=False, sort_keys=True))
+        full_matches = [s for s in candidates
+                        if pair_key(p1, p2) == pair_key(s.player1, s.player2)
+                        and same_tournament(tournament, s.tournament_name)]
+        tournament_pass = bool(full_matches)
+        print("DIAG_TOURNAMENT_ACCEPTED", json.dumps({
+            "match": f"{p1} vs {p2}", "pass": tournament_pass,
+            "candidate_tournaments": [s.tournament_name for s in candidates]
+        }, ensure_ascii=False, sort_keys=True))
+        status_pass = any(s.status == "live" for s in full_matches)
+        print("DIAG_STATUS_ACCEPTED", json.dumps({
+            "match": f"{p1} vs {p2}", "pass": status_pass,
+            "statuses": [s.status for s in full_matches]
+        }, ensure_ascii=False, sort_keys=True))
+        if status_pass:
+            for source in full_matches:
+                rule_pass = is_deciding_set_started(source)
+                print("DIAG_RULE_EVALUATED", json.dumps({
+                    "match": f"{p1} vs {p2}", "pass": rule_pass,
+                    "sets": source.sets, "raw_score": source.raw_score,
+                    "event_id": source.source_event_id
+                }, ensure_ascii=False, sort_keys=True))
+        else:
+            print("DIAG_RULE_EVALUATED", json.dumps({
+                "match": f"{p1} vs {p2}", "pass": False,
+                "stopped_at": "STATUS_ACCEPTED"
+            }, ensure_ascii=False, sort_keys=True))
+    print("DIAGNOSTIC_WATCHLIST_TRACE_END")
+
+
 def scan_once(dry_run=False):
     watchlist, board, state = load_resource_matches("alert"), fetch_live_board(), load_state()
+    diagnose_watchlist(watchlist, board)
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
     eligible, matched_ids = [], set()
     for source in board:
@@ -55,6 +174,7 @@ def scan_once(dry_run=False):
     print("RESOURCE_A_WATCHLIST_MATCHES", len(watchlist))
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_WATCHLIST_MATCHED", len(matched_ids))
+    print("RESOURCE_A_WATCHLIST_UNMATCHED", len(watchlist) - len(matched_ids))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
     for source, matched in eligible:
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
@@ -74,19 +194,28 @@ def scan_once(dry_run=False):
         print("TELEGRAM_SENT_DECIDING_SET", source.event_key)
     return len(eligible)
 
+
 def main():
+    script_started = utc_now()
+    log_run_timing("STARTED", script_started)
     dry_run = "--dry-run" in sys.argv
     once = "--once" in sys.argv or dry_run
-    minutes = 0 if once else int(os.environ.get("POLL_MINUTES", "4"))
-    interval = max(10, int(os.environ.get("POLL_INTERVAL_SECONDS", "30")))
-    deadline = time.monotonic() + minutes * 60
+    poll_seconds = int(os.environ.get("POLL_SECONDS", "290" if not once else "0"))
+    if once:
+        poll_seconds = 0
+    interval = max(10, int(os.environ.get("POLL_INTERVAL_SECONDS", "10")))
+    deadline = time.monotonic() + poll_seconds
     total = 0
-    while True:
-        total += scan_once(dry_run=dry_run)
-        if time.monotonic() >= deadline:
-            break
-        time.sleep(interval)
-    print("RESOURCE_A_MONITOR_COMPLETE", total)
+    try:
+        while True:
+            total += scan_once(dry_run=dry_run)
+            if time.monotonic() >= deadline:
+                break
+            time.sleep(min(interval, max(0, deadline - time.monotonic())))
+        print("RESOURCE_A_MONITOR_COMPLETE", total)
+    finally:
+        log_run_timing("ENDED", script_started)
+
 
 if __name__ == "__main__":
     main()
