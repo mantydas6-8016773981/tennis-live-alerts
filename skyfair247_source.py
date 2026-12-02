@@ -5,6 +5,8 @@ import hashlib
 import json
 import re
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 from match_identity import normalize_tournament, pair_key
 
@@ -144,8 +146,12 @@ def parse_live_rows(rows):
         ))
     return matches
 
-def fetch_live_board(timeout=20):
-    """Fetch current fixtures/scores directly from Skyfair247; never fall back to stale snapshots."""
+class SkyfairFetchError(RuntimeError):
+    """The live feed could not be retrieved after bounded transient retries."""
+
+
+def fetch_live_board(timeout=20, retries=3, base_delay=1):
+    """Fetch the live feed with bounded retry/backoff; never use stale snapshots."""
     request = urllib.request.Request(
         SKYFAIR_LIVE_URL,
         headers={
@@ -156,8 +162,28 @@ def fetch_live_board(timeout=20):
             "Cache-Control": "no-cache",
         },
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        payload = json.load(response)
+    payload = None
+    last_error = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                payload = json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 425, 429) and exc.code < 500:
+                raise
+            last_error = exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            last_error = exc
+        if attempt < retries:
+            delay = base_delay * (2 ** attempt)
+            print("SKYFAIR_FEED_RETRY", attempt + 1, "of", retries, "after", type(last_error).__name__)
+            time.sleep(delay)
+    else:
+        raise SkyfairFetchError(
+            f"Skyfair live feed unavailable after {retries + 1} attempts: {last_error}"
+        ) from last_error
+
     if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
         raise RuntimeError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
     return parse_live_rows(payload["2"])
@@ -178,20 +204,20 @@ def _score_has_progress(score):
     return bool(match and (int(match.group(1)) > 0 or int(match.group(2)) > 0))
 
 def is_deciding_set_started(match):
-    """Fail closed on 1-1 / 0-0 placeholders; require explicit Set 3 or game progress."""
+    """A live 1-1 set count with a current score is the third-set scoreboard, including 0-0."""
     if match.sets != (1, 1):
         return False
-    # A local snapshot explicitly labelled deciding_set is an affirmative state.
     if match.status == "deciding_set":
         return True
     if match.status != "live":
         return False
-    score_match = LIVE_SCORE_RE.fullmatch(str(match.raw_score or ""))
-    if score_match:
-        # The two middle values are current-game scores, not set counts.
-        return int(score_match.group(2)) > 0 or int(score_match.group(3)) > 0
-    # Local snapshot: only the third-set score can establish that play progressed.
-    return len(match.set_scores) >= 3 and _score_has_progress(match.set_scores[2])
+    # Skyfair's live API format is (sets won) current games (sets won).
+    # Once isInPlay is true and the set count is 1-1, 0-0 is a valid
+    # third-set opening score, not an inter-set placeholder.
+    if LIVE_SCORE_RE.fullmatch(str(match.raw_score or "")):
+        return True
+    # Local snapshots must explicitly include the third-set score, even at 0-0.
+    return len(match.set_scores) >= 3
 
 def is_confirmed_finished(match):
     return match.status == "finished"

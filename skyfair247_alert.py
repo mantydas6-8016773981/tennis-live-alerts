@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, normalize_name, normalize_tournament
 from match_processing import load_resource_matches
-from skyfair247_source import fetch_live_board, is_deciding_set_started
+from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
 
 STATE_PATH = Path("resource_a/alerted_events.json")
 RUN_STARTED_MONOTONIC = None
@@ -127,7 +127,7 @@ def diagnose_watchlist(watchlist, board):
     """Trace every watchlist match; diagnostic only, no alert eligibility changes."""
     path = Path("logs/watchlist_diag.jsonl")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("", encoding="utf-8")
+    # Append-only: retain every poll snapshot for the full workflow run.
     start_iso = utc_now()
     created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
     scheduled = ""
@@ -143,7 +143,9 @@ def diagnose_watchlist(watchlist, board):
                  datetime.fromisoformat(scheduled.replace("Z", "+00:00"))).total_seconds() if scheduled else None
     except ValueError:
         delay = None
-    _diagnostic_record({"event":"RUN_START","scheduled_at_estimate":scheduled,
+    _diagnostic_record({"event":"RUN_START","run_id":os.environ.get("GITHUB_RUN_ID", ""),
+                        "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+                        "scheduled_at_estimate":scheduled,
                         "actual_started_at":actual,"script_started_at":start_iso,
                         "start_delay_sec":delay,"watchlist_count":len(watchlist),
                         "feed_count":len(board)})
@@ -256,7 +258,7 @@ def main():
     log_run_timing("STARTED", script_started)
     dry_run = "--dry-run" in sys.argv
     once = "--once" in sys.argv or dry_run
-    poll_seconds = int(os.environ.get("POLL_SECONDS", "290" if not once else "0"))
+    poll_seconds = int(os.environ.get("POLL_SECONDS", "240" if not once else "0"))
     if once:
         poll_seconds = 0
     interval = max(10, int(os.environ.get("POLL_INTERVAL_SECONDS", "10")))
@@ -264,7 +266,11 @@ def main():
     total = 0
     try:
         while True:
-            total += scan_once(dry_run=dry_run)
+            try:
+                total += scan_once(dry_run=dry_run)
+            except SkyfairFetchError as exc:
+                # A transient outage must not kill the remaining polling window.
+                print("RESOURCE_A_FEED_FETCH_FAILED_THIS_POLL", str(exc))
             if time.monotonic() >= deadline:
                 break
             time.sleep(min(interval, max(0, deadline - time.monotonic())))

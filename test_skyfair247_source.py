@@ -1,7 +1,10 @@
 import tempfile
 import unittest
+import io
+import urllib.error
+from unittest.mock import patch
 from pathlib import Path
-from skyfair247_source import fetch_board, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
+from skyfair247_source import fetch_board, fetch_live_board, SkyfairFetchError, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
 
 class SkyfairSnapshotTests(unittest.TestCase):
     def test_stable_key_does_not_depend_on_row_order(self):
@@ -9,13 +12,13 @@ class SkyfairSnapshotTests(unittest.TestCase):
                 "C Player | D Player | active | 0-0 | | WTA Test"]
         self.assertEqual({m.event_key for m in parse_skyfair_lines(rows)},
                          {m.event_key for m in parse_skyfair_lines(list(reversed(rows)))})
-    def test_deciding_set_requires_progress_or_explicit_deciding_status(self):
+    def test_deciding_set_accepts_zero_zero_when_third_set_score_is_present(self):
         between = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6 | ATP Test"])[0]
         zero_zero = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,0-0 | ATP Test"])[0]
         started = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,1-0 | ATP Test"])[0]
         explicit = parse_skyfair_lines(["A Player | B Player | deciding_set | 1-1 | 6-4,3-6 | ATP Test"])[0]
         self.assertFalse(is_deciding_set_started(between))
-        self.assertFalse(is_deciding_set_started(zero_zero))
+        self.assertTrue(is_deciding_set_started(zero_zero))
         self.assertTrue(is_deciding_set_started(started))
         self.assertTrue(is_deciding_set_started(explicit))
     def test_finished_is_explicit(self):
@@ -24,7 +27,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
 
-    def test_live_api_zero_zero_placeholder_does_not_trigger(self):
+    def test_live_api_zero_zero_third_set_triggers_immediately(self):
         rows = [
             {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
              "eventId":"123","isInPlay":1,"score":"(1) 0 - 0 (1)"},
@@ -33,7 +36,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         ]
         matches = parse_live_rows(rows)
         self.assertEqual(matches[0].sets, (1, 1))
-        self.assertFalse(is_deciding_set_started(matches[0]))
+        self.assertTrue(is_deciding_set_started(matches[0]))
         self.assertFalse(is_deciding_set_started(matches[1]))
 
     def test_explicit_feed_set_three_status_allows_zero_zero_score(self):
@@ -69,6 +72,21 @@ class SkyfairSnapshotTests(unittest.TestCase):
         match = parse_live_rows([row])[0]
         self.assertFalse(is_confirmed_finished(match))
         self.assertFalse(is_deciding_set_started(match))
+
+
+    def test_live_feed_retries_transient_network_error(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   side_effect=[urllib.error.URLError("temporary"), io.BytesIO(b'{"2":[]}')]) as fetch:
+            with patch("skyfair247_source.time.sleep"):
+                self.assertEqual(fetch_live_board(retries=1), [])
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_live_feed_raises_after_bounded_retry_exhaustion(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   side_effect=urllib.error.URLError("offline")):
+            with patch("skyfair247_source.time.sleep"):
+                with self.assertRaises(SkyfairFetchError):
+                    fetch_live_board(retries=1)
 
     def test_missing_snapshot_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

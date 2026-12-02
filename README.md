@@ -4,16 +4,16 @@
 Both resources now read the public Skyfair247 tennis feed directly:
 `https://sky.api247.live/api8/getskyfairallevents/2`
 
-The adapter reads the fixture's player names, competition, in-play flag, event ID and live scoreboard. It does not use a manually copied snapshot as its production input. If the live API is unavailable or its payload changes, the run fails closed rather than using stale data.
+The adapter reads the fixture's player names, competition, in-play flag, event ID and live scoreboard. It does not use a manually copied snapshot as its production input. Transient network, timeout, rate-limit and server failures are retried with bounded exponential backoff. If a poll still fails, Resource A records the failure and continues the remaining monitoring window. Unknown payload shapes fail closed rather than using stale data.
 
 The scoreboard format observed in the feed is:
 `(sets won by player 1) current games - current games (sets won by player 2)`
 For example, `(1) 0 - 0 (1)` means one set each and the third set has started.
 
 ## Resource A — deciding-set alerts
-- Runs automatically every minute and checks the live Skyfair247 feed.
+- Runs automatically every five minutes and polls the live Skyfair247 feed for up to four minutes per run.
 - Matches the live feed to `Matches.txt` by canonical player pair and tournament.
-- Sends one Telegram alert when the live feed reports one set won by each player and the third-set scoreboard is present.
+- Sends one Telegram alert when the live feed is in play and reports one set won by each player. A current score of 0–0 is a valid third-set start and triggers immediately.
 - Stores the stable match key in `resource_a/alerted_events.json` to prevent duplicate alerts.
 - Alert layout: players, sets, live score, tournament last.
 
@@ -27,4 +27,4 @@ For example, `(1) 0 - 0 (1)` means one set each and the third set has started.
 GitHub repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are required. Keep both values in GitHub Secrets; never commit them to files.
 
 ## Timing
-Resource A is scheduled at one-minute intervals by GitHub Actions. GitHub-hosted schedules are not hard real-time and can start late during platform load; this is the fastest practical scheduled polling configuration here. Resource B runs every five minutes.
+Resource A and Resource B are scheduled every five minutes. Resource A polls every 10 seconds during a four-minute monitoring window. GitHub Actions schedules have a five-minute minimum interval and are not hard real-time; platform queueing can delay starts, so exact-second alerts cannot be guaranteed.
