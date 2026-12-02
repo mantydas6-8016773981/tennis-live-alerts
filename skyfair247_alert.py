@@ -57,18 +57,33 @@ def load_state():
     return data
 
 
-def telegram_send(message):
+def telegram_send(message, retries=3, base_delay=1):
+    """Send an alert with bounded retries for transient Telegram/network failures."""
     token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID GitHub secret.")
     body = json.dumps({"chat_id": chat_id, "text": message, "disable_web_page_preview": True}).encode()
     request = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body,
                                      headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(request, timeout=20) as response:
-        result = json.load(response)
-    if not result.get("ok"):
-        raise RuntimeError("Telegram rejected the alert.")
-    return True
+    last_error = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.load(response)
+            if not result.get("ok"):
+                raise RuntimeError("Telegram rejected the alert: " + str(result.get("description", "unknown error")))
+            return True
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 425, 429) and exc.code < 500:
+                raise RuntimeError(f"Telegram rejected the alert with HTTP {exc.code}.") from exc
+            last_error = exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            last_error = exc
+        if attempt < retries:
+            delay = base_delay * (2 ** attempt)
+            print("TELEGRAM_SEND_RETRY", attempt + 1, "of", retries, "after", type(last_error).__name__)
+            time.sleep(delay)
+    raise RuntimeError(f"Telegram delivery failed after {retries + 1} attempts: {last_error}") from last_error
 
 
 def find_watchlist_match(source, watchlist):
@@ -242,7 +257,13 @@ def scan_once(dry_run=False):
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
-        telegram_send(message)
+        try:
+            telegram_send(message)
+        except Exception as exc:
+            # Do not mark the event as sent. A later poll can retry this alert,
+            # and one failed delivery must not suppress other eligible matches.
+            print("TELEGRAM_SEND_FAILED_WILL_RETRY", source.event_key, repr(exc))
+            continue
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
