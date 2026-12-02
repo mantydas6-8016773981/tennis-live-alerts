@@ -32,7 +32,7 @@ def _preserve_watchlist_structure(original_text, removed_identities):
     removed_count = 0
     for raw_line in original_text.splitlines(keepends=True):
         stripped = raw_line.strip()
-        section = re.fullmatch(r"===\\s*(.*?)\\s*===", stripped)
+        section = re.fullmatch(r"===\s*(.*?)\s*===", stripped)
         if section:
             current_tournament = section.group(1).strip()
             output.append(raw_line)
