@@ -6,6 +6,13 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/tennisstats247-local-check.yml"
+      - "tennisstats_source.py"
+      - "match_identity.py"
+      - "source_name_aliases.json"
+      - "tennisstats247_alerts.py"
+      - "tennisstats247_cleanup.py"
+      - "add_new_matches.py"
+      - "test_*.py"
 
 permissions:
   contents: read
