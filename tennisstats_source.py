@@ -224,6 +224,38 @@ def _parse_tournament_page(url, html):
     return matches
 
 
+
+def _deduplicate_matches(matches):
+    """Collapse the same player pair/date/tournament repeated on linked pages."""
+    from match_identity import pair_key, normalize_tournament
+
+    unique = {}
+    for match in matches:
+        identity = (
+            normalize_tournament(match.tournament_name),
+            match.match_date,
+            pair_key(match.player1, match.player2),
+        )
+        if not identity[2]:
+            continue
+        previous = unique.get(identity)
+        rank = (
+            int(is_confirmed_finished(match)),
+            len(match.set_scores),
+            int(bool(SET_STATUS_RE.search(str(match.status or "")))),
+        )
+        if previous is None:
+            unique[identity] = match
+        else:
+            previous_rank = (
+                int(is_confirmed_finished(previous)),
+                len(previous.set_scores),
+                int(bool(SET_STATUS_RE.search(str(previous.status or "")))),
+            )
+            if rank > previous_rank:
+                unique[identity] = match
+    return list(unique.values())
+
 def fetch_board(wanted_pairs, include_tournament_history=True):
     """Fetch the current TennisStats247 tournament pages and return watched pairs."""
     session = requests.Session()
@@ -248,6 +280,7 @@ def fetch_board(wanted_pairs, include_tournament_history=True):
             page_errors.append(f"{url}: {type(exc).__name__}: {exc}")
     if not matches and page_errors:
         raise RuntimeError("All TennisStats247 tournament pages failed: " + " | ".join(page_errors[:5]))
+    matches = _deduplicate_matches(matches)
     wanted = {tuple(pair) for pair in wanted_pairs}
     from match_identity import pair_key
     filtered = [
@@ -257,7 +290,7 @@ def fetch_board(wanted_pairs, include_tournament_history=True):
     print(
         "TENNISSTATS247_SOURCE_DIAGNOSTICS",
         f"tournament_pages={len(urls)}",
-        f"parsed_match_rows={len(matches)}",
+        f"deduplicated_match_rows={len(matches)}",
         f"watched_pair_hits={len(filtered)}",
         f"page_errors={len(page_errors)}",
     )
