@@ -4,7 +4,7 @@ import json, os, sys, time, urllib.request
 from pathlib import Path
 from match_identity import pair_key, same_tournament
 from match_processing import load_resource_matches
-from skyfair247_source import fetch_board, is_deciding_set_started
+from skyfair247_source import fetch_live_board, is_deciding_set_started
 
 STATE_PATH = Path("resource_a/alerted_events.json")
 
