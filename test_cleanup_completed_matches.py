@@ -48,6 +48,30 @@ class ResourceBCleanupTests(unittest.TestCase):
         source["winner"] = "Player Two"
         self.assertEqual(cleanup.resolve_candidates([source], watchlist), [])
 
+    def test_cleanup_accepts_canonical_winner_from_shortened_feed_name(self):
+        watchlist = [{
+            "match_id": "match-temuco",
+            "competitor_a": "Ryan Dickerson",
+            "competitor_b": "Paulo Andre Saraiva Dos Santos",
+            "tournament_name": "Temuco Challenger",
+        }]
+        source = {
+            "event_id": "event-temuco",
+            "match_id": "match-temuco",
+            "feed_player1": "Ryan Dickerson",
+            "feed_player2": "Paulo Andre Saraiva Dos",
+            "feed_tournament": "Temuco Challenger 2026",
+            "tournament_name": "Temuco Challenger",
+            "player1": "Ryan Dickerson",
+            "player2": "Paulo Andre Saraiva Dos Santos",
+            "set_score": "0-2",
+            "raw_score": "(0) 4 - 6 (2)",
+            "winner": "Paulo Andre Saraiva Dos Santos",
+        }
+        self.assertEqual(len(cleanup.resolve_candidates([source], watchlist)), 1)
+        source["winner"] = "Paulo Andre Saraiva Dos"
+        self.assertEqual(cleanup.resolve_candidates([source], watchlist), [])
+
     def test_remove_exact_rows_only_removes_matching_tournament_pair(self):
         original_path = cleanup.MASTER_PATH
         with tempfile.TemporaryDirectory() as directory:
