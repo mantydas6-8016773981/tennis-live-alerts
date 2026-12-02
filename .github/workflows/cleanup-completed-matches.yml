@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: skyfair247-live-feed-state-writer
+  group: skyfair247-resource-b-cleanup
   cancel-in-progress: false
 jobs:
   cleanup:
@@ -23,9 +23,7 @@ jobs:
       - name: Validate live feed and cleanup code
         run: |
           python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
-          python -m unittest -v test_skyfair247_source.py
-          python -m unittest -v test_match_identity.py
-          python -m unittest -v test_match_processing.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_match_processing.py test_resource_b_current_cleanup.py
       - name: Preview Resource B cleanup
         run: python resource_b/cleanup_completed_matches.py --dry-run
       - name: Remove explicitly finished matches
@@ -54,4 +52,3 @@ jobs:
           git commit -m "Remove explicitly finished Skyfair247 matches"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
-

@@ -9,11 +9,13 @@ class SkyfairSnapshotTests(unittest.TestCase):
                 "C Player | D Player | active | 0-0 | | WTA Test"]
         self.assertEqual({m.event_key for m in parse_skyfair_lines(rows)},
                          {m.event_key for m in parse_skyfair_lines(list(reversed(rows)))})
-    def test_deciding_set_requires_started_third_set_or_explicit_status(self):
+    def test_deciding_set_requires_progress_or_explicit_deciding_status(self):
         between = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6 | ATP Test"])[0]
+        zero_zero = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,0-0 | ATP Test"])[0]
         started = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,1-0 | ATP Test"])[0]
         explicit = parse_skyfair_lines(["A Player | B Player | deciding_set | 1-1 | 6-4,3-6 | ATP Test"])[0]
         self.assertFalse(is_deciding_set_started(between))
+        self.assertFalse(is_deciding_set_started(zero_zero))
         self.assertTrue(is_deciding_set_started(started))
         self.assertTrue(is_deciding_set_started(explicit))
     def test_finished_is_explicit(self):
@@ -22,7 +24,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
 
-    def test_live_api_parses_set_count_from_parentheses(self):
+    def test_live_api_zero_zero_placeholder_does_not_trigger(self):
         rows = [
             {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
              "eventId":"123","isInPlay":1,"score":"(1) 0 - 0 (1)"},
@@ -31,8 +33,21 @@ class SkyfairSnapshotTests(unittest.TestCase):
         ]
         matches = parse_live_rows(rows)
         self.assertEqual(matches[0].sets, (1, 1))
-        self.assertTrue(is_deciding_set_started(matches[0]))
+        self.assertFalse(is_deciding_set_started(matches[0]))
         self.assertFalse(is_deciding_set_started(matches[1]))
+
+    def test_explicit_feed_set_three_status_allows_zero_zero_score(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"set3-123","isInPlay":1,"status":"SET_3","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "deciding_set")
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_live_api_nonzero_deciding_game_score_triggers(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"123","isInPlay":1,"score":"(1) 1 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertTrue(is_deciding_set_started(match))
 
     def test_live_api_requires_terminal_set_count_for_cleanup(self):
         rows = [

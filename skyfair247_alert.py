@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from match_identity import pair_key, same_tournament, normalize_name, normalize_tournament
+from match_identity import pair_key, pairs_compatible, same_tournament, normalize_name, normalize_tournament
 from match_processing import load_resource_matches
 from skyfair247_source import fetch_live_board, is_deciding_set_started
 
@@ -74,7 +74,7 @@ def telegram_send(message):
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
     candidates = [item for item in watchlist
-                  if pair_key(item["player1"], item["player2"]) == pair
+                  if pairs_compatible(item["player1"], item["player2"], source.player1, source.player2)
                   and same_tournament(item.get("tournament_name", ""), source.tournament_name)]
     return candidates[0] if len(candidates) == 1 else None
 
@@ -157,7 +157,7 @@ def diagnose_watchlist(watchlist, board):
         candidate_details = []
         for source in candidates:
             raw = source.raw_payload or {}
-            name_ok = pair_key(p1, p2) == pair_key(source.player1, source.player2)
+            name_ok = pairs_compatible(p1, p2, source.player1, source.player2)
             tournament_ok = same_tournament(tournament, source.tournament_name)
             status_ok, status_reason = _raw_status_filter(raw, source.status)
             fail_reasons = []

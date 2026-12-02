@@ -7,7 +7,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: skyfair247-live-feed-state-writer
+  group: skyfair247-resource-a-alerts
   cancel-in-progress: false
 jobs:
   monitor:
@@ -28,7 +28,7 @@ jobs:
       - name: Test live-feed rules
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py
-          python -m unittest -v test_skyfair247_source.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py
       - name: Verify live feed without sending alerts
         run: python skyfair247_alert.py --dry-run
       - name: Send deciding-set Telegram alerts

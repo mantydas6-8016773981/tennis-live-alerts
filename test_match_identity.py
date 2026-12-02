@@ -52,6 +52,19 @@ class MatchIdentityTests(unittest.TestCase):
                 ["Player Three | Player Four"],
             )
 
+    def test_conservative_name_matching_handles_diacritics_initials_and_truncation(self):
+        from match_identity import names_compatible, pairs_compatible
+        self.assertTrue(names_compatible("Joao Fonseca", "João Fonseca"))
+        self.assertTrue(names_compatible("M. Braun", "Mathys Braun"))
+        self.assertTrue(names_compatible("Paulo Andre Saraiva Dos", "Paulo Andre Saraiva Dos Santos"))
+        self.assertTrue(names_compatible("Teodor Pieleanu Rares", "Rares Teodor Pieleanu"))
+        self.assertTrue(pairs_compatible("M. Braun", "Player Two", "Player Two", "Mathys Braun"))
+
+    def test_name_matching_does_not_match_on_surname_alone(self):
+        from match_identity import names_compatible
+        self.assertFalse(names_compatible("Alex Smith", "Jordan Smith"))
+        self.assertFalse(names_compatible("A. Smith", "Jordan Smith"))
+
     def test_cross_source_identity_is_order_independent(self):
         self.assertTrue(same_match(
             "Bruno Oliveira", "Sergio Luis Hernandez R",
