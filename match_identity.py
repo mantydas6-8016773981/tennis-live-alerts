@@ -27,6 +27,14 @@ _TOURNAMENT_ALIASES = {
     _normalize_raw("Bogota Challenger"): _normalize_raw("Challenger Seguros del Estado (Bogota Challenger)"),
     _normalize_raw("Quito Open"): _normalize_raw("WTA 125 Quito"),
     _normalize_raw("Temuco Challenger"): _normalize_raw("Dove Men+Care Challenger de Temuco"),
+    _normalize_raw("Hersonissos Challenger 2026"): _normalize_raw("Hersonissos 5 Challenger"),
+    _normalize_raw("Chisinau Challenger 2026"): _normalize_raw("Chisinau 2 Challenger"),
+    _normalize_raw("Soma Bay Challenger 2026"): _normalize_raw("Soma Bay 2 Challenger"),
+    _normalize_raw("WTA Angers 2026"): _normalize_raw("Open In Arte Angers Loire"),
+    _normalize_raw("WTA Quito 2026"): _normalize_raw("WTA 125 Quito"),
+    _normalize_raw("Bogota Challenger 2026"): _normalize_raw("Challenger Seguros del Estado (Bogota Challenger)"),
+    _normalize_raw("Temuco Challenger 2026"): _normalize_raw("Dove Men+Care Challenger de Temuco"),
+    _normalize_raw("Trnava Challenger 2026"): _normalize_raw("Trnava Challenger"),
 }
 
 WATCHLIST_DELIMITER = " | "
