@@ -71,6 +71,26 @@ def is_deciding_set_started(match):
     )
 
 
+
+def is_confirmed_finished(match):
+    """Require a complete BO3 score proving that one player won two sets."""
+    if match.match_format != "BO3":
+        return False
+    if re.search(r"cancel|ret\\.?|walkover|\\bw/o\\b", str(match.status or ""), re.I):
+        return False
+    if not match.set_scores or len(match.set_scores) not in (2, 3):
+        return False
+    wins = [0, 0]
+    for raw in match.set_scores:
+        score = SET_RE.search(raw)
+        if not score:
+            return False
+        a, b = map(int, score.groups())
+        if not _is_completed_set(a, b):
+            return False
+        wins[0 if a > b else 1] += 1
+    return max(wins) == 2 and wins[0] != wins[1] and match.sets in {"2-0", "0-2", "2-1", "1-2"}
+
 def _tournament_links(html):
     soup = BeautifulSoup(html, "html.parser")
     found = []
@@ -159,27 +179,32 @@ def _parse_tournament_page(url, html):
             continue
         set_scores = tuple(m.group(0) for m in score_matches)
         status_match = SET_STATUS_RE.search(text)
-        if status_match:
-            status = f"Set {status_match.group(1)}"
-        elif re.search(r"\b(FT|Finished)\b", text, re.I):
-            status = "FT"
-        elif re.search(r"\b(Cancelled|Canc\.|Ret\.|W/O)\b", text, re.I):
+        if re.search(r"\\b(Cancelled|Canc\\.|Ret\\.|W/O|Walkover)\\b", text, re.I):
             status = "Cancelled"
+        elif re.search(r"\\b(FT|Finished)\\b", text, re.I):
+            status = "FT"
+        elif status_match:
+            status = f"Set {status_match.group(1)}"
         elif len(set_scores) >= 3:
-            # Tournament result rows often omit a LIVE label. Three score
-            # groups with an unfinished third set identify a live deciding set.
             third = SET_RE.search(set_scores[2])
-            third_in_progress = False
             if third:
                 a, b = map(int, third.groups())
-                third_in_progress = not _is_completed_set(a, b)
-            status = "Set 3" if third_in_progress else "FT"
-        elif re.search(r"\bLIVE\b", text, re.I):
+                status = "Set 3" if not _is_completed_set(a, b) else "FT"
+            else:
+                status = "LIVE"
+        elif re.search(r"\\bLIVE\\b", text, re.I):
             status = "LIVE"
         else:
-            continue
-        if status in {"FT", "Cancelled"}:
-            continue
+            provisional = TennisStatsMatch(
+                event_key="temporary", player1=player1, player2=player2,
+                status="", sets=_sets_won(set_scores), set_scores=set_scores,
+                match_format="BO5" if GRAND_SLAM_RE.search(tournament) else "BO3",
+                tournament_name=tournament,
+            )
+            if is_confirmed_finished(provisional):
+                status = "FT"
+            else:
+                continue
         date_match = DATE_RE.search(text)
         match_date = date_match.group(1) if date_match else ""
         match_format = "BO5" if GRAND_SLAM_RE.search(tournament) else "BO3"
