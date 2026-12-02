@@ -258,7 +258,7 @@ def main():
     log_run_timing("STARTED", script_started)
     dry_run = "--dry-run" in sys.argv
     once = "--once" in sys.argv or dry_run
-    poll_seconds = int(os.environ.get("POLL_SECONDS", "240" if not once else "0"))
+    poll_seconds = int(os.environ.get("POLL_SECONDS", "280" if not once else "0"))
     if once:
         poll_seconds = 0
     interval = max(10, int(os.environ.get("POLL_INTERVAL_SECONDS", "10")))
