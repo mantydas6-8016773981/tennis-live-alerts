@@ -36,6 +36,13 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(matches[0]))
         self.assertFalse(is_deciding_set_started(matches[1]))
 
+    def test_explicit_feed_set_three_status_allows_zero_zero_score(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"set3-123","isInPlay":1,"status":"SET_3","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "deciding_set")
+        self.assertTrue(is_deciding_set_started(match))
+
     def test_live_api_nonzero_deciding_game_score_triggers(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
                "eventId":"123","isInPlay":1,"score":"(1) 1 - 0 (1)"}
