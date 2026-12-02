@@ -24,7 +24,7 @@ jobs:
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py
           python -m unittest -v test_skyfair247_source.py
-      - name: Verify snapshot without sending alerts
+      - name: Verify live feed without sending alerts
         run: python skyfair247_alert.py --dry-run
       - name: Send deciding-set Telegram alerts
         env:
