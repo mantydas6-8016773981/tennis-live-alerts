@@ -124,10 +124,19 @@ def _parse_tournament_page(url, html):
             for a in soup.find_all("a", href=True)
             if PLAYER_PATH_RE.search(urlparse(a["href"]).path)
         ]
+        row_samples = []
+        for tr in soup.find_all("tr")[:8]:
+            tr_text = tr.get_text(" ", strip=True)
+            tr_players = [
+                a.get_text(" ", strip=True) for a in tr.find_all("a", href=True)
+                if PLAYER_PATH_RE.search(urlparse(a["href"]).path)
+            ]
+            row_samples.append({"text": tr_text[:260], "players": tr_players[:4]})
         print("TENNISSTATS247_PAGE_SCHEMA", url, "html_chars=", len(html),
               "table_rows=", len(soup.find_all("tr")),
               "player_anchors=", len(player_anchors),
               "player_anchor_sample=", player_anchors[:4],
+              "row_samples=", row_samples,
               "body_text=", soup.get_text(" ", strip=True)[:350])
     for node in candidate_rows:
         links = []
