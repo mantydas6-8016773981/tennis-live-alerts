@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "3e878a36938dc1d0dba65635c4535a67b0a412574a818837e042ce1d235618bd",
-  "match_count": 48,
+  "master_sha256": "64fa2cc6832b89ef48f7cea89d0778e3694e6b06a4f2e2132fb290c15319d43b",
+  "match_count": 49,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -56,6 +56,7 @@
       "match_ids": [
         "06191054c6d971d80f52055d36c2bbaa90ac93a0318bc1cada81d35479f07230",
         "0754f93ee7951017b6cc7fc2f742c552e233d588a2deb1be09ebc9035c73a9d0",
+        "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
         "31bba4ec3cc40b8b1b51db2f0083541350d81526538dcb0d763eb56c75d57456",
         "a1627b1a266a0ef33e1c7ccf7f5cebf259d6078d8fbb3cbeb219f78b33f2205c",
         "d09ee8c3a11daab2448fcac90fc591d8aed84aab60f6906c380ab54381cf8ab6"
@@ -1283,6 +1284,51 @@
         "player_names": [
           "Axel Nefve",
           "Matias Soto"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_group": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Carlos Maria Zarate",
+      "player2": "Igor Marcondes",
+      "identity_key": [
+        "carlos maria zarate",
+        "igor marcondes"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Temuco Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Carlos Maria Zarate",
+          "Igor Marcondes"
         ],
         "require_unique_match": true
       },
