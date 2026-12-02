@@ -1,6 +1,3 @@
-# Skyfair247 manual snapshot
+# CONTROLLED E2E TEST — branch only
 # Format: Player 1 | Player 2 | status | sets | set scores | tournament
-# Status: active, live, deciding_set, finished
-# Example live: Player One | Player Two | live | 1-1 | 6-4,3-6,1-0 | ATP Challenger Temuco
-# Use deciding_set only after the third set has actually started.
-# Use finished only when Skyfair247 explicitly shows the match is finished.
+Lorenzo Angelini | Jiri Cizek | active | 0-0 | | Hersonissos 5 Challenger
