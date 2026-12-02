@@ -243,3 +243,5 @@ jobs:
               raise
           print("TARGET_EVENT_PROBE_COMPLETE")
           PY
+
+# Re-run full API and guest WebSocket contract inspection after live-feed discovery.
