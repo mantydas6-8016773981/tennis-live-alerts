@@ -2,6 +2,19 @@ name: Skyfair247 Resource B — Explicit Finished Cleanup
 # Resource B: scheduled, audited cleanup of explicitly finished matches.
 # Keep this separate from Resource A; cleanup is deliberately less frequent.
 on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-completed-matches.yml'
+      - 'resource_b/**'
+      - 'skyfair247_source.py'
+      - 'match_identity.py'
+      - 'match_processing.py'
+      - 'refresh_watchlist.py'
+      - 'test_skyfair247_source.py'
+      - 'test_match_identity.py'
+      - 'test_match_processing.py'
+      - 'test_resource_b_current_cleanup.py'
+      - 'test_refresh_watchlist.py'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
