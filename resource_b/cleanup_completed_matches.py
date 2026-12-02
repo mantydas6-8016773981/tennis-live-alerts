@@ -84,7 +84,7 @@ def main():
     dry_run = "--dry-run" in sys.argv
     if not MASTER_PATH.is_file():
         raise FileNotFoundError("Matches.txt is missing; Resource B will not create an empty master list.")
-    board, watchlist = fetch_board(), load_resource_matches("cleanup")
+    board, watchlist = fetch_live_board(), load_resource_matches("cleanup")
     candidates = resolve_finished(board, watchlist)
     print("RESOURCE_B_SNAPSHOT_MATCHES", len(board))
     print("RESOURCE_B_VERIFIED_FINISHED_MATCHES", len(candidates))
