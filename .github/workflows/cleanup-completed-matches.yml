@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
     paths: ["skyfair_board.txt", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
-  workflow_run:
-    workflows: ["Skyfair247 Resource A — Deciding-Set Alerts"]
-    types: [completed]
 permissions:
   contents: write
 concurrency:
