@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from match_identity import pair_key, normalize_tournament, same_tournament
+from match_identity import normalize_name, pair_key, normalize_tournament, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
 
 FEED_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
@@ -76,7 +76,11 @@ def resolve_candidates(results, watchlist):
             continue
         left_sets, right_sets, raw_score = terminal
         expected_set_score = f"{left_sets}-{right_sets}"
-        expected_winner = player1 if left_sets > right_sets else player2
+        if normalize_name(player1) == normalize_name(item["competitor_a"]):
+            left_winner, right_winner = item["competitor_a"], item["competitor_b"]
+        else:
+            left_winner, right_winner = item["competitor_b"], item["competitor_a"]
+        expected_winner = left_winner if left_sets > right_sets else right_winner
         if (pair_key(player1, player2) != pair_key(item["competitor_a"], item["competitor_b"])
                 or not same_tournament(item.get("tournament_name", ""), tournament)
                 or source.get("set_score") != expected_set_score
