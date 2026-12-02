@@ -1,7 +1,10 @@
 import tempfile
 import unittest
+import io
+import urllib.error
+from unittest.mock import patch
 from pathlib import Path
-from skyfair247_source import fetch_board, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
+from skyfair247_source import fetch_board, fetch_live_board, SkyfairFetchError, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
 
 class SkyfairSnapshotTests(unittest.TestCase):
     def test_stable_key_does_not_depend_on_row_order(self):
@@ -69,6 +72,21 @@ class SkyfairSnapshotTests(unittest.TestCase):
         match = parse_live_rows([row])[0]
         self.assertFalse(is_confirmed_finished(match))
         self.assertFalse(is_deciding_set_started(match))
+
+
+    def test_live_feed_retries_transient_network_error(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   side_effect=[urllib.error.URLError("temporary"), io.BytesIO(b'{"2":[]}')]) as fetch:
+            with patch("skyfair247_source.time.sleep"):
+                self.assertEqual(fetch_live_board(retries=1), [])
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_live_feed_raises_after_bounded_retry_exhaustion(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   side_effect=urllib.error.URLError("offline")):
+            with patch("skyfair247_source.time.sleep"):
+                with self.assertRaises(SkyfairFetchError):
+                    fetch_live_board(retries=1)
 
     def test_missing_snapshot_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
