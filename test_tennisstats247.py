@@ -47,11 +47,16 @@ class TennisStatsSourceTests(unittest.TestCase):
         <table><tr><td>02/12/2026</td>
         <td><a href="/players/player-one/">Player One</a></td>
         <td>2 - 0 (6-4) (7-5) FT</td>
-        <td><a href="/players/player-two/">Player Two</a></td></tr></table>
+        <td><a href="/players/player-two/">Player Two</a></td></tr>
+        <tr><td>02/12/2026</td>
+        <td><a href="/players/player-three/">Player Three</a></td>
+        <td>0 - 2 (3-6) (4-6) FT</td>
+        <td><a href="/players/player-four/">Player Four</a></td></tr></table>
         """
         rows = _parse_tournament_page("https://www.tennisstats247.com/tournaments/men/test/", html)
-        self.assertEqual(len(rows), 1)
-        self.assertTrue(is_confirmed_finished(rows[0]))
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(len(row.set_scores) == 2 for row in rows))
+        self.assertTrue(all(is_confirmed_finished(row) for row in rows))
 
 
     def test_duplicate_tournament_page_records_are_collapsed(self):
