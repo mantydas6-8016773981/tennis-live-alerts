@@ -61,7 +61,7 @@ def scan_once(dry_run=False):
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         message = ("🎾 DECIDING SET STARTED\n"
                    f"{matched['player1']} vs {matched['player2']}\n"
-                   f"Sets: {sets_text}\nSet scores: {score_text}\n"
+                   f"Sets: {sets_text}\nLive score: {score_text}\n"
                    f"Tournament: {matched['tournament_name']}")
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
