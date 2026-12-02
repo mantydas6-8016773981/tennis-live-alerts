@@ -1,3 +1,3 @@
 # CONTROLLED E2E TEST — branch only
 # Format: Player 1 | Player 2 | status | sets | set scores | tournament
-Lorenzo Angelini | Jiri Cizek | active | 0-0 | | Hersonissos 5 Challenger
+Lorenzo Angelini | Jiri Cizek | live | 1-1 | 6-4,3-6,1-0 | Hersonissos 5 Challenger
