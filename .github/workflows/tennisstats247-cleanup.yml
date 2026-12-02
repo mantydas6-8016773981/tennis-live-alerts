@@ -9,6 +9,8 @@ on:
     paths:
       - "tennisstats247_cleanup.py"
       - "tennisstats_source.py"
+      - "match_identity.py"
+      - "source_name_aliases.json"
       - "test_tennisstats247.py"
       - "add_new_matches.py"
       - "test_add_new_matches.py"
