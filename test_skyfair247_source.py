@@ -74,6 +74,16 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(match))
 
 
+    def test_live_feed_bypasses_intermediary_cache(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   return_value=io.BytesIO(b'{"2":[]}')) as fetch:
+            with patch("skyfair247_source.time.time_ns", return_value=123456789):
+                self.assertEqual(fetch_live_board(retries=0), [])
+        request = fetch.call_args.args[0]
+        self.assertIn("_=123456789", request.full_url)
+        self.assertEqual(request.get_header("Cache-control"), "no-cache, no-store, max-age=0")
+        self.assertEqual(request.get_header("Pragma"), "no-cache")
+
     def test_live_feed_retries_transient_network_error(self):
         with patch("skyfair247_source.urllib.request.urlopen",
                    side_effect=[urllib.error.URLError("temporary"), io.BytesIO(b'{"2":[]}')]) as fetch:
