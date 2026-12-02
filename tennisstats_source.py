@@ -13,7 +13,7 @@ BASE_URL = "https://www.tennisstats247.com/"
 TIMEOUT = 25
 USER_AGENT = "Mozilla/5.0 (compatible; TennisStats247Monitor/1.0)"
 PLAYER_PATH_RE = re.compile(r"/players?/|/player-profile/", re.I)
-SET_RE = re.compile(r"\((\d+)\s*-\s*(\d+)(?:\(\d+\))?\)")
+SET_RE = re.compile(r"\(\s*(\d+)\s*-\s*(\d+)(?:\s*\(\d+\))?\s*\)")
 DATE_RE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
 SET_STATUS_RE = re.compile(r"\bSet\s*(\d+)\b", re.I)
 GRAND_SLAM_RE = re.compile(r"Australian Open|Roland Garros|French Open|Wimbledon|US Open", re.I)
@@ -82,6 +82,8 @@ def _tournament_links(html):
             continue
         if "/tournaments/" not in parsed.path.lower():
             continue
+        if len([part for part in parsed.path.split("/") if part]) < 4:
+            continue
         clean = parsed._replace(query="", fragment="").geturl()
         if clean not in seen:
             seen.add(clean)
@@ -100,7 +102,7 @@ def _row_candidates(soup):
             a for a in node.find_all("a", href=True)
             if PLAYER_PATH_RE.search(urlparse(a["href"]).path) and a.get_text(" ", strip=True)
         ]
-        if len(player_links) >= 2 and (SET_RE.search(text) or "Set 3" in text or "LIVE" in text):
+        if len(player_links) >= 2 and SET_RE.search(text):
             candidates.append(node)
     # Prefer smallest records, deduplicated by their visible text.
     result, seen = [], set()
@@ -153,20 +155,30 @@ def _parse_tournament_page(url, html):
         if "/" in player1 or "/" in player2:
             continue
         score_matches = list(SET_RE.finditer(text))
-        if len(score_matches) < 3:
+        if len(score_matches) < 2:
             continue
         set_scores = tuple(m.group(0) for m in score_matches)
         status_match = SET_STATUS_RE.search(text)
         if status_match:
             status = f"Set {status_match.group(1)}"
+        elif re.search(r"\b(FT|Finished)\b", text, re.I):
+            status = "FT"
+        elif re.search(r"\b(Cancelled|Canc\.|Ret\.|W/O)\b", text, re.I):
+            status = "Cancelled"
+        elif len(set_scores) >= 3:
+            # Tournament result rows often omit a LIVE label. Three score
+            # groups with an unfinished third set identify a live deciding set.
+            third = SET_RE.search(set_scores[2])
+            third_in_progress = False
+            if third:
+                a, b = map(int, third.groups())
+                third_in_progress = not _is_completed_set(a, b)
+            status = "Set 3" if third_in_progress else "FT"
         elif re.search(r"\bLIVE\b", text, re.I):
             status = "LIVE"
-        elif re.search(r"\bFT\b", text, re.I):
-            status = "FT"
         else:
-            # A third set score without a live label is not enough to alert.
             continue
-        if re.search(r"\b(FT|Finished|Cancelled|Canc\.|Ret\.|W/O)\b", text, re.I):
+        if status in {"FT", "Cancelled"}:
             continue
         date_match = DATE_RE.search(text)
         match_date = date_match.group(1) if date_match else ""
