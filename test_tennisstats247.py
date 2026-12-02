@@ -49,6 +49,32 @@ class TennisStatsSourceTests(unittest.TestCase):
         match = self.make_match(["(6-4)", "(3-6)"], "1-1", "Ret.")
         self.assertFalse(is_confirmed_finished(match))
 
+    def test_tournament_parser_keeps_scheduled_and_first_set_rows(self):
+        html = """
+        <h1>ITF M25 Sample</h1>
+        <table>
+          <tr><td>02/12/2026</td>
+          <td><a href="/players/player-one/">Player One</a></td>
+          <td>vs</td>
+          <td><a href="/players/player-two/">Player Two</a></td></tr>
+          <tr><td>02/12/2026</td>
+          <td><a href="/players/player-three/">Player Three</a></td>
+          <td>1 - 0 (6-4)</td>
+          <td><a href="/players/player-four/">Player Four</a></td></tr>
+        </table>
+        """
+        rows = _parse_tournament_page("https://www.tennisstats247.com/tournaments/men/test/", html)
+        self.assertEqual(len(rows), 2)
+        by_pair = {(row.player1, row.player2): row for row in rows}
+        scheduled = by_pair[("Player One", "Player Two")]
+        self.assertEqual(scheduled.status, "Scheduled")
+        self.assertEqual(scheduled.sets, "0-0")
+        self.assertEqual(scheduled.set_scores, ())
+        first_set = by_pair[("Player Three", "Player Four")]
+        self.assertEqual(first_set.status, "LIVE")
+        self.assertEqual(first_set.sets, "1-0")
+        self.assertEqual(first_set.set_scores, ("(6-4)",))
+
     def test_tournament_parser_keeps_finished_row(self):
         html = """
         <h1>ITF M25 Sample</h1>
