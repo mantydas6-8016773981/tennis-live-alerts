@@ -125,12 +125,16 @@ def scan_once(dry_run=False):
     tennis_feed_rows = 0
     live_tennis_rows = 0
     live_rows_with_parseable_score = 0
+    watchlist_feed_match_ids = set()
     new_final_results = []
 
     for row in rows:
         if not isinstance(row, dict) or str(row.get("sportId")) != "2":
             continue
         tennis_feed_rows += 1
+        matched = find_watchlist_match(row, watchlist)
+        if matched:
+            watchlist_feed_match_ids.add(matched["match_id"])
         row_is_live = is_live(row.get("isInPlay"))
         if row_is_live:
             live_tennis_rows += 1
@@ -142,7 +146,6 @@ def scan_once(dry_run=False):
 
         left_sets, left_games, right_games, right_sets = parsed
         event_id = str(row.get("eventId") or "").strip()
-        matched = find_watchlist_match(row, watchlist)
         tournament = str(row.get("CompetionName") or "").strip()
 
         # Terminal BO3 scores are processed even if the provider has already
@@ -192,6 +195,8 @@ def scan_once(dry_run=False):
         and str(item.get("event_id")) not in final_alerted
     ]
     print("WATCHLIST_MATCHES", len(watchlist))
+    print("WATCHLIST_FEED_MATCHES", len(watchlist_feed_match_ids))
+    print("WATCHLIST_FEED_UNMATCHED", len(watchlist) - len(watchlist_feed_match_ids))
     print("TENNIS_FEED_ROWS", tennis_feed_rows)
     print("LIVE_TENNIS_ROWS", live_tennis_rows)
     print("LIVE_TENNIS_ROWS_WITH_PARSEABLE_SCORE", live_rows_with_parseable_score)
