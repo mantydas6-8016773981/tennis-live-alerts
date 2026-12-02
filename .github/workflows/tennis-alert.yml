@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths: ["Matches.txt", "resource_a/deciding_set_matches.json", "refresh_watchlist.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
   actions: read
