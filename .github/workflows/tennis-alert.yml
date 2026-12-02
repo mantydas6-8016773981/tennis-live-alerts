@@ -3,6 +3,19 @@ name: Skyfair247 Resource A — Deciding-Set Alerts
 # GitHub's minimum scheduled cadence is 5 minutes. Keep the poll window
 # below 4 minutes to leave startup/queue headroom and avoid overlapping runs.
 on:
+  push:
+    paths:
+      - '.github/workflows/tennis-alert.yml'
+      - 'skyfair247_source.py'
+      - 'skyfair247_alert.py'
+      - 'match_identity.py'
+      - 'match_processing.py'
+      - 'refresh_watchlist.py'
+      - 'test_skyfair247_source.py'
+      - 'test_match_identity.py'
+      - 'test_resource_a_matching.py'
+      - 'test_alert_delivery.py'
+      - 'test_refresh_watchlist.py'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
