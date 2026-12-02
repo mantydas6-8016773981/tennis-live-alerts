@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from refresh_watchlist import build_master_text
+from refresh_watchlist import build_master_text, merge_master_text
 
 
 def row(p1, p2, tournament, status="active"):
@@ -22,9 +22,32 @@ class RefreshWatchlistTests(unittest.TestCase):
         self.assertIn("Player C | Player D", text)
         self.assertNotIn("Finished A", text)
 
-    def test_empty_feed_fails_closed(self):
+    def test_empty_feed_fails_closed_for_standalone_build(self):
         with self.assertRaises(RuntimeError):
             build_master_text([])
+
+    def test_empty_active_feed_can_preserve_existing_master_rows(self):
+        self.assertEqual(build_master_text([], allow_empty=True), "")
+        existing = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
+        merged, retained, added, duplicates = merge_master_text(existing, "")
+        self.assertIn("Player One | Player Two", merged)
+        self.assertEqual((retained, added, duplicates), (1, 0, 0))
+
+    def test_refresh_keeps_existing_match_missing_from_current_feed(self):
+        existing = (
+            "=== ITF M15 Example ===\n"
+            "Live Match One | Live Match Two\n"
+            "Unknown Match One | Unknown Match Two\n"
+        )
+        incoming = (
+            "=== ITF M15 Example ===\n"
+            "Live Match One | Live Match Two\n"
+            "New Match One | New Match Two\n"
+        )
+        merged, retained, added, duplicates = merge_master_text(existing, incoming)
+        self.assertIn("Unknown Match One | Unknown Match Two", merged)
+        self.assertIn("New Match One | New Match Two", merged)
+        self.assertEqual((retained, added, duplicates), (2, 1, 1))
 
     def test_duplicate_tournament_pair_fails_closed(self):
         board = [
