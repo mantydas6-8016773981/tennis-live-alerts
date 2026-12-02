@@ -28,13 +28,14 @@ class TennisStatsSourceTests(unittest.TestCase):
         <h1>ITF M25 Sample</h1>
         <table><tr><td>02/12/2026</td>
         <td><a href="/players/player-one/">Player One</a></td>
-        <td>Set 3 1 1 (6-4)(3-6)(1-2) LIVE</td>
+        <td>1 - 1 ( 6-4 ) ( 3-6 ) ( 1-2 )</td>
         <td><a href="/players/player-two/">Player Two</a></td></tr></table>
         """
         from tennisstats_source import _parse_tournament_page
         rows = _parse_tournament_page("https://www.tennisstats247.com/tournaments/men/test/", html)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0].sets, "1-1")
+        self.assertEqual(rows[0].status, "Set 3")
         self.assertTrue(is_deciding_set_started(rows[0]))
 
 
