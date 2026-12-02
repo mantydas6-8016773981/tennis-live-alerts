@@ -170,6 +170,15 @@ def diagnose_watchlist(watchlist, board):
             gates_pass = name_ok and tournament_ok and status_ok
             rule_evaluated = bool(gates_pass)
             rule_pass = is_deciding_set_started(source) if rule_evaluated else False
+            _diagnostic_record({"event":"NAME_NORMALIZED","match":f"{p1} vs {p2}",
+                                "event_id":source.source_event_id,"pass":name_ok,
+                                "feed_players":[source.player1,source.player2]})
+            _diagnostic_record({"event":"STATUS_ACCEPTED","match":f"{p1} vs {p2}",
+                                "event_id":source.source_event_id,"pass":status_ok,
+                                "reason":status_reason})
+            _diagnostic_record({"event":"RULE_EVALUATED","match":f"{p1} vs {p2}",
+                                "event_id":source.source_event_id,"evaluated":rule_evaluated,
+                                "pass":rule_pass,"sets":source.sets,"raw_score":source.raw_score})
             candidate_details.append({
                 "feed_player1":source.player1,"feed_player2":source.player2,
                 "feed_tournament":source.tournament_name,
