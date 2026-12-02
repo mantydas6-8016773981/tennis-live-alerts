@@ -11,7 +11,7 @@ The scoreboard format observed in the feed is:
 For example, `(1) 0 - 0 (1)` means one set each and the third set has started.
 
 ## Resource A — deciding-set alerts
-- Runs automatically every five minutes and polls the live Skyfair247 feed for up to four minutes per run.
+- Runs automatically every five minutes and polls the live Skyfair247 feed for up to four minutes and 40 seconds per run.
 - Matches the live feed to `Matches.txt` by canonical player pair and tournament.
 - Sends one Telegram alert when the live feed is in play and reports one set won by each player. A current score of 0–0 is a valid third-set start and triggers immediately.
 - Stores the stable match key in `resource_a/alerted_events.json` to prevent duplicate alerts.
@@ -27,4 +27,4 @@ For example, `(1) 0 - 0 (1)` means one set each and the third set has started.
 GitHub repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are required. Keep both values in GitHub Secrets; never commit them to files.
 
 ## Timing
-Resource A and Resource B are scheduled every five minutes. Resource A polls every 10 seconds during a four-minute monitoring window. GitHub Actions schedules have a five-minute minimum interval and are not hard real-time; platform queueing can delay starts, so exact-second alerts cannot be guaranteed.
+Resource A and Resource B are scheduled every five minutes. Resource A polls every 10 seconds during a four-minute-and-40-second monitoring window. GitHub Actions schedules have a five-minute minimum interval and are not hard real-time; platform queueing can delay starts, so exact-second alerts cannot be guaranteed.
