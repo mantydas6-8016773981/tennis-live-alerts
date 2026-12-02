@@ -183,7 +183,9 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 425, 429) and exc.code < 500:
-                raise
+                raise SkyfairFetchError(
+                    f"Skyfair live feed returned non-retryable HTTP {exc.code}; next poll will retry."
+                ) from exc
             last_error = exc
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             last_error = exc
@@ -197,8 +199,11 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
         ) from last_error
 
     if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
-        raise RuntimeError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
-    return parse_live_rows(payload["2"])
+        raise SkyfairFetchError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
+    try:
+        return parse_live_rows(payload["2"])
+    except (TypeError, ValueError) as exc:
+        raise SkyfairFetchError(f"Skyfair live API rows could not be parsed safely: {exc}") from exc
 
 def fetch_board(feed_path=SKYFAIR_FEED, wanted_pairs=None, include_tournament_history=False):
     """Read only the supplied local snapshot. Missing input is a hard error."""
