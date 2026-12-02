@@ -124,7 +124,7 @@ def _row_candidates(soup):
             if PLAYER_PATH_RE.search(href) and name and name not in names:
                 names.append(name)
         score_count = len(SET_RE.findall(node.get_text(" ", strip=True)))
-        return len(names) == 2 and 2 <= score_count <= 5
+        return len(names) == 2 and 0 <= score_count <= 5
 
     table_rows = [row for row in soup.find_all("tr") if is_single_match(row)]
     if table_rows:
@@ -186,14 +186,15 @@ def _parse_tournament_page(url, html):
         if "/" in player1 or "/" in player2:
             continue
         score_matches = list(SET_RE.finditer(text))
-        if len(score_matches) < 2:
-            continue
         set_scores = tuple(m.group(0) for m in score_matches)
         status_match = SET_STATUS_RE.search(text)
-        if re.search(r"\b(Cancelled|Canc\.|Ret\.|W/O|Walkover)\b", text, re.I):
+        if re.search(r"\\b(Cancelled|Canc\\.|Ret\\.|W/O|Walkover)\\b", text, re.I):
             status = "Cancelled"
-        elif re.search(r"\b(FT|Finished)\b", text, re.I):
+        elif re.search(r"\\b(FT|Finished)\\b", text, re.I):
             status = "FT"
+        elif not set_scores:
+            # Fixtures are listed as "Player vs Player" before first serve.
+            status = "Scheduled"
         elif status_match:
             status = f"Set {status_match.group(1)}"
         elif len(set_scores) >= 3:
@@ -203,7 +204,7 @@ def _parse_tournament_page(url, html):
                 status = "Set 3" if not _is_completed_set(a, b) else "FT"
             else:
                 status = "LIVE"
-        elif re.search(r"\bLIVE\b", text, re.I):
+        elif re.search(r"\\bLIVE\\b", text, re.I):
             status = "LIVE"
         else:
             provisional = TennisStatsMatch(
@@ -212,10 +213,7 @@ def _parse_tournament_page(url, html):
                 match_format="BO5" if GRAND_SLAM_RE.search(tournament) else "BO3",
                 tournament_name=tournament,
             )
-            if is_confirmed_finished(provisional):
-                status = "FT"
-            else:
-                continue
+            status = "FT" if is_confirmed_finished(provisional) else "LIVE"
         date_match = DATE_RE.search(text)
         match_date = date_match.group(1) if date_match else ""
         match_format = "BO5" if GRAND_SLAM_RE.search(tournament) else "BO3"
