@@ -15,7 +15,7 @@ class ResourceAMatchingTests(unittest.TestCase):
     def test_ambiguous_short_name_keeps_both_matches_unmatched(self):
         watchlist = [
             {"match_id": "m1", "player1": "Alex Smith", "player2": "Player One", "tournament_name": "ATP Test"},
-            {"match_id": "m2", "player1": "Alex Smith", "player2": "Player Two", "tournament_name": "ATP Test"},
+            {"match_id": "m2", "player1": "Andrew Smith", "player2": "Player One", "tournament_name": "ATP Test"},
         ]
         source = SimpleNamespace(player1="A. Smith", player2="Player One", tournament_name="ATP Test")
         self.assertIsNone(find_watchlist_match(source, watchlist))
