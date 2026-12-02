@@ -60,6 +60,37 @@ class ResourceAFinalResultTests(unittest.TestCase):
             "match-temuco",
         )
 
+    def test_shortened_feed_winner_is_alerted_with_full_watchlist_name(self):
+        watchlist = [{
+            "match_id": "match-temuco",
+            "player1": "Ryan Dickerson",
+            "player2": "Paulo Andre Saraiva Dos Santos",
+            "tournament_name": "Temuco Challenger",
+        }]
+        row = {
+            "sportId": "2",
+            "isInPlay": False,
+            "eventId": "event-temuco",
+            "runnerName1": "Ryan Dickerson",
+            "runnerName2": "Paulo Andre Saraiva Dos",
+            "CompetionName": "Temuco Challenger 2026",
+            "score": "(0) 4 - 6 (2)",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "final_results.json"
+            sent = []
+            with (
+                patch.object(alert, "FINAL_RESULTS_PATH", output),
+                patch.object(alert, "STATE_PATH", Path(directory) / "alerted_events.json"),
+                patch.object(alert, "load_resource_matches", return_value=watchlist),
+                patch.object(alert, "fetch_live_rows", return_value=[row]),
+                patch.object(alert, "telegram_send", side_effect=lambda message: sent.append(message) or True),
+            ):
+                alert.scan_once(dry_run=False)
+            result = json.loads(output.read_text(encoding="utf-8"))["results"][0]
+            self.assertEqual(result["winner"], "Paulo Andre Saraiva Dos Santos")
+            self.assertIn("Winner: Paulo Andre Saraiva Dos Santos", sent[0])
+
     def test_all_four_terminal_scores_send_the_correct_winner_alert(self):
         cases = {
             "(2) 6 - 4 (0)": ("2-0", "Player One"),
