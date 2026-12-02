@@ -1,3 +1,3 @@
-# Resource A — Skyfair247 deciding-set alerts
+# Resource A — Skyfair247 deciding-set Telegram alerts
 
-Resource A reads only `skyfair_board.txt`, matches exact player pairs and tournament names against `Matches.txt`, and sends one Telegram alert after the third set has actually started. It stores stable event keys in `resource_a/alerted_events.json`. Missing or malformed snapshots fail closed.
+Resource A polls the live Skyfair247 feed during a 280-second run, at 10-second intervals. It matches both players and tournament against `Matches.txt` and sends one Telegram alert when a watched best-of-three match is confirmed in the deciding set. Alert state is persisted in `resource_a/alerted_events.json`; failed Telegram sends are not marked as sent. Diagnostics are uploaded as a workflow artifact. Check `RESOURCE_A_WATCHLIST_UNMATCHED` because fixtures missing from the provider feed or failing identity matching cannot trigger an alert.
