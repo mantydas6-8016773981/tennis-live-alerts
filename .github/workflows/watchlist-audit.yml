@@ -11,6 +11,7 @@ on:
       - "resource_a/**"
       - "resource_b/**"
       - "match_identity.py"
+      - "source_name_aliases.json"
       - "match_processing.py"
       - "test_match_identity.py"
       - "test_match_processing.py"
