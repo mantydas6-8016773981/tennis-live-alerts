@@ -86,7 +86,7 @@ def main():
         raise FileNotFoundError("Matches.txt is missing; Resource B will not create an empty master list.")
     board, watchlist = fetch_live_board(), load_resource_matches("cleanup")
     candidates = resolve_finished(board, watchlist)
-    print("RESOURCE_B_SNAPSHOT_MATCHES", len(board))
+    print("RESOURCE_B_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_B_VERIFIED_FINISHED_MATCHES", len(candidates))
     if not candidates:
         print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
