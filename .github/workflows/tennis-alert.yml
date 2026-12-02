@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "skyfair247_alert.py"
+      - "Matches.txt"
+      - "resource_a/deciding_set_matches.json"
       - "test_resource_a_final_results.py"
       - "match_processing.py"
       - "match_identity.py"
