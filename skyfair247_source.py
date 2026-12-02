@@ -167,8 +167,8 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
         headers={
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, */*",
-            "Origin": "https://www.faire247.live",
-            "Referer": "https://www.faire247.live/d/dash/inplay",
+            "Origin": "https://skyfair247.live",
+            "Referer": "https://skyfair247.live/in-play",
             "Cache-Control": "no-cache, no-store, max-age=0",
             "Pragma": "no-cache",
         },
