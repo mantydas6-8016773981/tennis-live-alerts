@@ -33,7 +33,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          POLL_SECONDS: "240"
+          POLL_SECONDS: "280"
           POLL_INTERVAL_SECONDS: "10"
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
