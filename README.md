@@ -1,28 +1,30 @@
-# Skyfair247 snapshot-driven tennis alerts
+# Skyfair247 live tennis alerts
 
-## Data source
-The only match-status input is `skyfair_board.txt`, a manual snapshot copied from Skyfair247. No other provider or website is queried by these scripts.
+## Live data source
+Both resources now read the public Skyfair247 tennis feed directly:
+`https://sky.api247.live/api8/getskyfairallevents/2`
 
-Format (one match per line):
-`Player 1 | Player 2 | status | sets | set scores | tournament`
+The adapter reads the fixture's player names, competition, in-play flag, event ID and live scoreboard. It does not use a manually copied snapshot as its production input. If the live API is unavailable or its payload changes, the run fails closed rather than using stale data.
 
-Statuses:
-- `active`: listed, not yet live; no alert.
-- `live`: in progress; a deciding-set alert requires sets `1-1` and a non-zero third-set score.
-- `deciding_set`: explicitly confirms the third set has started; alerts once.
-- `finished`: explicit finished state; Resource B may remove the exact tournament/player pair.
+The scoreboard format observed in the feed is:
+`(sets won by player 1) current games - current games (sets won by player 2)`
+For example, `(1) 0 - 0 (1)` means one set each and the third set has started.
 
-Example:
-`Player One | Player Two | live | 1-1 | 6-4,3-6,1-0 | ATP Challenger Temuco`
+## Resource A — deciding-set alerts
+- Runs automatically every minute and checks the live Skyfair247 feed.
+- Matches the live feed to `Matches.txt` by canonical player pair and tournament.
+- Sends one Telegram alert when the live feed reports one set won by each player and the third-set scoreboard is present.
+- Stores the stable match key in `resource_a/alerted_events.json` to prevent duplicate alerts.
+- Alert layout: players, sets, live score, tournament last.
 
-## Resource A
-Resource A matches the snapshot to the master `Matches.txt` by canonical player pair and tournament. It sends one Telegram message when the third set has started and records the stable event key in `resource_a/alerted_events.json`.
-
-## Resource B
-Resource B removes a row only when the snapshot explicitly says `finished` and the exact tournament and player pair uniquely match `Matches.txt`. Missing snapshot, malformed rows, unknown statuses, and ambiguous matches fail closed. A missing match from the snapshot never means finished.
-
-## Manual update requirement
-GitHub Actions cannot read a text file that exists only on the iPhone. After editing `skyfair_board.txt`, upload/commit it to this repository. A push triggers Resource A and Resource B; the scheduled Resource A run rechecks the latest committed snapshot every five minutes. The workflow cannot independently see new Skyfair247 scores unless the snapshot is updated and committed.
+## Resource B — explicit finished cleanup
+- Runs automatically every five minutes.
+- Removes a match only when Skyfair247 says it is no longer in play AND the live scoreboard explicitly shows a best-of-three terminal set count: 2–0, 0–2, 2–1 or 1–2.
+- Requires an exact player-pair and tournament match in `Matches.txt`; ambiguous or missing identities are retained.
+- Missing scores, unknown score formats, and matches still marked in play are never treated as finished.
 
 ## Telegram
-Existing repository secrets remain required: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Never put either value in source files or the snapshot.
+GitHub repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are required. Keep both values in GitHub Secrets; never commit them to files.
+
+## Timing
+Resource A is scheduled at one-minute intervals by GitHub Actions. GitHub-hosted schedules are not hard real-time and can start late during platform load; this is the fastest practical scheduled polling configuration here. Resource B runs every five minutes.
