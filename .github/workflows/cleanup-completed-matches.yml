@@ -5,7 +5,7 @@ on:
     - cron: "*/5 * * * *"
   push:
     branches: [main, controlled-e2e-test]
-    paths: ["skyfair_board.txt", "skyfair247_source.py", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
+    paths: ["skyfair247_source.py", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
 permissions:
   contents: write
 concurrency:
