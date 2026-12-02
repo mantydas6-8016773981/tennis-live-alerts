@@ -4,6 +4,8 @@
   "final_alerted_event_ids": [],
   "deciding_set_alerted_event_ids": [
     "15e5005e2b74c794c4db2b4bf089aba854aac6fccc4da509581be1027fd1544e",
-    "47054df0aeb7e93f5c06dcd47baa5eb591f421a55cbd09b3b4c1d29113bdbd92"
+    "47054df0aeb7e93f5c06dcd47baa5eb591f421a55cbd09b3b4c1d29113bdbd92",
+    "68bebf7b3b6b41f3f3d94f080304d8700ec484f72f2bfe208aab92b9f6f0a720",
+    "915590d28e7a23eb77d9db45a462b48c722eb1f8ebf929e2274c4b5cc968099b"
   ]
 }
