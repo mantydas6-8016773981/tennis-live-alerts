@@ -39,7 +39,8 @@ jobs:
           POLL_MINUTES: "4"
           POLL_INTERVAL_SECONDS: "10"
         run: python skyfair247_alert.py
-      - name: Persist sent-event IDs to prevent duplicate alerts
+      - name: Persist alert state and final results even after delivery errors
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
