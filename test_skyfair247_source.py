@@ -123,6 +123,13 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(match.status, "live")
         self.assertTrue(is_deciding_set_started(match))
 
+    def test_inplay_status_label_is_live_even_when_flag_is_false(self):
+        row = {"runnerName1":"Player One","runnerName2":"Player Two","CompetionName":"ATP Test",
+               "eventId":"status-inplay","isInPlay":0,"eventStatus":"INPLAY","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+        self.assertTrue(is_deciding_set_started(match))
+
 
     def test_unknown_api_schema_is_reported_as_recoverable_feed_error(self):
         with patch("skyfair247_source.urllib.request.urlopen",
