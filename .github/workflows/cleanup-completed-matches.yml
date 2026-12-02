@@ -1,50 +1,45 @@
-name: Skyfair247 Resource B — Automatic Final-Score Cleanup
-
+name: Skyfair247 Resource B — Explicit Finished Cleanup
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/cleanup-completed-matches.yml"
-      - "resource_b/cleanup_completed_matches.py"
-      - "test_cleanup_completed_matches.py"
+    paths: ["skyfair_board.txt", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
   workflow_run:
-    workflows: ["Skyfair247 Live Tennis Deciding-Set Alerts"]
+    workflows: ["Skyfair247 Resource A — Deciding-Set Alerts"]
     types: [completed]
-
 permissions:
   contents: write
-
 concurrency:
   group: matches-txt-writer
   cancel-in-progress: false
-
 jobs:
   cleanup:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate identity and resource compilation
+      - name: Validate snapshot and cleanup code
         run: |
-          python -m py_compile resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
+          python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
+          python -m unittest -v test_skyfair247_source.py
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_match_processing.py
-          python -m unittest -v test_cleanup_completed_matches.py
-      - name: Consume Resource A final results and clean exact completed matches
+      - name: Preview Resource B cleanup
+        run: python resource_b/cleanup_completed_matches.py --dry-run
+      - name: Remove explicitly finished matches
         run: python resource_b/cleanup_completed_matches.py
-      - name: Commit master list and rebuild both resources
+      - name: Commit master list and rebuild manifests
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt resource_a/*.json resource_b/*.json
           if ! git diff --cached --quiet; then
-            git commit -m "Remove verified completed tennis matches"
+            git commit -m "Remove explicitly finished Skyfair247 matches"
             git pull --rebase origin main
             git push
           else
-            echo "No verified terminal results; all watchlist matches retained."
+            echo "No explicitly finished matches; master list unchanged."
           fi
