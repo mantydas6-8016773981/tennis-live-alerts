@@ -1,11 +1,8 @@
 name: Skyfair247 Resource A — Deciding-Set Alerts
+# PAUSED: automatic Telegram alerts are disabled for now.
+# Keep workflow_dispatch available for an explicitly requested manual test.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
-  push:
-    branches: [main]
-    paths: ["Matches.txt", "resource_a/deciding_set_matches.json", "refresh_watchlist.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
   actions: read
