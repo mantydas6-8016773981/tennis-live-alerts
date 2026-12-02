@@ -27,7 +27,7 @@ jobs:
       - name: Validate live feed and cleanup code
         run: |
           python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
-          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_match_processing.py test_resource_b_current_cleanup.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_match_processing.py test_resource_b_current_cleanup.py test_refresh_watchlist.py
       - name: Preview Resource B cleanup
         run: python resource_b/cleanup_completed_matches.py --dry-run
       - name: Remove explicitly finished matches
