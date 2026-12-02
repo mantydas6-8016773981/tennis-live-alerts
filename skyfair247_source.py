@@ -122,8 +122,6 @@ def parse_live_rows(rows):
                 sets = None
         in_play_value = row.get("isInPlay")
         in_play = str(in_play_value).strip().lower() in ("1", "true", "yes")
-        # A result is terminal only when the feed says it is no longer in play
-        # AND its scoreboard explicitly records a best-of-three winner at 2 sets.
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
         status = "live" if in_play else ("finished" if terminal_score else "active")
         key = _stable_event_key(tournament, p1, p2)
@@ -164,13 +162,26 @@ def fetch_board(feed_path=SKYFAIR_FEED, wanted_pairs=None, include_tournament_hi
         return matches
     return [m for m in matches if pair_key(m.player1, m.player2) in wanted_pairs]
 
+def _score_has_progress(score):
+    """True only when at least one game has been recorded in the deciding set."""
+    match = SET_PAIR_RE.fullmatch(str(score or "").strip())
+    return bool(match and (int(match.group(1)) > 0 or int(match.group(2)) > 0))
+
 def is_deciding_set_started(match):
-    if match.status == "deciding_set":
-        return match.sets in (None, (1, 1)) and (not match.set_scores or len(match.set_scores) >= 2)
-    if match.status != "live" or match.sets != (1, 1):
+    """Fail closed on 1-1 / 0-0 placeholders; require explicit Set 3 or game progress."""
+    if match.sets != (1, 1):
         return False
-    # Live API score is (sets won by P1) games - games (sets won by P2).
-    return bool(match.raw_score) or len(match.set_scores) == 3
+    # A local snapshot explicitly labelled deciding_set is an affirmative state.
+    if match.status == "deciding_set":
+        return True
+    if match.status != "live":
+        return False
+    score_match = LIVE_SCORE_RE.fullmatch(str(match.raw_score or ""))
+    if score_match:
+        # The two middle values are current-game scores, not set counts.
+        return int(score_match.group(2)) > 0 or int(score_match.group(3)) > 0
+    # Local snapshot: only the third-set score can establish that play progressed.
+    return len(match.set_scores) >= 3 and _score_has_progress(match.set_scores[2])
 
 def is_confirmed_finished(match):
     return match.status == "finished"
