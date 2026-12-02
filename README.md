@@ -1,25 +1,24 @@
-# Tennis deciding-set alerts — Skyfair247
+# Tennis final-winner alerts — Skyfair247
 
-## What is active
+## Active design
 - `Matches.txt` is the single master watchlist.
-- `resource_a/deciding_set_matches.json` is the alert input generated from that list.
-- Skyfair247 is the only live-score provider: `https://www.faire247.live/d/dash/inplay`.
-- The monitor reads `https://sky.api247.live/api8/getskyfairallevents/2`.
-- A Telegram alert is sent once per event when a watched live tennis match shows one set each.
-- The feed provides player names, competition, event ID, in-play status and a score string. Matching requires the player pair and, when supplied, the competition to match the watchlist.
-- Sent event IDs are saved in `resource_a/alerted_events.json` to suppress repeat alerts.
+- Resource A monitors the Skyfair247 tennis feed and detects only completed best-of-three results: `2-0`, `0-2`, `2-1`, or `1-2`.
+- Resource A sends one Telegram winner alert per event, including the final set score and tournament name at the end of the message.
+- Resource A records verified final results for Resource B. It also retries a pending Telegram alert if a previous delivery failed.
+- Resource B starts automatically after a successful Resource A workflow and also runs on its five-minute fallback schedule. It removes only the exact tournament/player match after validating Resource A's final-result handoff.
+- Both resource manifests are compiled from the same master list and must have identical match coverage.
+- Skyfair247 is the only live-score provider.
 
-## Timing limitation
-The GitHub Actions workflow starts on a five-minute schedule. During each run it polls the feed every 30 seconds for up to four minutes. GitHub may delay scheduled starts, so this is not an instant or guaranteed real-time alert service. A persistent push/WebSocket worker is a separate future improvement.
+## Timing and feed limitations
+- GitHub Actions scheduled runs are not guaranteed to start exactly on the cron minute. The monitor polls the feed every 10 seconds during its four-minute run window.
+- A final-winner alert can only be sent after the provider exposes a terminal score for a watched match. If the provider omits a completed match from its feed, the workflow cannot infer its result.
+- This is the fastest polling configuration within the current free GitHub Actions design; it is not a guaranteed instant push feed.
 
 ## Telegram
-- GitHub Actions secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+- Required GitHub Actions secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 - Never put either secret in source files or chat.
 
-## Not active
-- Completed-match cleanup is disabled; no match is automatically removed.
-- Resource B is retained only as dormant cleanup data and is not an alert source.
-- Feed probes and browser tracing are diagnostic/manual workflows, not alert sources.
-
-## Verified run
-On 2026-12-01, the alert workflow completed successfully. Its dry run matched 38 watchlist entries, saw 13 live tennis rows, and identified two watched matches at 1–1 sets. The live step logged successful Telegram sends for both event IDs and persisted those IDs. This verifies that the feed-to-match-to-Telegram path worked for those two events; it does not guarantee future feed freshness or GitHub schedule timing.
+## Scope
+- No odds-based winner inference.
+- No Skyfair247 event numbers in the user-facing alert.
+- No removal of a match without a verified final score, exact player pair, and matching tournament.
