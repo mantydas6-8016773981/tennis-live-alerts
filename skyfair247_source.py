@@ -152,16 +152,23 @@ class SkyfairFetchError(RuntimeError):
 
 def fetch_live_board(timeout=20, retries=3, base_delay=1):
     """Fetch the live feed with bounded retry/backoff; never use stale snapshots."""
+    # The dashboard can advance while an intermediary still serves a cached
+    # copy of the all-events response. A unique query string plus no-cache/
+    # no-store headers forces a fresh request for every polling pass.
+    cache_buster = time.time_ns()
+    request_url = f"{SKYFAIR_LIVE_URL}?_={cache_buster}"
     request = urllib.request.Request(
-        SKYFAIR_LIVE_URL,
+        request_url,
         headers={
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, */*",
             "Origin": "https://www.faire247.live",
             "Referer": "https://www.faire247.live/d/dash/inplay",
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
         },
     )
+    print("SKYFAIR_FEED_REQUEST_CACHE_BUSTER", cache_buster)
     payload = None
     last_error = None
     for attempt in range(retries + 1):
