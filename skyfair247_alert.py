@@ -58,33 +58,60 @@ def load_state():
 
 
 def telegram_send(message, retries=3, base_delay=1):
-    """Send an alert with bounded retries for transient Telegram/network failures."""
-    token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    """Send an alert with bounded retries and actionable Telegram API diagnostics."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID GitHub secret.")
-    body = json.dumps({"chat_id": chat_id, "text": message, "disable_web_page_preview": True}).encode()
-    request = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body,
-                                     headers={"Content-Type": "application/json"}, method="POST")
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    body = json.dumps({
+        "chat_id": chat_id,
+        "text": message,
+        "disable_web_page_preview": True
+    }).encode("utf-8")
     last_error = None
     for attempt in range(retries + 1):
+        request = urllib.request.Request(
+            url, data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
                 result = json.load(response)
             if not result.get("ok"):
-                raise RuntimeError("Telegram rejected the alert: " + str(result.get("description", "unknown error")))
+                raise RuntimeError(
+                    "Telegram rejected the alert: "
+                    + str(result.get("description", "unknown API error"))
+                )
+            print("TELEGRAM_API_ACCEPTED", result.get("result", {}).get("message_id", "unknown"))
             return True
         except urllib.error.HTTPError as exc:
+            try:
+                error_data = json.loads(exc.read().decode("utf-8"))
+                detail = error_data.get("description", f"HTTP {exc.code}")
+                retry_after = error_data.get("parameters", {}).get("retry_after")
+            except Exception:
+                detail, retry_after = f"HTTP {exc.code}", None
             if exc.code not in (408, 425, 429) and exc.code < 500:
-                raise RuntimeError(f"Telegram rejected the alert with HTTP {exc.code}.") from exc
-            last_error = exc
+                raise RuntimeError(f"Telegram rejected the alert: {detail}") from exc
+            last_error = RuntimeError(f"HTTP {exc.code}: {detail}")
+            if exc.code == 429 and retry_after:
+                delay = min(max(int(retry_after), 1), 60)
+            else:
+                delay = base_delay * (2 ** attempt)
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             last_error = exc
-        if attempt < retries:
             delay = base_delay * (2 ** attempt)
-            print("TELEGRAM_SEND_RETRY", attempt + 1, "of", retries, "after", type(last_error).__name__)
+        if attempt < retries:
+            print(
+                "TELEGRAM_SEND_RETRY", attempt + 1, "of", retries,
+                "after", type(last_error).__name__, str(last_error)
+            )
             time.sleep(delay)
-    raise RuntimeError(f"Telegram delivery failed after {retries + 1} attempts: {last_error}") from last_error
-
+    raise RuntimeError(
+        f"Telegram delivery failed after {retries + 1} attempts: {last_error}"
+    ) from last_error
 
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
