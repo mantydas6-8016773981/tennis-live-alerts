@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "ca768a4fcf4a5ecf2380467b07e5cfc03d8506980fceaf93aad867d2edb54232",
-  "match_count": 38,
+  "master_sha256": "eced848d89f10099c727ac3c33898af8910209e3b162937db09c2440a7dc6a91",
+  "match_count": 37,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger",
@@ -29,7 +29,6 @@
       "match_ids": [
         "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
         "574637df89e000bdd0d22f6ed279a53167d2ecbf619ccbaf8796377749db7f7a",
-        "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
         "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
         "81267a7c987342fdce448b8f8a48ecbebb93dff7171a723cac468428ad0c1b86",
         "b9357b62f400f8c3842759a563457ebf8e2dc81e572b78332465e06069d9a4ca"
@@ -85,51 +84,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
-      "tournament_name": "Hersonissos 5 Challenger",
-      "tournament_group": "Hersonissos 5 Challenger",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Lorenzo Angelini",
-      "player2": "Jiri Cizek",
-      "identity_key": [
-        "jiri cizek",
-        "lorenzo angelini"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos 5 Challenger",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lorenzo Angelini",
-          "Jiri Cizek"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
     {
       "match_id": "574637df89e000bdd0d22f6ed279a53167d2ecbf619ccbaf8796377749db7f7a",
       "tournament_name": "Hersonissos 5 Challenger",

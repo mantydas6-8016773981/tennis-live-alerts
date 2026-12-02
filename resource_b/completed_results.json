@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "provider": "skyfair247",
+  "removed_matches": [
+    {
+      "event_id": "d6f0a4484557416de6c6685ad794266b0155fe507bec12c1f4c7af1cab8e7a10",
+      "match_id": "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
+      "tournament_name": "Hersonissos 5 Challenger",
+      "player1": "Lorenzo Angelini",
+      "player2": "Jiri Cizek",
+      "status": "finished",
+      "snapshot_sets": [
+        2,
+        1
+      ],
+      "snapshot_set_scores": [
+        "6-4",
+        "3-6",
+        "6-2"
+      ],
+      "removed_at_utc": "2026-12-02T07:16:13.284395+00:00"
+    }
+  ]
+}
