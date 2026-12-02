@@ -16,6 +16,8 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import socket
+          import ssl
           import time
           import urllib.error
           import urllib.request
@@ -26,8 +28,23 @@ jobs:
               raise SystemExit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secret.")
 
           base = f"https://api.telegram.org/bot{token}"
+
+          def is_transient_network_error(error):
+              reason = getattr(error, "reason", error)
+              message = str(reason).lower()
+              transient_phrases = (
+                  "connection reset", "connection aborted", "remote end closed",
+                  "timed out", "temporary failure", "try again", "network is unreachable",
+                  "name or service not known", "tls", "eof occurred",
+              )
+              return (
+                  isinstance(reason, (TimeoutError, socket.timeout, ConnectionError,
+                                      ConnectionResetError, ssl.SSLError, OSError))
+                  or any(phrase in message for phrase in transient_phrases)
+              )
+
           def telegram_request(method, payload=None, attempts=5):
-              data = json.dumps(payload).encode() if payload is not None else None
+              data = json.dumps(payload).encode("utf-8") if payload is not None else None
               request = urllib.request.Request(
                   f"{base}/{method}",
                   data=data,
@@ -36,7 +53,7 @@ jobs:
               )
               for attempt in range(1, attempts + 1):
                   try:
-                      with urllib.request.urlopen(request, timeout=25) as response:
+                      with urllib.request.urlopen(request, timeout=20) as response:
                           result = json.load(response)
                       if not result.get("ok"):
                           raise SystemExit(
@@ -46,40 +63,41 @@ jobs:
                       return result
                   except urllib.error.HTTPError as error:
                       try:
-                          detail = json.loads(error.read().decode("utf-8")).get(
-                              "description", f"HTTP {error.code}"
-                          )
+                          body = json.loads(error.read().decode("utf-8"))
+                          detail = body.get("description", f"HTTP {error.code}")
                       except Exception:
                           detail = f"HTTP {error.code}"
-                      if error.code == 429 or 500 <= error.code < 600:
-                          if attempt < attempts:
-                              delay = min(2 ** attempt, 20)
-                              print(f"Telegram returned HTTP {error.code}; retry {attempt}/{attempts} in {delay}s.")
-                              time.sleep(delay)
-                              continue
-                      raise SystemExit(f"Telegram API error for {method}: {detail}")
-                  except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
-                      reason = getattr(error, "reason", error)
-                      # A TLS connection reset occurs before the HTTP request is sent;
-                      # retrying this failure cannot create a duplicate Telegram message.
-                      if isinstance(reason, ConnectionResetError) and attempt < attempts:
+                      if (error.code == 429 or 500 <= error.code < 600) and attempt < attempts:
                           delay = min(2 ** attempt, 20)
-                          print(f"Telegram TLS connection reset; retry {attempt}/{attempts} in {delay}s.")
+                          print(f"Telegram HTTP {error.code} on {method}; retry {attempt}/{attempts} in {delay}s.")
+                          time.sleep(delay)
+                          continue
+                      raise SystemExit(f"Telegram API error for {method}: {detail}")
+                  except (urllib.error.URLError, TimeoutError, socket.timeout,
+                          ConnectionError, OSError, ssl.SSLError) as error:
+                      if is_transient_network_error(error) and attempt < attempts:
+                          delay = min(2 ** attempt, 20)
+                          print(
+                              f"Transient network error on {method} "
+                              f"(attempt {attempt}/{attempts}): {getattr(error, 'reason', error)}; "
+                              f"retrying in {delay}s."
+                          )
                           time.sleep(delay)
                           continue
                       raise SystemExit(
                           f"Telegram network failure on {method} "
-                          f"(attempt {attempt}/{attempts}): {reason}"
+                          f"(attempt {attempt}/{attempts}): {getattr(error, 'reason', error)}"
                       )
               raise SystemExit(f"Telegram request {method} failed after {attempts} attempts.")
 
-          # GET is safe to retry and confirms DNS/TLS/API reachability and token validity.
-          me = telegram_request("getMe")
+          # getMe is read-only, so transient DNS/TLS/network failures can be retried safely.
+          me = telegram_request("getMe", attempts=5)
           bot = me.get("result", {})
           print("TELEGRAM_CONNECTIVITY: PASS")
           print("BOT_USERNAME:", bot.get("username", "not returned"))
 
-          # Send only once after connectivity is confirmed; avoid duplicate test messages.
+          # Send exactly once. Do not retry sendMessage because a lost response can
+          # leave delivery ambiguous and a retry could create a duplicate test message.
           sent = telegram_request("sendMessage", {
               "chat_id": chat_id,
               "text": "✅ Skyfair247 tennis alerts: Telegram connection test successful."
