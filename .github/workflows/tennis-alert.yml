@@ -3,9 +3,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
-  push:
-    branches: [main, controlled-e2e-test]
-    paths: ["skyfair247_source.py", "skyfair247_alert.py", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
 concurrency:
@@ -56,4 +53,3 @@ jobs:
           git commit -m "Record Skyfair247 deciding-set alerts"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
-
