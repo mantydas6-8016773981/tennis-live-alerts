@@ -1,24 +1,28 @@
-# Tennis final-winner alerts — Skyfair247
+# Skyfair247 snapshot-driven tennis alerts
 
-## Active design
-- `Matches.txt` is the single master watchlist.
-- Resource A monitors the Skyfair247 tennis feed and detects only completed best-of-three results: `2-0`, `0-2`, `2-1`, or `1-2`.
-- Resource A sends one Telegram winner alert per event, including the final set score and tournament name at the end of the message.
-- Resource A records verified final results for Resource B. It also retries a pending Telegram alert if a previous delivery failed.
-- Resource B starts automatically after every Resource A workflow completion and can be started manually. It removes only the exact tournament/player match after validating Resource A's final-result handoff.
-- Both resource manifests are compiled from the same master list and must have identical match coverage.
-- Skyfair247 is the only live-score provider.
+## Data source
+The only match-status input is `skyfair_board.txt`, a manual snapshot copied from Skyfair247. No other provider or website is queried by these scripts.
 
-## Timing and feed limitations
-- GitHub Actions scheduled runs are not guaranteed to start exactly on the cron minute. The monitor polls the feed every 10 seconds during its four-minute run window.
-- A final-winner alert can only be sent after the provider exposes a terminal score for a watched match. If the provider omits a completed match from its feed, the workflow cannot infer its result.
-- This is the fastest polling configuration within the current free GitHub Actions design; it is not a guaranteed instant push feed.
+Format (one match per line):
+`Player 1 | Player 2 | status | sets | set scores | tournament`
+
+Statuses:
+- `active`: listed, not yet live; no alert.
+- `live`: in progress; a deciding-set alert requires sets `1-1` and a non-zero third-set score.
+- `deciding_set`: explicitly confirms the third set has started; alerts once.
+- `finished`: explicit finished state; Resource B may remove the exact tournament/player pair.
+
+Example:
+`Player One | Player Two | live | 1-1 | 6-4,3-6,1-0 | ATP Challenger Temuco`
+
+## Resource A
+Resource A matches the snapshot to the master `Matches.txt` by canonical player pair and tournament. It sends one Telegram message when the third set has started and records the stable event key in `resource_a/alerted_events.json`.
+
+## Resource B
+Resource B removes a row only when the snapshot explicitly says `finished` and the exact tournament and player pair uniquely match `Matches.txt`. Missing snapshot, malformed rows, unknown statuses, and ambiguous matches fail closed. A missing match from the snapshot never means finished.
+
+## Manual update requirement
+GitHub Actions cannot read a text file that exists only on the iPhone. After editing `skyfair_board.txt`, upload/commit it to this repository. A push triggers Resource A and Resource B; the scheduled Resource A run rechecks the latest committed snapshot every five minutes. The workflow cannot independently see new Skyfair247 scores unless the snapshot is updated and committed.
 
 ## Telegram
-- Required GitHub Actions secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-- Never put either secret in source files or chat.
-
-## Scope
-- No odds-based winner inference.
-- No Skyfair247 event numbers in the user-facing alert.
-- No removal of a match without a verified final score, exact player pair, and matching tournament.
+Existing repository secrets remain required: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Never put either value in source files or the snapshot.
