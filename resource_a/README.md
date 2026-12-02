@@ -1,15 +1,3 @@
-# Resource A — Skyfair247 final-winner alerts
+# Resource A — Skyfair247 deciding-set alerts
 
-`deciding_set_matches.json` is generated from `Matches.txt` by `match_processing.py`.
-
-Provider: Skyfair247.
-
-Resource A scans the tennis feed for the four terminal best-of-three set scores:
-- `2-0`: feed Player 1 wins
-- `0-2`: feed Player 2 wins
-- `2-1`: feed Player 1 wins
-- `1-2`: feed Player 2 wins
-
-A result is accepted only when the event ID, complete player pair, and tournament match one unique watchlist entry. Resource A sends one Telegram final-result alert per event and writes the verified result to `resource_a/final_results.json` for Resource B. If Telegram delivery fails, the unalerted result remains pending for retry.
-
-A 1-1 set score is not a final result and does not trigger a winner alert.
+Resource A reads only `skyfair_board.txt`, matches exact player pairs and tournament names against `Matches.txt`, and sends one Telegram alert after the third set has actually started. It stores stable event keys in `resource_a/alerted_events.json`. Missing or malformed snapshots fail closed.
