@@ -2,7 +2,7 @@ name: Skyfair247 Resource A — Deciding-Set Alerts
 on:
   workflow_dispatch:
   schedule:
-    - cron: "* * * * *"
+    - cron: "*/5 * * * *"
   push:
     branches: [main, controlled-e2e-test]
     paths: ["skyfair247_source.py", "skyfair247_alert.py", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python skyfair247_alert.py --once
+          POLL_MINUTES: "4"
+          POLL_INTERVAL_SECONDS: "10"
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python skyfair247_alert.py
+          else
+            python skyfair247_alert.py --once
+          fi
       - name: Persist alert state
         if: always()
         run: |
