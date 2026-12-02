@@ -261,6 +261,10 @@ def main():
             time.sleep(min(interval, max(0, deadline - time.monotonic())))
         print("RESOURCE_A_MONITOR_COMPLETE", total)
     finally:
+        ended_at = utc_now()
+        if Path("logs/watchlist_diag.jsonl").exists():
+            _diagnostic_record({"event":"RUN_END","script_ended_at":ended_at,
+                                "duration_sec":round(time.monotonic() - RUN_STARTED_MONOTONIC, 3)})
         log_run_timing("ENDED", script_started)
 
 
