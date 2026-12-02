@@ -157,7 +157,7 @@ def diagnose_watchlist(watchlist, board):
         candidate_details = []
         for source in candidates:
             raw = source.raw_payload or {}
-            name_ok = pair_key(p1, p2) == pair_key(source.player1, source.player2)
+            name_ok = pairs_compatible(p1, p2, source.player1, source.player2)
             tournament_ok = same_tournament(tournament, source.tournament_name)
             status_ok, status_reason = _raw_status_filter(raw, source.status)
             fail_reasons = []
