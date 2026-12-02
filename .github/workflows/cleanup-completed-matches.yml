@@ -7,8 +7,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: matches-txt-writer
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   cleanup:
     runs-on: ubuntu-latest
@@ -32,11 +32,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt resource_a/*.json resource_b/*.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Remove explicitly finished Skyfair247 matches"
-            git pull --rebase origin "$GITHUB_REF_NAME"
-            git push origin HEAD:"${GITHUB_REF_NAME}"
-          else
-            echo "No explicitly finished matches; master list unchanged."
+          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          if [ -f resource_b/completed_results.json ]; then
+            git add resource_b/completed_results.json
           fi
+          if git diff --cached --quiet; then
+            echo "No tracked cleanup-state change; no push-back."
+            exit 0
+          fi
+          changed="$(git diff --cached --name-only)"
+          while IFS= read -r path; do
+            case "$path" in
+              Matches.txt|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json|resource_b/completed_results.json) ;;
+              *) echo "Unexpected staged path: $path"; exit 1 ;;
+            esac
+          done <<EOF
+          $changed
+          EOF
+          git commit -m "Remove explicitly finished Skyfair247 matches"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
+
