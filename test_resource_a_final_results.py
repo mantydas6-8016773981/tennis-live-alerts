@@ -8,7 +8,7 @@ import skyfair247_alert as alert
 
 
 class ResourceAFinalResultTests(unittest.TestCase):
-    def _run_terminal_row(self, raw_score):
+    def _run_terminal_row(self, raw_score, is_in_play=True):
         watchlist = [{
             "match_id": "match-1",
             "player1": "Player One",
@@ -17,7 +17,7 @@ class ResourceAFinalResultTests(unittest.TestCase):
         }]
         row = {
             "sportId": "2",
-            "isInPlay": True,
+            "isInPlay": is_in_play,
             "eventId": "event-1",
             "runnerName1": "Player One",
             "runnerName2": "Player Two",
@@ -26,17 +26,21 @@ class ResourceAFinalResultTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "final_results.json"
+            state_path = Path(directory) / "alerted_events.json"
+            sent = []
             with (
                 patch.object(alert, "FINAL_RESULTS_PATH", output),
+                patch.object(alert, "STATE_PATH", state_path),
                 patch.object(alert, "load_resource_matches", return_value=watchlist),
-                patch.object(alert, "load_state", return_value={"schema_version": 1, "sent_event_ids": []}),
-                patch.object(alert, "load_final_results", return_value={"schema_version": 1, "provider": "skyfair247", "results": []}),
                 patch.object(alert, "fetch_live_rows", return_value=[row]),
+                patch.object(alert, "telegram_send", side_effect=lambda message: sent.append(message) or True),
             ):
                 alert.scan_once(dry_run=False)
-            return json.loads(output.read_text(encoding="utf-8"))["results"][0]
+            result = json.loads(output.read_text(encoding="utf-8"))["results"][0]
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            return result, sent, state
 
-    def test_resource_a_publishes_each_terminal_set_score_and_correct_winner(self):
+    def test_all_four_terminal_scores_send_the_correct_winner_alert(self):
         cases = {
             "(2) 6 - 4 (0)": ("2-0", "Player One"),
             "(0) 4 - 6 (2)": ("0-2", "Player Two"),
@@ -45,10 +49,20 @@ class ResourceAFinalResultTests(unittest.TestCase):
         }
         for raw_score, expected in cases.items():
             with self.subTest(raw_score=raw_score):
-                record = self._run_terminal_row(raw_score)
-                self.assertEqual((record["set_score"], record["winner"]), expected)
+                result, sent, state = self._run_terminal_row(raw_score)
+                self.assertEqual((result["set_score"], result["winner"]), expected)
+                self.assertEqual(len(sent), 1)
+                self.assertIn(f"Final sets: {expected[0]}", sent[0])
+                self.assertIn(f"Winner: {expected[1]}", sent[0])
+                self.assertTrue(sent[0].rstrip().endswith("Tournament: ATP Challenger Temuco — Chile"))
+                self.assertEqual(state["final_alerted_event_ids"], ["event-1"])
 
-    def test_one_set_each_does_not_publish_a_final_result(self):
+    def test_completed_non_live_feed_row_still_sends_final_winner_alert(self):
+        result, sent, _state = self._run_terminal_row("(1) 4 - 6 (2)", is_in_play=False)
+        self.assertEqual(result["winner"], "Player Two")
+        self.assertEqual(len(sent), 1)
+
+    def test_one_set_each_does_not_publish_or_alert_a_final_result(self):
         watchlist = [{
             "match_id": "match-1",
             "player1": "Player One",
@@ -68,13 +82,14 @@ class ResourceAFinalResultTests(unittest.TestCase):
             output = Path(directory) / "final_results.json"
             with (
                 patch.object(alert, "FINAL_RESULTS_PATH", output),
+                patch.object(alert, "STATE_PATH", Path(directory) / "alerted_events.json"),
                 patch.object(alert, "load_resource_matches", return_value=watchlist),
-                patch.object(alert, "load_state", return_value={"schema_version": 1, "sent_event_ids": []}),
-                patch.object(alert, "load_final_results", return_value={"schema_version": 1, "provider": "skyfair247", "results": []}),
                 patch.object(alert, "fetch_live_rows", return_value=[row]),
+                patch.object(alert, "telegram_send") as send,
             ):
-                alert.scan_once(dry_run=True)
+                alert.scan_once(dry_run=False)
             self.assertFalse(output.exists())
+            send.assert_not_called()
 
 
 if __name__ == "__main__":
