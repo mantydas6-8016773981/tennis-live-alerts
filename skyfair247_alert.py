@@ -90,73 +90,100 @@ def _candidate_rows(item, board):
     return found
 
 
+def _raw_status_filter(row):
+    status = str(row.get("status") or "").upper()
+    if status in {"LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2", "SET_3"}:
+        return True, f"accepted:{status}"
+    return False, f"unexpected_status:{status or 'EMPTY'}"
+
+
+def _diagnostic_record(record):
+    line = json.dumps(record, ensure_ascii=False, sort_keys=True, default=str)
+    print("WATCHLIST_DIAG", line)
+    path = Path("logs/watchlist_diag.jsonl")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(line + "\\n")
+
+
 def diagnose_watchlist(watchlist, board):
-    """Trace every master entry without changing matching or alert eligibility."""
-    print("DIAGNOSTIC_WATCHLIST_TRACE_BEGIN", len(watchlist))
+    """Emit per-match candidate rows, gate failures and outcome; does not change alerts."""
+    path = Path("logs/watchlist_diag.jsonl")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("", encoding="utf-8")
+    run_started = time.monotonic()
+    start_iso = utc_now()
+    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
+    scheduled = ""
+    if created:
+        try:
+            dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
+            scheduled = dt.replace(minute=(dt.minute // 5) * 5, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+        except ValueError:
+            pass
+    actual = os.environ.get("GITHUB_RUN_STARTED_AT", "") or start_iso
+    try:
+        delay = (datetime.fromisoformat(actual.replace("Z", "+00:00")) -
+                 datetime.fromisoformat(scheduled.replace("Z", "+00:00"))).total_seconds() if scheduled else None
+    except ValueError:
+        delay = None
+    _diagnostic_record({"event":"RUN_START","scheduled_at":scheduled,"actual_started_at":actual,
+                        "script_started_at":start_iso,"start_delay_sec":delay,
+                        "watchlist_count":len(watchlist),"feed_count":len(board)})
     for item in watchlist:
         p1, p2 = item["player1"], item["player2"]
         tournament = item.get("tournament_name", "")
         candidates = _candidate_rows(item, board)
-        feed_found = bool(candidates)
-        print("DIAG_FEED_FOUND", json.dumps({
-            "match": f"{p1} vs {p2}", "tournament": tournament,
-            "pass": feed_found, "candidate_count": len(candidates)
-        }, ensure_ascii=False, sort_keys=True))
-        for source in candidates:
-            raw = source.raw_payload
-            name_match = pair_key(p1, p2) == pair_key(source.player1, source.player2)
-            tournament_match = same_tournament(tournament, source.tournament_name)
-            status_accepted = source.status == "live"
-            print("DIAG_RAW_FEED_CANDIDATE", json.dumps({
-                "watchlist_match": f"{p1} vs {p2}",
-                "feed_player1": source.player1,
-                "feed_player2": source.player2,
-                "feed_tournament": source.tournament_name,
-                "normalized_feed_pair": pair_key(source.player1, source.player2),
-                "normalized_watchlist_pair": pair_key(p1, p2),
-                "feed_status_internal": source.status,
-                "raw_status_fields": {k: raw.get(k) for k in (
-                    "isInPlay", "status", "matchStatus", "eventStatus", "score"
-                ) if k in raw},
-                "event_id": source.source_event_id,
-                "raw_payload": raw,
-                "name_normalized_pass": name_match,
-                "tournament_match_pass": tournament_match,
-                "status_accepted_pass": status_accepted,
-            }, ensure_ascii=False, sort_keys=True))
-        name_pass = any(pair_key(p1, p2) == pair_key(s.player1, s.player2) for s in candidates)
-        print("DIAG_NAME_NORMALIZED", json.dumps({
-            "match": f"{p1} vs {p2}", "pass": name_pass,
-            "watchlist_normalized": pair_key(p1, p2),
-            "candidate_pairs": [pair_key(s.player1, s.player2) for s in candidates]
-        }, ensure_ascii=False, sort_keys=True))
-        full_matches = [s for s in candidates
-                        if pair_key(p1, p2) == pair_key(s.player1, s.player2)
-                        and same_tournament(tournament, s.tournament_name)]
-        tournament_pass = bool(full_matches)
-        print("DIAG_TOURNAMENT_ACCEPTED", json.dumps({
-            "match": f"{p1} vs {p2}", "pass": tournament_pass,
-            "candidate_tournaments": [s.tournament_name for s in candidates]
-        }, ensure_ascii=False, sort_keys=True))
-        status_pass = any(s.status == "live" for s in full_matches)
-        print("DIAG_STATUS_ACCEPTED", json.dumps({
-            "match": f"{p1} vs {p2}", "pass": status_pass,
-            "statuses": [s.status for s in full_matches]
-        }, ensure_ascii=False, sort_keys=True))
-        if status_pass:
-            for source in full_matches:
-                rule_pass = is_deciding_set_started(source)
-                print("DIAG_RULE_EVALUATED", json.dumps({
-                    "match": f"{p1} vs {p2}", "pass": rule_pass,
-                    "sets": source.sets, "raw_score": source.raw_score,
-                    "event_id": source.source_event_id
-                }, ensure_ascii=False, sort_keys=True))
+        candidate_details, fail_reasons = [], []
+        if not candidates:
+            outcome = "FAIL_NOT_IN_FEED"
         else:
-            print("DIAG_RULE_EVALUATED", json.dumps({
-                "match": f"{p1} vs {p2}", "pass": False,
-                "stopped_at": "STATUS_ACCEPTED"
-            }, ensure_ascii=False, sort_keys=True))
-    print("DIAGNOSTIC_WATCHLIST_TRACE_END")
+            name_pass = False
+            status_pass = False
+            filter_pass = False
+            for source in candidates:
+                row = source.raw_payload or {}
+                raw_status_pass, status_reason = _raw_status_filter(row)
+                name_ok = pair_key(p1, p2) == pair_key(source.player1, source.player2)
+                tournament_ok = same_tournament(tournament, source.tournament_name)
+                reasons = []
+                if not name_ok:
+                    reasons.append("name_mismatch")
+                if not raw_status_pass:
+                    reasons.append("status_rejected")
+                if not tournament_ok:
+                    reasons.append("filter_rejected")
+                name_pass = name_pass or name_ok
+                status_pass = status_pass or raw_status_pass
+                filter_pass = filter_pass or tournament_ok
+                candidate_details.append({
+                    "feed_player1":source.player1,"feed_player2":source.player2,
+                    "feed_tournament":source.tournament_name,
+                    "feed_status":row.get("status"),
+                    "status_filter_result":status_reason,
+                    "event_id":source.source_event_id,
+                    "fail_reasons":reasons,"raw_row":row
+                })
+                fail_reasons.extend(reasons)
+            # Exact pair + tournament is the production matcher; status is separately reported.
+            production_pair = [s for s in candidates
+                               if pair_key(p1,p2)==pair_key(s.player1,s.player2)
+                               and same_tournament(tournament,s.tournament_name)]
+            if production_pair:
+                outcome = "MATCHED"
+            else:
+                outcome = "FAIL_GATES_REJECTED"
+        _diagnostic_record({
+            "event":"WATCHLIST_ITEM_RESULT","match":f"{p1} vs {p2}",
+            "tournament":tournament,"outcome":outcome,
+            "candidates":candidate_details,"fail_reasons":sorted(set(fail_reasons))
+        })
+    elapsed = time.monotonic() - run_started
+    _diagnostic_record({"event":"RUN_END","matched_count":sum(
+        1 for item in watchlist
+        if any(pair_key(item["player1"],item["player2"])==pair_key(s.player1,s.player2)
+               and same_tournament(item.get("tournament_name",""),s.tournament_name) for s in board)),
+        "duration_sec":round(elapsed,3),"script_ended_at":utc_now()})
 
 
 def scan_once(dry_run=False):
