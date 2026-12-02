@@ -107,7 +107,7 @@ def _diagnostic_record(record):
     path = Path("logs/watchlist_diag.jsonl")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(line + "\\n")
+        handle.write(line + "\n")
 
 
 def diagnose_watchlist(watchlist, board):
