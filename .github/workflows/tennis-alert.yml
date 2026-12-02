@@ -36,11 +36,9 @@ jobs:
           POLL_SECONDS: "280"
           POLL_INTERVAL_SECONDS: "10"
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            python skyfair247_alert.py
-          else
-            python skyfair247_alert.py --once
-          fi
+          # Manual runs and scheduled runs must both monitor for the full window.
+          # A one-shot manual dispatch can miss a match that enters set three seconds later.
+          python skyfair247_alert.py
       - name: Upload per-match diagnostic log
         if: always()
         uses: actions/upload-artifact@v4
