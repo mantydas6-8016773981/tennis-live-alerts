@@ -1,12 +1,15 @@
-"""Strict Skyfair247 snapshot reader. No network requests are made here."""
+"""Skyfair247 live tennis feed adapter plus strict snapshot parser."""
 from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
+import json
 import re
+import urllib.request
 from pathlib import Path
 from match_identity import normalize_tournament, pair_key
 
 SKYFAIR_FEED = Path("skyfair_board.txt")
+SKYFAIR_LIVE_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
 VALID_STATUSES = {
     "active": "active", "scheduled": "active", "upcoming": "active",
     "live": "live", "in_play": "live", "in-play": "live",
@@ -14,7 +17,8 @@ VALID_STATUSES = {
     "finished": "finished", "settled": "finished", "completed": "finished",
     "ended": "finished", "ft": "finished",
 }
-SET_PAIR_RE = re.compile(r"^(\d+)\s*-\s*(\d+)$")
+SET_PAIR_RE = re.compile(r"^(\\d+)\\s*-\\s*(\\d+)$")
+LIVE_SCORE_RE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
 
 @dataclass(frozen=True)
 class SkyfairMatch:
@@ -25,6 +29,8 @@ class SkyfairMatch:
     set_scores: tuple[str, ...]
     tournament_name: str
     event_key: str
+    raw_score: str = ""
+    source_event_id: str = ""
 
 def _parse_sets_tuple(raw_sets):
     raw = str(raw_sets or "").strip()
@@ -63,7 +69,7 @@ def _stable_event_key(tournament, p1, p2):
     return hashlib.sha256(identity.encode("utf-8")).hexdigest()
 
 def parse_skyfair_lines(lines):
-    """Parse: P1 | P2 | status | sets | set scores | tournament."""
+    """Parse local fallback rows: P1 | P2 | status | sets | set scores | tournament."""
     matches, seen = [], set()
     for line_number, raw in enumerate(lines, start=1):
         line = str(raw).strip()
@@ -93,6 +99,60 @@ def parse_skyfair_lines(lines):
         matches.append(SkyfairMatch(p1, p2, status, sets, set_scores, tournament, key))
     return matches
 
+def parse_live_rows(rows):
+    """Convert Skyfair's public tennisData rows. Unknown score formats fail closed."""
+    if not isinstance(rows, list):
+        raise ValueError("Skyfair live tennis payload must be a list.")
+    matches, seen = [], set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            continue
+        p1 = str(row.get("runnerName1") or "").strip()
+        p2 = str(row.get("runnerName2") or "").strip()
+        tournament = str(row.get("CompetionName") or "").strip()
+        if not p1 or not p2 or not tournament or pair_key(p1, p2) is None:
+            continue
+        raw_score = str(row.get("score") or "").strip()
+        score_match = LIVE_SCORE_RE.fullmatch(raw_score)
+        sets = None
+        if score_match:
+            sets = (int(score_match.group(1)), int(score_match.group(4)))
+            if max(sets) > 2:
+                sets = None
+        in_play_value = row.get("isInPlay")
+        in_play = str(in_play_value).strip().lower() in ("1", "true", "yes")
+        # A result is terminal only when the feed says it is no longer in play
+        # AND its scoreboard explicitly records a best-of-three winner at 2 sets.
+        terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
+        status = "live" if in_play else ("finished" if terminal_score else "active")
+        key = _stable_event_key(tournament, p1, p2)
+        if key in seen:
+            raise ValueError(f"Duplicate Skyfair live event identity at row {index}.")
+        seen.add(key)
+        matches.append(SkyfairMatch(
+            p1, p2, status, sets, (), tournament, key,
+            raw_score=raw_score, source_event_id=str(row.get("eventId") or "")
+        ))
+    return matches
+
+def fetch_live_board(timeout=20):
+    """Fetch current fixtures/scores directly from Skyfair247; never fall back to stale snapshots."""
+    request = urllib.request.Request(
+        SKYFAIR_LIVE_URL,
+        headers={
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Origin": "https://www.faire247.live",
+            "Referer": "https://www.faire247.live/d/dash/inplay",
+            "Cache-Control": "no-cache",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.load(response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
+        raise RuntimeError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
+    return parse_live_rows(payload["2"])
+
 def fetch_board(feed_path=SKYFAIR_FEED, wanted_pairs=None, include_tournament_history=False):
     """Read only the supplied local snapshot. Missing input is a hard error."""
     feed_path = Path(feed_path)
@@ -106,10 +166,10 @@ def fetch_board(feed_path=SKYFAIR_FEED, wanted_pairs=None, include_tournament_hi
 def is_deciding_set_started(match):
     if match.status == "deciding_set":
         return match.sets in (None, (1, 1)) and (not match.set_scores or len(match.set_scores) >= 2)
-    if match.status != "live" or match.sets != (1, 1) or len(match.set_scores) != 3:
+    if match.status != "live" or match.sets != (1, 1):
         return False
-    third = SET_PAIR_RE.fullmatch(match.set_scores[2])
-    return bool(third and (int(third.group(1)) > 0 or int(third.group(2)) > 0))
+    # Live API score is (sets won by P1) games - games (sets won by P2).
+    return bool(match.raw_score) or len(match.set_scores) == 3
 
 def is_confirmed_finished(match):
     return match.status == "finished"
