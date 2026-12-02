@@ -108,5 +108,20 @@ class SkyfairSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_skyfair_lines(["A Player | B Player | live | 1-1 | | ATP Test",
                                  "B Player | A Player | finished | 2-0 | | ATP Test"])
+
+    def test_live_status_label_is_live_even_when_is_in_play_flag_is_false(self):
+        row = {"runnerName1":"Radu Albot","runnerName2":"Jack Loge","CompetionName":"ATP Test",
+               "eventId":"radu-jack","isInPlay":0,"status":"LIVE","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_in_play_status_label_is_live_even_when_flag_is_false(self):
+        row = {"runnerName1":"Player One","runnerName2":"Player Two","CompetionName":"ATP Test",
+               "eventId":"status-live","isInPlay":0,"eventStatus":"IN_PLAY","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+        self.assertTrue(is_deciding_set_started(match))
+
 if __name__ == "__main__":
     unittest.main()
