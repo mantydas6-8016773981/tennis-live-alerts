@@ -17,31 +17,29 @@ def utc_now():
 
 def log_run_timing(stage, started_at=None):
     global RUN_STARTED_MONOTONIC
-    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
     github_started = os.environ.get("GITHUB_RUN_STARTED_AT", "")
-    scheduled_estimate = ""
-    if created:
+    script_started = started_at or ""
+    startup_delay = None
+    if github_started and script_started:
         try:
-            stamp = datetime.fromisoformat(created.replace("Z", "+00:00"))
-            minute = (stamp.minute // 5) * 5
-            scheduled_estimate = stamp.replace(minute=minute, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+            startup_delay = (
+                datetime.fromisoformat(script_started.replace("Z", "+00:00")) -
+                datetime.fromisoformat(github_started.replace("Z", "+00:00"))
+            ).total_seconds()
         except ValueError:
             pass
     print("RUN_TIMING", json.dumps({
         "stage": stage,
         "event_name": os.environ.get("GITHUB_EVENT_NAME", ""),
-        "cron": os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
+        "schedule_expression": os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
         "github_run_id": os.environ.get("GITHUB_RUN_ID", ""),
         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
-        "github_event_created_at_utc": created,
-        "scheduled_at_estimate_utc": scheduled_estimate,
         "github_run_started_at_utc": github_started,
-        "script_started_at_utc": started_at or "",
+        "script_started_at_utc": script_started,
         "script_ended_at_utc": utc_now() if stage == "ENDED" else "",
-        "start_delay_sec": ((datetime.fromisoformat(github_started.replace("Z", "+00:00")) - datetime.fromisoformat(scheduled_estimate.replace("Z", "+00:00"))).total_seconds() if github_started and scheduled_estimate else None),
+        "script_startup_delay_sec": startup_delay,
         "duration_sec": (round(time.monotonic() - RUN_STARTED_MONOTONIC, 3) if stage == "ENDED" and RUN_STARTED_MONOTONIC is not None else None),
     }, ensure_ascii=False, sort_keys=True))
-
 
 def load_state():
     if not STATE_PATH.exists():
@@ -156,26 +154,18 @@ def diagnose_watchlist(watchlist, board):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Append-only: retain every poll snapshot for the full workflow run.
     start_iso = utc_now()
-    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
-    scheduled = ""
-    if created:
-        try:
-            dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
-            scheduled = dt.replace(minute=(dt.minute // 5) * 5, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
-        except ValueError:
-            pass
     actual = os.environ.get("GITHUB_RUN_STARTED_AT", "") or start_iso
     try:
-        delay = (datetime.fromisoformat(actual.replace("Z", "+00:00")) -
-                 datetime.fromisoformat(scheduled.replace("Z", "+00:00"))).total_seconds() if scheduled else None
+        startup_delay = (datetime.fromisoformat(start_iso.replace("Z", "+00:00")) -
+                         datetime.fromisoformat(actual.replace("Z", "+00:00"))).total_seconds()
     except ValueError:
-        delay = None
+        startup_delay = None
     _diagnostic_record({"event":"RUN_START","run_id":os.environ.get("GITHUB_RUN_ID", ""),
                         "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT", ""),
-                        "scheduled_at_estimate":scheduled,
+                        "schedule_expression":os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
                         "actual_started_at":actual,"script_started_at":start_iso,
-                        "start_delay_sec":delay,"watchlist_count":len(watchlist),
-                        "feed_count":len(board)})
+                        "script_startup_delay_sec":startup_delay,
+                        "watchlist_count":len(watchlist),"feed_count":len(board)})
     matched_total = 0
     for item in watchlist:
         p1, p2 = item["player1"], item["player2"]
