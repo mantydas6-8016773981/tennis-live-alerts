@@ -4,7 +4,7 @@ import json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from match_identity import normalize_tournament, pair_key, same_tournament
+from match_identity import normalize_tournament, pair_key, pairs_compatible, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
 from skyfair247_source import fetch_live_board, is_confirmed_finished
 
@@ -18,7 +18,7 @@ def resolve_finished(board, watchlist):
             continue
         pair = pair_key(source.player1, source.player2)
         matches = [item for item in watchlist
-                   if pair_key(item["competitor_a"], item["competitor_b"]) == pair
+                   if pairs_compatible(item["competitor_a"], item["competitor_b"], source.player1, source.player2)
                    and same_tournament(item.get("tournament_name", ""), source.tournament_name)]
         if len(matches) != 1:
             print("RESOURCE_B_KEEP_AMBIGUOUS_OR_UNMATCHED", source.player1, source.player2, source.tournament_name)
