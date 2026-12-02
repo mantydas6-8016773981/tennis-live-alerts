@@ -64,7 +64,7 @@ def scan_once(dry_run=False):
                    f"Sets: {sets_text}\nSet scores: {score_text}\n"
                    f"Tournament: {matched['tournament_name']}")
         if os.environ.get("GITHUB_REF_NAME") == "controlled-e2e-test":
-            message = "🧪 CONTROLLED TEST — not a live match alert\\n" + message
+            message = "🧪 CONTROLLED TEST — not a live match alert\n" + message
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
