@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   push:
-    branches: [main]
+    branches: [main, controlled-e2e-test]
     paths: ["skyfair_board.txt", "skyfair247_source.py", "skyfair247_alert.py", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
