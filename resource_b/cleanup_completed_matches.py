@@ -11,6 +11,37 @@ from skyfair247_source import fetch_live_board, is_confirmed_finished
 MASTER_PATH = Path("Matches.txt")
 AUDIT_PATH = Path("resource_b/completed_results.json")
 
+TERMINAL_SET_COUNTS = {(2, 0), (0, 2), (2, 1), (1, 2)}
+
+
+def summarize_feed(board):
+    """Explain which feed rows can and cannot support safe cleanup."""
+    terminal = [match for match in board if match.sets in TERMINAL_SET_COUNTS]
+    terminal_in_play = [
+        match for match in terminal
+        if str((match.raw_payload or {}).get("isInPlay", "")).strip().lower() in {"1", "true", "yes"}
+    ]
+    return {
+        "rows_total": len(board),
+        "rows_with_score": sum(bool(match.raw_score or match.set_scores) for match in board),
+        "rows_in_play": sum(
+            str((match.raw_payload or {}).get("isInPlay", "")).strip().lower() in {"1", "true", "yes"}
+            for match in board
+        ),
+        "terminal_score_rows": len(terminal),
+        "terminal_score_still_in_play": len(terminal_in_play),
+        "confirmed_finished_rows": sum(is_confirmed_finished(match) for match in board),
+        "terminal_score_events": [
+            {
+                "event_id": match.source_event_id,
+                "players": [match.player1, match.player2],
+                "sets": list(match.sets),
+                "is_in_play": str((match.raw_payload or {}).get("isInPlay", "")).strip().lower() in {"1", "true", "yes"},
+            }
+            for match in terminal
+        ],
+    }
+
 def resolve_finished(board, watchlist):
     candidates = {}
     for source in board:
@@ -86,7 +117,9 @@ def main():
         raise FileNotFoundError("Matches.txt is missing; Resource B will not create an empty master list.")
     board, watchlist = fetch_live_board(), load_resource_matches("cleanup")
     candidates = resolve_finished(board, watchlist)
+    feed_summary = summarize_feed(board)
     print("RESOURCE_B_LIVE_FEED_MATCHES", len(board))
+    print("RESOURCE_B_FEED_DIAGNOSTICS", json.dumps(feed_summary, ensure_ascii=False, sort_keys=True))
     print("RESOURCE_B_VERIFIED_FINISHED_MATCHES", len(candidates))
     if not candidates:
         print("RESOURCE_B_ACTION KEEP_ALL_MATCHES")
