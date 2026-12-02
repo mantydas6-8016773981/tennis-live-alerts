@@ -1,14 +1,16 @@
 name: Skyfair247 Resource B — Explicit Finished Cleanup
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     branches: [main, controlled-e2e-test]
-    paths: ["skyfair_board.txt", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
+    paths: ["skyfair_board.txt", "skyfair247_source.py", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: skyfair247-live-feed-state-writer
+  cancel-in-progress: false
 jobs:
   cleanup:
     runs-on: ubuntu-latest
