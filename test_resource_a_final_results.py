@@ -40,6 +40,26 @@ class ResourceAFinalResultTests(unittest.TestCase):
             state = json.loads(state_path.read_text(encoding="utf-8"))
             return result, sent, state
 
+    def test_feed_short_player_name_and_tournament_alias_match_watchlist(self):
+        watchlist = [{
+            "match_id": "match-temuco",
+            "player1": "Ryan Dickerson",
+            "player2": "Paulo Andre Saraiva Dos Santos",
+            "tournament_name": "Temuco Challenger",
+        }]
+        row = {
+            "sportId": "2",
+            "runnerName1": "Ryan Dickerson",
+            "runnerName2": "Paulo Andre Saraiva Dos",
+            "CompetionName": "Temuco Challenger 2026",
+            "score": "",
+            "isInPlay": False,
+        }
+        self.assertEqual(
+            alert.find_watchlist_match(row, watchlist)["match_id"],
+            "match-temuco",
+        )
+
     def test_all_four_terminal_scores_send_the_correct_winner_alert(self):
         cases = {
             "(2) 6 - 4 (0)": ("2-0", "Player One"),
