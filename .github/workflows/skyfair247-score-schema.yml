@@ -33,9 +33,10 @@ jobs:
           if not isinstance(rows,list):
               raise SystemExit("Unexpected tennis feed shape; refusing to guess")
           print("ROW_COUNT",len(rows))
-          for i,row in enumerate(rows[:20]):
-              if not isinstance(row,dict): continue
-              print("ROW",i,json.dumps(row,ensure_ascii=False,sort_keys=True)[:2500])
+          live=[row for row in rows if isinstance(row,dict) and str(row.get("isInPlay","")).lower() in ("1","true")]
+          print("INPLAY_COUNT",len(live))
+          for i,row in enumerate(live):
+              print("INPLAY_ROW",i,json.dumps(row,ensure_ascii=False,sort_keys=True)[:3500])
           PY
 
 # Re-run score schema probe after discovering the public API routes.
