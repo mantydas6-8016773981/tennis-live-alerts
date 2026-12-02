@@ -9,8 +9,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: skyfair247-live-tennis-alerts-${{ github.ref }}
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -30,19 +30,30 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          POLL_MINUTES: "0"
+          POLL_MINUTES: "4"
           POLL_INTERVAL_SECONDS: "10"
-        run: python skyfair247_alert.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python skyfair247_alert.py
+          else
+            python skyfair247_alert.py --once
+          fi
       - name: Persist alert state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add resource_a/alerted_events.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Record Skyfair247 deciding-set alerts"
-            git pull --rebase origin "$GITHUB_REF_NAME"
-            git push origin HEAD:main
-          else
-            echo "No new deciding-set alerts."
+          if git diff --cached --quiet; then
+            echo "No alert-state change; no push-back."
+            exit 0
           fi
+          changed="$(git diff --cached --name-only)"
+          if [ "$changed" != "resource_a/alerted_events.json" ]; then
+            echo "Unexpected staged path(s): $changed"
+            exit 1
+          fi
+          git commit -m "Record Skyfair247 deciding-set alerts"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
+
