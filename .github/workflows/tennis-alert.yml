@@ -5,7 +5,7 @@ on:
     - cron: "*/5 * * * *"
   push:
     branches: [main]
-    paths: ["skyfair_board.txt", "skyfair247_source.py", "skyfair247_alert.py", "resource_a/alerted_events.json", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
+    paths: ["skyfair_board.txt", "skyfair247_source.py", "skyfair247_alert.py", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
 concurrency:
