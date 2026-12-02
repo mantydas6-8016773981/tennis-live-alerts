@@ -110,8 +110,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -140,8 +141,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -170,8 +172,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -200,8 +203,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -230,8 +234,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -260,8 +265,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -290,8 +296,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -320,8 +327,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -350,8 +358,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -380,8 +389,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -410,8 +420,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -440,8 +451,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -470,8 +482,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -500,8 +513,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -530,8 +544,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -560,8 +575,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -590,8 +606,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -620,8 +637,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -650,8 +668,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -680,8 +699,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -710,8 +730,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -740,8 +761,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -770,8 +792,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -800,8 +823,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -830,8 +854,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -860,8 +885,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -890,8 +916,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -920,8 +947,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -950,8 +978,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -980,8 +1009,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1010,8 +1040,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1040,8 +1071,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1070,8 +1102,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1100,8 +1133,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1130,8 +1164,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1160,8 +1195,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1190,8 +1226,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     },
@@ -1220,8 +1257,9 @@
       "removal_rule": {
         "explicit_winner_record_required": true,
         "winner_must_match_player_pair": true,
-        "source_publishes_tournament_name": false,
-        "source_publishes_final_score": false,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
         "ambiguous_or_missing_matches_must_be_kept": true
       }
     }
