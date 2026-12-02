@@ -132,7 +132,7 @@ def parse_live_rows(rows):
         }
         live_labels = status_labels & {
             "LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2",
-            "SET_3", "DECIDING", "DECIDING_SET"
+            "SET_3", "DECIDING", "DECIDING_SET", "INPLAY"
         }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
         live_signal = in_play or bool(live_labels)
