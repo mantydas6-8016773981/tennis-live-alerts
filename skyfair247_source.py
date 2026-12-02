@@ -17,8 +17,8 @@ VALID_STATUSES = {
     "finished": "finished", "settled": "finished", "completed": "finished",
     "ended": "finished", "ft": "finished",
 }
-SET_PAIR_RE = re.compile(r"^(\\d+)\\s*-\\s*(\\d+)$")
-LIVE_SCORE_RE = re.compile(r"^\\s*\\((\\d+)\\)\\s*(\\d+)\\s*-\\s*(\\d+)\\s*\\((\\d+)\\)\\s*$")
+SET_PAIR_RE = re.compile(r"^(\d+)\s*-\s*(\d+)$")
+LIVE_SCORE_RE = re.compile(r"^\s*\((\d+)\)\s*(\d+)\s*-\s*(\d+)\s*\((\d+)\)\s*$")
 
 @dataclass(frozen=True)
 class SkyfairMatch:
