@@ -37,3 +37,5 @@ jobs:
               if not isinstance(row,dict): continue
               print("ROW",i,json.dumps(row,ensure_ascii=False,sort_keys=True)[:2500])
           PY
+
+# Re-run score schema probe after discovering the public API routes.
