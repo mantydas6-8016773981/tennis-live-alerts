@@ -42,6 +42,14 @@ jobs:
           else
             python skyfair247_alert.py --once
           fi
+      - name: Upload per-match diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watchlist-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/watchlist_diag.jsonl
+          if-no-files-found: warn
+          retention-days: 14
       - name: Persist alert state
         if: always()
         run: |
