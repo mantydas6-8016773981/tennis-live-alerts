@@ -9,7 +9,7 @@ from match_processing import compile_match_outputs, load_resource_matches
 from skyfair247_source import fetch_board, is_confirmed_finished
 
 MASTER_PATH = Path("Matches.txt")
-AUDIT_PATH = Path("resource_b/completed_match_cleanup.json")
+AUDIT_PATH = Path("resource_b/completed_results.json")
 
 def resolve_finished(board, watchlist):
     candidates = {}
