@@ -8,13 +8,8 @@ on:
     branches: [main]
     paths:
       - "skyfair247_alert.py"
-      - "skyfair247_playwright_diagnostic.py"
-      - "Matches.txt"
       - "resource_a/deciding_set_matches.json"
       - "test_resource_a_final_results.py"
-      - "match_processing.py"
-      - "match_identity.py"
-      - "resource_a/deciding_set_matches.json"
       - ".github/workflows/tennis-alert.yml"
 
 permissions:
@@ -33,27 +28,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Playwright browser for feed diagnostics
-        run: |
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-        continue-on-error: true
-      - name: Capture Skyfair247 browser feed diagnostics (no alerts)
-        run: python skyfair247_playwright_diagnostic.py
-        continue-on-error: true
-      - name: Upload browser feed diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: skyfair247-playwright-diagnostics
-          path: playwright_diagnostics/
-          if-no-files-found: warn
-          retention-days: 3
       - name: Test Resource A final-result handoff
         run: python -m unittest -v test_resource_a_final_results.py
       - name: Verify feed and match matching without sending alerts
         run: python skyfair247_alert.py --dry-run
-      - name: Monitor live scores and send deciding-set Telegram alerts
+      - name: Monitor live scores and send final-result Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
