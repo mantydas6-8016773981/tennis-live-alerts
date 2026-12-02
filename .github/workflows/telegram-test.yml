@@ -6,38 +6,85 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - name: Send a Telegram test message
+      - name: Check Telegram connectivity and send a test message
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
           if not token or not chat_id:
               raise SystemExit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secret.")
-          body = json.dumps({
+
+          base = f"https://api.telegram.org/bot{token}"
+          def telegram_request(method, payload=None, attempts=5):
+              data = json.dumps(payload).encode() if payload is not None else None
+              request = urllib.request.Request(
+                  f"{base}/{method}",
+                  data=data,
+                  headers={"Content-Type": "application/json"} if data else {},
+                  method="POST" if data else "GET",
+              )
+              for attempt in range(1, attempts + 1):
+                  try:
+                      with urllib.request.urlopen(request, timeout=25) as response:
+                          result = json.load(response)
+                      if not result.get("ok"):
+                          raise SystemExit(
+                              f"Telegram API rejected {method}: "
+                              + str(result.get("description", "unknown API error"))
+                          )
+                      return result
+                  except urllib.error.HTTPError as error:
+                      try:
+                          detail = json.loads(error.read().decode("utf-8")).get(
+                              "description", f"HTTP {error.code}"
+                          )
+                      except Exception:
+                          detail = f"HTTP {error.code}"
+                      if error.code == 429 or 500 <= error.code < 600:
+                          if attempt < attempts:
+                              delay = min(2 ** attempt, 20)
+                              print(f"Telegram returned HTTP {error.code}; retry {attempt}/{attempts} in {delay}s.")
+                              time.sleep(delay)
+                              continue
+                      raise SystemExit(f"Telegram API error for {method}: {detail}")
+                  except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
+                      reason = getattr(error, "reason", error)
+                      # A TLS connection reset occurs before the HTTP request is sent;
+                      # retrying this failure cannot create a duplicate Telegram message.
+                      if isinstance(reason, ConnectionResetError) and attempt < attempts:
+                          delay = min(2 ** attempt, 20)
+                          print(f"Telegram TLS connection reset; retry {attempt}/{attempts} in {delay}s.")
+                          time.sleep(delay)
+                          continue
+                      raise SystemExit(
+                          f"Telegram network failure on {method} "
+                          f"(attempt {attempt}/{attempts}): {reason}"
+                      )
+              raise SystemExit(f"Telegram request {method} failed after {attempts} attempts.")
+
+          # GET is safe to retry and confirms DNS/TLS/API reachability and token validity.
+          me = telegram_request("getMe")
+          bot = me.get("result", {})
+          print("TELEGRAM_CONNECTIVITY: PASS")
+          print("BOT_USERNAME:", bot.get("username", "not returned"))
+
+          # Send only once after connectivity is confirmed; avoid duplicate test messages.
+          sent = telegram_request("sendMessage", {
               "chat_id": chat_id,
               "text": "✅ Skyfair247 tennis alerts: Telegram connection test successful."
-          }).encode()
-          req = urllib.request.Request(
-              f"https://api.telegram.org/bot{token}/sendMessage",
-              data=body,
-              headers={"Content-Type": "application/json"},
-              method="POST",
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=20) as response:
-                  result = json.load(response)
-          except urllib.error.HTTPError as error:
-              try:
-                  result = json.loads(error.read().decode("utf-8"))
-              except Exception:
-                  raise SystemExit(f"Telegram HTTP error: {error.code}")
-              raise SystemExit("Telegram rejected the test message: " + str(result.get("description", f"HTTP {error.code}")))
-          if not result.get("ok"):
-              raise SystemExit("Telegram rejected the test message: " + str(result.get("description", "unknown error")))
+          }, attempts=1)
+          message = sent.get("result", {})
           print("TELEGRAM_TEST_SENT")
+          print("MESSAGE_ID:", message.get("message_id", "unknown"))
           PY
