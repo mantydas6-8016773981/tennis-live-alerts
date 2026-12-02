@@ -179,9 +179,9 @@ def _parse_tournament_page(url, html):
             continue
         set_scores = tuple(m.group(0) for m in score_matches)
         status_match = SET_STATUS_RE.search(text)
-        if re.search(r"\\b(Cancelled|Canc\\.|Ret\\.|W/O|Walkover)\\b", text, re.I):
+        if re.search(r"\b(Cancelled|Canc\.|Ret\.|W/O|Walkover)\b", text, re.I):
             status = "Cancelled"
-        elif re.search(r"\\b(FT|Finished)\\b", text, re.I):
+        elif re.search(r"\b(FT|Finished)\b", text, re.I):
             status = "FT"
         elif status_match:
             status = f"Set {status_match.group(1)}"
@@ -192,7 +192,7 @@ def _parse_tournament_page(url, html):
                 status = "Set 3" if not _is_completed_set(a, b) else "FT"
             else:
                 status = "LIVE"
-        elif re.search(r"\\bLIVE\\b", text, re.I):
+        elif re.search(r"\bLIVE\b", text, re.I):
             status = "LIVE"
         else:
             provisional = TennisStatsMatch(
