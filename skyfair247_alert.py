@@ -8,6 +8,7 @@ from match_processing import load_resource_matches
 from skyfair247_source import fetch_live_board, is_deciding_set_started
 
 STATE_PATH = Path("resource_a/alerted_events.json")
+RUN_STARTED_MONOTONIC = None
 
 
 def utc_now():
@@ -15,6 +16,7 @@ def utc_now():
 
 
 def log_run_timing(stage, started_at=None):
+    global RUN_STARTED_MONOTONIC
     created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
     github_started = os.environ.get("GITHUB_RUN_STARTED_AT", "")
     scheduled_estimate = ""
@@ -36,6 +38,8 @@ def log_run_timing(stage, started_at=None):
         "github_run_started_at_utc": github_started,
         "script_started_at_utc": started_at or "",
         "script_ended_at_utc": utc_now() if stage == "ENDED" else "",
+        "start_delay_sec": ((datetime.fromisoformat(github_started.replace("Z", "+00:00")) - datetime.fromisoformat(scheduled_estimate.replace("Z", "+00:00"))).total_seconds() if github_started and scheduled_estimate else None),
+        "duration_sec": (round(time.monotonic() - RUN_STARTED_MONOTONIC, 3) if stage == "ENDED" and RUN_STARTED_MONOTONIC is not None else None),
     }, ensure_ascii=False, sort_keys=True))
 
 
@@ -223,6 +227,8 @@ def scan_once(dry_run=False):
 
 
 def main():
+    global RUN_STARTED_MONOTONIC
+    RUN_STARTED_MONOTONIC = time.monotonic()
     script_started = utc_now()
     log_run_timing("STARTED", script_started)
     dry_run = "--dry-run" in sys.argv
