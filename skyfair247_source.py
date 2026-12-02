@@ -174,7 +174,26 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                payload = json.load(response)
+                headers = getattr(response, "headers", {})
+                def response_header(name):
+                    try:
+                        return headers.get(name)
+                    except AttributeError:
+                        return None
+                status_code = getattr(response, "status", None)
+                if status_code is None and hasattr(response, "getcode"):
+                    status_code = response.getcode()
+                metadata = {
+                    "status": status_code,
+                    "date": response_header("Date"),
+                    "age": response_header("Age"),
+                    "etag": response_header("ETag"),
+                    "last_modified": response_header("Last-Modified"),
+                    "x_cache": response_header("X-Cache"),
+                    "via": response_header("Via"),
+                }
+                print("SKYFAIR_FEED_RESPONSE_META", json.dumps(metadata, sort_keys=True))
+                payload = json.loads(response.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 425, 429) and exc.code < 500:
