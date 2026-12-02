@@ -1,42 +1,72 @@
 import unittest
-from tennisstats_source import TennisStatsMatch, _parse_tournament_page, is_deciding_set_started
+
+from tennisstats_source import (
+    TennisStatsMatch,
+    _parse_tournament_page,
+    is_confirmed_finished,
+    is_deciding_set_started,
+)
+from tennisstats247_cleanup import _preserve_watchlist_structure
+from match_identity import normalize_tournament, pair_key
 
 
 class TennisStatsSourceTests(unittest.TestCase):
-    def test_only_live_bo3_one_set_each_with_third_set_is_candidate(self):
-        match = TennisStatsMatch("k", "Player One", "Player Two", "Set 3", "1-1",
-                                 ("(6-4)", "(3-6)", "(1-2)"), "BO3", "ITF M25")
+    def make_match(self, scores, sets, status="FT", match_format="BO3"):
+        return TennisStatsMatch("key", "Player One", "Player Two", status, sets,
+                                tuple(scores), match_format, "ITF M25")
+
+    def test_live_deciding_set_is_alert_candidate_not_finished(self):
+        match = self.make_match(["(6-4)", "(3-6)", "(1-2)"], "1-1", "Set 3")
         self.assertTrue(is_deciding_set_started(match))
+        self.assertFalse(is_confirmed_finished(match))
 
-    def test_one_all_before_third_set_is_not_candidate(self):
-        match = TennisStatsMatch("k", "Player One", "Player Two", "Set 2", "1-0",
-                                 ("(6-4)", "(1-2)"), "BO3", "ITF M25")
-        self.assertFalse(is_deciding_set_started(match))
+    def test_finished_bo3_two_zero(self):
+        match = self.make_match(["(6-4)", "(7-5)"], "2-0")
+        self.assertTrue(is_confirmed_finished(match))
 
-    def test_bo5_is_never_candidate(self):
-        match = TennisStatsMatch("k", "Player One", "Player Two", "Set 3", "1-1",
-                                 ("(6-4)", "(3-6)", "(1-2)"), "BO5", "Wimbledon")
-        self.assertFalse(is_deciding_set_started(match))
+    def test_finished_bo3_two_one(self):
+        match = self.make_match(["(6-4)", "(3-6)", "(6-2)"], "2-1")
+        self.assertTrue(is_confirmed_finished(match))
 
-    def test_terminal_or_cancelled_rows_are_not_candidate(self):
-        match = TennisStatsMatch("k", "Player One", "Player Two", "FT", "1-1",
-                                 ("(6-4)", "(3-6)", "(6-4)"), "BO3", "ITF M25")
-        self.assertFalse(is_deciding_set_started(match))
+    def test_incomplete_third_set_is_not_finished(self):
+        match = self.make_match(["(6-4)", "(3-6)", "(4-3)"], "1-1", "Set 3")
+        self.assertFalse(is_confirmed_finished(match))
 
-    def test_tournament_parser_reads_live_third_set_row(self):
+    def test_bo5_is_never_removed_by_bo3_cleanup(self):
+        match = self.make_match(["(6-4)", "(6-2)"], "2-0", "FT", "BO5")
+        self.assertFalse(is_confirmed_finished(match))
+
+    def test_cancelled_or_retired_is_not_confirmed_finished(self):
+        match = self.make_match(["(6-4)", "(3-6)"], "1-1", "Ret.")
+        self.assertFalse(is_confirmed_finished(match))
+
+    def test_tournament_parser_keeps_finished_row(self):
         html = """
         <h1>ITF M25 Sample</h1>
         <table><tr><td>02/12/2026</td>
         <td><a href="/players/player-one/">Player One</a></td>
-        <td>1 - 1 ( 6-4 ) ( 3-6 ) ( 1-2 )</td>
+        <td>2 - 0 (6-4) (7-5) FT</td>
         <td><a href="/players/player-two/">Player Two</a></td></tr></table>
         """
-        from tennisstats_source import _parse_tournament_page
         rows = _parse_tournament_page("https://www.tennisstats247.com/tournaments/men/test/", html)
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0].sets, "1-1")
-        self.assertEqual(rows[0].status, "Set 3")
-        self.assertTrue(is_deciding_set_started(rows[0]))
+        self.assertTrue(is_confirmed_finished(rows[0]))
+
+    def test_cleanup_preserves_sections_and_keeps_other_rows(self):
+        original = (
+            "=== Event A ===\n"
+            "Player One | Player Two\n"
+            "Player Three | Player Four\n"
+            "\n=== Event B ===\n"
+            "Player One | Player Two\n"
+        )
+        removed = {(normalize_tournament("Event A"), pair_key("Player One", "Player Two"))}
+        updated, count = _preserve_watchlist_structure(original, removed)
+        self.assertEqual(count, 1)
+        self.assertIn("=== Event A ===", updated)
+        self.assertIn("Player Three | Player Four", updated)
+        self.assertIn("=== Event B ===", updated)
+        self.assertEqual(updated.count("Player One | Player Two"), 1)
 
 
 if __name__ == "__main__":
