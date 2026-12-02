@@ -130,10 +130,15 @@ def parse_live_rows(rows):
             str(value or "").strip().upper().replace("-", "_").replace(" ", "_")
             for value in status_values if str(value or "").strip()
         }
+        live_labels = status_labels & {
+            "LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2",
+            "SET_3", "DECIDING", "DECIDING_SET"
+        }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
+        live_signal = in_play or bool(live_labels)
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
         status = ("deciding_set" if explicit_set_three and sets == (1, 1)
-                  else "live" if in_play
+                  else "live" if live_signal
                   else "finished" if terminal_score
                   else "active")
         key = _stable_event_key(tournament, p1, p2)
@@ -178,7 +183,9 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 425, 429) and exc.code < 500:
-                raise
+                raise SkyfairFetchError(
+                    f"Skyfair live feed returned non-retryable HTTP {exc.code}; next poll will retry."
+                ) from exc
             last_error = exc
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             last_error = exc
@@ -192,8 +199,11 @@ def fetch_live_board(timeout=20, retries=3, base_delay=1):
         ) from last_error
 
     if not isinstance(payload, dict) or not isinstance(payload.get("2"), list):
-        raise RuntimeError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
-    return parse_live_rows(payload["2"])
+        raise SkyfairFetchError("Skyfair live API returned an unknown payload; refusing stale or guessed data.")
+    try:
+        return parse_live_rows(payload["2"])
+    except (TypeError, ValueError) as exc:
+        raise SkyfairFetchError(f"Skyfair live API rows could not be parsed safely: {exc}") from exc
 
 def fetch_board(feed_path=SKYFAIR_FEED, wanted_pairs=None, include_tournament_history=False):
     """Read only the supplied local snapshot. Missing input is a hard error."""

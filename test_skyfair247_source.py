@@ -108,5 +108,33 @@ class SkyfairSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_skyfair_lines(["A Player | B Player | live | 1-1 | | ATP Test",
                                  "B Player | A Player | finished | 2-0 | | ATP Test"])
+
+    def test_live_status_label_is_live_even_when_is_in_play_flag_is_false(self):
+        row = {"runnerName1":"Radu Albot","runnerName2":"Jack Loge","CompetionName":"ATP Test",
+               "eventId":"radu-jack","isInPlay":0,"status":"LIVE","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+        self.assertTrue(is_deciding_set_started(match))
+
+    def test_in_play_status_label_is_live_even_when_flag_is_false(self):
+        row = {"runnerName1":"Player One","runnerName2":"Player Two","CompetionName":"ATP Test",
+               "eventId":"status-live","isInPlay":0,"eventStatus":"IN_PLAY","score":"(1) 0 - 0 (1)"}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+        self.assertTrue(is_deciding_set_started(match))
+
+
+    def test_unknown_api_schema_is_reported_as_recoverable_feed_error(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   return_value=io.BytesIO(b'{"unexpected":[]}')):
+            with self.assertRaises(SkyfairFetchError):
+                fetch_live_board(retries=0)
+
+    def test_http_403_is_reported_as_feed_error_not_unhandled_exception(self):
+        error = urllib.error.HTTPError("https://example.test", 403, "blocked", {}, None)
+        with patch("skyfair247_source.urllib.request.urlopen", side_effect=error):
+            with self.assertRaises(SkyfairFetchError):
+                fetch_live_board(retries=0)
+
 if __name__ == "__main__":
     unittest.main()
