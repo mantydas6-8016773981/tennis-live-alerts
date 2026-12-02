@@ -8,6 +8,7 @@ on:
       - "Matches.txt"
       - "match_processing.py"
       - "match_identity.py"
+      - "source_name_aliases.json"
       - "test_match_processing.py"
       - "test_match_identity.py"
       - ".github/workflows/process-matches.yml"
