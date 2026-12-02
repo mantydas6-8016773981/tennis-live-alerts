@@ -1,0 +1,27 @@
+# Pending user-submitted Tennis Live Alert match lists
+# Received: 2026-12-02
+# IMPORTANT: Intake only. These entries are NOT in Matches.txt and are NOT being monitored.
+# Tournament names and source-feed identity must be verified before activation.
+# Times are preserved as supplied; timezone was not specified.
+
+## List 1 — In-play and upcoming (9 matches)
+1. Alan Magadan | Felipe Meligeni Alves | In-Play | sets 0-1 | current games 3-3
+2. Ryan Dickerson | Paulo Andre Saraiva Dos | In-Play | sets 0-1 | current games 2-1
+3. Gonzalo Villanueva | Maxime Janvier | In-Play | sets 0-1 | current games 3-1
+4. Lorenzo Angelini | Jiri Cizek | In-Play | score not supplied
+5. Menelaos Efstathiou | Miles Jones | In-Play | score not supplied
+6. Julia Riera | Carolina Alves | In-Play | sets 0-0 | current games 5-4
+7. Tatjana Maria | Laura Pigossi | Starting in 8 minutes (relative time at submission)
+8. Samuel Heredia | Stefan Horia Haita | Starting in 8 minutes (relative time at submission)
+9. Sarah Iliev | Shuai Zhang | status and time not supplied
+
+## List 2 — Tomorrow's fixtures (3 matches)
+# Tomorrow relative to submission date: 2026-12-03
+1. Diego Fernandez Flores | Igor Marcondes | 01:00 | timezone not specified
+2. Elena Pridankina | Lisa Pigato | 01:30 | timezone not specified
+3. Nicolas Jarry | Ignacio Monzon | time not supplied
+
+## Import blockers
+- Tournament name is missing for all 12 matches.
+- New Tennis Live Alert live-feed adapter is not configured in the repository.
+- Resource A and Resource B automation remains paused.
