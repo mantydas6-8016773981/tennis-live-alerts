@@ -33,6 +33,14 @@ class TennisStatsSourceTests(unittest.TestCase):
         match = self.make_match(["(6-4)", "(3-6)", "(4-3)"], "1-1", "Set 3")
         self.assertFalse(is_confirmed_finished(match))
 
+    def test_completed_third_set_does_not_trigger_deciding_set_started(self):
+        match = self.make_match(["(6-4)", "(3-6)", "(6-2)"], "1-1", "Set 3")
+        self.assertFalse(is_deciding_set_started(match))
+
+    def test_deciding_set_requires_set_three_status_when_status_is_specific(self):
+        match = self.make_match(["(6-4)", "(3-6)", "(1-2)"], "1-1", "Set 2")
+        self.assertFalse(is_deciding_set_started(match))
+
     def test_bo5_is_never_removed_by_bo3_cleanup(self):
         match = self.make_match(["(6-4)", "(6-2)"], "2-0", "FT", "BO5")
         self.assertFalse(is_confirmed_finished(match))
