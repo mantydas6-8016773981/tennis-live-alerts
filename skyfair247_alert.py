@@ -51,10 +51,14 @@ def is_live(value):
 
 def load_state():
     if not STATE_PATH.exists():
-        return {"schema_version": 1, "sent_event_ids": []}
+        return {"schema_version": 1, "sent_event_ids": [], "final_alerted_event_ids": []}
     data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
-    if data.get("schema_version") != 1 or not isinstance(data.get("sent_event_ids"), list):
+    if (data.get("schema_version") != 1
+            or not isinstance(data.get("sent_event_ids", []), list)
+            or not isinstance(data.get("final_alerted_event_ids", []), list)):
         raise RuntimeError("Alert state file is invalid; refusing to risk duplicate notifications.")
+    data.setdefault("sent_event_ids", [])
+    data.setdefault("final_alerted_event_ids", [])
     return data
 
 
@@ -111,28 +115,27 @@ def load_final_results():
 def scan_once(dry_run=False):
     watchlist = load_resource_matches("alert")
     state = load_state()
-    sent = set(str(x) for x in state["sent_event_ids"])
+    final_alerted = set(str(x) for x in state.get("final_alerted_event_ids", []))
     final_doc = load_final_results()
     final_by_event = {str(item.get("event_id")): item for item in final_doc["results"]}
     rows = fetch_live_rows()
     seen_live = 0
-    eligible = []
     new_final_results = []
 
     for row in rows:
-        if not isinstance(row, dict) or str(row.get("sportId")) != "2" or not is_live(row.get("isInPlay")):
+        if not isinstance(row, dict) or str(row.get("sportId")) != "2":
             continue
-        seen_live += 1
         parsed = parse_score(row.get("score"))
         if not parsed:
             continue
+
         left_sets, left_games, right_games, right_sets = parsed
         event_id = str(row.get("eventId") or "").strip()
         matched = find_watchlist_match(row, watchlist)
         tournament = str(row.get("CompetionName") or "").strip()
 
-        # Resource A declares a result only when the in-play feed itself shows
-        # one of the four terminal best-of-three set counts.
+        # Terminal BO3 scores are processed even if the provider has already
+        # changed isInPlay to false. This is required for final-result handoff.
         if (left_sets, right_sets) in {(2, 0), (0, 2), (2, 1), (1, 2)}:
             if not event_id or not matched or not tournament:
                 print("RESOURCE_A_KEEP_UNVERIFIED_FINAL_ROW", event_id or "NO_EVENT_ID",
@@ -165,36 +168,46 @@ def scan_once(dry_run=False):
             print("RESOURCE_A_FINAL_RESULT", json.dumps(record, ensure_ascii=False, sort_keys=True))
             continue
 
-        if (left_sets, right_sets) != (1, 1):
-            continue
-        if not event_id or event_id in sent or not matched:
-            continue
-        eligible.append((event_id, row, matched, left_games, right_games))
+        if is_live(row.get("isInPlay")):
+            seen_live += 1
 
     if new_final_results and not dry_run:
         FINAL_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
         FINAL_RESULTS_PATH.write_text(json.dumps(final_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("RESOURCE_A_FINAL_RESULTS_ADDED", 0 if dry_run else len(new_final_results))
+
+    # Send pending final-winner alerts, including results saved by a previous
+    # run whose Telegram delivery failed. A result is marked sent only after
+    # Telegram confirms acceptance.
+    pending = [
+        item for item in final_doc["results"]
+        if str(item.get("event_id") or "").strip()
+        and str(item.get("event_id")) not in final_alerted
+    ]
     print("WATCHLIST_MATCHES", len(watchlist))
     print("LIVE_TENNIS_ROWS", seen_live)
-    print("DECIDING_SET_WATCHLIST_MATCHES", len(eligible))
-    for event_id, row, matched, left_games, right_games in eligible:
+    print("RESOURCE_A_FINAL_RESULTS_ADDED", len(new_final_results) if not dry_run else 0)
+    print("RESOURCE_A_PENDING_WINNER_ALERTS", len(pending))
+
+    for item in pending:
         message = (
-            "🎾 DECIDING SET STARTED\n"
-            f"{row.get('runnerName1')} vs {row.get('runnerName2')}\n"
-            f"Score: 1-1 sets | {left_games}-{right_games} games\n"
-            f"Tournament: {row.get('CompetionName') or matched.get('tournament_name')}\n"
+            "🎾 FINAL MATCH RESULT\\n"
+            f"{item['player1']} vs {item['player2']}\\n"
+            f"Final sets: {item['set_score']}\\n"
+            f"Winner: {item['winner']}\\n"
+            f"Tournament: {item['tournament_name']}\\n"
         )
+        event_id = str(item["event_id"])
         if dry_run:
-            print("DRY_RUN_ALERT", message.replace("\n", " | "))
+            print("DRY_RUN_FINAL_WINNER_ALERT", message.replace("\\n", " | "))
         else:
             telegram_send(message)
-            sent.add(event_id)
-            state["sent_event_ids"] = sorted(sent)
+            final_alerted.add(event_id)
+            state["final_alerted_event_ids"] = sorted(final_alerted)
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
             STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-            print("TELEGRAM_SENT_EVENT", event_id)
-    return len(eligible)
+            print("TELEGRAM_SENT_FINAL_WINNER", event_id)
+
+    return len(pending)
 
 
 def main():
