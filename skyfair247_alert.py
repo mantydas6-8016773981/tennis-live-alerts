@@ -42,7 +42,7 @@ def find_watchlist_match(source, watchlist):
     return candidates[0] if len(candidates) == 1 else None
 
 def scan_once(dry_run=False):
-    watchlist, board, state = load_resource_matches("alert"), fetch_board(), load_state()
+    watchlist, board, state = load_resource_matches("alert"), fetch_live_board(), load_state()
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
     eligible, matched_ids = [], set()
     for source in board:
