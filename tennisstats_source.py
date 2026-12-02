@@ -76,7 +76,7 @@ def is_confirmed_finished(match):
     """Require a complete BO3 score proving that one player won two sets."""
     if match.match_format != "BO3":
         return False
-    if re.search(r"cancel|ret\\.?|walkover|\\bw/o\\b", str(match.status or ""), re.I):
+    if re.search(r"cancel|ret\.?|walkover|\bw/o\b", str(match.status or ""), re.I):
         return False
     if not match.set_scores or len(match.set_scores) not in (2, 3):
         return False
