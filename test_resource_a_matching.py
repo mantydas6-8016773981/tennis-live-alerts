@@ -1,5 +1,6 @@
 import unittest
 import io
+import contextlib
 import os
 import json
 import urllib.error
