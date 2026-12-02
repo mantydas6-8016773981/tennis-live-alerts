@@ -51,7 +51,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          POLL_SECONDS: "220"
+          # Leave at least 150 seconds of headroom inside the 5-minute cron interval.
+          # GitHub concurrency allows only one active and one pending run; shorter polls reduce queue replacement risk.
+          POLL_SECONDS: "150"
           POLL_INTERVAL_SECONDS: "10"
         run: |
           # Manual runs and scheduled runs must both monitor for the full window.
