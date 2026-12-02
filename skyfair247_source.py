@@ -109,11 +109,35 @@ def parse_live_rows(rows):
     matches, seen = [], set()
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
+            print("SKYFAIR_RAW_ROW_DIAG", json.dumps({
+                "row_index": index, "outcome": "SKIPPED_NON_OBJECT",
+                "row_type": type(row).__name__,
+            }, sort_keys=True))
             continue
         p1 = str(row.get("runnerName1") or "").strip()
         p2 = str(row.get("runnerName2") or "").strip()
         tournament = str(row.get("CompetionName") or "").strip()
-        if not p1 or not p2 or not tournament or pair_key(p1, p2) is None:
+        identity_problem = (
+            "MISSING_PLAYER_1" if not p1 else
+            "MISSING_PLAYER_2" if not p2 else
+            "MISSING_TOURNAMENT" if not tournament else
+            "INVALID_PLAYER_PAIR" if pair_key(p1, p2) is None else None
+        )
+        diag = {
+            "row_index": index,
+            "event_id": str(row.get("eventId") or ""),
+            "player1": p1, "player2": p2, "tournament": tournament,
+            "is_in_play": row.get("isInPlay"),
+            "status": row.get("status"), "match_status": row.get("matchStatus"),
+            "event_status": row.get("eventStatus"),
+            "market_status": row.get("marketStatus"), "state": row.get("state"),
+            "score": str(row.get("score") or ""),
+            "raw_keys": sorted(str(key) for key in row.keys()),
+            "outcome": "SKIPPED_IDENTITY" if identity_problem else "IDENTITY_ACCEPTED",
+            "reason": identity_problem,
+        }
+        print("SKYFAIR_RAW_ROW_DIAG", json.dumps(diag, ensure_ascii=False, sort_keys=True, default=str))
+        if identity_problem:
             continue
         raw_score = str(row.get("score") or "").strip()
         score_match = LIVE_SCORE_RE.fullmatch(raw_score)
