@@ -32,7 +32,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json resource_b/completed_results.json
+          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          if [ -f resource_b/completed_results.json ]; then
+            git add resource_b/completed_results.json
+          fi
           if git diff --cached --quiet; then
             echo "No tracked cleanup-state change; no push-back."
             exit 0
