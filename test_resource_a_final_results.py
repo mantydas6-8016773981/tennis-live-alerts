@@ -8,6 +8,22 @@ import skyfair247_alert as alert
 
 
 class ResourceAFinalResultTests(unittest.TestCase):
+    def test_multi_signal_live_detection(self):
+        cases = [
+            ({"isInPlay": True}, True),
+            ({"status": "IN_PLAY"}, True),
+            ({"score": "(1) 3 - 2 (0)"}, True),
+            ({"hasInPlayBookMakerMarkets": True, "timeElapsed": 45}, True),
+            ({"hasInPlayFancyBetMarkets": "true", "timeElapsed": "12"}, True),
+            ({"isInPlay": False, "score": "", "runner1BackRate1": 2.1}, False),
+            ({"isInPlay": False, "score": "(2) 6 - 4 (0)"}, False),
+            ({"hasInPlayBookMakerMarkets": True, "timeElapsed": 0}, False),
+            ({"marketStatus": "OPEN"}, False),
+        ]
+        for row, expected in cases:
+            with self.subTest(row=row):
+                self.assertEqual(alert.is_live(row), expected)
+
     def _run_terminal_row(self, raw_score, is_in_play=True):
         watchlist = [{
             "match_id": "match-1",
