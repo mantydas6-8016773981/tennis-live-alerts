@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: skyfair247-live-tennis-alerts
+  group: skyfair247-live-tennis-alerts-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   monitor:
