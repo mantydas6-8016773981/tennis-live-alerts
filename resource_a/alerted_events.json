@@ -1,16 +1,6 @@
 {
   "schema_version": 2,
-  "sent_event_ids": [
-    "36384401",
-    "36384416"
-  ],
+  "sent_event_ids": [],
   "final_alerted_event_ids": [],
-  "deciding_set_alerted_event_ids": [
-    "15e5005e2b74c794c4db2b4bf089aba854aac6fccc4da509581be1027fd1544e",
-    "2cabc79a99e9fa20d74879531d231a55d511083e30b43c1e57caffbc38aa6b70",
-    "47054df0aeb7e93f5c06dcd47baa5eb591f421a55cbd09b3b4c1d29113bdbd92",
-    "66314a1828b62bb8e4dc118a195b8dbd30dd561955821fcd619f90cca70d1bae",
-    "9c735ece0d14cca50d5197750fe2e3f8b5098a52719cba9ea2654fc0dcc6919d",
-    "df18721ee29c0ddc02fc0f1536fc3b2d8d9f98278588bdf4b5a50bcb8ea3c253"
-  ]
+  "deciding_set_alerted_event_ids": []
 }
