@@ -123,5 +123,18 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(match.status, "live")
         self.assertTrue(is_deciding_set_started(match))
 
+
+    def test_unknown_api_schema_is_reported_as_recoverable_feed_error(self):
+        with patch("skyfair247_source.urllib.request.urlopen",
+                   return_value=io.BytesIO(b'{"unexpected":[]}')):
+            with self.assertRaises(SkyfairFetchError):
+                fetch_live_board(retries=0)
+
+    def test_http_403_is_reported_as_feed_error_not_unhandled_exception(self):
+        error = urllib.error.HTTPError("https://example.test", 403, "blocked", {}, None)
+        with patch("skyfair247_source.urllib.request.urlopen", side_effect=error):
+            with self.assertRaises(SkyfairFetchError):
+                fetch_live_board(retries=0)
+
 if __name__ == "__main__":
     unittest.main()
