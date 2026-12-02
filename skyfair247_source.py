@@ -130,10 +130,15 @@ def parse_live_rows(rows):
             str(value or "").strip().upper().replace("-", "_").replace(" ", "_")
             for value in status_values if str(value or "").strip()
         }
+        live_labels = status_labels & {
+            "LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2",
+            "SET_3", "DECIDING", "DECIDING_SET"
+        }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
+        live_signal = in_play or bool(live_labels)
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
         status = ("deciding_set" if explicit_set_three and sets == (1, 1)
-                  else "live" if in_play
+                  else "live" if live_signal
                   else "finished" if terminal_score
                   else "active")
         key = _stable_event_key(tournament, p1, p2)
