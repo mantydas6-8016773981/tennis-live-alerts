@@ -84,9 +84,9 @@ def compile_match_outputs(master_path="Matches.txt"):
                 "require_unique_match": True,
             },
             "alert_rule": {
-                "event": "bo3_deciding_set_started",
-                "sets_won": [1, 1],
-                "third_set_score_must_be_visible": True,
+                "event": "bo3_final_winner",
+                "terminal_set_scores": [[2, 0], [0, 2], [2, 1], [1, 2]],
+                "one_set_each_is_not_final": True,
                 "send_once_per_event": True,
             },
         })
@@ -109,8 +109,9 @@ def compile_match_outputs(master_path="Matches.txt"):
             "removal_rule": {
                 "explicit_winner_record_required": True,
                 "winner_must_match_player_pair": True,
-                "source_publishes_tournament_name": False,
-                "source_publishes_final_score": False,
+                "source": "resource_a_final_results",
+                "source_publishes_tournament_name": True,
+                "source_publishes_final_score": True,
                 "ambiguous_or_missing_matches_must_be_kept": True,
             },
         })
