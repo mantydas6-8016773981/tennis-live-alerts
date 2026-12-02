@@ -190,15 +190,15 @@ def scan_once(dry_run=False):
 
     for item in pending:
         message = (
-            "🎾 FINAL MATCH RESULT\\n"
-            f"{item['player1']} vs {item['player2']}\\n"
-            f"Final sets: {item['set_score']}\\n"
-            f"Winner: {item['winner']}\\n"
-            f"Tournament: {item['tournament_name']}\\n"
+            "🎾 FINAL MATCH RESULT\n"
+            f"{item['player1']} vs {item['player2']}\n"
+            f"Final sets: {item['set_score']}\n"
+            f"Winner: {item['winner']}\n"
+            f"Tournament: {item['tournament_name']}\n"
         )
         event_id = str(item["event_id"])
         if dry_run:
-            print("DRY_RUN_FINAL_WINNER_ALERT", message.replace("\\n", " | "))
+            print("DRY_RUN_FINAL_WINNER_ALERT", message.replace("\n", " | "))
         else:
             telegram_send(message)
             final_alerted.add(event_id)
