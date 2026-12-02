@@ -76,6 +76,35 @@ def pair_key(p1, p2):
     return tuple(names)
 
 
+def names_compatible(left, right):
+    """Conservative provider-name match; never match on surname alone."""
+    a, b = normalize_name(left).split(), normalize_name(right).split()
+    if not a or not b:
+        return False
+    if a == b or sorted(a) == sorted(b):
+        return True
+    # Provider truncation is accepted only for a substantial leading token sequence.
+    shorter, longer = (a, b) if len(a) < len(b) else (b, a)
+    if len(shorter) >= 3 and longer[:len(shorter)] == shorter:
+        return True
+    # Initial + exact surname is useful for common tennis feed abbreviations.
+    if len(a) >= 2 and len(b) >= 2 and a[-1] == b[-1]:
+        if len(a[0]) == 1 and b[0].startswith(a[0]):
+            return a[1:-1] == b[1:-1]
+        if len(b[0]) == 1 and a[0].startswith(b[0]):
+            return a[1:-1] == b[1:-1]
+    return False
+
+
+def pairs_compatible(p1, p2, q1, q2):
+    """Compare both players order-independently using conservative name rules."""
+    return (
+        names_compatible(p1, q1) and names_compatible(p2, q2)
+    ) or (
+        names_compatible(p1, q2) and names_compatible(p2, q1)
+    )
+
+
 def parse_watchlist_line(line):
     """Parse legacy two-column player rows."""
     value = str(line or "").strip()
