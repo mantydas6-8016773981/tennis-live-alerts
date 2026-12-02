@@ -121,6 +121,27 @@ class MatchIdentityTests(unittest.TestCase):
         self.assertEqual(existing[0]["tournament"], "Open In Arte Angers Loire")
         self.assertTrue(same_tournament("Angers", "Open In Arte Angers Loire"))
 
+    def test_skyfair247_feed_tournament_labels_match_master_watchlist(self):
+        aliases = [
+            ("Hersonissos 5 Challenger", "Hersonissos Challenger 2026"),
+            ("Chisinau 2 Challenger", "Chisinau Challenger 2026"),
+            ("Soma Bay 2 Challenger", "Soma Bay Challenger 2026"),
+            ("Open In Arte Angers Loire", "WTA Angers 2026"),
+            ("Trnava Challenger", "Trnava Challenger 2026"),
+            ("Temuco Challenger", "Temuco Challenger 2026"),
+            ("Quito Open", "WTA Quito 2026"),
+            ("Bogota Challenger", "Bogota Challenger 2026"),
+        ]
+        for master_tournament, feed_tournament in aliases:
+            with self.subTest(feed_tournament=feed_tournament):
+                self.assertTrue(same_tournament(master_tournament, feed_tournament))
+
+    def test_skyfair247_truncated_player_name_matches_master(self):
+        self.assertTrue(same_match(
+            "Ryan Dickerson", "Paulo Andre Saraiva Dos Santos",
+            "Ryan Dickerson", "Paulo Andre Saraiva Dos",
+        ))
+
     def test_same_player_pair_can_exist_in_different_tournaments(self):
         rows = parse_rows([
             "ITF M25 Antalya | Player One | Player Two",
