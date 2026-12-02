@@ -118,16 +118,27 @@ def scan_once(dry_run=False):
     final_alerted = set(str(x) for x in state.get("final_alerted_event_ids", []))
     final_doc = load_final_results()
     final_by_event = {str(item.get("event_id")): item for item in final_doc["results"]}
+    scan_started = datetime.now(timezone.utc).isoformat()
+    print("SCAN_STARTED_UTC", scan_started)
     rows = fetch_live_rows()
-    seen_live = 0
+    print("FEED_ROWS_RECEIVED_UTC", datetime.now(timezone.utc).isoformat())
+    tennis_feed_rows = 0
+    live_tennis_rows = 0
+    live_rows_with_parseable_score = 0
     new_final_results = []
 
     for row in rows:
         if not isinstance(row, dict) or str(row.get("sportId")) != "2":
             continue
+        tennis_feed_rows += 1
+        row_is_live = is_live(row.get("isInPlay"))
+        if row_is_live:
+            live_tennis_rows += 1
         parsed = parse_score(row.get("score"))
         if not parsed:
             continue
+        if row_is_live:
+            live_rows_with_parseable_score += 1
 
         left_sets, left_games, right_games, right_sets = parsed
         event_id = str(row.get("eventId") or "").strip()
@@ -168,9 +179,6 @@ def scan_once(dry_run=False):
             print("RESOURCE_A_FINAL_RESULT", json.dumps(record, ensure_ascii=False, sort_keys=True))
             continue
 
-        if is_live(row.get("isInPlay")):
-            seen_live += 1
-
     if new_final_results and not dry_run:
         FINAL_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
         FINAL_RESULTS_PATH.write_text(json.dumps(final_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -184,7 +192,9 @@ def scan_once(dry_run=False):
         and str(item.get("event_id")) not in final_alerted
     ]
     print("WATCHLIST_MATCHES", len(watchlist))
-    print("LIVE_TENNIS_ROWS", seen_live)
+    print("TENNIS_FEED_ROWS", tennis_feed_rows)
+    print("LIVE_TENNIS_ROWS", live_tennis_rows)
+    print("LIVE_TENNIS_ROWS_WITH_PARSEABLE_SCORE", live_rows_with_parseable_score)
     print("RESOURCE_A_FINAL_RESULTS_ADDED", len(new_final_results) if not dry_run else 0)
     print("RESOURCE_A_PENDING_WINNER_ALERTS", len(pending))
 
