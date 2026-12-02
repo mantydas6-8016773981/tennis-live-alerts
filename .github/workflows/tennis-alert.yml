@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test snapshot rules
+      - name: Test live-feed rules
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py
           python -m unittest -v test_skyfair247_source.py
