@@ -1,24 +1,16 @@
-name: Skyfair247 Live Tennis Deciding-Set Alerts
-
+name: Skyfair247 Resource A — Deciding-Set Alerts
 on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
   push:
     branches: [main]
-    paths:
-      - "skyfair247_alert.py"
-      - "resource_a/deciding_set_matches.json"
-      - "test_resource_a_final_results.py"
-      - ".github/workflows/tennis-alert.yml"
-
+    paths: ["skyfair_board.txt", "skyfair247_source.py", "skyfair247_alert.py", "resource_a/alerted_events.json", "test_skyfair247_source.py", ".github/workflows/tennis-alert.yml"]
 permissions:
   contents: write
-
 concurrency:
   group: skyfair247-live-tennis-alerts
   cancel-in-progress: false
-
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -28,30 +20,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test Resource A final-result handoff
-        run: python -m unittest -v test_resource_a_final_results.py
-      - name: Verify feed and match matching without sending alerts
+      - name: Test snapshot rules
+        run: |
+          python -m py_compile skyfair247_source.py skyfair247_alert.py
+          python -m unittest -v test_skyfair247_source.py
+      - name: Verify snapshot without sending alerts
         run: python skyfair247_alert.py --dry-run
-      - name: Monitor live scores and send final-result Telegram alerts
+      - name: Send deciding-set Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           POLL_MINUTES: "4"
           POLL_INTERVAL_SECONDS: "10"
         run: python skyfair247_alert.py
-      - name: Persist alert state and final results even after delivery errors
+      - name: Persist alert state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add resource_a/alerted_events.json
-          if [ -f resource_a/final_results.json ]; then
-            git add resource_a/final_results.json
-          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Record Skyfair247 deciding-set alerts sent"
+            git commit -m "Record Skyfair247 deciding-set alerts"
             git pull --rebase origin main
             git push origin HEAD:main
           else
-            echo "No new deciding-set alerts; sent-event state unchanged."
+            echo "No new deciding-set alerts."
           fi
