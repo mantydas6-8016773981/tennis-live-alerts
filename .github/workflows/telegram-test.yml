@@ -1,0 +1,43 @@
+name: Telegram Connection Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a Telegram test message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              raise SystemExit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secret.")
+          body = json.dumps({
+              "chat_id": chat_id,
+              "text": "✅ Skyfair247 tennis alerts: Telegram connection test successful."
+          }).encode()
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=body,
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as error:
+              try:
+                  result = json.loads(error.read().decode("utf-8"))
+              except Exception:
+                  raise SystemExit(f"Telegram HTTP error: {error.code}")
+              raise SystemExit("Telegram rejected the test message: " + str(result.get("description", f"HTTP {error.code}")))
+          if not result.get("ok"):
+              raise SystemExit("Telegram rejected the test message: " + str(result.get("description", "unknown error")))
+          print("TELEGRAM_TEST_SENT")
+          PY
