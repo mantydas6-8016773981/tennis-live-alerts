@@ -67,5 +67,9 @@ jobs:
             exit 1
           fi
           git commit -m "Record Skyfair247 deciding-set alerts"
+          # Runtime refreshes may modify tracked watchlist files. They are not
+          # part of the alert-state commit; discard only those local worktree
+          # edits before rebasing the already-committed alert state.
+          git restore --worktree --source=HEAD -- .
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
