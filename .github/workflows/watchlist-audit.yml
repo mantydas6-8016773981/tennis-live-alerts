@@ -49,5 +49,6 @@ jobs:
           print("MASTER / RESOURCE A / RESOURCE B: PASS")
           print("MATCH COUNT:", len(alert))
           print("PROVIDER:", "skyfair247")
-          print("AUTOMATED ALERTING:", "scheduled; verify actual Telegram delivery in Resource A logs")
+          print("AUTOMATED ALERTING:", "PAUSED; Resource A workflow is manual-dispatch only")
+          print("RESOURCE B CLEANUP:", "PAUSED; cleanup workflow is manual-dispatch only")
           PY
