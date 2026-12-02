@@ -41,7 +41,7 @@ jobs:
           git add resource_a/alerted_events.json
           if ! git diff --cached --quiet; then
             git commit -m "Record Skyfair247 deciding-set alerts"
-            git pull --rebase origin main
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin HEAD:main
           else
             echo "No new deciding-set alerts."
