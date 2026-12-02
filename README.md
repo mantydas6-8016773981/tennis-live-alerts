@@ -28,3 +28,9 @@ GitHub repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are requir
 
 ## Timing
 Resource A and Resource B are scheduled every five minutes. Resource A polls every 10 seconds during a four-minute-and-40-second monitoring window. GitHub Actions schedules have a five-minute minimum interval and are not hard real-time; platform queueing can delay starts, so exact-second alerts cannot be guaranteed.
+
+## Operational verification
+
+The Telegram diagnostic workflow is `.github/workflows/telegram-test.yml`. Run it from **Actions → Telegram Connection Test → Run workflow** to verify the repository's Telegram secrets and see Telegram's exact rejection reason if delivery is refused. A successful Resource A workflow run alone does not prove a Telegram message was sent; check for a `TELEGRAM_SEND_SUCCESS` log entry or use the diagnostic workflow.
+
+Resource A diagnostics report how many watchlist matches were found in the Skyfair247 feed. A successful poll cannot alert on a fixture the provider omits or whose player/tournament identity cannot be matched. Check `RESOURCE_A_WATCHLIST_UNMATCHED` and the `WATCHLIST_ITEM_RESULT` records after each run. GitHub Actions starts on a five-minute schedule but is not real-time, so exact-second alerts cannot be guaranteed.
