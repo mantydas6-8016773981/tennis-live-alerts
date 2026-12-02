@@ -112,19 +112,28 @@ def _tournament_links(html):
 
 
 def _row_candidates(soup):
-    # The site uses more than one layout: classic table rows and nested div/list
-    # cards. Inspect all candidate containers instead of trusting unrelated
-    # statistics tables merely because at least one <tr> exists.
-    candidates = []
-    for node in soup.find_all(["tr", "article", "li", "div"]):
-        text = node.get_text(" ", strip=True)
-        player_links = [
-            a for a in node.find_all("a", href=True)
-            if PLAYER_PATH_RE.search(urlparse(a["href"]).path) and a.get_text(" ", strip=True)
-        ]
-        if len(player_links) >= 2 and SET_RE.search(text):
-            candidates.append(node)
-    # Prefer smallest records, deduplicated by their visible text.
+    """Return individual match containers, never whole tables with many matches."""
+    def is_single_match(node):
+        names = []
+        for anchor in node.find_all("a", href=True):
+            href = urlparse(anchor["href"]).path
+            name = anchor.get_text(" ", strip=True)
+            if PLAYER_PATH_RE.search(href) and name and name not in names:
+                names.append(name)
+        score_count = len(SET_RE.findall(node.get_text(" ", strip=True)))
+        return len(names) == 2 and 2 <= score_count <= 5
+
+    table_rows = [row for row in soup.find_all("tr") if is_single_match(row)]
+    if table_rows:
+        return table_rows
+
+    # Alternate mobile/card layout. Require exactly two player links and a
+    # plausible number of set scores so a parent tournament panel is not
+    # mistaken for one enormous match row.
+    candidates = [
+        node for node in soup.find_all(["article", "li", "div"])
+        if is_single_match(node)
+    ]
     result, seen = [], set()
     for node in sorted(candidates, key=lambda item: len(item.get_text(" ", strip=True))):
         value = node.get_text(" ", strip=True)
@@ -132,7 +141,6 @@ def _row_candidates(soup):
             seen.add(value)
             result.append(node)
     return result
-
 
 def _parse_tournament_page(url, html):
     soup = BeautifulSoup(html, "html.parser")
