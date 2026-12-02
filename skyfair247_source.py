@@ -31,6 +31,7 @@ class SkyfairMatch:
     event_key: str
     raw_score: str = ""
     source_event_id: str = ""
+    raw_payload: dict = field(default_factory=dict)
 
 def _parse_sets_tuple(raw_sets):
     raw = str(raw_sets or "").strip()
@@ -131,7 +132,7 @@ def parse_live_rows(rows):
         seen.add(key)
         matches.append(SkyfairMatch(
             p1, p2, status, sets, (), tournament, key,
-            raw_score=raw_score, source_event_id=str(row.get("eventId") or "")
+            raw_score=raw_score, source_event_id=str(row.get("eventId") or ""), raw_payload=dict(row)
         ))
     return matches
 
