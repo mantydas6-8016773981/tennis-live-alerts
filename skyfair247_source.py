@@ -1,6 +1,6 @@
 """Skyfair247 live tennis feed adapter plus strict snapshot parser."""
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 import re
