@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from match_identity import pair_key, pairs_compatible, same_tournament, normalize_name, normalize_tournament
+from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
 from match_processing import load_resource_matches
 from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
 
@@ -165,6 +165,34 @@ def _diagnostic_record(record):
         handle.write(line + "\n")
 
 
+def possible_changed_fixtures(item, board):
+    """Find same-tournament feed rows sharing exactly one watched player.
+
+    This is a review signal only: it must never replace a match identity,
+    trigger an alert, or authorize deletion of the original watchlist row.
+    """
+    wanted = (item["player1"], item["player2"])
+    found = []
+    for source in board:
+        if not same_tournament(item.get("tournament_name", ""), source.tournament_name):
+            continue
+        direct = (names_compatible(wanted[0], source.player1),
+                  names_compatible(wanted[1], source.player2))
+        reverse = (names_compatible(wanted[0], source.player2),
+                   names_compatible(wanted[1], source.player1))
+        shared = max(sum(direct), sum(reverse))
+        if shared == 1:
+            found.append({
+                "event_id": source.source_event_id,
+                "feed_player1": source.player1,
+                "feed_player2": source.player2,
+                "feed_status": source.status,
+                "raw_score": source.raw_score,
+                "shared_watched_players": 1,
+            })
+    return found
+
+
 def diagnose_watchlist(watchlist, board):
     """Trace every watchlist match; diagnostic only, no alert eligibility changes."""
     path = Path("logs/watchlist_diag.jsonl")
@@ -246,6 +274,15 @@ def diagnose_watchlist(watchlist, board):
             matched_total += 1
         else:
             outcome = "FAIL_GATES_REJECTED"
+        mismatch_candidates = possible_changed_fixtures(item, board) if outcome != "MATCHED" else []
+        if mismatch_candidates:
+            _diagnostic_record({
+                "event":"POSSIBLE_STALE_OR_CHANGED_FIXTURE",
+                "match":f"{p1} vs {p2}",
+                "tournament":tournament,
+                "action":"REVIEW_ONLY_KEEP_WATCHLIST_ROW",
+                "candidates":mismatch_candidates
+            })
         _diagnostic_record({
             "event":"WATCHLIST_ITEM_RESULT","match":f"{p1} vs {p2}",
             "tournament":tournament,"outcome":outcome,
