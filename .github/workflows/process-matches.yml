@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: matches-txt-writer
+  group: skyfair247-watchlist-writer
   cancel-in-progress: false
 
 jobs:
