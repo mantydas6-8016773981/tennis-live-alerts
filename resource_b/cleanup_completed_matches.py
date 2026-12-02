@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from match_identity import normalize_tournament, pair_key, same_tournament
 from match_processing import compile_match_outputs, load_resource_matches
-from skyfair247_source import fetch_board, is_confirmed_finished
+from skyfair247_source import fetch_live_board, is_confirmed_finished
 
 MASTER_PATH = Path("Matches.txt")
 AUDIT_PATH = Path("resource_b/completed_results.json")
