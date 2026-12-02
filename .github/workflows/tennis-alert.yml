@@ -21,9 +21,9 @@ jobs:
       - name: Capture GitHub run timing metadata
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
-          echo "GITHUB_RUN_CREATED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("created_at",""))')" >> "$GITHUB_ENV"
           echo "GITHUB_RUN_STARTED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("run_started_at",""))')" >> "$GITHUB_ENV"
       - name: Test live-feed rules
         run: |

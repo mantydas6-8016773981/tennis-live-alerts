@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 import io
+import contextlib
 import urllib.error
 from unittest.mock import patch
 from pathlib import Path
@@ -108,5 +109,33 @@ class SkyfairSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_skyfair_lines(["A Player | B Player | live | 1-1 | | ATP Test",
                                  "B Player | A Player | finished | 2-0 | | ATP Test"])
+
+    def test_live_feed_logs_response_freshness_metadata(self):
+        class Response(io.BytesIO):
+            status = 200
+            headers = {
+                "Date": "Tue, 02 Dec 2026 13:00:00 GMT",
+                "Age": "0",
+                "ETag": '"fresh-etag"',
+                "Last-Modified": "Tue, 02 Dec 2026 12:59:00 GMT",
+                "X-Cache": "Miss from cloudfront",
+                "Via": "1.1 example",
+            }
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.close()
+
+        output = io.StringIO()
+        with patch("skyfair247_source.urllib.request.urlopen", return_value=Response(b'{"2":[]}')):
+            with patch("skyfair247_source.time.time_ns", return_value=123456789):
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(fetch_live_board(retries=0), [])
+        log = output.getvalue()
+        self.assertIn('"status": 200', log)
+        self.assertIn('"age": "0"', log)
+        self.assertIn('"etag": "\\"fresh-etag\\""', log)
+        self.assertIn('"x_cache": "Miss from cloudfront"', log)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 """Resource A: one Telegram alert when a watched Skyfair247 match enters set three."""
 from __future__ import annotations
-import json, os, sys, time, urllib.request
+import json, os, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, normalize_name, normalize_tournament
@@ -17,31 +17,29 @@ def utc_now():
 
 def log_run_timing(stage, started_at=None):
     global RUN_STARTED_MONOTONIC
-    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
     github_started = os.environ.get("GITHUB_RUN_STARTED_AT", "")
-    scheduled_estimate = ""
-    if created:
+    script_started = started_at or ""
+    startup_delay = None
+    if github_started and script_started:
         try:
-            stamp = datetime.fromisoformat(created.replace("Z", "+00:00"))
-            minute = (stamp.minute // 5) * 5
-            scheduled_estimate = stamp.replace(minute=minute, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+            startup_delay = (
+                datetime.fromisoformat(script_started.replace("Z", "+00:00")) -
+                datetime.fromisoformat(github_started.replace("Z", "+00:00"))
+            ).total_seconds()
         except ValueError:
             pass
     print("RUN_TIMING", json.dumps({
         "stage": stage,
         "event_name": os.environ.get("GITHUB_EVENT_NAME", ""),
-        "cron": os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
+        "schedule_expression": os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
         "github_run_id": os.environ.get("GITHUB_RUN_ID", ""),
         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
-        "github_event_created_at_utc": created,
-        "scheduled_at_estimate_utc": scheduled_estimate,
         "github_run_started_at_utc": github_started,
-        "script_started_at_utc": started_at or "",
+        "script_started_at_utc": script_started,
         "script_ended_at_utc": utc_now() if stage == "ENDED" else "",
-        "start_delay_sec": ((datetime.fromisoformat(github_started.replace("Z", "+00:00")) - datetime.fromisoformat(scheduled_estimate.replace("Z", "+00:00"))).total_seconds() if github_started and scheduled_estimate else None),
+        "script_startup_delay_sec": startup_delay,
         "duration_sec": (round(time.monotonic() - RUN_STARTED_MONOTONIC, 3) if stage == "ENDED" and RUN_STARTED_MONOTONIC is not None else None),
     }, ensure_ascii=False, sort_keys=True))
-
 
 def load_state():
     if not STATE_PATH.exists():
@@ -57,18 +55,45 @@ def load_state():
     return data
 
 
-def telegram_send(message):
+def telegram_send(message, retries=2, base_delay=1):
+    """Send a Telegram alert; retry only transient transport, rate-limit, and server failures."""
     token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID GitHub secret.")
     body = json.dumps({"chat_id": chat_id, "text": message, "disable_web_page_preview": True}).encode()
     request = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body,
                                      headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(request, timeout=20) as response:
-        result = json.load(response)
-    if not result.get("ok"):
-        raise RuntimeError("Telegram rejected the alert.")
-    return True
+    last_error = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.load(response)
+            if result.get("ok"):
+                return True
+            error_code = int(result.get("error_code") or 0)
+            if error_code != 429 and error_code < 500:
+                raise RuntimeError(f"Telegram rejected the alert (API error {error_code or 'unknown'}).")
+            last_error = RuntimeError(f"Telegram temporary API error {error_code or 'unknown'}.")
+            retry_after = (result.get("parameters") or {}).get("retry_after")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 and exc.code < 500:
+                raise RuntimeError(f"Telegram rejected the alert (HTTP {exc.code}).") from exc
+            last_error = exc
+            retry_after = None
+            if exc.code == 429:
+                try:
+                    error_body = json.loads(exc.read().decode("utf-8"))
+                    retry_after = (error_body.get("parameters") or {}).get("retry_after")
+                except (ValueError, UnicodeDecodeError):
+                    pass
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            last_error = exc
+            retry_after = None
+        if attempt < retries:
+            delay = min(60, max(0, int(retry_after))) if retry_after is not None else base_delay * (2 ** attempt)
+            print("TELEGRAM_SEND_RETRY", attempt + 1, "of", retries, "after", type(last_error).__name__, "delay_sec", delay)
+            time.sleep(delay)
+    raise RuntimeError(f"Telegram delivery failed after {retries + 1} attempts: {type(last_error).__name__}") from last_error
 
 
 def find_watchlist_match(source, watchlist):
@@ -129,26 +154,18 @@ def diagnose_watchlist(watchlist, board):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Append-only: retain every poll snapshot for the full workflow run.
     start_iso = utc_now()
-    created = os.environ.get("GITHUB_RUN_CREATED_AT", "")
-    scheduled = ""
-    if created:
-        try:
-            dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
-            scheduled = dt.replace(minute=(dt.minute // 5) * 5, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
-        except ValueError:
-            pass
     actual = os.environ.get("GITHUB_RUN_STARTED_AT", "") or start_iso
     try:
-        delay = (datetime.fromisoformat(actual.replace("Z", "+00:00")) -
-                 datetime.fromisoformat(scheduled.replace("Z", "+00:00"))).total_seconds() if scheduled else None
+        startup_delay = (datetime.fromisoformat(start_iso.replace("Z", "+00:00")) -
+                         datetime.fromisoformat(actual.replace("Z", "+00:00"))).total_seconds()
     except ValueError:
-        delay = None
+        startup_delay = None
     _diagnostic_record({"event":"RUN_START","run_id":os.environ.get("GITHUB_RUN_ID", ""),
                         "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT", ""),
-                        "scheduled_at_estimate":scheduled,
+                        "schedule_expression":os.environ.get("GITHUB_EVENT_SCHEDULE", ""),
                         "actual_started_at":actual,"script_started_at":start_iso,
-                        "start_delay_sec":delay,"watchlist_count":len(watchlist),
-                        "feed_count":len(board)})
+                        "script_startup_delay_sec":startup_delay,
+                        "watchlist_count":len(watchlist),"feed_count":len(board)})
     matched_total = 0
     for item in watchlist:
         p1, p2 = item["player1"], item["player2"]

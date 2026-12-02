@@ -40,5 +40,21 @@ class ResourceBCurrentCleanupTests(unittest.TestCase):
             self.assertIn("=== WTA Test ===\nPlayer One | Player Two", remaining)
 
 
+    def test_feed_diagnostics_distinguish_terminal_scores_from_confirmed_finishes(self):
+        board = parse_live_rows([
+            {"runnerName1": "Player One", "runnerName2": "Player Two", "CompetionName": "ATP Test",
+             "eventId": "terminal-live", "isInPlay": True, "score": "(2) 6 - 4 (1)"},
+            {"runnerName1": "Player Three", "runnerName2": "Player Four", "CompetionName": "ATP Test",
+             "eventId": "terminal-finished", "isInPlay": False, "score": "(1) 4 - 6 (2)"},
+            {"runnerName1": "Player Five", "runnerName2": "Player Six", "CompetionName": "ATP Test",
+             "eventId": "no-score", "isInPlay": False, "score": ""},
+        ])
+        summary = cleanup.summarize_feed(board)
+        self.assertEqual(summary["rows_total"], 3)
+        self.assertEqual(summary["rows_with_score"], 2)
+        self.assertEqual(summary["terminal_score_rows"], 2)
+        self.assertEqual(summary["terminal_score_still_in_play"], 1)
+        self.assertEqual(summary["confirmed_finished_rows"], 1)
+
 if __name__ == "__main__":
     unittest.main()
