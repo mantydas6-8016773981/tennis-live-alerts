@@ -58,7 +58,7 @@ def scan_once(dry_run=False):
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
     for source, matched in eligible:
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
-        score_text = ", ".join(source.set_scores) if source.set_scores else "not supplied"
+        score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         message = ("🎾 DECIDING SET STARTED\n"
                    f"{matched['player1']} vs {matched['player2']}\n"
                    f"Sets: {sets_text}\nSet scores: {score_text}\n"
