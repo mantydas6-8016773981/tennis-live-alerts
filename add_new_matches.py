@@ -43,15 +43,16 @@ def partition_additions(additions, board):
             )
             deferred.append(row)
             continue
+
         match = hits[0]
         if match.match_format != "BO3":
             print(
                 f"DEFER: {row['line']!r} is reported as {match.match_format!r}; "
-                "only confirmed BO3 rows are added"
+                "only BO3 rows are added"
             )
             deferred.append(row)
             continue
-        if not match.tournament_name.strip():
+        if not str(match.tournament_name or "").strip():
             print(f"DEFER: TennisStats247 did not provide a tournament for {row['line']!r}")
             deferred.append(row)
             continue
@@ -75,14 +76,74 @@ def _serialize_deferred(rows):
             lines.append(f"{tournament} | {row['p1']} | {row['p2']}")
         else:
             lines.append(f"{row['p1']} | {row['p2']}")
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def _serialize_master(rows):
-    """Write each verified match with its own explicit tournament identity."""
+    """Write each master row with an explicit tournament identity."""
     return "".join(
-        f"{row['tournament']} | {row['p1']} | {row['p2']}\\n"
+        f"{row['tournament']} | {row['p1']} | {row['p2']}\n"
         for row in rows
     )
-        MASTER.write_text(_serialize_master(combined), encoding="utf-8")
 
+
+def main():
+    if not MASTER.exists():
+        raise SystemExit("Matches.txt is missing; refusing to create/replace the master list.")
+    if not INBOX.exists():
+        raise SystemExit("NewMatches.txt is missing; nothing was changed.")
+
+    incoming_text = INBOX.read_text(encoding="utf-8")
+    incoming_lines = incoming_text.splitlines()
+    if not any(line.strip() and not line.strip().startswith("#") for line in incoming_lines):
+        print("NewMatches.txt contains no submitted match rows; nothing to do.")
+        return
+
+    # Validate the entire batch before contacting the source or writing files.
+    parse_rows(incoming_lines, source_name="NewMatches.txt", reject_duplicates=True)
+    existing_lines = MASTER.read_text(encoding="utf-8").splitlines()
+    existing, additions, duplicates = merge_new_matches(existing_lines, incoming_lines)
+
+    if not additions:
+        INBOX.write_text(EMPTY_INBOX, encoding="utf-8")
+        print("NO NEW MATCHES. EXISTING-MASTER DUPLICATES SKIPPED:", duplicates)
+        return
+
+    archive = archive_incoming_batch(incoming_text)
+    board = fetch_board(wanted_pairs={row["key"] for row in additions})
+    verified, deferred = partition_additions(additions, board)
+
+    if verified:
+        combined = existing + verified
+        master_backup = MASTER.read_text(encoding="utf-8")
+        MASTER.write_text(_serialize_master(combined), encoding="utf-8")
+        try:
+            compile_match_outputs(MASTER)
+        except Exception:
+            MASTER.write_text(master_backup, encoding="utf-8")
+            raise
+    else:
+        combined = existing
+
+    # Inbox is only rewritten after successful compilation. Pending rows remain.
+    INBOX.write_text(
+        _serialize_deferred(deferred) if deferred else EMPTY_INBOX,
+        encoding="utf-8",
+    )
+
+    print("SOURCE: TennisStats247")
+    print("ARCHIVED SUBMITTED BATCH:", archive.as_posix())
+    print("EXISTING MATCHES PRESERVED:", len(existing))
+    print("NEW BO3 MATCHES VERIFIED AND ADDED:", len(verified))
+    print("PENDING / AMBIGUOUS / NON-BO3 ROWS RETAINED:", len(deferred))
+    print("DUPLICATES ALREADY IN MASTER SKIPPED:", duplicates)
+    print("FINAL MATCHES.TXT COUNT:", len(combined))
+    print("RESOURCE A AND RESOURCE B RECOMPILED:", "YES" if verified else "NO")
+    for row in verified:
+        print("ADDED:", row["line"])
+    for row in deferred:
+        print("RETAINED FOR RETRY:", row["line"])
+
+
+if __name__ == "__main__":
+    main()
