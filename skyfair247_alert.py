@@ -11,7 +11,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from match_processing import load_resource_matches
-from match_identity import pair_key, same_tournament
+from match_identity import normalize_name, pair_key, same_tournament
 
 FEED_URL = "https://sky.api247.live/api8/getskyfairallevents/2"
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -155,7 +155,13 @@ def scan_once(dry_run=False):
                 print("RESOURCE_A_KEEP_UNVERIFIED_FINAL_ROW", event_id or "NO_EVENT_ID",
                       row.get("runnerName1"), row.get("runnerName2"), tournament, row.get("score"))
                 continue
-            winner = row.get("runnerName1") if left_sets > right_sets else row.get("runnerName2")
+            feed_player1 = str(row.get("runnerName1") or "").strip()
+            feed_player2 = str(row.get("runnerName2") or "").strip()
+            if normalize_name(feed_player1) == normalize_name(matched["player1"]):
+                left_winner, right_winner = matched["player1"], matched["player2"]
+            else:
+                left_winner, right_winner = matched["player2"], matched["player1"]
+            winner = left_winner if left_sets > right_sets else right_winner
             record = {
                 "event_id": event_id,
                 "match_id": matched["match_id"],
@@ -163,8 +169,8 @@ def scan_once(dry_run=False):
                 "feed_tournament": tournament,
                 "player1": matched["player1"],
                 "player2": matched["player2"],
-                "feed_player1": str(row.get("runnerName1") or "").strip(),
-                "feed_player2": str(row.get("runnerName2") or "").strip(),
+                "feed_player1": feed_player1,
+                "feed_player2": feed_player2,
                 "set_score": f"{left_sets}-{right_sets}",
                 "raw_score": str(row.get("score") or "").strip(),
                 "winner": str(winner or "").strip(),
