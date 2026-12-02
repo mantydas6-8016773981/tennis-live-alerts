@@ -5,6 +5,7 @@ on:
     - cron: "*/5 * * * *"
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: skyfair247-live-feed-state-writer
   cancel-in-progress: false
