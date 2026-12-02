@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tennisstats247-watchlist
+  group: tennisstats247-cleanup
   cancel-in-progress: false
 
 jobs:
