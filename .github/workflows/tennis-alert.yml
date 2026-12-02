@@ -1,6 +1,7 @@
 name: Skyfair247 Resource A — Deciding-Set Alerts
 # Resource A: scheduled deciding-set Telegram monitoring.
-# GitHub schedule cadence is not real-time; each run polls for 280 seconds.
+# GitHub's minimum scheduled cadence is 5 minutes. Keep the poll window
+# below 4 minutes to leave startup/queue headroom and avoid overlapping runs.
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -37,7 +38,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          POLL_SECONDS: "280"
+          POLL_SECONDS: "220"
           POLL_INTERVAL_SECONDS: "10"
         run: |
           # Manual runs and scheduled runs must both monitor for the full window.
