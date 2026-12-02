@@ -1,93 +1,97 @@
-"""Regression tests for source-neutral, canonical match intake."""
+"""Regression tests for partial-batch BO3 match intake."""
 import unittest
+from types import SimpleNamespace
 
 from add_new_matches import (
-    merge_new_matches,
-    serialize_master,
-    validate_new_matches_have_tournaments,
+    _serialize_deferred,
+    _serialize_master,
+    partition_additions,
 )
-from match_identity import parse_rows
+from match_identity import parse_rows, same_match
 
 
-class IntakeTests(unittest.TestCase):
-    def test_additions_are_accepted_without_provider_metadata(self):
-        existing, additions, duplicates = merge_new_matches(
-            ["Player One | Player Two"],
-            ["Player Three | Player Four"],
+def row(p1="Player One", p2="Player Two", tournament=""):
+    from match_identity import pair_key, normalize_tournament
+    return {
+        "line": f"{p1} | {p2}",
+        "p1": p1,
+        "p2": p2,
+        "tournament": tournament,
+        "tournament_key": normalize_tournament(tournament),
+        "key": pair_key(p1, p2),
+    }
+
+
+def board_match(p1="Player One", p2="Player Two", fmt="BO3",
+                tournament="ITF M25 Antalya"):
+    return SimpleNamespace(
+        player1=p1, player2=p2, match_format=fmt,
+        tournament_name=tournament,
+    )
+
+
+class PartialBatchTests(unittest.TestCase):
+    def test_valid_bo3_row_is_added_while_unready_row_is_deferred(self):
+        candidates = [row(), row("Player Three", "Player Four")]
+        board = [board_match()]
+        verified, deferred = partition_additions(candidates, board)
+        self.assertEqual(len(verified), 1)
+        self.assertEqual(verified[0]["tournament"], "ITF M25 Antalya")
+        self.assertEqual([item["p1"] for item in deferred], ["Player Three"])
+
+    def test_non_bo3_row_is_deferred(self):
+        verified, deferred = partition_additions(
+            [row()], [board_match(fmt="BO5")]
         )
-        self.assertEqual(len(existing), 1)
-        self.assertEqual(len(additions), 1)
-        self.assertEqual(duplicates, 0)
+        self.assertEqual(verified, [])
+        self.assertEqual(len(deferred), 1)
 
-    def test_reversed_duplicate_is_skipped(self):
-        existing, additions, duplicates = merge_new_matches(
-            ["Player One | Player Two"],
-            ["Player Two | Player One"],
+    def test_ambiguous_pair_is_deferred(self):
+        verified, deferred = partition_additions(
+            [row()],
+            [
+                board_match(tournament="ITF M25 Antalya"),
+                board_match(tournament="ITF M15 Antalya"),
+            ],
         )
-        self.assertEqual(len(existing), 1)
-        self.assertEqual(additions, [])
-        self.assertEqual(duplicates, 1)
+        self.assertEqual(verified, [])
+        self.assertEqual(len(deferred), 1)
 
-    def test_malformed_rows_fail_closed(self):
+    def test_explicit_tournament_filters_matches(self):
+        candidate = row(tournament="ITF M25 Antalya")
+        verified, deferred = partition_additions(
+            [candidate], [board_match(tournament="ITF M15 Antalya")]
+        )
+        self.assertEqual(verified, [])
+        self.assertEqual(len(deferred), 1)
+
+    def test_malformed_rows_fail_hard(self):
         with self.assertRaises(ValueError):
             parse_rows(["Player One vs Player Two"], source_name="NewMatches.txt")
 
+    def test_duplicate_rows_in_batch_fail_hard(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            parse_rows(
+                ["Player One | Player Two", "Player Two | Player One"],
+                source_name="NewMatches.txt",
+                reject_duplicates=True,
+            )
 
-    def test_new_match_without_tournament_is_rejected(self):
-        _, additions, _ = merge_new_matches([], ["Player One | Player Two"])
-        with self.assertRaisesRegex(ValueError, "must include its tournament name"):
-            validate_new_matches_have_tournaments(additions)
+    def test_deferred_rows_remain_retryable(self):
+        text = _serialize_deferred([row(), row("Player Three", "Player Four")])
+        parsed = parse_rows(text.splitlines(), source_name="NewMatches.txt")
+        self.assertEqual(len(parsed), 2)
 
-    def test_new_matches_with_tournament_are_accepted(self):
-        _, additions, _ = merge_new_matches(
-            [],
-            [
-                "=== ITF M25 Antalya ===",
-                "Player One | Player Two",
-                "ATP Challenger Temuco | Player Three | Player Four",
-            ],
-        )
-        validate_new_matches_have_tournaments(additions)
+    def test_master_serialization_keeps_tournament_for_each_added_row(self):
+        text = _serialize_master([
+            row(tournament="ITF M25 Antalya"),
+            row("Player Three", "Player Four", "ATP Challenger Temuco"),
+        ])
+        parsed = parse_rows(text.splitlines(), source_name="Matches.txt")
         self.assertEqual(
-            [row["tournament"] for row in additions],
+            [item["tournament"] for item in parsed],
             ["ITF M25 Antalya", "ATP Challenger Temuco"],
         )
-
-    def test_serializer_preserves_existing_unlabeled_rows_without_grouping_them_as_real_event(self):
-        rows = parse_rows([
-            "=== ITF M25 Antalya ===",
-            "Player One | Player Two",
-            "Legacy One | Legacy Two",
-        ])
-        serialized = serialize_master(rows)
-        self.assertIn("=== ITF M25 Antalya ===", serialized)
-        self.assertIn("Legacy One | Legacy Two", serialized)
-
-    def test_master_serializer_preserves_tournament_sections(self):
-        _, additions, _ = merge_new_matches(
-            [],
-            [
-                "=== ITF M25 Antalya ===",
-                "Player One | Player Two",
-                "=== ATP Challenger Temuco ===",
-                "Player Three | Player Four",
-            ],
-        )
-        serialized = serialize_master(additions)
-        rows = parse_rows(serialized.splitlines())
-        self.assertEqual(
-            [row["tournament"] for row in rows],
-            ["ITF M25 Antalya", "ATP Challenger Temuco"],
-        )
-
-    def test_explicit_tournament_rows_are_serialized_as_grouped_sections(self):
-        rows = parse_rows([
-            "ITF M25 Antalya | Player One | Player Two",
-            "ATP Challenger Temuco | Player Three | Player Four",
-        ])
-        serialized = serialize_master(rows)
-        self.assertIn("=== ITF M25 Antalya ===", serialized)
-        self.assertIn("=== ATP Challenger Temuco ===", serialized)
 
 
 if __name__ == "__main__":
