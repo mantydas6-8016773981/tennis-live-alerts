@@ -1,7 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "sent_event_ids": [
     "36384401",
     "36384416"
+  ],
+  "final_alerted_event_ids": [],
+  "deciding_set_alerted_event_ids": [
+    "d6f0a4484557416de6c6685ad794266b0155fe507bec12c1f4c7af1cab8e7a10"
   ]
 }
