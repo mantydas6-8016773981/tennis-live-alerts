@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: skyfair247-resource-b-cleanup
+  group: skyfair247-watchlist-writer
   cancel-in-progress: false
 jobs:
   cleanup:
