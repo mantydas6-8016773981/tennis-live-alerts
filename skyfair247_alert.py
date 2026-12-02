@@ -53,7 +53,7 @@ def scan_once(dry_run=False):
         if is_deciding_set_started(source) and source.event_key not in alerted:
             eligible.append((source, matched))
     print("RESOURCE_A_WATCHLIST_MATCHES", len(watchlist))
-    print("RESOURCE_A_SNAPSHOT_MATCHES", len(board))
+    print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_WATCHLIST_MATCHED", len(matched_ids))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
     for source, matched in eligible:
