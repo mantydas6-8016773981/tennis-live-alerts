@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Probe the current live page and candidate JSON feed (read-only)
         run: |
+          echo "Probe started at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
           python - <<'PY'
           import json
           import urllib.error
