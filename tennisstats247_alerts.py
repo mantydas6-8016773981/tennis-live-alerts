@@ -52,6 +52,7 @@ def send_telegram_message(token, chat_id, message, session=requests, retries=2):
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     last_error = None
     for attempt in range(retries + 1):
+        payload = {}
         try:
             response = session.post(
                 url,
