@@ -3,6 +3,7 @@ import unittest
 from tennisstats_source import (
     TennisStatsMatch,
     _parse_tournament_page,
+    _deduplicate_matches,
     is_confirmed_finished,
     is_deciding_set_started,
 )
@@ -51,6 +52,17 @@ class TennisStatsSourceTests(unittest.TestCase):
         rows = _parse_tournament_page("https://www.tennisstats247.com/tournaments/men/test/", html)
         self.assertEqual(len(rows), 1)
         self.assertTrue(is_confirmed_finished(rows[0]))
+
+
+    def test_duplicate_tournament_page_records_are_collapsed(self):
+        first = TennisStatsMatch("url-a", "Player One", "Player Two", "FT", "2-0",
+                                 ("(6-4)", "(6-3)"), "BO3", "ITF M25", "02/12/2026")
+        duplicate = TennisStatsMatch("url-b", "Player Two", "Player One", "FT", "2-0",
+                                     ("(6-4)", "(6-3)"), "BO3", "ITF M25", "02/12/2026")
+        different_event = TennisStatsMatch("url-c", "Player One", "Player Two", "FT", "2-0",
+                                           ("(6-4)", "(6-3)"), "BO3", "ITF M15", "02/12/2026")
+        result = _deduplicate_matches([first, duplicate, different_event])
+        self.assertEqual(len(result), 2)
 
     def test_cleanup_preserves_sections_and_keeps_other_rows(self):
         original = (
