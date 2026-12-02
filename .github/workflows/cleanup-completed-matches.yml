@@ -35,8 +35,8 @@ jobs:
           git add Matches.txt resource_a/*.json resource_b/*.json
           if ! git diff --cached --quiet; then
             git commit -m "Remove explicitly finished Skyfair247 matches"
-            git pull --rebase origin main
-            git push
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
           else
             echo "No explicitly finished matches; master list unchanged."
           fi
