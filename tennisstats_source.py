@@ -58,17 +58,20 @@ def _sets_won(scores):
 
 
 def is_deciding_set_started(match):
-    """True only when a BO3 match is live in set 3 after one set each."""
+    """True only when a BO3 match is actively playing an incomplete third set."""
+    if match.match_format != "BO3" or match.sets != "1-1" or len(match.set_scores) < 3:
+        return False
+    if re.search(r"FT|finished|cancel|ret\\.?|walkover|\\bw/o\\b", str(match.status or ""), re.I):
+        return False
+    third = SET_RE.search(str(match.set_scores[2]))
+    if not third:
+        return False
+    a, b = map(int, third.groups())
+    # A completed third set cannot trigger a "deciding set started" alert.
+    if _is_completed_set(a, b):
+        return False
     status_set = SET_STATUS_RE.search(str(match.status or ""))
-    has_third_set = len(match.set_scores) >= 3
-    return (
-        match.match_format == "BO3"
-        and match.sets == "1-1"
-        and has_third_set
-        and (bool(status_set and int(status_set.group(1)) == 3) or has_third_set)
-        and "FT" not in str(match.status).upper()
-        and "CANCEL" not in str(match.status).upper()
-    )
+    return not status_set or int(status_set.group(1)) == 3
 
 
 
@@ -289,9 +292,12 @@ def fetch_board(wanted_pairs, include_tournament_history=True):
     if not matches and page_errors:
         raise RuntimeError("All TennisStats247 tournament pages failed: " + " | ".join(page_errors[:5]))
     matches = _deduplicate_matches(matches)
-    wanted = {tuple(pair) for pair in wanted_pairs}
+    # Return the complete parsed board, not only exact watchlist hits. The
+    # caller performs strict identity matching; keeping unmatched rows is
+    # essential for useful near-match diagnostics and safe alias review.
     from match_identity import pair_key
-    filtered = [
+    wanted = {tuple(pair) for pair in wanted_pairs}
+    exact_hits = [
         match for match in matches
         if pair_key(match.player1, match.player2) in wanted
     ]
@@ -299,9 +305,9 @@ def fetch_board(wanted_pairs, include_tournament_history=True):
         "TENNISSTATS247_SOURCE_DIAGNOSTICS",
         f"tournament_pages={len(urls)}",
         f"deduplicated_match_rows={len(matches)}",
-        f"watched_pair_hits={len(filtered)}",
+        f"watched_pair_hits={len(exact_hits)}",
         f"page_errors={len(page_errors)}",
     )
     for error in page_errors[:10]:
         print("TENNISSTATS247_PAGE_WARNING", error)
-    return filtered
+    return matches
