@@ -45,8 +45,47 @@ def parse_score(value):
     return left_sets, left_games, right_games, right_sets
 
 
-def is_live(value):
-    return value is True or str(value).strip().lower() in {"1", "true", "yes"}
+def _truthy(value):
+    return value is True or str(value or "").strip().lower() in {"1", "true", "yes", "live", "in_play", "in-play"}
+
+
+def live_signal_details(row):
+    """Classify live rows using provider status, active score, and in-play markets.
+
+    A plain OPEN market or pre-match odds are not sufficient. Terminal set
+    scores are not live. This classification is telemetry only; final-result
+    processing remains independent so completed rows are still caught.
+    """
+    if not isinstance(row, dict):
+        return {"explicit_status": False, "active_score": False,
+                "inplay_market_with_elapsed": False, "live": False}
+    explicit_status = any(_truthy(row.get(key)) for key in (
+        "isInPlay", "inPlay", "isLive", "live", "status", "eventStatus"
+    ))
+    parsed = parse_score(row.get("score"))
+    active_score = bool(parsed and (parsed[0], parsed[3]) not in
+                        {(2, 0), (0, 2), (2, 1), (1, 2)})
+    inplay_market = any(_truthy(row.get(key)) for key in (
+        "hasInPlayBookMakerMarkets", "hasInPlayFancyBetMarkets"
+    ))
+    try:
+        elapsed = float(row.get("timeElapsed") or 0)
+    except (TypeError, ValueError):
+        elapsed = 0
+    inplay_market_with_elapsed = inplay_market and elapsed > 0
+    return {
+        "explicit_status": explicit_status,
+        "active_score": active_score,
+        "inplay_market_with_elapsed": inplay_market_with_elapsed,
+        "live": explicit_status or active_score or inplay_market_with_elapsed,
+    }
+
+
+def is_live(row):
+    """Accept a full feed row or a legacy scalar status value."""
+    if isinstance(row, dict):
+        return live_signal_details(row)["live"]
+    return _truthy(row)
 
 
 def load_state():
@@ -125,6 +164,9 @@ def scan_once(dry_run=False):
     tennis_feed_rows = 0
     live_tennis_rows = 0
     live_rows_with_parseable_score = 0
+    live_signal_counts = {"explicit_status": 0, "active_score": 0,
+                          "inplay_market_with_elapsed": 0}
+    watchlist_live_match_ids = set()
     watchlist_feed_match_ids = set()
     new_final_results = []
 
@@ -135,9 +177,15 @@ def scan_once(dry_run=False):
         matched = find_watchlist_match(row, watchlist)
         if matched:
             watchlist_feed_match_ids.add(matched["match_id"])
-        row_is_live = is_live(row.get("isInPlay"))
+        signals = live_signal_details(row)
+        row_is_live = signals["live"]
+        for signal_name in live_signal_counts:
+            if signals[signal_name]:
+                live_signal_counts[signal_name] += 1
         if row_is_live:
             live_tennis_rows += 1
+            if matched:
+                watchlist_live_match_ids.add(matched["match_id"])
         parsed = parse_score(row.get("score"))
         if not parsed:
             continue
@@ -206,6 +254,10 @@ def scan_once(dry_run=False):
     print("TENNIS_FEED_ROWS", tennis_feed_rows)
     print("LIVE_TENNIS_ROWS", live_tennis_rows)
     print("LIVE_TENNIS_ROWS_WITH_PARSEABLE_SCORE", live_rows_with_parseable_score)
+    print("LIVE_SIGNAL_EXPLICIT_STATUS", live_signal_counts["explicit_status"])
+    print("LIVE_SIGNAL_ACTIVE_SCORE", live_signal_counts["active_score"])
+    print("LIVE_SIGNAL_INPLAY_MARKET_WITH_ELAPSED", live_signal_counts["inplay_market_with_elapsed"])
+    print("WATCHLIST_LIVE_MATCHES", len(watchlist_live_match_ids))
     print("RESOURCE_A_FINAL_RESULTS_ADDED", len(new_final_results) if not dry_run else 0)
     print("RESOURCE_A_PENDING_WINNER_ALERTS", len(pending))
 
