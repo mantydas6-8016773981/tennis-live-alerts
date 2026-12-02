@@ -90,18 +90,17 @@ def _tournament_links(html):
 
 
 def _row_candidates(soup):
-    rows = soup.find_all("tr")
-    if rows:
-        return rows
-    # Some localized/alternate layouts render match records as nested divs.
+    # The site uses more than one layout: classic table rows and nested div/list
+    # cards. Inspect all candidate containers instead of trusting unrelated
+    # statistics tables merely because at least one <tr> exists.
     candidates = []
-    for node in soup.find_all(["article", "li", "div"]):
+    for node in soup.find_all(["tr", "article", "li", "div"]):
         text = node.get_text(" ", strip=True)
         player_links = [
             a for a in node.find_all("a", href=True)
             if PLAYER_PATH_RE.search(urlparse(a["href"]).path) and a.get_text(" ", strip=True)
         ]
-        if len(player_links) >= 2 and (SET_RE.search(text) or "Set 3" in text):
+        if len(player_links) >= 2 and (SET_RE.search(text) or "Set 3" in text or "LIVE" in text):
             candidates.append(node)
     # Prefer smallest records, deduplicated by their visible text.
     result, seen = [], set()
@@ -118,7 +117,19 @@ def _parse_tournament_page(url, html):
     heading = soup.find("h1")
     tournament = heading.get_text(" ", strip=True) if heading else urlparse(url).path.rstrip("/").split("/")[-1].replace("-", " ")
     matches = []
-    for node in _row_candidates(soup):
+    candidate_rows = _row_candidates(soup)
+    if not candidate_rows:
+        player_anchors = [
+            (a.get_text(" ", strip=True), a.get("href", ""))
+            for a in soup.find_all("a", href=True)
+            if PLAYER_PATH_RE.search(urlparse(a["href"]).path)
+        ]
+        print("TENNISSTATS247_PAGE_SCHEMA", url, "html_chars=", len(html),
+              "table_rows=", len(soup.find_all("tr")),
+              "player_anchors=", len(player_anchors),
+              "player_anchor_sample=", player_anchors[:4],
+              "body_text=", soup.get_text(" ", strip=True)[:350])
+    for node in candidate_rows:
         links = []
         for anchor in node.find_all("a", href=True):
             href = urlparse(anchor["href"]).path
