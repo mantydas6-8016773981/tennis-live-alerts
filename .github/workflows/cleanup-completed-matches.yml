@@ -1,11 +1,7 @@
 name: Skyfair247 Resource B — Explicit Finished Cleanup
+# PAUSED: Skyfair247 auto-refresh/cleanup is disabled while the Tennis Live Alert source is being reset.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
-  push:
-    branches: [main, controlled-e2e-test]
-    paths: ["skyfair247_source.py", "refresh_watchlist.py", "resource_b/cleanup_completed_matches.py", "test_skyfair247_source.py", ".github/workflows/cleanup-completed-matches.yml"]
 permissions:
   contents: write
 concurrency:
