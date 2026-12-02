@@ -122,8 +122,18 @@ def parse_live_rows(rows):
                 sets = None
         in_play_value = row.get("isInPlay")
         in_play = str(in_play_value).strip().lower() in ("1", "true", "yes")
+        status_values = (row.get("status"), row.get("matchStatus"), row.get("eventStatus"),
+                         row.get("marketStatus"), row.get("state"))
+        status_labels = {
+            str(value or "").strip().upper().replace("-", "_").replace(" ", "_")
+            for value in status_values if str(value or "").strip()
+        }
+        explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
-        status = "live" if in_play else ("finished" if terminal_score else "active")
+        status = ("deciding_set" if explicit_set_three and sets == (1, 1)
+                  else "live" if in_play
+                  else "finished" if terminal_score
+                  else "active")
         key = _stable_event_key(tournament, p1, p2)
         if key in seen:
             raise ValueError(f"Duplicate Skyfair live event identity at row {index}.")
