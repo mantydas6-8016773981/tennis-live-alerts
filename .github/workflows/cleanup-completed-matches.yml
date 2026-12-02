@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Rebuild manifests from the current master list
+        run: python match_processing.py
       - name: Validate live feed and cleanup code
         run: |
           python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
