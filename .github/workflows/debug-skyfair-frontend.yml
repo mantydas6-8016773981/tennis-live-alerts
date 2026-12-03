@@ -30,8 +30,8 @@ jobs:
           html=get(BASE); p=P(); p.feed(html)
           print("HOME_HTML_BYTES",len(html))
           for x in p.links:
-              if re.search(r"sport|tennis|game|live|in.play", " ".join(x), re.I): print("NAV_LINK",x)
-          for path in ("/sports","/sports/","/sports/tennis","/tennis","/in-play","/sports/in-play","/games"):
+              if re.search(r"sport|tennis|game|live|in.play", " ".join(str(v or "") for v in x), re.I): print("NAV_LINK",x)
+          for path in ("/in-play","/sports?type=4","/sports?type=1","/sports?type=2","/sports?type=7522","/sports?sport=virtual-cricket","/sports?sport=e-soccer","/in-play?tab=result","/sports","/sports/","/sports/tennis","/tennis","/sports/in-play","/games"):
               url=urllib.parse.urljoin(BASE,path)
               try:
                   page=get(url); q=P(); q.feed(page)
