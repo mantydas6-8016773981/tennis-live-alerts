@@ -1,12 +1,8 @@
 === Bogota Challenger 2026 ===
-Facundo Mena | Lorenzo Claverie
 Facundo Mena | Radu David Turcanu
-Miguel Tobon | Radu David Turcanu
 Nicolas Jarry | Felipe Meligeni Alves
-Sergio Luis Hernandez R | Franco Agamenone
 Stefan Horia Haita | Stefan Kozlov
 Valerio Aboian | Franco Agamenone
-Valerio Aboian | Johan Alexander Rodrigu
 
 === Chisinau Challenger 2026 ===
 Geoffrey Blancaneaux | Daniel Rincon
@@ -19,7 +15,6 @@ Benjamin Pietri | Luca Castagnola
 Dimitris Azoidis | Jacopo Bilardo
 Imanol Lopez Morillo | Alejo Sanchez Quilez
 Leo Raquillet | Ioannis Kountourakis
-Leo Raquillet | Yshai Oliel
 Lorenzo Angelini | Jiri Cizek
 Menelaos Efstathiou | Miles Jones
 Oleksii Krutykh | Alexander Vasilev
@@ -27,40 +22,25 @@ Ryan Peniston | Pavlos Tsitsipas
 
 === Soma Bay Challenger 2026 ===
 Filip Misolic | Hazem Naw
-Giles Hussey | Leo Borg
 Leo Borg | Anton Arzhankin
 Peter Makk | Adrian Oetzbach
 Viktor Durasovic | Svyatoslav Gulin
 
 === Temuco Challenger 2026 ===
-Axel Nefve | Matias Soto
 Carlos Maria Zarate | Igor Marcondes
-Federico Agustin Gomez | Javier Barranco Cosano
 Federico Agustin Gomez | Lucio Ratti
 Gonzalo Villanueva | Paulo Andre Saraiva Dos
-Ivan Dreycopp | Lucio Ratti
 Nicolas Kicker | Alessio Vasquez
 
 === Trnava Challenger 2026 ===
-Daniel Siniakov | Matthew William Donald
 Gavin Young | Daniel Siniakov
 Ivan Ivanov | Max Wiskandt
 Lui Maxted | Michael Vrbensky
-Lui Maxted | Vadym Ursu
 Milos Karol | Robin Catry
 
 === WTA Angers 2026 ===
-Elsa Jacquemot | Aliona Falei
-Katarina Zavatska | Clara Burel
 Mina Hodzic | Shuai Zhang
-Oceane Dodin | Mina Hodzic
 Sonay Kartal | Clara Burel
-Veronika Podrez | Weronika Falkowska
 
 === WTA Quito 2026 ===
-Abigail Rencheli | Diletta Cherubini
-Fernanda Labrana | Darja Semenistaja
 Julia Riera | Ipek Oz
-Marie Vogt | Miriana Tona
-Tatjana Maria | Laura Pigossi
-Valeriya Strakhova | Mell Reasco Gonzalez
