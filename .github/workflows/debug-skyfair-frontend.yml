@@ -108,6 +108,35 @@ jobs:
                           print("EVENT_DETAIL_CONTEXT",token,re.sub(r"\\s+"," ",detail[max(0,pos-220):pos+420])[:700])
               except Exception as exc:
                   print("EVENT_DETAIL_FAILED",type(exc).__name__,str(exc)[:200])
+          # Fetch the exact data-feed URL declared by the official event page.
+          try:
+              feed_match = re.search(r'<div[^>]*class="event-page[^"]*"[^>]*data-feed="([^"]+)"', detail, re.I)
+              if feed_match:
+                  event_feed_url = urllib.parse.urljoin(event_url, feed_match.group(1).replace("&amp;", "&"))
+                  feed_body, feed_code, feed_type = get(event_feed_url, event_url)
+                  print("EVENT_SCORE_FEED", feed_code, len(feed_body), feed_type, event_feed_url.split("?")[0])
+                  try:
+                      feed_data = json.loads(feed_body)
+                      print("EVENT_SCORE_JSON_TYPE", type(feed_data).__name__)
+                      if isinstance(feed_data, dict):
+                          print("EVENT_SCORE_TOP_KEYS", sorted(feed_data.keys()))
+                          for key, value in feed_data.items():
+                              if isinstance(value, dict):
+                                  selected = {k:v for k,v in value.items() if re.search(r"score|set|game|point|period|tennis|fixture|status|event", str(k), re.I)}
+                                  print("EVENT_SCORE_GROUP", key, json.dumps(selected, ensure_ascii=False, default=str)[:5000])
+                              elif isinstance(value, list):
+                                  print("EVENT_SCORE_LIST", key, "COUNT", len(value))
+                                  if value and isinstance(value[0], dict):
+                                      print("EVENT_SCORE_LIST_KEYS", key, sorted(value[0].keys()))
+                                      print("EVENT_SCORE_LIST_SAMPLE", key, json.dumps(value[0], ensure_ascii=False, default=str)[:2500])
+                      else:
+                          print("EVENT_SCORE_BODY", json.dumps(feed_data, ensure_ascii=False, default=str)[:5000])
+                  except Exception:
+                      print("EVENT_SCORE_TEXT", feed_body[:3000])
+              else:
+                  print("EVENT_SCORE_FEED_ATTRIBUTE_NOT_FOUND")
+          except Exception as exc:
+              print("EVENT_SCORE_FEED_FAILED", type(exc).__name__, str(exc)[:220])
           # Inspect the official embedded scoreboard provider and its static assets.
           try:
               iframe_match = re.search(r'<iframe[^>]+class="fm-score-frame"[^>]+src="([^"]+)"', detail, re.I)
