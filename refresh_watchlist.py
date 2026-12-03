@@ -1,13 +1,15 @@
-"""Refresh the retained watchlist and report the current Skyfair247 snapshot count.
+"""Refresh active monitoring inputs from the latest Skyfair247 feed.
 
-New source rows are added, but absent rows remain retained until Resource B
-confirms an exact finished result. Report current-feed and retained counts separately.
+Matches.txt and RetainedMatches.txt are the active feed snapshot. Rows absent
+from a successful non-empty snapshot are quarantined, not deleted, and are
+automatically reactivated if they reappear in the feed.
 """
 from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import json
 import os
 
 from match_identity import parse_rows, pair_key
@@ -16,6 +18,7 @@ from skyfair247_source import fetch_live_board
 
 MASTER_PATH = Path("Matches.txt")
 RETAINED_PATH = Path("RetainedMatches.txt")
+QUARANTINE_PATH = Path("resource_b/unmatched_watchlist.json")
 
 
 def _format_rows(rows):
@@ -67,65 +70,128 @@ def build_master_text(board, allow_empty=False):
     return _format_rows(rows)
 
 
-def replace_master_text(existing_content, incoming_content):
-    """Merge newly discovered Skyfair rows; absence is never proof of completion."""
-    existing_rows = parse_rows(str(existing_content or "").splitlines(), source_name="existing Matches.txt") if str(existing_content or "").strip() else []
-    current_rows = parse_rows(str(incoming_content or "").splitlines(), source_name="current Skyfair snapshot") if str(incoming_content or "").strip() else []
+def _load_quarantine():
+    if not QUARANTINE_PATH.exists():
+        return {"schema_version": 1, "provider": "skyfair247", "unmatched_matches": []}
+    data = json.loads(QUARANTINE_PATH.read_text(encoding="utf-8"))
+    if (data.get("schema_version") != 1 or data.get("provider") != "skyfair247"
+            or not isinstance(data.get("unmatched_matches"), list)):
+        raise RuntimeError("Unmatched-watchlist quarantine is invalid; refusing refresh.")
+    return data
 
-    existing_by_id = {
-        (row["tournament_key"], row["key"]): row
-        for row in existing_rows
+
+def reconcile_watchlist(existing_content, incoming_content, quarantine_doc, observed_at):
+    """Make active watchlist equal the current feed; preserve absent rows in quarantine."""
+    existing_rows = parse_rows(str(existing_content or "").splitlines(),
+                               source_name="existing RetainedMatches.txt") if str(existing_content or "").strip() else []
+    current_rows = parse_rows(str(incoming_content or "").splitlines(),
+                               source_name="current Skyfair snapshot") if str(incoming_content or "").strip() else []
+
+    if not current_rows:
+        raise RuntimeError("Refusing to reconcile against an empty Skyfair feed snapshot.")
+
+    existing_by_id = {(row["tournament_key"], row["key"]): row for row in existing_rows}
+    current_by_id = {(row["tournament_key"], row["key"]): row for row in current_rows}
+
+    if (quarantine_doc.get("schema_version") != 1
+            or quarantine_doc.get("provider") != "skyfair247"
+            or not isinstance(quarantine_doc.get("unmatched_matches"), list)):
+        raise ValueError("Invalid unmatched-watchlist quarantine document.")
+
+    quarantined = {}
+    for item in quarantine_doc["unmatched_matches"]:
+        if not isinstance(item, dict) or not item.get("tournament_key") or not isinstance(item.get("identity_key"), list):
+            raise ValueError("Malformed row in unmatched-watchlist quarantine.")
+        identity = (item["tournament_key"], tuple(item["identity_key"]))
+        if identity in quarantined:
+            raise ValueError("Duplicate identity in unmatched-watchlist quarantine.")
+        quarantined[identity] = dict(item)
+
+    # A quarantined match that reappears in the provider snapshot is reactivated.
+    for identity in current_by_id:
+        quarantined.pop(identity, None)
+
+    newly_quarantined = 0
+    for identity, row in existing_by_id.items():
+        if identity in current_by_id:
+            continue
+        record = quarantined.get(identity)
+        if record is None:
+            record = {
+                "tournament_name": row["tournament"],
+                "tournament_key": row["tournament_key"],
+                "player1": row["p1"],
+                "player2": row["p2"],
+                "identity_key": list(row["key"]),
+                "first_quarantined_utc": observed_at,
+            }
+            newly_quarantined += 1
+        record["last_seen_in_retained_watchlist_utc"] = observed_at
+        record["status"] = "feed_absent_not_confirmed_finished"
+        quarantined[identity] = record
+
+    quarantine_out = {
+        "schema_version": 1,
+        "provider": "skyfair247",
+        "updated_at_utc": observed_at,
+        "unmatched_matches": sorted(
+            quarantined.values(),
+            key=lambda item: (item["tournament_name"].casefold(),
+                              item["player1"].casefold(), item["player2"].casefold()),
+        ),
     }
-    current_by_id = {
-        (row["tournament_key"], row["key"]): row
-        for row in current_rows
-    }
-    retained = len(existing_by_id.keys() & current_by_id.keys())
+    overlap = len(existing_by_id.keys() & current_by_id.keys())
     added = len(current_by_id.keys() - existing_by_id.keys())
-
-    # Preserve every existing watch entry when the live board omits it. A feed
-    # omission may be caused by visibility, market availability, or a partial
-    # response; only Resource B's exact, verified-finished rule may delete it.
-    merged = dict(existing_by_id)
-    merged.update(current_by_id)
-    return _format_rows(list(merged.values())), retained, added, 0
+    moved_to_quarantine = len(existing_by_id.keys() - current_by_id.keys())
+    return incoming_content, overlap, added, moved_to_quarantine, newly_quarantined, quarantine_out
 
 
 def refresh():
-    # Fetch/parse first. Any network or schema failure raises before files are changed.
+    # Fetch and validate before any file mutation. Empty/failed feeds never erase active state.
     board = fetch_live_board()
     snapshot_at_utc = datetime.now(timezone.utc).isoformat()
     incoming = build_master_text(board, allow_empty=True)
-    # Matches.txt is the exact latest feed snapshot. RetainedMatches.txt is
-    # the durable watchlist used by Resource A/B; feed absence alone never deletes.
+    if not incoming.strip():
+        raise RuntimeError("Skyfair returned zero eligible matches; preserving existing active lists.")
+
     existing = RETAINED_PATH.read_text(encoding="utf-8") if RETAINED_PATH.is_file() else (
         MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
     )
-    retained_content, retained, added, removed = replace_master_text(existing, incoming)
+    quarantine = _load_quarantine()
+    active_content, overlap, added, moved, newly_quarantined, quarantine_out = reconcile_watchlist(
+        existing, incoming, quarantine, snapshot_at_utc
+    )
 
     archive_incoming_batch(incoming)
     MASTER_PATH.write_text(incoming, encoding="utf-8")
-    RETAINED_PATH.write_text(retained_content, encoding="utf-8")
+    RETAINED_PATH.write_text(active_content, encoding="utf-8")
+    QUARANTINE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    QUARANTINE_PATH.write_text(json.dumps(quarantine_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     alert = compile_match_outputs(str(RETAINED_PATH))
     alert_rows = load_resource_matches("alert", str(RETAINED_PATH))
     cleanup_rows = load_resource_matches("cleanup", str(RETAINED_PATH))
     if len(alert_rows) != len(cleanup_rows) or len(alert_rows) != alert[0]["match_count"]:
-        raise AssertionError("Refreshed Resource A/B coverage does not match RetainedMatches.txt.")
+        raise AssertionError("Refreshed Resource A/B coverage does not match active RetainedMatches.txt.")
 
-    current_source_count = len(parse_rows(incoming.splitlines(), source_name="current Skyfair snapshot")) if incoming.strip() else 0
-    print("SKYFAIR_WATCHLIST_RETAINED_CURRENT_SOURCE", retained)
+    current_source_count = len(parse_rows(incoming.splitlines(), source_name="current Skyfair snapshot"))
+    active_count = len(parse_rows(active_content.splitlines(), source_name="active RetainedMatches.txt"))
+    quarantine_count = len(quarantine_out["unmatched_matches"])
+    if current_source_count != active_count or active_count != len(alert_rows):
+        raise AssertionError("Current feed, active watchlist, and Resource A/B counts must be identical.")
+
+    print("SKYFAIR_WATCHLIST_RETAINED_CURRENT_SOURCE", overlap)
     print("SKYFAIR_WATCHLIST_ADDED_FROM_CURRENT_SOURCE", added)
-    print("SKYFAIR_WATCHLIST_REMOVED_NOT_IN_CURRENT_SOURCE", removed)
+    print("SKYFAIR_WATCHLIST_MOVED_TO_QUARANTINE", moved)
+    print("SKYFAIR_WATCHLIST_NEWLY_QUARANTINED", newly_quarantined)
     print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", current_source_count)
-    print("SKYFAIR_WATCHLIST_RETAINED_MATCHES", len(alert_rows))
+    print("SKYFAIR_WATCHLIST_RETAINED_MATCHES", active_count)
+    print("SKYFAIR_WATCHLIST_QUARANTINED_MATCHES", quarantine_count)
     print("SKYFAIR_MATCHES_TXT_CURRENT_ENTRIES", current_source_count)
-    print("SKYFAIR_CURRENT_FEED_MATCH_COUNT", current_source_count)
-    # This is the single authoritative operational count for the fetched snapshot.
     print("SKYFAIR_ACTIVE_MATCHES_LEFT", current_source_count)
     print("SKYFAIR_COUNT_SNAPSHOT_UTC", snapshot_at_utc)
     print("SKYFAIR_COUNT_SOURCE", "fresh_skyfair247_api_snapshot_non_finished")
-    # Expose this fresh snapshot as named GitHub Actions outputs so the
-    # workflow can print a final, unambiguous count after all refresh steps.
+    print("SKYFAIR_ACTIVE_COUNT_PARITY", "PASS")
     github_output = os.environ.get("GITHUB_OUTPUT")
     if github_output:
         with open(github_output, "a", encoding="utf-8") as output:
@@ -136,16 +202,16 @@ def refresh():
         with open(github_summary, "a", encoding="utf-8") as summary:
             summary.write(
                 "## Authoritative Skyfair247 active-match count\n"
-                f"- Active matches in this fresh feed snapshot: **{current_source_count}**\n"
+                f"- Current feed: **{current_source_count}**\n"
+                f"- Active Resource A/B watchlist: **{active_count}**\n"
+                f"- Feed-absent quarantined entries: **{quarantine_count}** (not deleted; not active until they reappear)\n"
                 f"- Snapshot time (UTC): `{snapshot_at_utc}`\n"
-                "- Count excludes finished matches; Matches.txt is this current snapshot.\n"
-                "- RetainedMatches.txt is the separate durable alert/cleanup watchlist.\n"
+                "- Empty feed snapshots fail closed and never erase active lists.\n"
             )
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")
-    print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live discovery; Resource B verified-finished removal")
+    print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "fresh Skyfair247 non-finished feed snapshot")
     print("SKYFAIR_WATCHLIST_RESOURCE_PARITY", "PASS")
-    # Operational matches-left count is the current feed snapshot, not retained rows.
     return current_source_count
 
 
