@@ -108,6 +108,36 @@ jobs:
                           print("EVENT_DETAIL_CONTEXT",token,re.sub(r"\\s+"," ",detail[max(0,pos-220):pos+420])[:700])
               except Exception as exc:
                   print("EVENT_DETAIL_FAILED",type(exc).__name__,str(exc)[:200])
+          # Inspect the official embedded scoreboard provider and its static assets.
+          try:
+              iframe_match = re.search(r'<iframe[^>]+class="fm-score-frame"[^>]+src="([^"]+)"', detail, re.I)
+              if not iframe_match:
+                  iframe_match = re.search(r'<iframe[^>]+src="([^"]+)"[^>]+class="fm-score-frame"', detail, re.I)
+              if iframe_match:
+                  widget_url = urllib.parse.urljoin(event_url, iframe_match.group(1).replace("&amp;", "&"))
+                  widget_html, widget_code, widget_type = get(widget_url, event_url)
+                  print("SCORE_WIDGET_PAGE", widget_code, len(widget_html), widget_type, widget_url.split("?")[0])
+                  wp = Parser(); wp.feed(widget_html)
+                  for script_url in wp.scripts:
+                      try:
+                          widget_js, js_code, js_type = get(script_url, widget_url)
+                          print("SCORE_WIDGET_JS", js_code, len(widget_js), script_url.split("?")[0])
+                          for token in ("fixtureId", "score", "setScore", "period", "tennis", "api", "graphql", "WebSocket", "fetch("):
+                              pos = widget_js.lower().find(token.lower())
+                              if pos >= 0:
+                                  snippet = re.sub(r"\\s+", " ", widget_js[max(0,pos-260):pos+620])
+                                  print("SCORE_WIDGET_CONTEXT", token, snippet[:850])
+                      except Exception as exc:
+                          print("SCORE_WIDGET_JS_FAILED", type(exc).__name__, str(exc)[:160])
+                  for token in ("fixtureId", "score", "set", "period", "api", "script"):
+                      pos = widget_html.lower().find(token.lower())
+                      if pos >= 0:
+                          snippet = re.sub(r"\\s+", " ", widget_html[max(0,pos-220):pos+520])
+                          print("SCORE_WIDGET_HTML_CONTEXT", token, snippet[:700])
+              else:
+                  print("SCORE_WIDGET_IFRAME_NOT_FOUND")
+          except Exception as exc:
+              print("SCORE_WIDGET_INSPECTION_FAILED", type(exc).__name__, str(exc)[:200])
           # Print only endpoint-like literals from application JS; never print cookies or auth values.
           try:
               app_url=next((u for u in scripts if "/js/app.js" in u),None)
