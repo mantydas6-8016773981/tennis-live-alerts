@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "173223fd627cb49a6219592601f0681706a7eccab7508f21ef7eba30e9c35776",
-  "match_count": 51,
+  "master_sha256": "87fe411f6f708ee6925087c455a16a7d59ceaa0325462e1a9fcb35c5c6c908ec",
+  "match_count": 52,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -82,6 +82,7 @@
         "2fc50011a53f0d49733345addfbc348b07ef83520bbf7512642ec86bb2ece404",
         "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
         "affe6df53be354a47583cf6f1b5bd7f89fc9454e5a3966b5018c977cff1ca4d2",
+        "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6",
         "e8b79db41f132b55c3aa02a973e04e8c37248eb95e7bfff37cfb3ad039d612c1"
       ]
     },
@@ -1294,6 +1295,37 @@
         "competitor_names": [
           "Milos Karol",
           "Robin Catry"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Aliona Falei",
+      "competitor_b": "Elena Pridankina",
+      "identity_key": [
+        "aliona falei",
+        "elena pridankina"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Aliona Falei",
+          "Elena Pridankina"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
