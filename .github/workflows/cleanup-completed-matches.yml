@@ -91,5 +91,4 @@ jobs:
             echo "- Source: fresh Skyfair247 non-finished feed snapshot"
             echo "- Matches.txt is the current feed snapshot; RetainedMatches.txt is the durable watchlist."
             echo "- Retained watchlist rows are counted separately and may include temporarily feed-absent matches."
-            echo "- Retained watchlist entries: $(grep -c \" | \" RetainedMatches.txt || true)"
           } >> "$GITHUB_STEP_SUMMARY"
