@@ -65,14 +65,14 @@ class RefreshWatchlistTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             master = Path(folder) / "Matches.txt"
             retained_path = Path(folder) / "RetainedMatches.txt"
-            original = "=== ITF M15 Example ===\\nPlayer One | Player Two\\n"
+            original = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
             retained_path.write_text(original, encoding="utf-8")
             manifest = [{"match_count": 1, "tournament_groups": [{"tournament_name": "ITF M15 Example"}]}]
-            with patch.object(refresh_watchlist, "MASTER_PATH", master), \\
-                 patch.object(refresh_watchlist, "RETAINED_PATH", retained_path), \\
-                 patch.object(refresh_watchlist, "fetch_live_board", return_value=[]), \\
-                 patch.object(refresh_watchlist, "archive_incoming_batch"), \\
-                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \\
+            with patch.object(refresh_watchlist, "MASTER_PATH", master), \
+                 patch.object(refresh_watchlist, "RETAINED_PATH", retained_path), \
+                 patch.object(refresh_watchlist, "fetch_live_board", return_value=[]), \
+                 patch.object(refresh_watchlist, "archive_incoming_batch"), \
+                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
                  patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "kept"}]):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(refresh_watchlist.refresh(), 0)
@@ -86,18 +86,18 @@ class RefreshWatchlistTests(unittest.TestCase):
             master = Path(folder) / "Matches.txt"
             retained_path = Path(folder) / "RetainedMatches.txt"
             retained_path.write_text(
-                "=== ITF M15 Example ===\\nPlayer One | Player Two\\n"
-                "Temporarily Missing One | Temporarily Missing Two\\n"
-                "Temporarily Missing Three | Temporarily Missing Four\\n",
+                "=== ITF M15 Example ===\nPlayer One | Player Two\n"
+                "Temporarily Missing One | Temporarily Missing Two\n"
+                "Temporarily Missing Three | Temporarily Missing Four\n",
                 encoding="utf-8",
             )
             board = [row("Player One", "Player Two", "ITF M15 Example", "live")]
             manifest = [{"match_count": 3, "tournament_groups": [{"tournament_name": "ITF M15 Example"}]}]
-            with patch.object(refresh_watchlist, "MASTER_PATH", master), \\
-                 patch.object(refresh_watchlist, "RETAINED_PATH", retained_path), \\
-                 patch.object(refresh_watchlist, "fetch_live_board", return_value=board), \\
-                 patch.object(refresh_watchlist, "archive_incoming_batch"), \\
-                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \\
+            with patch.object(refresh_watchlist, "MASTER_PATH", master), \
+                 patch.object(refresh_watchlist, "RETAINED_PATH", retained_path), \
+                 patch.object(refresh_watchlist, "fetch_live_board", return_value=board), \
+                 patch.object(refresh_watchlist, "archive_incoming_batch"), \
+                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
                  patch.object(refresh_watchlist, "load_resource_matches", return_value=[
                      {"match_id": "1"}, {"match_id": "2"}, {"match_id": "3"}
                  ]):
