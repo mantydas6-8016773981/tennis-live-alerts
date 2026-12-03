@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import os
 
 from match_identity import parse_rows, pair_key
 from match_processing import archive_incoming_batch, compile_match_outputs, load_resource_matches
@@ -116,6 +117,22 @@ def refresh():
     print("SKYFAIR_ACTIVE_MATCHES_LEFT", current_source_count)
     print("SKYFAIR_COUNT_SNAPSHOT_UTC", snapshot_at_utc)
     print("SKYFAIR_COUNT_SOURCE", "fresh_skyfair247_api_snapshot_non_finished")
+    # Expose this fresh snapshot as named GitHub Actions outputs so the
+    # workflow can print a final, unambiguous count after all refresh steps.
+    github_output = os.environ.get("GITHUB_OUTPUT")
+    if github_output:
+        with open(github_output, "a", encoding="utf-8") as output:
+            output.write(f"active_matches={current_source_count}\\n")
+            output.write(f"snapshot_utc={snapshot_at_utc}\\n")
+    github_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if github_summary:
+        with open(github_summary, "a", encoding="utf-8") as summary:
+            summary.write(
+                "## Authoritative Skyfair247 active-match count\\n"
+                f"- Active matches in this fresh feed snapshot: **{current_source_count}**\\n"
+                f"- Snapshot time (UTC): `{snapshot_at_utc}`\\n"
+                "- Count excludes finished matches and is not the retained watchlist size.\\n"
+            )
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")
     print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live discovery; Resource B verified-finished removal")
