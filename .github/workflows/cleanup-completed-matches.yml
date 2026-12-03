@@ -1,7 +1,5 @@
 name: Skyfair247 Resource B — Explicit Finished Cleanup
-# Resource B: scheduled, audited cleanup of explicitly finished matches.
-# Keep this separate from Resource A; cleanup is deliberately less frequent.
-# Offset from minute 0 and Resource A's schedule to reduce scheduler contention.
+# Resource B owns the active feed snapshot, quarantine and compiled watchlist manifests.
 on:
   push:
     paths:
@@ -37,22 +35,37 @@ jobs:
           python-version: "3.12"
       - name: Validate live feed and cleanup code
         run: |
-          python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py
+          python -m py_compile skyfair247_source.py resource_b/cleanup_completed_matches.py match_identity.py match_processing.py refresh_watchlist.py
           python -m unittest -v test_skyfair247_source.py test_match_identity.py test_match_processing.py test_resource_b_current_cleanup.py test_refresh_watchlist.py
       - name: Preview Resource B cleanup against the previous persisted watchlist
         run: python resource_b/cleanup_completed_matches.py --dry-run
       - name: Remove and audit only explicitly finished matches
         run: python resource_b/cleanup_completed_matches.py
-      - name: Refresh master watchlist with current non-finished feed matches
+      - name: Refresh active watchlist from the current feed and quarantine absent rows
         id: refresh
         run: python refresh_watchlist.py
       - name: Rebuild and validate Resource A/B manifests
-        run: python match_processing.py
-      - name: Commit master list and rebuild manifests
+        run: |
+          python match_processing.py
+          python - <<'PY'
+          from pathlib import Path
+          from match_identity import parse_rows
+          from match_processing import load_resource_matches
+          feed = parse_rows(Path("Matches.txt").read_text(encoding="utf-8").splitlines(), source_name="Matches.txt")
+          retained = parse_rows(Path("RetainedMatches.txt").read_text(encoding="utf-8").splitlines(), source_name="RetainedMatches.txt")
+          a = load_resource_matches("alert")
+          b = load_resource_matches("cleanup")
+          counts = (len(feed), len(retained), len(a), len(b))
+          print("SKYFAIR_ACTIVE_COUNT_PARITY", counts)
+          if len(set(counts)) != 1:
+              raise SystemExit("Active feed, retained list and Resource A/B counts differ.")
+          print("SKYFAIR_ACTIVE_COUNT_PARITY PASS")
+          PY
+      - name: Commit active list, quarantine and rebuilt manifests
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt RetainedMatches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          git add Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
           if [ -f resource_b/completed_results.json ]; then
             git add resource_b/completed_results.json
           fi
@@ -63,16 +76,15 @@ jobs:
           changed="$(git diff --cached --name-only)"
           while IFS= read -r path; do
             case "$path" in
-              Matches.txt|RetainedMatches.txt|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json|resource_b/completed_results.json) ;;
+              Matches.txt|RetainedMatches.txt|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json|resource_b/completed_results.json|resource_b/unmatched_watchlist.json) ;;
               *) echo "Unexpected staged path: $path"; exit 1 ;;
             esac
           done <<EOF
           $changed
           EOF
-          git commit -m "Remove explicitly finished Skyfair247 matches"
+          git commit -m "Align active watchlist with Skyfair feed"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
-
       - name: Publish final authoritative active-match count
         if: success()
         env:
@@ -86,9 +98,8 @@ jobs:
           echo "SKYFAIR_COUNT_SOURCE fresh_skyfair247_api_snapshot_non_finished"
           {
             echo "## Final authoritative active-match count"
-            echo "- Active matches left: **$ACTIVE_MATCHES**"
-            echo "- Snapshot time (UTC): $SNAPSHOT_UTC"
-            echo "- Source: fresh Skyfair247 non-finished feed snapshot"
-            echo "- Matches.txt is the current feed snapshot; RetainedMatches.txt is the durable watchlist."
-            echo "- Retained watchlist rows are counted separately and may include temporarily feed-absent matches."
+            echo "- Current feed: **$ACTIVE_MATCHES**"
+            echo "- Active RetainedMatches.txt and Resource A/B must have the same count."
+            echo "- Feed-absent entries are preserved in resource_b/unmatched_watchlist.json, not silently deleted."
+            echo "- Source: fresh Skyfair247 non-finished feed snapshot."
           } >> "$GITHUB_STEP_SUMMARY"
