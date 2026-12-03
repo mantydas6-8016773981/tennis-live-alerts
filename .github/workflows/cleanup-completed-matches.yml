@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/cleanup-completed-matches.yml'
+      - 'Matches.txt'
       - 'resource_b/**'
       - 'skyfair247_source.py'
       - 'match_identity.py'
