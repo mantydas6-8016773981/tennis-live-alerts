@@ -57,7 +57,7 @@ The adapter uses the Skyfair247 all-events endpoint:
 
 `https://sky.api247.live/api8/getskyfairallevents/2`
 
-The parser currently maps observed fields including `runnerName1`, `runnerName2`, and `CompetionName`, plus score, in-play, market-visibility, and start-time fields when present. It filters invalid identities and rows for which all supplied supported market flags are false. Older payloads without market flags remain parseable.
+The parser currently maps observed fields including `runnerName1`, `runnerName2`, and `CompetionName`, plus score, in-play, market-visibility, and start-time fields when present. It filters invalid identities and non-current-board-day upcoming fixtures, but does not exclude a valid event just because its market-visibility flags are false. Market flags remain diagnostics; they are not the definition of a tennis match. The operational count therefore includes valid current-board-day tennis events regardless of whether markets are already exposed.
 
 Parsing the endpoint response does not prove that it contains every competition, every ITF match, or every match visible on the Skyfair247 website. Full-site and ITF coverage remain unproven until representative website listings are systematically compared with the feed.
 
