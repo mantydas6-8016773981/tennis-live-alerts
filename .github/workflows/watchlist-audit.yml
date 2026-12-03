@@ -39,7 +39,7 @@ jobs:
           python -m unittest -v test_match_processing.py
           python -m unittest -v test_refresh_watchlist.py
       - name: Validate and report the independent user-submitted batch ledger
-        run: python audit_submitted_batches.py --as-of "$(date -u +%F)"
+        run: python audit_submitted_batches.py --as-of "$(TZ=Asia/Kolkata date +%F)"
       - name: Verify manifests and publish unambiguous match-count report
         run: |
           python - <<'PY'
