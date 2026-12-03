@@ -1,0 +1,91 @@
+{
+  "batch_id": "user-submitted-2026-12-02",
+  "received_date": "2026-12-02",
+  "schedule_timezone": "unspecified",
+  "entries": [
+    {
+      "id": 1,
+      "player_a": "Alan Magadan",
+      "player_b": "Felipe Meligeni Alves",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 2,
+      "player_a": "Ryan Dickerson",
+      "player_b": "Paulo Andre Saraiva Dos Santos",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 3,
+      "player_a": "Gonzalo Villanueva",
+      "player_b": "Maxime Janvier",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 4,
+      "player_a": "Lorenzo Angelini",
+      "player_b": "Jiri Cizek",
+      "scheduled_date": "2026-12-02",
+      "result_status": "result_unverified"
+    },
+    {
+      "id": 5,
+      "player_a": "Menelaos Efstathiou",
+      "player_b": "Miles Jones",
+      "scheduled_date": "2026-12-03",
+      "result_status": "result_unverified"
+    },
+    {
+      "id": 6,
+      "player_a": "Julia Riera",
+      "player_b": "Carolina Alves",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 7,
+      "player_a": "Tatjana Maria",
+      "player_b": "Laura Pigossi",
+      "scheduled_date": "2026-12-02",
+      "result_status": "result_unverified"
+    },
+    {
+      "id": 8,
+      "player_a": "Samuel Heredia",
+      "player_b": "Stefan Horia Haita",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 9,
+      "player_a": "Sarah Iliev",
+      "player_b": "Shuai Zhang",
+      "scheduled_date": "2026-12-02",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 10,
+      "player_a": "Diego Fernandez Flores",
+      "player_b": "Igor Marcondes",
+      "scheduled_date": "2026-12-03",
+      "result_status": "verified_completed_retired"
+    },
+    {
+      "id": 11,
+      "player_a": "Elena Pridankina",
+      "player_b": "Lisa Pigato",
+      "scheduled_date": "2026-12-03",
+      "result_status": "verified_completed"
+    },
+    {
+      "id": 12,
+      "player_a": "Nicolas Jarry",
+      "player_b": "Ignacio Monzon",
+      "scheduled_date": "2026-12-03",
+      "result_status": "verified_completed"
+    }
+  ]
+}
