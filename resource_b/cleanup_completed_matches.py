@@ -8,7 +8,7 @@ from match_identity import normalize_tournament, pair_key, pairs_compatible, sam
 from match_processing import compile_match_outputs, load_resource_matches
 from skyfair247_source import fetch_live_board, is_confirmed_finished
 
-MASTER_PATH = Path("Matches.txt")
+MASTER_PATH = Path("RetainedMatches.txt")
 AUDIT_PATH = Path("resource_b/completed_results.json")
 
 def resolve_finished(board, watchlist):
@@ -83,7 +83,7 @@ def load_audit():
 def main():
     dry_run = "--dry-run" in sys.argv
     if not MASTER_PATH.is_file():
-        raise FileNotFoundError("Matches.txt is missing; Resource B will not create an empty master list.")
+        raise FileNotFoundError("RetainedMatches.txt is missing; Resource B will not create an empty retained watchlist.")
     board, watchlist = fetch_live_board(), load_resource_matches("cleanup")
     candidates = resolve_finished(board, watchlist)
     print("RESOURCE_B_LIVE_FEED_MATCHES", len(board))
@@ -116,7 +116,7 @@ def main():
     load_resource_matches("alert")
     load_resource_matches("cleanup")
     print("RESOURCE_B_REMOVED_MATCHES", len(removed))
-    print("RESOURCE_B_REMAINING_MASTER_MATCHES", len(load_resource_matches("cleanup")))
+    print("RESOURCE_B_REMAINING_RETAINED_MATCHES", len(load_resource_matches("cleanup")))
     print("RESOURCE_B_ACTION CLEANUP_COMPLETE")
 
 if __name__ == "__main__":
