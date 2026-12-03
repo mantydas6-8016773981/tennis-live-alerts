@@ -132,6 +132,13 @@ def parse_live_rows(rows):
             "event_status": row.get("eventStatus"),
             "market_status": row.get("marketStatus"), "state": row.get("state"),
             "score": str(row.get("score") or ""),
+            # Capture score-related scalar fields to verify the feed schema before
+            # introducing any alternate score-field mapping.
+            "score_related_fields": {
+                str(key): value for key, value in row.items()
+                if re.search(r"(score|set|game|point)", str(key), re.IGNORECASE)
+                and isinstance(value, (str, int, float, bool))
+            },
             "raw_keys": sorted(str(key) for key in row.keys()),
             "outcome": "SKIPPED_IDENTITY" if identity_problem else "IDENTITY_ACCEPTED",
             "reason": identity_problem,
