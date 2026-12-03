@@ -123,6 +123,15 @@ def parse_live_rows(rows):
             "MISSING_TOURNAMENT" if not tournament else
             "INVALID_PLAYER_PAIR" if pair_key(p1, p2) is None else None
         )
+        market_flag_names = (
+            "hasSportsBookMarkets", "hasBookMakerMarkets", "hasFancyBetMarkets",
+            "hasInPlayBookMakerMarkets", "hasInPlayFancyBetMarkets",
+        )
+        market_flags_present = [name for name in market_flag_names if name in row]
+        market_flags_true = [
+            name for name in market_flags_present
+            if str(row.get(name)).strip().lower() in ("1", "true", "yes")
+        ]
         diag = {
             "row_index": index,
             "event_id": str(row.get("eventId") or ""),
@@ -132,6 +141,8 @@ def parse_live_rows(rows):
             "event_status": row.get("eventStatus"),
             "market_status": row.get("marketStatus"), "state": row.get("state"),
             "score": str(row.get("score") or ""),
+            "market_flags_present": market_flags_present,
+            "market_flags_true": market_flags_true,
             # Capture score-related scalar fields to verify the feed schema before
             # introducing any alternate score-field mapping.
             "score_related_fields": {
@@ -145,6 +156,17 @@ def parse_live_rows(rows):
         }
         print("SKYFAIR_RAW_ROW_DIAG", json.dumps(diag, ensure_ascii=False, sort_keys=True, default=str))
         if identity_problem:
+            continue
+        # The all-events endpoint also contains fixtures with no visible Skyfair
+        # sportsbook/fancy market. The website's Live & Upcoming board is market-
+        # backed; exclude rows only when the API explicitly supplies these flags
+        # and every supported market flag is false. Keep compatibility with older
+        # feed schemas that do not expose any market flags.
+        if market_flags_present and not market_flags_true:
+            print("SKYFAIR_RAW_ROW_DIAG", json.dumps({
+                **diag, "outcome": "SKIPPED_NO_VISIBLE_MARKET",
+                "reason": "all_market_flags_false",
+            }, ensure_ascii=False, sort_keys=True, default=str))
             continue
         raw_score = str(row.get("score") or "").strip()
         score_match = LIVE_SCORE_RE.fullmatch(raw_score)
