@@ -6,6 +6,7 @@ confirms an exact finished result. Report current-feed and retained counts separ
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 from match_identity import parse_rows, pair_key
@@ -91,6 +92,7 @@ def replace_master_text(existing_content, incoming_content):
 def refresh():
     # Fetch/parse first. Any network or schema failure raises before files are changed.
     board = fetch_live_board()
+    snapshot_at_utc = datetime.now(timezone.utc).isoformat()
     incoming = build_master_text(board, allow_empty=True)
     existing = MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
     content, retained, added, removed = replace_master_text(existing, incoming)
@@ -110,6 +112,10 @@ def refresh():
     print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", current_source_count)
     print("SKYFAIR_WATCHLIST_RETAINED_MATCHES", len(alert_rows))
     print("SKYFAIR_CURRENT_FEED_MATCH_COUNT", current_source_count)
+    # This is the single authoritative operational count for the fetched snapshot.
+    print("SKYFAIR_ACTIVE_MATCHES_LEFT", current_source_count)
+    print("SKYFAIR_COUNT_SNAPSHOT_UTC", snapshot_at_utc)
+    print("SKYFAIR_COUNT_SOURCE", "fresh_skyfair247_api_snapshot_non_finished")
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")
     print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live discovery; Resource B verified-finished removal")

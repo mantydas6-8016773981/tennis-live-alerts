@@ -1,4 +1,6 @@
 import tempfile
+import io
+from contextlib import redirect_stdout
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -70,7 +72,8 @@ class RefreshWatchlistTests(unittest.TestCase):
                  patch.object(refresh_watchlist, "archive_incoming_batch"), \
                  patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
                  patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "kept"}]):
-                self.assertEqual(refresh_watchlist.refresh(), 0)
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(refresh_watchlist.refresh(), 0)
             self.assertEqual(master.read_text(encoding="utf-8"), original)
 
     def test_refresh_returns_current_feed_count_not_retained_watchlist_count(self):
@@ -86,7 +89,8 @@ class RefreshWatchlistTests(unittest.TestCase):
                  patch.object(refresh_watchlist, "archive_incoming_batch"), \
                  patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
                  patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "1"}, {"match_id": "2"}, {"match_id": "3"}]):
-                self.assertEqual(refresh_watchlist.refresh(), 1)
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(refresh_watchlist.refresh(), 1)
             self.assertEqual(master.read_text(encoding="utf-8").count(" | "), 3)
 
     def test_duplicate_tournament_pair_fails_closed(self):
