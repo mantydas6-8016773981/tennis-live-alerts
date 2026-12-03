@@ -60,7 +60,7 @@ class RefreshWatchlistTests(unittest.TestCase):
     def test_refresh_does_not_erase_existing_watchlist_on_zero_eligible_rows(self):
         with tempfile.TemporaryDirectory() as folder:
             master = Path(folder) / "Matches.txt"
-            original = "=== ITF M15 Example ===\\nPlayer One | Player Two\\n"
+            original = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
             master.write_text(original, encoding="utf-8")
             with patch("refresh_watchlist.MASTER_PATH", master), \\
                  patch("refresh_watchlist.fetch_live_board", return_value=[]):
