@@ -146,8 +146,10 @@ def _raw_status_filter(row, parsed_status=""):
               for value in raw_values if str(value or "").strip()]
     in_play = str(row.get("isInPlay") or "").strip().lower() in {"1", "true", "yes"}
     accepted_labels = {"LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2", "SET_3", "DECIDING", "DECIDING_SET"}
+    if in_play and parsed_status in {"live", "deciding_set"}:
+        return True, "accepted:isInPlay_with_score"
     if in_play:
-        return True, "accepted:isInPlay"
+        return False, "inPlay_without_valid_score"
     for label in labels:
         if label in accepted_labels:
             return True, f"accepted:{label}"
