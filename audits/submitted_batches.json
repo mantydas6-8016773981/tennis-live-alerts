@@ -87,5 +87,6 @@
       "scheduled_date": "2026-12-03",
       "result_status": "verified_completed"
     }
-  ]
+  ],
+  "expected_total": 12
 }
