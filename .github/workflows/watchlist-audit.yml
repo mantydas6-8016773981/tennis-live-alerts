@@ -41,14 +41,18 @@ jobs:
       - name: Verify both live resource manifests against the master list
         run: |
           python - <<'PY'
+          from pathlib import Path
+          from match_identity import parse_rows
           from match_processing import load_resource_matches
           alert = load_resource_matches("alert")
           cleanup = load_resource_matches("cleanup")
           alert_ids = {item["match_id"] for item in alert}
           cleanup_ids = {item["match_id"] for item in cleanup}
           assert alert_ids == cleanup_ids, "Resource A/B match identities differ"
-          print("MASTER / RESOURCE A / RESOURCE B: PASS")
-          print("MATCH COUNT:", len(alert))
+          print("RETAINED WATCHLIST / RESOURCE A / RESOURCE B: PASS")
+          current_rows = parse_rows(Path("Matches.txt").read_text(encoding="utf-8").splitlines(), source_name="Matches.txt") if Path("Matches.txt").exists() else []
+          print("RETAINED WATCHLIST MATCH COUNT:", len(alert))
+          print("CURRENT Matches.txt FEED COUNT:", len(current_rows))
           print("PROVIDER:", "skyfair247")
           print("AUTOMATED ALERTING:", "Resource A 5-minute schedule plus successful-run self-dispatch; best effort")
           print("RESOURCE B CLEANUP:", "15-minute schedule; explicit verified-finished removal only")
