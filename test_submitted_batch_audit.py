@@ -1,5 +1,7 @@
 import unittest
+import json
 from datetime import date
+from pathlib import Path
 from audit_submitted_batches import audit_batch
 def sample_batch():
     return {"batch_id":"test-batch","expected_total":3,"entries":[
@@ -24,4 +26,14 @@ class SubmittedBatchAuditTests(unittest.TestCase):
     def test_invalid_date_fails_closed(self):
         b=sample_batch(); b["entries"][0]["scheduled_date"]="not-a-date"
         with self.assertRaisesRegex(ValueError,"Invalid scheduled_date"): audit_batch(b,date(2026,12,4))
+
+    def test_preserved_december_batch_has_no_future_dates_on_december_four(self):
+        batch = json.loads(Path("audits/submitted_batches.json").read_text(encoding="utf-8"))
+        report = audit_batch(batch, date(2026, 12, 4))
+        self.assertEqual(report["total"], 12)
+        self.assertEqual(report["future_dates"], 0)
+        self.assertEqual(report["past_dates"], 12)
+        self.assertEqual(report["verified_completed"], 9)
+        self.assertEqual(report["unresolved_results"], 3)
+
 if __name__=="__main__": unittest.main()
