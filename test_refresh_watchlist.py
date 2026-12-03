@@ -70,8 +70,24 @@ class RefreshWatchlistTests(unittest.TestCase):
                  patch.object(refresh_watchlist, "archive_incoming_batch"), \
                  patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
                  patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "kept"}]):
-                self.assertEqual(refresh_watchlist.refresh(), 1)
+                self.assertEqual(refresh_watchlist.refresh(), 0)
             self.assertEqual(master.read_text(encoding="utf-8"), original)
+
+    def test_refresh_returns_current_feed_count_not_retained_watchlist_count(self):
+        import refresh_watchlist
+
+        with tempfile.TemporaryDirectory() as folder:
+            master = Path(folder) / "Matches.txt"
+            master.write_text("=== ITF M15 Example ===\nPlayer One | Player Two\nTemporarily Missing One | Temporarily Missing Two\nTemporarily Missing Three | Temporarily Missing Four\n", encoding="utf-8")
+            board = [row("Player One", "Player Two", "ITF M15 Example", "live")]
+            manifest = [{"match_count": 3, "tournament_groups": [{"tournament_name": "ITF M15 Example"}]}]
+            with patch.object(refresh_watchlist, "MASTER_PATH", master), \
+                 patch.object(refresh_watchlist, "fetch_live_board", return_value=board), \
+                 patch.object(refresh_watchlist, "archive_incoming_batch"), \
+                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
+                 patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "1"}, {"match_id": "2"}, {"match_id": "3"}]):
+                self.assertEqual(refresh_watchlist.refresh(), 1)
+            self.assertEqual(master.read_text(encoding="utf-8").count(" | "), 3)
 
     def test_duplicate_tournament_pair_fails_closed(self):
         board = [
