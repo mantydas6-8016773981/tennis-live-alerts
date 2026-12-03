@@ -20,4 +20,4 @@ jobs:
       - name: Run submitted-batch regression tests
         run: python -m unittest -v test_submitted_batch_audit
       - name: Validate and report the preserved submitted batch
-        run: python audit_submitted_batches.py --as-of "$(date -u +%F)"
+        run: python audit_submitted_batches.py --as-of "$(TZ=Asia/Kolkata date +%F)"
