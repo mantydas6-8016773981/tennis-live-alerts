@@ -31,4 +31,4 @@ jobs:
           python -m py_compile skyfair247_source.py skyfair247_alert.py match_identity.py match_processing.py resource_b/cleanup_completed_matches.py
       - name: Run full offline regression suite
         run: |
-          python -m unittest -v test_skyfair247_source test_match_identity test_match_processing test_resource_a_matching test_resource_b_current_cleanup test_alert_delivery
+          python -m unittest -v test_skyfair247_source test_match_identity test_match_processing test_resource_a_matching test_resource_b_current_cleanup test_alert_delivery test_refresh_watchlist
