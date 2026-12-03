@@ -84,6 +84,15 @@ def refresh():
     board = fetch_live_board()
     incoming = build_master_text(board, allow_empty=True)
     existing = MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
+    # A zero-row response can mean a genuinely empty board, but it can also
+    # mean a partial/schema-shifted feed whose rows were all skipped. Never let
+    # that ambiguous snapshot erase a previously populated watchlist.
+    if not incoming and str(existing).strip():
+        raise RuntimeError(
+            "Skyfair snapshot contains zero eligible matches while the master "
+            "watchlist is populated; refusing to erase Matches.txt. Retry on "
+            "the next feed poll and inspect SKYFAIR_RAW_ROW_DIAG records."
+        )
     content, retained, added, removed = replace_master_text(existing, incoming)
 
     archive_incoming_batch(content)
