@@ -82,6 +82,29 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertIsNone(match.sets)
         self.assertFalse(is_deciding_set_started(match))
 
+    def test_current_board_day_upcoming_rows_are_kept_and_next_day_rows_excluded(self):
+        from datetime import date
+        rows = [
+            {"runnerName1":"Giles Hussey","runnerName2":"Leo Borg","CompetionName":"Soma Bay Challenger 2026",
+             "eventId":"same-day-starting","isInPlay":True,"score":"","marketStartTime":"2026-12-03 16:40",
+             "hasSportsBookMarkets":True},
+            {"runnerName1":"Axel Nefve","runnerName2":"Matias Soto","CompetionName":"Temuco Challenger 2026",
+             "eventId":"next-day-fixture","isInPlay":False,"score":"","marketStartTime":"2026-12-04 00:00",
+             "hasSportsBookMarkets":True},
+        ]
+        with patch("skyfair247_source._current_board_date", return_value=date(2026, 12, 3)):
+            matches = parse_live_rows(rows)
+        self.assertEqual([m.source_event_id for m in matches], ["same-day-starting"])
+        self.assertEqual(matches[0].status, "active")
+
+    def test_nonzero_score_is_live_even_when_is_in_play_flag_lags(self):
+        row = {"runnerName1":"Tatjana Maria","runnerName2":"Laura Pigossi",
+               "CompetionName":"WTA Quito 2026","eventId":"score-with-lagging-flag",
+               "isInPlay":False,"score":"(0) 1 - 3 (0)","marketStartTime":"2026-12-03 22:00",
+               "hasSportsBookMarkets":True}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "live")
+
     def test_live_api_zero_zero_third_set_triggers_immediately(self):
         rows = [
             {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
