@@ -42,6 +42,10 @@ jobs:
           try:
               html = get(BASE)
               print("FRONTEND_HTML_OK bytes=", len(html))
+              for match in re.finditer(r"data-matches-feed\\s*=\\s*[\"']([^\"']+)", html, re.I):
+                  print("HTML_MATCHES_FEED_ATTR", urllib.parse.urljoin(BASE, match.group(1)))
+              for match in re.finditer(r"matchesFeed|matches-feed|data-matches", html, re.I):
+                  print("HTML_MATCHES_FEED_CONTEXT", re.sub(r"\\s+", " ", html[max(0, match.start()-250):match.end()+400])[:700])
               parser = Scripts()
               parser.feed(html)
               found = list(dict.fromkeys(parser.urls))
