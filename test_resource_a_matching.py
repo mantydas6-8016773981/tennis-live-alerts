@@ -17,6 +17,14 @@ class ResourceAMatchingTests(unittest.TestCase):
         )
         self.assertTrue(accepted)
         self.assertEqual(reason, "accepted:isInPlay_with_score")
+    def test_scheduled_market_row_is_accepted_for_coverage_diagnostics(self):
+        accepted, reason = _raw_status_filter(
+            {"isInPlay": False, "score": "", "marketStartTime": "2026-12-03 20:30"},
+            "active"
+        )
+        self.assertTrue(accepted)
+        self.assertEqual(reason, "accepted:scheduled_market")
+
     def test_short_initial_and_diacritic_name_match(self):
         watchlist = [{
             "match_id": "m1", "player1": "Mathys Braun", "player2": "Joao Fonseca",
