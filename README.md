@@ -1,6 +1,6 @@
 # Tennis live Telegram alerts — operational status
 
-## Current status: NOT VERIFIED — DO NOT RELY ON LIVE ALERTS
+## Current status: LIVE RUN VERIFIED; CONTINUOUS CHAIN PENDING VERIFICATION
 
 The repository is public. The live alert service must not be described as active or reliable until GitHub Actions execution, Skyfair247 feed access, and Telegram delivery have all been verified end to end.
 
@@ -9,7 +9,9 @@ The repository is public. The live alert service must not be described as active
 - `Matches.txt` currently contains 48 match entries.
 - Resource A and Resource B manifests each contain 48 entries and share the same master-list SHA-256 digest.
 - `resource_a/alerted_events.json` contains five persisted deciding-set event IDs.
-- The two workflow YAML files contain cron declarations (Resource A: `2-57/5 * * * *`; Resource B: `4-49/15 * * * *`). A cron declaration in a file does not prove the workflow is enabled or that GitHub is dispatching runs. Actual workflow enabled state and current schedule execution were not verified in this audit.
+- Resource A is enabled and has started successfully (run #471, push-triggered). Its offline tests and live watchlist refresh steps passed. The 220-second monitoring step is still running; the next-cycle self-dispatch has not yet been verified.
+- Resource A now uses a self-dispatch chain after successful runs, with an hourly cron at `2 * * * *` as a recovery watchdog. This is best-effort; GitHub queue delays can still extend the interval. Resource B retains its `4-49/15 * * * *` schedule.
+- The last completed Resource A monitor (run #469) parsed 48 feed rows, matched all 48 watchlist entries, and found zero deciding-set alerts pending. This confirms feed retrieval/parsing and watchlist matching for that run, not that every match on the website was covered or that an alert arrived on the iPhone.
 - A scan of current high-risk source/configuration files found no common Telegram bot-token, GitHub-token, PEM private-key, AWS access-key, or credential-assignment patterns. The full Git history has not been completely scanned; do not treat this as proof that no historical secret was ever committed.
 
 Do not treat offline tests, matching manifest counts, or Telegram API acceptance as proof that a user received an iPhone notification.
@@ -23,14 +25,12 @@ Do not treat offline tests, matching manifest counts, or Telegram API acceptance
 
 ## Live-feed verification blocker
 
-The current Python adapter uses a hard-coded API endpoint and request headers that have not been independently verified against the current user-confirmed Skyfair247 website. The request's origin/referer host values may not match that website. The current API payload and field schema, competition coverage (including ITF), and score/status semantics still require verification against live examples.
-
-Until the endpoint, request headers, response schema, match coverage, and score/status semantics are verified against the visible live scoreboard, do not rely on automated alerts or automatic cleanup. An HTTP success alone is not enough.
+The current Python adapter successfully fetched and parsed 48 feed rows in the latest completed monitor, and all 48 current watchlist entries matched. However, the API payload and score/status semantics have not yet been independently compared row-by-row with the live website, and complete competition coverage (including ITF) is not yet proven. Continue treating coverage and score interpretation as a verification item; a successful HTTP response alone is not proof of complete coverage.
 
 ## GitHub Actions limitations
 
-- Resource A is intended to run on a five-minute cron; Resource B on a fifteen-minute cron. The actual enabled/disabled state must be checked in GitHub Actions.
-- GitHub Actions scheduled workflows can be delayed or dropped under load. A 10-second polling loop only runs while its workflow job is alive; it is not continuous 24/7 monitoring.
+- Resource A runs a 220-second polling window, then requests its successor through `workflow_dispatch`; an hourly scheduled run is the recovery watchdog. Resource B retains its fifteen-minute cron.
+- GitHub Actions can delay queued jobs. The chain improves continuity after a successful run but does not provide an exact 5-minute SLA or true always-on monitoring.
 - A 220-second Resource A poll every five minutes would consume about 31,680 runner-minutes per 30-day month if every scheduled run executes. Private-repository free-tier limits may make that cadence impractical. Public-repository standard runner use is generally free, but public visibility exposes repository contents and history.
 
 ## Safe reactivation checklist
