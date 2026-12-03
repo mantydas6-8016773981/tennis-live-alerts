@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "12647a28754016144a5a027f318444b63e14cba68bf8ef5475b1dbdcf5c3acfa",
-  "match_count": 26,
+  "master_sha256": "38cc689fcc3ecf56b9ccec6c664f8333413cf4021c0d043b6a6b4911c25aa745",
+  "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -38,6 +38,7 @@
       "match_ids": [
         "06191054c6d971d80f52055d36c2bbaa90ac93a0318bc1cada81d35479f07230",
         "0754f93ee7951017b6cc7fc2f742c552e233d588a2deb1be09ebc9035c73a9d0",
+        "a1627b1a266a0ef33e1c7ccf7f5cebf259d6078d8fbb3cbeb219f78b33f2205c",
         "d09ee8c3a11daab2448fcac90fc591d8aed84aab60f6906c380ab54381cf8ab6"
       ]
     },
@@ -53,7 +54,8 @@
       "match_ids": [
         "000c820e70a5fd1d5eaf90c46d24c71d57baf128e5100906061ced51917539a4",
         "14448888fa8d7a154a971e02216c639002f745f468d292ea03052ac1da74ece9",
-        "2fc50011a53f0d49733345addfbc348b07ef83520bbf7512642ec86bb2ece404"
+        "2fc50011a53f0d49733345addfbc348b07ef83520bbf7512642ec86bb2ece404",
+        "affe6df53be354a47583cf6f1b5bd7f89fc9454e5a3966b5018c977cff1ca4d2"
       ]
     },
     {
@@ -789,6 +791,51 @@
       }
     },
     {
+      "match_id": "a1627b1a266a0ef33e1c7ccf7f5cebf259d6078d8fbb3cbeb219f78b33f2205c",
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_group": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Nicolas Kicker",
+      "player2": "Alessio Vasquez",
+      "identity_key": [
+        "alessio vasquez",
+        "nicolas kicker"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Temuco Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Nicolas Kicker",
+          "Alessio Vasquez"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "f8a67af85269aa51047f94a20dc80101df6ae3e1cb869f88e13e4494c033bd30",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
@@ -851,6 +898,51 @@
         "player_names": [
           "Lui Maxted",
           "Vadym Ursu"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "affe6df53be354a47583cf6f1b5bd7f89fc9454e5a3966b5018c977cff1ca4d2",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Elsa Jacquemot",
+      "player2": "Aliona Falei",
+      "identity_key": [
+        "aliona falei",
+        "elsa jacquemot"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Elsa Jacquemot",
+          "Aliona Falei"
         ],
         "require_unique_match": true
       },
