@@ -1,0 +1,23 @@
+name: Submitted batch count regression
+on:
+  push:
+    branches: [main]
+    paths: ["audits/submitted_batches.json", "audit_submitted_batches.py", "test_submitted_batch_audit.py", ".github/workflows/submitted-batch-audit.yml"]
+  pull_request:
+    paths: ["audits/submitted_batches.json", "audit_submitted_batches.py", "test_submitted_batch_audit.py", ".github/workflows/submitted-batch-audit.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submitted-batch-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run submitted-batch regression tests
+        run: python -m unittest -v test_submitted_batch_audit
+      - name: Validate and report the preserved submitted batch
+        run: python audit_submitted_batches.py --as-of "$(date -u +%F)"
