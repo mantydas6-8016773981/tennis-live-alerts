@@ -51,6 +51,14 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
 
+    def test_in_play_flag_without_score_is_not_treated_as_live(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"empty-score-inplay","isInPlay":True,"score":""}
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "active")
+        self.assertIsNone(match.sets)
+        self.assertFalse(is_deciding_set_started(match))
+
     def test_live_api_zero_zero_third_set_triggers_immediately(self):
         rows = [
             {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
