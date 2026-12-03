@@ -1,7 +1,7 @@
-"""Refresh the active watchlist from the current Skyfair247.live snapshot only.
+"""Refresh the retained watchlist and report the current Skyfair247 snapshot count.
 
-The source snapshot is authoritative: matches absent from the latest successful
-Skyfair feed are removed. A failed fetch/parse never reaches the write step.
+New source rows are added, but absent rows remain retained until Resource B
+confirms an exact finished result. Report current-feed and retained counts separately.
 """
 from __future__ import annotations
 
@@ -108,12 +108,14 @@ def refresh():
     print("SKYFAIR_WATCHLIST_ADDED_FROM_CURRENT_SOURCE", added)
     print("SKYFAIR_WATCHLIST_REMOVED_NOT_IN_CURRENT_SOURCE", removed)
     print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", current_source_count)
-    print("SKYFAIR_WATCHLIST_ACTIVE_WATCHLIST_MATCHES", len(alert_rows))
+    print("SKYFAIR_WATCHLIST_RETAINED_MATCHES", len(alert_rows))
+    print("SKYFAIR_CURRENT_FEED_MATCH_COUNT", current_source_count)
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")
     print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live discovery; Resource B verified-finished removal")
     print("SKYFAIR_WATCHLIST_RESOURCE_PARITY", "PASS")
-    return len(alert_rows)
+    # Operational matches-left count is the current feed snapshot, not retained rows.
+    return current_source_count
 
 
 if __name__ == "__main__":
