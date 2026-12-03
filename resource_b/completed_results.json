@@ -1,5 +1,32 @@
 {
   "schema_version": 2,
   "provider": "skyfair247",
-  "removed_matches": []
+  "removed_matches": [
+    {
+      "event_id": "manual-verified-2da63e44bcc92b46568e9b54e48603ae8c23e5e1ed02bf2a6bd34a9ae12642a7",
+      "match_id": "2da63e44bcc92b46568e9b54e48603ae8c23e5e1ed02bf2a6bd34a9ae12642a7",
+      "tournament_name": "Bogota Challenger 2026",
+      "player1": "Nicolas Jarry",
+      "player2": "Ignacio Monzon",
+      "status": "finished",
+      "winner": "Nicolas Jarry",
+      "final_score": "6-4, 6-1",
+      "verification_source": "https://www.coretennis.net/majic/pageServer/0r0100000c/en/tid/135330/Tournament-Rounds.html",
+      "verification_method": "exact tournament and player pair matched to published final result",
+      "removed_at_utc": "2026-12-03T00:00:00Z"
+    },
+    {
+      "event_id": "manual-verified-cee8039d899faeaaf4116a0b873d7a532798162855a1b0969d26e1d6d4a128f8",
+      "match_id": "cee8039d899faeaaf4116a0b873d7a532798162855a1b0969d26e1d6d4a128f8",
+      "tournament_name": "WTA Angers 2026",
+      "player1": "Elena Pridankina",
+      "player2": "Lisa Pigato",
+      "status": "finished",
+      "winner": "Elena Pridankina",
+      "final_score": "6-2, 3-6, 6-4",
+      "verification_source": "https://www.tennislive.co.uk/wta/match/elena-pridankina-VS-lisa-pigato/open-in-arte-angers-loire-angers-2026/",
+      "verification_method": "exact tournament and player pair matched to published final result",
+      "removed_at_utc": "2026-12-03T00:00:00Z"
+    }
+  ]
 }

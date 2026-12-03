@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "2c74f11e266d735d5a564332cca8dc04b48dec15579ae9a8f1ae98d3b6a6df01",
-  "match_count": 50,
+  "master_sha256": "2d76ac8e0ea8446693d362cf9873d26d83ab1a88f68992f3504a4fe9107fe584",
+  "match_count": 48,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
         "1e1e18377ce1b47773d06cf599244d810ef8871408aa6aaef53108a30d1b30ba",
-        "2da63e44bcc92b46568e9b54e48603ae8c23e5e1ed02bf2a6bd34a9ae12642a7",
         "a220b95d956cad3d3ce86b8d8172d45328b86d5dbf4d518f7eb649edcf24c789",
         "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
         "bb56f9aaf1a67b6fe2edf4c86e16b0ec4bfa5c733a0ba4ecc13f14aac2966804",
@@ -80,8 +79,7 @@
         "000c820e70a5fd1d5eaf90c46d24c71d57baf128e5100906061ced51917539a4",
         "14448888fa8d7a154a971e02216c639002f745f468d292ea03052ac1da74ece9",
         "2fc50011a53f0d49733345addfbc348b07ef83520bbf7512642ec86bb2ece404",
-        "affe6df53be354a47583cf6f1b5bd7f89fc9454e5a3966b5018c977cff1ca4d2",
-        "cee8039d899faeaaf4116a0b873d7a532798162855a1b0969d26e1d6d4a128f8"
+        "affe6df53be354a47583cf6f1b5bd7f89fc9454e5a3966b5018c977cff1ca4d2"
       ]
     },
     {
@@ -177,37 +175,6 @@
         "competitor_names": [
           "Nicolas Jarry",
           "Felipe Meligeni Alves"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "2da63e44bcc92b46568e9b54e48603ae8c23e5e1ed02bf2a6bd34a9ae12642a7",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Nicolas Jarry",
-      "competitor_b": "Ignacio Monzon",
-      "identity_key": [
-        "ignacio monzon",
-        "nicolas jarry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Nicolas Jarry",
-          "Ignacio Monzon"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1293,37 +1260,6 @@
         "competitor_names": [
           "Tadeas Paroulek",
           "Michael Vrbensky"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "cee8039d899faeaaf4116a0b873d7a532798162855a1b0969d26e1d6d4a128f8",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "competitor_a": "Elena Pridankina",
-      "competitor_b": "Lisa Pigato",
-      "identity_key": [
-        "elena pridankina",
-        "lisa pigato"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Elena Pridankina",
-          "Lisa Pigato"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

@@ -2,7 +2,6 @@
 Facundo Mena | Lorenzo Claverie
 Miguel Tobon | Radu David Turcanu
 Nicolas Jarry | Felipe Meligeni Alves
-Nicolas Jarry | Ignacio Monzon
 Sergio Luis Hernandez R | Franco Agamenone
 Stefan Horia Haita | Stefan Kozlov
 Valerio Aboian | Johan Alexander Rodrigu
@@ -50,7 +49,6 @@ Milos Karol | Robin Catry
 Tadeas Paroulek | Michael Vrbensky
 
 === WTA Angers 2026 ===
-Elena Pridankina | Lisa Pigato
 Elsa Jacquemot | Aliona Falei
 Katarina Zavatska | Clara Burel
 Oceane Dodin | Mina Hodzic
