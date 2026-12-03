@@ -43,6 +43,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from datetime import datetime, timezone
+          import os
           from match_identity import parse_rows
           from match_processing import load_resource_matches
 
@@ -80,5 +81,5 @@ jobs:
               "",
               "> Use CURRENT ACTIVE FEED MATCHES as the current match-list count. Do not substitute the retained watchlist total.",
           ]
-          Path("$GITHUB_STEP_SUMMARY").write_text("\\n".join(summary) + "\\n", encoding="utf-8")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(summary) + "\n", encoding="utf-8")
           PY
