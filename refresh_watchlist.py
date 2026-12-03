@@ -110,7 +110,7 @@ def refresh():
     alert_rows = load_resource_matches("alert", str(RETAINED_PATH))
     cleanup_rows = load_resource_matches("cleanup", str(RETAINED_PATH))
     if len(alert_rows) != len(cleanup_rows) or len(alert_rows) != alert[0]["match_count"]:
-        raise AssertionError("Refreshed Resource A/B coverage does not match the current Skyfair snapshot.")
+        raise AssertionError("Refreshed Resource A/B coverage does not match RetainedMatches.txt.")
 
     current_source_count = len(parse_rows(incoming.splitlines(), source_name="current Skyfair snapshot")) if incoming.strip() else 0
     print("SKYFAIR_WATCHLIST_RETAINED_CURRENT_SOURCE", retained)
