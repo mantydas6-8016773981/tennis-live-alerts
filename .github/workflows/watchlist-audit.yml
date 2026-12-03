@@ -38,22 +38,47 @@ jobs:
           python -m unittest -v test_match_identity.py
           python -m unittest -v test_match_processing.py
           python -m unittest -v test_refresh_watchlist.py
-      - name: Verify both live resource manifests against the master list
+      - name: Verify manifests and publish unambiguous match-count report
         run: |
           python - <<'PY'
           from pathlib import Path
+          from datetime import datetime, timezone
           from match_identity import parse_rows
           from match_processing import load_resource_matches
+
           alert = load_resource_matches("alert")
           cleanup = load_resource_matches("cleanup")
           alert_ids = {item["match_id"] for item in alert}
           cleanup_ids = {item["match_id"] for item in cleanup}
           assert alert_ids == cleanup_ids, "Resource A/B match identities differ"
-          print("RETAINED WATCHLIST / RESOURCE A / RESOURCE B: PASS")
-          current_rows = parse_rows(Path("Matches.txt").read_text(encoding="utf-8").splitlines(), source_name="Matches.txt") if Path("Matches.txt").exists() else []
-          print("RETAINED WATCHLIST MATCH COUNT:", len(alert))
-          print("CURRENT Matches.txt FEED COUNT:", len(current_rows))
-          print("PROVIDER:", "skyfair247")
-          print("AUTOMATED ALERTING:", "Resource A 5-minute schedule plus successful-run self-dispatch; best effort")
-          print("RESOURCE B CLEANUP:", "15-minute schedule; explicit verified-finished removal only")
+
+          current_file = Path("Matches.txt")
+          if not current_file.exists():
+              raise SystemExit("ERROR: Matches.txt is missing; current feed count cannot be verified")
+          current_rows = parse_rows(current_file.read_text(encoding="utf-8").splitlines(), source_name="Matches.txt")
+          retained_count = len(alert)
+          current_count = len(current_rows)
+          timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+          print("CURRENT ACTIVE FEED MATCHES:", current_count)
+          print("RETAINED WATCHLIST ENTRIES (NOT CURRENT FEED COUNT):", retained_count)
+          print("RESOURCE A/B IDENTITY CHECK: PASS")
+          print("REPORT GENERATED:", timestamp)
+          print("PROVIDER: skyfair247")
+          print("AUTOMATED ALERTING: Resource A 5-minute schedule plus successful-run self-dispatch; best effort")
+          print("RESOURCE B CLEANUP: 15-minute schedule; explicit verified-finished removal only")
+
+          summary = [
+              "# Match List Update Report",
+              "",
+              f"## CURRENT ACTIVE FEED MATCHES: **{current_count}**",
+              "",
+              f"- Retained watchlist entries (separate monitoring list): **{retained_count}**",
+              "- Resource A / Resource B identity consistency: **PASS**",
+              "- Count source: `Matches.txt` parsed current Skyfair247 feed snapshot",
+              f"- Report generated: {timestamp}",
+              "",
+              "> Use CURRENT ACTIVE FEED MATCHES as the current match-list count. Do not substitute the retained watchlist total.",
+          ]
+          Path("$GITHUB_STEP_SUMMARY").write_text("\\n".join(summary) + "\\n", encoding="utf-8")
           PY
