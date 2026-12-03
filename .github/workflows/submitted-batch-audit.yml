@@ -2,7 +2,7 @@ name: Submitted batch count regression
 on:
   push:
     branches: [main]
-    paths: ["audits/submitted_batches.json", "audit_submitted_batches.py", "test_submitted_batch_audit.py", ".github/workflows/submitted-batch-audit.yml"]
+    paths: ["audits/submitted_batches.json", "audit_submitted_batches.py", "test_submitted_batch_audit.py", ".github/workflows/submitted-batch-audit.yml", ".github/workflows/watchlist-audit.yml"]
   pull_request:
     paths: ["audits/submitted_batches.json", "audit_submitted_batches.py", "test_submitted_batch_audit.py", ".github/workflows/submitted-batch-audit.yml"]
   workflow_dispatch:
