@@ -1,5 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from refresh_watchlist import build_master_text, replace_master_text
 
@@ -53,6 +56,18 @@ class RefreshWatchlistTests(unittest.TestCase):
         self.assertNotIn("Old Tournament", replaced)
         self.assertIn("Current Tournament", replaced)
         self.assertEqual((retained, added, removed), (0, 1, 1))
+
+    def test_refresh_does_not_erase_existing_watchlist_on_zero_eligible_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            master = Path(folder) / "Matches.txt"
+            original = "=== ITF M15 Example ===\\nPlayer One | Player Two\\n"
+            master.write_text(original, encoding="utf-8")
+            with patch("refresh_watchlist.MASTER_PATH", master), \\
+                 patch("refresh_watchlist.fetch_live_board", return_value=[]):
+                with self.assertRaisesRegex(RuntimeError, "zero eligible matches"):
+                    from refresh_watchlist import refresh
+                    refresh()
+            self.assertEqual(master.read_text(encoding="utf-8"), original)
 
     def test_duplicate_tournament_pair_fails_closed(self):
         board = [
