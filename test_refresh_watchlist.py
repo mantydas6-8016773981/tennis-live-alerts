@@ -24,21 +24,21 @@ class RefreshWatchlistTests(unittest.TestCase):
 
     def test_empty_feed_can_produce_empty_authoritative_snapshot(self):
         self.assertEqual(build_master_text([], allow_empty=True), "")
-        existing = "=== ITF M15 Example ===\\nPlayer One | Player Two\\n"
+        existing = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
         replaced, retained, added, removed = replace_master_text(existing, "")
         self.assertEqual(replaced, "")
         self.assertEqual((retained, added, removed), (0, 0, 1))
 
     def test_refresh_removes_every_match_absent_from_latest_source_snapshot(self):
         existing = (
-            "=== ITF M15 Example ===\\n"
-            "Live Match One | Live Match Two\\n"
-            "Stale Match One | Stale Match Two\\n"
+            "=== ITF M15 Example ===\n"
+            "Live Match One | Live Match Two\n"
+            "Stale Match One | Stale Match Two\n"
         )
         incoming = (
-            "=== ITF M15 Example ===\\n"
-            "Live Match One | Live Match Two\\n"
-            "New Match One | New Match Two\\n"
+            "=== ITF M15 Example ===\n"
+            "Live Match One | Live Match Two\n"
+            "New Match One | New Match Two\n"
         )
         replaced, retained, added, removed = replace_master_text(existing, incoming)
         self.assertIn("Live Match One | Live Match Two", replaced)
@@ -47,8 +47,8 @@ class RefreshWatchlistTests(unittest.TestCase):
         self.assertEqual((retained, added, removed), (1, 1, 1))
 
     def test_source_snapshot_replaces_all_tournaments_and_player_pairs(self):
-        existing = "=== Old Tournament ===\\nOld Player A | Old Player B\\n"
-        incoming = "=== Current Tournament ===\\nCurrent Player A | Current Player B\\n"
+        existing = "=== Old Tournament ===\nOld Player A | Old Player B\n"
+        incoming = "=== Current Tournament ===\nCurrent Player A | Current Player B\n"
         replaced, retained, added, removed = replace_master_text(existing, incoming)
         self.assertNotIn("Old Tournament", replaced)
         self.assertIn("Current Tournament", replaced)
