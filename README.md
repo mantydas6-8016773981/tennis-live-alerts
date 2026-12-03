@@ -11,7 +11,7 @@ The system is best-effort. GitHub Actions scheduling, queue/startup delays, netw
 There are two different counts. Do not use them interchangeably:
 
 - **Current Skyfair247 feed count / matches left:** the number of valid, non-finished tennis matches present in the latest successfully fetched Skyfair247 Live/Upcoming snapshot. This is the operational count to report when asked how many matches are currently left.
-- **Retained watchlist count:** all rows still stored in `Matches.txt` and mirrored into Resource A and Resource B. This can be larger because a match missing from one feed response is retained until explicit completion evidence is obtained.
+- **Retained watchlist count:** all rows stored in `RetainedMatches.txt` and mirrored into Resource A and Resource B. This can be larger because a match missing from one feed response is retained until explicit completion evidence is obtained.
 
 The refresh script reports these separately:
 
@@ -24,12 +24,12 @@ The return value of `refresh_watchlist.refresh()` is the current source count, n
 ## Source and cleanup rules
 
 - Skyfair247's successfully fetched Live/Upcoming snapshot is the source for the current count.
-- Refresh adds newly discovered eligible matches to the retained watchlist.
-- A row missing from one feed response is **not** proof that the match is finished. It remains retained to protect against partial responses, temporary omissions, or market-visibility changes.
-- Resource B is the only workflow permitted to remove watchlist rows.
+- Refresh writes the latest eligible feed snapshot to `Matches.txt` and adds newly discovered eligible matches to `RetainedMatches.txt`.
+- A row missing from one feed response is **not** proof that the match is finished. It remains in `RetainedMatches.txt` to protect against partial responses, temporary omissions, or market-visibility changes.
+- Resource B is the only workflow permitted to remove rows from `RetainedMatches.txt`.
 - Resource B removes a row only when the feed explicitly and reliably identifies it as finished and the exact tournament/player identity maps to exactly one watchlist entry.
 - Unknown, ambiguous, conflicting, unmatched, or absent rows are kept.
-- Resource A and Resource B manifests must remain in identity parity with the master watchlist. A mismatch must fail visibly; do not silently report a healthy state.
+- Resource A and Resource B manifests must remain in identity parity with `RetainedMatches.txt`. A mismatch must fail visibly; do not silently report a healthy state.
 
 ## Resource A: deciding-set alerts
 
@@ -41,7 +41,7 @@ Telegram delivery state must be marked as sent only after Telegram accepts the m
 
 ## Resource B: verified completion cleanup
 
-Resource B owns writes to `Matches.txt`, the completion audit, and the Resource A/B manifests. It may remove only exact rows backed by verified finished status. It must not infer completion from:
+Resource B owns writes to `Matches.txt`, `RetainedMatches.txt`, the completion audit, and the Resource A/B manifests. It may remove only exact rows backed by verified finished status. It must not infer completion from:
 
 - absence from the current feed;
 - an empty or partial feed response;
@@ -85,7 +85,7 @@ Never put secret values in source files, workflow logs, README text, commits, or
 When checking whether the system is healthy, verify each layer independently:
 
 1. **Source fetch:** latest run fetched a non-empty, structurally valid Skyfair247 response. A legitimate zero-match board must be distinguishable from a failed/blocked/partial fetch.
-2. **Count:** read `SKYFAIR_CURRENT_FEED_MATCH_COUNT` from that successful run. Do not count `Matches.txt` rows as the current feed count.
+2. **Count:** read `SKYFAIR_CURRENT_FEED_MATCH_COUNT` from that successful run. `Matches.txt` is the current feed snapshot. `RetainedMatches.txt` is the separate durable watchlist; do not use its row count as the active-feed count.
 3. **Retention:** confirm missing feed rows were retained and no rows were deleted merely due to absence.
 4. **Cleanup:** inspect Resource B's verified-finished candidate and removal logs; every deletion must map to an exact tournament/player identity.
 5. **Parity:** verify Resource A, Resource B, and `Matches.txt` have matching identities and hashes after Resource B completes.
