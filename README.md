@@ -1,56 +1,111 @@
-# Tennis live Telegram alerts — operational status
+# Tennis live Telegram alerts
 
-## Current audited watchlist (2026-12-03)
+## What this repository does
 
-- **25 watched matches across 7 tournaments.**
-- Resource A and Resource B each contain 25 entries with identical match identities and the same master-list SHA-256: `f6f621272e6b9be2f23a12f2818c5d7bab4e8a3e1bd8525a802379529897909a`.
-- The master list and both manifests were checked for missing, extra, and duplicate identities: none found.
-- Tournament counts:
-  - Bogota Challenger 2026: 4
-  - Hersonissos Challenger 2026: 8
-  - Soma Bay Challenger 2026: 1
-  - Temuco Challenger 2026: 2
-  - Trnava Challenger 2026: 2
-  - WTA Angers 2026: 3
-  - WTA Quito 2026: 5
-- Two matches were restored after the audit found that earlier refreshes had removed them merely because they were absent from one feed snapshot: **Oceane Dodin vs Mina Hodzic** and **Veronika Podrez vs Weronika Falkowska**. Neither appears in `resource_b/completed_results.json`, so there is no recorded explicit-finished verification for either. They must remain watched until Resource B obtains exact completion evidence.
-- `resource_b/completed_results.json` currently records two separately verified removals: Nicolas Jarry vs Ignacio Monzon and Elena Pridankina vs Lisa Pigato.
+This repository monitors tennis matches discovered from the Skyfair247 live/upcoming feed and sends Telegram alerts when a best-of-three match enters the deciding set.
 
-## Important refresh/cleanup rule
+The system is best-effort. GitHub Actions scheduling, queue/startup delays, network availability, upstream feed delays, and Telegram availability can affect delivery time. It is not an always-on service and does not guarantee an exact alert time.
 
-The refresh path now **merges** newly discovered Skyfair247 matches into the existing watchlist. A match missing from one live-feed response is not considered finished and is not deleted. Only Resource B may remove an existing match, and only after its exact tournament/player identity is matched to an explicitly verified finished result. Unknown, ambiguous, missing, or temporarily absent matches are retained.
+## Match-count definitions
 
-The refresh regression tests cover:
-- adding newly discovered matches;
-- retaining existing matches omitted from a feed snapshot;
-- retaining the full watchlist when the feed returns zero eligible rows;
-- excluding rows explicitly marked finished from new-match discovery;
-- rejecting duplicate tournament/player identities.
+There are two different counts. Do not use them interchangeably:
 
-## Monitoring behavior
+- **Current Skyfair247 feed count / matches left:** the number of valid, non-finished tennis matches present in the latest successfully fetched Skyfair247 Live/Upcoming snapshot. This is the operational count to report when asked how many matches are currently left.
+- **Retained watchlist count:** all rows still stored in `Matches.txt` and mirrored into Resource A and Resource B. This can be larger because a match missing from one feed response is retained until explicit completion evidence is obtained.
 
-- **Resource A:** deciding-set Telegram alerts for best-of-three matches when the score reaches 1–1 sets and the third set has started, including a 0–0 third-set score. It polls for 220 seconds at 10-second intervals, persists only Telegram alert state, requests a Resource B refresh after success, and then queues its next monitor cycle. It also has a five-minute scheduled recovery cadence.
-- **Resource B:** the sole writer of `Matches.txt` and the cleanup audit; it rebuilds both resource manifests. It is dispatched after successful Resource A cycles and also runs on `4-49/15 * * * *` (minutes 4, 19, 34, and 49 each hour) as a fallback. It removes only explicitly verified finished matches.
-- The standalone resource compiler shares Resource B's `skyfair247-watchlist-writer` concurrency group. Resource A uses a separate monitoring group and no longer commits the master list or manifests, preventing cross-workflow write conflicts.
-- GitHub Actions queue and startup delays mean this is best-effort monitoring, not an exact five-minute alert SLA or an always-on service.
-- Resource A and Resource B use separate concurrency groups by design. Their commits use pull/rebase before push; a conflicting update can still fail and must be retried rather than force-pushed.
+The refresh script reports these separately:
 
-## Live-feed coverage limitations
+- `SKYFAIR_CURRENT_FEED_MATCH_COUNT` — current source count.
+- `SKYFAIR_WATCHLIST_RETAINED_MATCHES` — retained watchlist count.
+- `SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES` — compatibility diagnostic for current source count.
 
-The adapter reads the Skyfair247 all-events endpoint and maps the observed fields `runnerName1`, `runnerName2`, and `CompetionName`. It filters rows without valid player/tournament identity and rows whose supplied market flags are all false. This verifies parsing of the feed rows returned to the workflow; it does **not** prove that Skyfair247 exposes every competition, every ITF match, or every market shown in the iPhone website. ITF and full-site coverage remain unproven until the feed is compared against representative website listings.
+The return value of `refresh_watchlist.refresh()` is the current source count, not the retained watchlist count. A count is only current as of the timestamp of its successful source fetch. If the fetch fails, the count must be treated as unavailable—not replaced with the retained watchlist count or a previous snapshot.
 
-A successful workflow or Telegram API acceptance does not by itself prove that an iPhone notification was displayed. Confirm actual delivery on the device separately.
+## Source and cleanup rules
 
-## Validation snapshot
+- Skyfair247's successfully fetched Live/Upcoming snapshot is the source for the current count.
+- Refresh adds newly discovered eligible matches to the retained watchlist.
+- A row missing from one feed response is **not** proof that the match is finished. It remains retained to protect against partial responses, temporary omissions, or market-visibility changes.
+- Resource B is the only workflow permitted to remove watchlist rows.
+- Resource B removes a row only when the feed explicitly and reliably identifies it as finished and the exact tournament/player identity maps to exactly one watchlist entry.
+- Unknown, ambiguous, conflicting, unmatched, or absent rows are kept.
+- Resource A and Resource B manifests must remain in identity parity with the master watchlist. A mismatch must fail visibly; do not silently report a healthy state.
 
-- Offline regression workflow run #57 completed successfully and includes the new `test_refresh_watchlist.py` retention tests.
-- Resource B workflow run #405 completed successfully after restoration: the live feed returned 24 matches, the master watchlist remained at 25, zero matches were verified finished, and zero were deleted. The one watchlist entry absent from that feed snapshot was retained.
-- The resource compiler workflow run #63 completed successfully after the two omitted matches were restored, rebuilding both manifests from the 25-entry master list.
-- The revised integrity audit workflow run #64 completed successfully after the writer workflow. It verified the master/resource identity and manifest consistency.
-- Resource A run #579 completed its 220-second monitor but failed while persisting because Resource A and Resource B had both modified the master list/manifests. The workflow has since been changed so Resource A persists only alert state and dispatches Resource B for list refresh. Run #580 is still using the previous workflow revision; run #581 is queued on the revised workflow and is the first run that can verify the new writer separation.
+## Resource A: deciding-set alerts
 
-## Secrets and repository visibility
+Resource A is intended to send one Telegram alert per watched best-of-three match when the set score is 1–1 and the third set has started. A valid third-set score of 0–0 qualifies; a match that is merely between the second and third sets does not qualify unless the feed explicitly identifies the deciding set as started.
 
-- Keep `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` only in GitHub Actions secrets; never commit them to source files.
-- This repository is public. Public visibility exposes source files and repository history. A current-file scan is not a complete historical secret audit.
+Completed matches must not trigger a deciding-set alert. Unknown or malformed scores fail closed rather than being guessed.
 
+Telegram delivery state must be marked as sent only after Telegram accepts the message. A successful GitHub workflow, or Telegram API acceptance, does not alone prove that the iPhone displayed a notification; verify receipt on the device.
+
+## Resource B: verified completion cleanup
+
+Resource B owns writes to `Matches.txt`, the completion audit, and the Resource A/B manifests. It may remove only exact rows backed by verified finished status. It must not infer completion from:
+
+- absence from the current feed;
+- an empty or partial feed response;
+- missing score/status fields;
+- an ambiguous player or tournament match;
+- a transient request or parsing failure.
+
+If the feed cannot be fetched or parsed safely, cleanup must stop without deleting rows.
+
+## Data source and coverage limitations
+
+The adapter uses the Skyfair247 all-events endpoint:
+
+`https://sky.api247.live/api8/getskyfairallevents/2`
+
+The parser currently maps observed fields including `runnerName1`, `runnerName2`, and `CompetionName`, plus score, in-play, market-visibility, and start-time fields when present. It filters invalid identities and rows for which all supplied supported market flags are false. Older payloads without market flags remain parseable.
+
+Parsing the endpoint response does not prove that it contains every competition, every ITF match, or every match visible on the Skyfair247 website. Full-site and ITF coverage remain unproven until representative website listings are systematically compared with the feed.
+
+## Workflow coordination and persistence
+
+- Resource A is the monitor and persists only its Telegram alert-delivery state.
+- Resource B is the sole writer of the master watchlist and both resource manifests.
+- Resource A and Resource B use separate concurrency groups to avoid competing writes.
+- Resource A queues Resource B after a successful monitoring cycle, and then queues its next monitoring cycle. Resource B also has a scheduled fallback run.
+- Push/rebase conflicts must fail visibly and be retried safely. Never force-push over another workflow's changes.
+
+GitHub Actions queue and startup latency mean polling cadence is not a guaranteed notification SLA.
+
+## Required secrets
+
+Store these only as GitHub Actions repository secrets:
+
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+
+Never put secret values in source files, workflow logs, README text, commits, or issue comments.
+
+## Operational checklist
+
+When checking whether the system is healthy, verify each layer independently:
+
+1. **Source fetch:** latest run fetched a non-empty, structurally valid Skyfair247 response. A legitimate zero-match board must be distinguishable from a failed/blocked/partial fetch.
+2. **Count:** read `SKYFAIR_CURRENT_FEED_MATCH_COUNT` from that successful run. Do not count `Matches.txt` rows as the current feed count.
+3. **Retention:** confirm missing feed rows were retained and no rows were deleted merely due to absence.
+4. **Cleanup:** inspect Resource B's verified-finished candidate and removal logs; every deletion must map to an exact tournament/player identity.
+5. **Parity:** verify Resource A, Resource B, and `Matches.txt` have matching identities and hashes after Resource B completes.
+6. **Alert decision:** inspect raw payload diagnostics and the deciding-set decision for any missed alert. Do not relax score parsing without a real captured payload and a regression test.
+7. **Delivery:** distinguish alert eligibility, Telegram API acceptance, persisted sent-state, and actual iPhone notification receipt.
+
+## Regression coverage
+
+The test suite should continue to cover at least:
+
+- current feed count versus retained watchlist count;
+- empty and failed feed behavior;
+- transiently absent matches retained;
+- newly discovered matches added;
+- explicitly finished matches excluded from new discovery;
+- exact finished-match cleanup only;
+- duplicate and ambiguous identities rejected or retained safely;
+- best-of-three transition cases (1–0, 1–1 between sets, 1–1 with third-set 0–0, third set underway, and completed);
+- malformed/unknown score handling;
+- Telegram delivery-state persistence only after API acceptance;
+- concurrent Resource A/Resource B workflow writes and retry behavior.
+
+A passing test suite validates tested code paths only; it does not prove upstream feed completeness, live alert latency, or device notification delivery.
