@@ -164,17 +164,10 @@ def parse_live_rows(rows):
         print("SKYFAIR_RAW_ROW_DIAG", json.dumps(diag, ensure_ascii=False, sort_keys=True, default=str))
         if identity_problem:
             continue
-        # The all-events endpoint also contains fixtures with no visible Skyfair
-        # sportsbook/fancy market. The website's Live & Upcoming board is market-
-        # backed; exclude rows only when the API explicitly supplies these flags
-        # and every supported market flag is false. Keep compatibility with older
-        # feed schemas that do not expose any market flags.
-        if market_flags_present and not market_flags_true:
-            print("SKYFAIR_RAW_ROW_DIAG", json.dumps({
-                **diag, "outcome": "SKIPPED_NO_VISIBLE_MARKET",
-                "reason": "all_market_flags_false",
-            }, ensure_ascii=False, sort_keys=True, default=str))
-            continue
+        # Market visibility is diagnostic only. The all-events endpoint can
+        # contain valid current-board tennis fixtures before markets are exposed.
+        # Do not drop a valid match solely because all market flags are false;
+        # this count tracks tennis events, not only currently marketable events.
         raw_score = str(row.get("score") or "").strip()
         score_match = LIVE_SCORE_RE.fullmatch(raw_score)
         sets = None
