@@ -43,6 +43,7 @@ jobs:
       - name: Remove and audit only explicitly finished matches
         run: python resource_b/cleanup_completed_matches.py
       - name: Refresh master watchlist with current non-finished feed matches
+        id: refresh
         run: python refresh_watchlist.py
       - name: Rebuild and validate Resource A/B manifests
         run: python match_processing.py
@@ -70,3 +71,22 @@ jobs:
           git commit -m "Remove explicitly finished Skyfair247 matches"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
+
+      - name: Publish final authoritative active-match count
+        if: success()
+        env:
+          ACTIVE_MATCHES: ${{ steps.refresh.outputs.active_matches }}
+          SNAPSHOT_UTC: ${{ steps.refresh.outputs.snapshot_utc }}
+        run: |
+          test -n "$ACTIVE_MATCHES"
+          test -n "$SNAPSHOT_UTC"
+          echo "SKYFAIR_ACTIVE_MATCHES_LEFT $ACTIVE_MATCHES"
+          echo "SKYFAIR_COUNT_SNAPSHOT_UTC $SNAPSHOT_UTC"
+          echo "SKYFAIR_COUNT_SOURCE fresh_skyfair247_api_snapshot_non_finished"
+          {
+            echo "## Final authoritative active-match count"
+            echo "- Active matches left: **$ACTIVE_MATCHES**"
+            echo "- Snapshot time (UTC): `$SNAPSHOT_UTC`"
+            echo "- Source: fresh Skyfair247 non-finished feed snapshot"
+            echo "- This is not the retained master-watchlist count."
+          } >> "$GITHUB_STEP_SUMMARY"
