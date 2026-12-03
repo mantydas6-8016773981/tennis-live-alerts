@@ -47,7 +47,7 @@ A successful workflow or Telegram API acceptance does not by itself prove that a
 - Resource B workflow run #405 completed successfully after restoration: the live feed returned 24 matches, the master watchlist remained at 25, zero matches were verified finished, and zero were deleted. The one watchlist entry absent from that feed snapshot was retained.
 - The resource compiler workflow run #63 completed successfully after the two omitted matches were restored, rebuilding both manifests from the 25-entry master list.
 - The revised integrity audit workflow run #64 completed successfully after the writer workflow. It verified the master/resource identity and manifest consistency.
-- Resource A run #579 completed its 220-second monitor but failed while persisting because Resource A and Resource B had both modified the master list/manifests. The workflow has since been changed so Resource A persists only alert state and dispatches Resource B for list refresh; the next Resource A run on this revised workflow is pending verification.
+- Resource A run #579 completed its 220-second monitor but failed while persisting because Resource A and Resource B had both modified the master list/manifests. The workflow has since been changed so Resource A persists only alert state and dispatches Resource B for list refresh. Run #580 is still using the previous workflow revision; run #581 is queued on the revised workflow and is the first run that can verify the new writer separation.
 
 ## Secrets and repository visibility
 
