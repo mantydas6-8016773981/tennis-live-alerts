@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "745a696ea877f532641fc547f40a29b0ce9e606f474decdcec06eede3cc81ee5",
-  "match_count": 28,
+  "master_sha256": "4408dd92dfd529dea1ef6513438cb745945d39a64e18053a9bbf3f0524611dfa",
+  "match_count": 27,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -50,7 +50,6 @@
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
         "0bb52773e8e684d9691bd7214336b0ed10a56f220a9142109a2af31875f138fa",
-        "6b03824675c96d38b7dd82166e018ab79abaec2cac5917b92864495de3f79740",
         "ae9103189ba4aeab2b0ccb31bcf7d0b8a3853fcea50d58aa66eb22f4a098f361",
         "f8a67af85269aa51047f94a20dc80101df6ae3e1cb869f88e13e4494c033bd30"
       ]
@@ -813,51 +812,6 @@
         "player_names": [
           "Daniel Siniakov",
           "Matthew William Donald"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "6b03824675c96d38b7dd82166e018ab79abaec2cac5917b92864495de3f79740",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Kenta   Miyoshi",
-      "player2": "Gavin Young",
-      "identity_key": [
-        "gavin young",
-        "kenta miyoshi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Kenta   Miyoshi",
-          "Gavin Young"
         ],
         "require_unique_match": true
       },

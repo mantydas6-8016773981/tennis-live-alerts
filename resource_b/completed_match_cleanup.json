@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "745a696ea877f532641fc547f40a29b0ce9e606f474decdcec06eede3cc81ee5",
-  "match_count": 28,
+  "master_sha256": "4408dd92dfd529dea1ef6513438cb745945d39a64e18053a9bbf3f0524611dfa",
+  "match_count": 27,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -50,7 +50,6 @@
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
         "0bb52773e8e684d9691bd7214336b0ed10a56f220a9142109a2af31875f138fa",
-        "6b03824675c96d38b7dd82166e018ab79abaec2cac5917b92864495de3f79740",
         "ae9103189ba4aeab2b0ccb31bcf7d0b8a3853fcea50d58aa66eb22f4a098f361",
         "f8a67af85269aa51047f94a20dc80101df6ae3e1cb869f88e13e4494c033bd30"
       ]
@@ -589,37 +588,6 @@
         "competitor_names": [
           "Daniel Siniakov",
           "Matthew William Donald"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "6b03824675c96d38b7dd82166e018ab79abaec2cac5917b92864495de3f79740",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Kenta   Miyoshi",
-      "competitor_b": "Gavin Young",
-      "identity_key": [
-        "gavin young",
-        "kenta miyoshi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Kenta   Miyoshi",
-          "Gavin Young"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
