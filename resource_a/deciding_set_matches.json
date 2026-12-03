@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "ed02a6e3db5e61a2cc1683807651fd4c07f9db442a8a0100ea1fde807402f715",
-  "match_count": 31,
+  "master_sha256": "1e8c78bbaa4a98f88e86cd97ff4184501bafeb07bf7d4e6e5c9a5b30572f60c6",
+  "match_count": 34,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -73,6 +73,9 @@
     {
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
+        "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
+        "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114",
+        "b0c8f3ce21852a7c50e19aff1f5ffa70028b77c1014d8049b17f8d5acfbb913a",
         "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105"
       ]
     }
@@ -1429,6 +1432,51 @@
       }
     },
     {
+      "match_id": "b0c8f3ce21852a7c50e19aff1f5ffa70028b77c1014d8049b17f8d5acfbb913a",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "player1": "Diletta Cherubini",
+      "player2": "Darja Semenistaja",
+      "identity_key": [
+        "darja semenistaja",
+        "diletta cherubini"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Diletta Cherubini",
+          "Darja Semenistaja"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105",
       "tournament_name": "WTA Quito 2026",
       "tournament_group": "WTA Quito 2026",
@@ -1446,6 +1494,96 @@
         "player_names": [
           "Julia Riera",
           "Ipek Oz"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "player1": "Laura Pigossi",
+      "player2": "Marie Vogt",
+      "identity_key": [
+        "laura pigossi",
+        "marie vogt"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Laura Pigossi",
+          "Marie Vogt"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "player1": "Valeriya Strakhova",
+      "player2": "Anastasia Zolotareva",
+      "identity_key": [
+        "anastasia zolotareva",
+        "valeriya strakhova"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Valeriya Strakhova",
+          "Anastasia Zolotareva"
         ],
         "require_unique_match": true
       },
