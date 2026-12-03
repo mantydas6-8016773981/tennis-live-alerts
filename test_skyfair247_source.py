@@ -51,7 +51,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
 
-    def test_all_events_rows_without_any_visible_market_are_excluded(self):
+    def test_valid_current_board_rows_are_counted_even_without_visible_markets(self):
         rows = [
             {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
              "eventId":"market-yes","isInPlay":1,"score":"(1) 0 - 0 (1)",
@@ -67,7 +67,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         ]
         matches = parse_live_rows(rows)
         self.assertEqual([m.source_event_id for m in matches],
-                         ["market-yes", "market-mixed"])
+                         ["market-yes", "market-no", "market-mixed"])
 
     def test_legacy_rows_without_market_flags_remain_parseable(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
