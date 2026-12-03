@@ -208,7 +208,7 @@ def load_resource_matches(resource, master_path="RetainedMatches.txt"):
             if item.get("lookup", {}).get("tournament_name", "") != (item.get("tournament_name") or ""):
                 raise ValueError("Compiled tournament lookup does not match its master identity.")
         if actual != expected:
-            raise ValueError("Resource manifest identities/order differ from Matches.txt.")
+            raise ValueError("Resource manifest identities/order differ from RetainedMatches.txt.")
         return document
 
     a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair247")
