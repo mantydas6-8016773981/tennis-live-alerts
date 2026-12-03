@@ -1,6 +1,8 @@
 """Skyfair247 live tennis feed adapter plus strict snapshot parser."""
 from __future__ import annotations
 from dataclasses import dataclass, field
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
 import hashlib
 import json
 import re
@@ -102,6 +104,11 @@ def parse_skyfair_lines(lines):
         matches.append(SkyfairMatch(p1, p2, status, sets, set_scores, tournament, key))
     return matches
 
+def _current_board_date():
+    """Skyfair's displayed market times are aligned to the India board date."""
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date()
+
+
 def parse_live_rows(rows):
     """Convert Skyfair's public tennisData rows. Unknown score formats fail closed."""
     if not isinstance(rows, list):
@@ -188,13 +195,35 @@ def parse_live_rows(rows):
             "SET_3", "DECIDING", "DECIDING_SET", "INPLAY"
         }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
+        # A non-zero current-game score is live evidence even when Skyfair's
+        # isInPlay flag briefly lags behind the displayed scoreboard.
+        score_progress = bool(score_match and (
+            int(score_match.group(2)) > 0 or int(score_match.group(3)) > 0
+        ))
         # Skyfair also sets isInPlay for markets that are merely about to start.
-        # Require an actual score payload before treating that flag as a live-match signal.
-        live_signal = bool(live_labels) or (in_play and bool(score_match))
+        # Keep a blank-score "Starting in..." fixture active, not live.
+        live_signal = bool(live_labels) or (in_play and bool(score_match)) or score_progress
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
-        status = ("deciding_set" if explicit_set_three and sets == (1, 1)
+
+        # The all-events endpoint also contains next-day fixtures that are not
+        # on the current Live & Upcoming board. Keep current India-board-day
+        # fixtures, plus genuinely live/finished score rows across date rollover.
+        raw_start = str(row.get("marketStartTime") or "").strip()
+        try:
+            start_date = datetime.strptime(raw_start, "%Y-%m-%d %H:%M").date() if raw_start else None
+        except ValueError:
+            start_date = None
+        if start_date is not None and start_date != _current_board_date() and not live_signal:
+            print("SKYFAIR_RAW_ROW_DIAG", json.dumps({
+                **diag, "outcome": "SKIPPED_OUTSIDE_CURRENT_BOARD_DAY",
+                "reason": "market_start_date_not_current_board_day",
+                "market_start_time": raw_start,
+            }, ensure_ascii=False, sort_keys=True, default=str))
+            continue
+
+        status = ("finished" if terminal_score
+                  else "deciding_set" if explicit_set_three and sets == (1, 1)
                   else "live" if live_signal
-                  else "finished" if terminal_score
                   else "active")
         key = _stable_event_key(tournament, p1, p2)
         if key in seen:
