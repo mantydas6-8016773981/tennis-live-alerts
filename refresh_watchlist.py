@@ -31,7 +31,7 @@ def _format_rows(rows):
         for p1, p2 in sorted(grouped[tournament], key=lambda pair: (pair[0].casefold(), pair[1].casefold())):
             lines.append(f"{p1} | {p2}")
         lines.append("")
-    return "\\n".join(lines).rstrip() + ("\\n" if lines else "")
+    return "\n".join(lines).rstrip() + ("\n" if lines else "")
 
 
 def build_master_text(board, allow_empty=False):
