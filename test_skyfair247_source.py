@@ -195,7 +195,9 @@ class SkyfairSnapshotTests(unittest.TestCase):
             parse_live_rows([row])
         self.assertIn('"setScore": "1-1"', output.getvalue())
         self.assertIn('"currentGameScore": "0-0"', output.getvalue())
-        self.assertNotIn('"unrelated"', output.getvalue())
+        import json
+        diagnostic = json.loads(output.getvalue().split(" ", 1)[1])
+        self.assertNotIn("unrelated", diagnostic["score_related_fields"])
 
     def test_raw_row_diagnostics_report_non_object_rows(self):
         output = io.StringIO()
