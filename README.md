@@ -29,8 +29,9 @@ The refresh regression tests cover:
 
 ## Monitoring behavior
 
-- **Resource A:** deciding-set Telegram alerts for best-of-three matches when the score reaches 1–1 sets and the third set has started, including a 0–0 third-set score. The workflow polls for 220 seconds at 10-second intervals, then requests its next run after success. It also has a five-minute scheduled recovery cadence.
-- **Resource B:** scheduled cleanup at `4-49/15 * * * *` (minutes 4, 19, 34, and 49 each hour). It removes only explicitly verified finished matches.
+- **Resource A:** deciding-set Telegram alerts for best-of-three matches when the score reaches 1–1 sets and the third set has started, including a 0–0 third-set score. It polls for 220 seconds at 10-second intervals, persists only Telegram alert state, requests a Resource B refresh after success, and then queues its next monitor cycle. It also has a five-minute scheduled recovery cadence.
+- **Resource B:** the sole writer of `Matches.txt` and the cleanup audit; it rebuilds both resource manifests. It is dispatched after successful Resource A cycles and also runs on `4-49/15 * * * *` (minutes 4, 19, 34, and 49 each hour) as a fallback. It removes only explicitly verified finished matches.
+- The standalone resource compiler shares Resource B's `skyfair247-watchlist-writer` concurrency group. Resource A uses a separate monitoring group and no longer commits the master list or manifests, preventing cross-workflow write conflicts.
 - GitHub Actions queue and startup delays mean this is best-effort monitoring, not an exact five-minute alert SLA or an always-on service.
 - Resource A and Resource B use separate concurrency groups by design. Their commits use pull/rebase before push; a conflicting update can still fail and must be retried rather than force-pushed.
 
@@ -46,7 +47,7 @@ A successful workflow or Telegram API acceptance does not by itself prove that a
 - Resource B workflow run #405 completed successfully after restoration: the live feed returned 24 matches, the master watchlist remained at 25, zero matches were verified finished, and zero were deleted. The one watchlist entry absent from that feed snapshot was retained.
 - The resource compiler workflow run #63 completed successfully after the two omitted matches were restored, rebuilding both manifests from the 25-entry master list.
 - The revised integrity audit workflow run #64 completed successfully after the writer workflow. It verified the master/resource identity and manifest consistency.
-- Resource A run #579 passed its tests and watchlist-refresh steps, but was still monitoring when this audit was recorded. It started from the pre-restoration 23-entry checkout; a completed Resource A cycle using the restored 25-entry list is still required before claiming end-to-end alert verification.
+- Resource A run #579 completed its 220-second monitor but failed while persisting because Resource A and Resource B had both modified the master list/manifests. The workflow has since been changed so Resource A persists only alert state and dispatches Resource B for list refresh; the next Resource A run on this revised workflow is pending verification.
 
 ## Secrets and repository visibility
 
