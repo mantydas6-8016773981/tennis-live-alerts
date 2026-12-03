@@ -1,6 +1,6 @@
 # Matches.txt format
 
-`Matches.txt` is the single master watchlist. It compiles into separate Resource A and Resource B inputs, both labeled for Skyfair247.
+`Matches.txt` is the latest current Skyfair247 feed snapshot. `RetainedMatches.txt` is the durable master watchlist compiled into Resource A and Resource B inputs.
 
 ## Preferred format
 ```text
@@ -24,7 +24,7 @@ Tournament names are mandatory for new matches. Blank lines and comment lines be
 - The same pair may appear in different tournaments.
 - Duplicate entries within the same tournament are rejected.
 - Tournament names are never inferred from player names.
-- New batches are submitted through `NewMatches.txt` and archived before processing.
+- New batches are submitted through `NewMatches.txt` and archived before processing. Resource B removes rows only from `RetainedMatches.txt` after exact finished-result verification.
 
 ## Provider status
 Both compiled resource files are prepared for Skyfair247. Alerting and automatic cleanup remain paused until Skyfair247 live set scores and explicit completed winners are verified. Never infer either from odds.
