@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a343b0f2aaceee6d8db3e78001a2c8b99cf438988d368632f6cec18b32c3f37c",
-  "match_count": 26,
+  "master_sha256": "4408dd92dfd529dea1ef6513438cb745945d39a64e18053a9bbf3f0524611dfa",
+  "match_count": 27,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -58,6 +58,7 @@
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "000c820e70a5fd1d5eaf90c46d24c71d57baf128e5100906061ced51917539a4",
+        "14448888fa8d7a154a971e02216c639002f745f468d292ea03052ac1da74ece9",
         "2fc50011a53f0d49733345addfbc348b07ef83520bbf7512642ec86bb2ece404"
       ]
     },
@@ -946,6 +947,51 @@
         "player_names": [
           "Katarina Zavatska",
           "Clara Burel"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "14448888fa8d7a154a971e02216c639002f745f468d292ea03052ac1da74ece9",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Oceane Dodin",
+      "player2": "Mina Hodzic",
+      "identity_key": [
+        "mina hodzic",
+        "oceane dodin"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Oceane Dodin",
+          "Mina Hodzic"
         ],
         "require_unique_match": true
       },
