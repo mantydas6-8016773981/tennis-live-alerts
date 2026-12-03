@@ -51,6 +51,29 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_confirmed_finished(live))
         self.assertTrue(is_confirmed_finished(done))
 
+    def test_all_events_rows_without_any_visible_market_are_excluded(self):
+        rows = [
+            {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+             "eventId":"market-yes","isInPlay":1,"score":"(1) 0 - 0 (1)",
+             "hasSportsBookMarkets":True},
+            {"runnerName1":"C Player","runnerName2":"D Player","CompetionName":"ATP Test",
+             "eventId":"market-no","isInPlay":0,"score":"",
+             "hasSportsBookMarkets":False,"hasBookMakerMarkets":False,
+             "hasFancyBetMarkets":False,"hasInPlayBookMakerMarkets":False,
+             "hasInPlayFancyBetMarkets":False},
+            {"runnerName1":"E Player","runnerName2":"F Player","CompetionName":"ATP Test",
+             "eventId":"market-mixed","isInPlay":0,"score":"",
+             "hasSportsBookMarkets":False,"hasFancyBetMarkets":True},
+        ]
+        matches = parse_live_rows(rows)
+        self.assertEqual([m.source_event_id for m in matches],
+                         ["market-yes", "market-mixed"])
+
+    def test_legacy_rows_without_market_flags_remain_parseable(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"legacy-market-schema","isInPlay":0,"score":""}
+        self.assertEqual(len(parse_live_rows([row])), 1)
+
     def test_in_play_flag_without_score_is_not_treated_as_live(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
                "eventId":"empty-score-inplay","isInPlay":True,"score":""}
