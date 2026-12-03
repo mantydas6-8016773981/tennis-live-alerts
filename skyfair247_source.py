@@ -221,9 +221,10 @@ def parse_live_rows(rows):
             }, ensure_ascii=False, sort_keys=True, default=str))
             continue
 
-        status = ("finished" if terminal_score
+        status = ("finished" if terminal_score and not in_play and not live_labels
                   else "deciding_set" if explicit_set_three and sets == (1, 1)
                   else "live" if live_signal
+                  else "finished" if terminal_score
                   else "active")
         key = _stable_event_key(tournament, p1, p2)
         if key in seen:
