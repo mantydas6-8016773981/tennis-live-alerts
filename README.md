@@ -12,26 +12,30 @@ There are separate lists and their counts must never be substituted for one anot
 
 - **User-submitted batch remaining:** count only matches from the specific batch the user supplied, minus matches whose scheduled time has passed or whose completion is verified. Never add provider-discovered matches. The Dec 2, 2026 submitted batch is audited in [the submitted match-list report](audits/submitted-match-list-2026-12-02.md): 12 submitted, 0 still scheduled in the future as of Dec 4, 9 final results independently located, and 3 result checks unresolved. The machine-readable ledger is `audits/submitted_batches.json`; `audit_submitted_batches.py` validates IDs, duplicate player pairs, dates, result statuses, and expected total. Date-only entries are evaluated using Asia/Kolkata and are reported separately as future dates, today with unknown time, or past dates.
 - **Current Skyfair247 feed count:** valid, non-finished matches in the latest successfully fetched provider snapshot. This is a provider-feed count only; it is not the count remaining from a user-submitted batch.
-- **Retained watchlist count:** rows in `RetainedMatches.txt`. This is a monitoring-coverage count, not the current feed count or a submitted-batch count.
+- **Active monitoring count:** rows in `Matches.txt` and `RetainedMatches.txt`. After a successful non-empty refresh these files must contain the same exact tournament/player identities as the current feed, and Resource A/B manifests must match them.
+- **Quarantined count:** rows in `resource_b/unmatched_watchlist.json` that were previously retained but are absent from the latest feed. They are preserved for recovery, but are not currently active monitoring entries. If an exact tournament/player identity reappears in the feed, it is automatically reactivated.
 
 When the user asks how many remain from their submitted list, use the dated submitted-batch audit or the exact batch baseline—not `Matches.txt`, `RetainedMatches.txt`, or the provider feed. If the batch identity cannot be established, report the count as unavailable rather than guessing.
 
 The refresh script reports these separately:
 
-- `SKYFAIR_CURRENT_FEED_MATCH_COUNT` — current source count.
-- `SKYFAIR_WATCHLIST_RETAINED_MATCHES` — retained watchlist count.
-- `SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES` — compatibility diagnostic for current source count.
+- `SKYFAIR_ACTIVE_MATCHES_LEFT` — authoritative current feed count.
+- `SKYFAIR_WATCHLIST_RETAINED_MATCHES` — active watchlist count; must equal the current feed count.
+- `SKYFAIR_WATCHLIST_QUARANTINED_MATCHES` — preserved feed-absent rows, excluded from active monitoring.
+- `SKYFAIR_ACTIVE_COUNT_PARITY` — must report PASS only when feed, active watchlist, and Resource A/B counts agree.
 
 The return value of `refresh_watchlist.refresh()` is the current source count, not the retained watchlist count. A count is only current as of the timestamp of its successful source fetch. If the fetch fails, the count must be treated as unavailable—not replaced with the retained watchlist count or a previous snapshot.
 
 ## Source and cleanup rules
 
 - Skyfair247's successfully fetched Live/Upcoming snapshot is the source for the current count.
-- Refresh writes the latest eligible feed snapshot to `Matches.txt` and adds newly discovered eligible matches to `RetainedMatches.txt`.
-- A row missing from one feed response is **not** proof that the match is finished. It remains in `RetainedMatches.txt` to protect against partial responses, temporary omissions, or market-visibility changes.
+- Refresh writes the latest eligible non-finished feed snapshot to both `Matches.txt` and the active `RetainedMatches.txt`.
+- A row missing from a successful non-empty feed snapshot is **not** marked finished or deleted from history. It is moved to `resource_b/unmatched_watchlist.json` as feed-absent and excluded from active monitoring until it reappears.
+- An empty or failed feed snapshot fails closed and cannot clear either active list.
 - Resource B is the only workflow permitted to remove rows from `RetainedMatches.txt`.
-- Resource B removes a row only when the feed explicitly and reliably identifies it as finished and the exact tournament/player identity maps to exactly one watchlist entry.
-- Unknown, ambiguous, conflicting, unmatched, or absent rows are kept.
+- Resource B removes a row from the active watchlist only when the feed explicitly and reliably identifies it as finished and the exact tournament/player identity maps to exactly one active entry.
+- Feed-absent rows are quarantined, not declared finished or erased; reappearing identities are automatically reactivated.
+- Unknown, ambiguous, conflicting, or malformed rows fail closed.
 - Resource A and Resource B manifests must remain in identity parity with `RetainedMatches.txt`. A mismatch must fail visibly; do not silently report a healthy state.
 
 ## Resource A: deciding-set alerts
@@ -88,8 +92,8 @@ Never put secret values in source files, workflow logs, README text, commits, or
 When checking whether the system is healthy, verify each layer independently:
 
 1. **Source fetch:** latest run fetched a non-empty, structurally valid Skyfair247 response. A legitimate zero-match board must be distinguishable from a failed/blocked/partial fetch.
-2. **Count:** read `SKYFAIR_CURRENT_FEED_MATCH_COUNT` from that successful run. `Matches.txt` is the current feed snapshot. `RetainedMatches.txt` is the separate durable watchlist; do not use its row count as the active-feed count.
-3. **Retention:** confirm missing feed rows were retained and no rows were deleted merely due to absence.
+2. **Count:** read `SKYFAIR_ACTIVE_MATCHES_LEFT` from that successful run. Verify exact identity parity across `Matches.txt`, `RetainedMatches.txt`, and both Resource A/B manifests.
+3. **Quarantine:** inspect `resource_b/unmatched_watchlist.json`; feed-absent rows are preserved there and must not be counted as active until they reappear.
 4. **Cleanup:** inspect Resource B's verified-finished candidate and removal logs; every deletion must map to an exact tournament/player identity.
 5. **Parity:** verify Resource A, Resource B, and `Matches.txt` have matching identities and hashes after Resource B completes.
 6. **Alert decision:** inspect raw payload diagnostics and the deciding-set decision for any missed alert. Do not relax score parsing without a real captured payload and a regression test.
@@ -99,9 +103,10 @@ When checking whether the system is healthy, verify each layer independently:
 
 The test suite should continue to cover at least:
 
-- current feed count versus retained watchlist count;
-- empty and failed feed behavior;
-- transiently absent matches retained;
+- current feed, active watchlist, and Resource A/B identity parity;
+- empty and failed feed behavior preserving the last valid active state;
+- feed-absent matches quarantined without being marked completed;
+- quarantined matches automatically reactivated when they reappear;
 - newly discovered matches added;
 - explicitly finished matches excluded from new discovery;
 - exact finished-match cleanup only;
