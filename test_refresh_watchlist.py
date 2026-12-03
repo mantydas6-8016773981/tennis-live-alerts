@@ -25,48 +25,52 @@ class RefreshWatchlistTests(unittest.TestCase):
         self.assertIn("Player C | Player D", text)
         self.assertNotIn("Finished A", text)
 
-    def test_empty_feed_can_produce_empty_authoritative_snapshot(self):
+    def test_empty_feed_does_not_erase_existing_watchlist(self):
         self.assertEqual(build_master_text([], allow_empty=True), "")
         existing = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
-        replaced, retained, added, removed = replace_master_text(existing, "")
-        self.assertEqual(replaced, "")
-        self.assertEqual((retained, added, removed), (0, 0, 1))
+        merged, retained, added, removed = replace_master_text(existing, "")
+        self.assertEqual(merged, existing)
+        self.assertEqual((retained, added, removed), (0, 0, 0))
 
-    def test_refresh_removes_every_match_absent_from_latest_source_snapshot(self):
+    def test_refresh_adds_new_matches_but_keeps_rows_missing_from_feed(self):
         existing = (
             "=== ITF M15 Example ===\n"
             "Live Match One | Live Match Two\n"
-            "Stale Match One | Stale Match Two\n"
+            "Temporarily Missing One | Temporarily Missing Two\n"
         )
         incoming = (
             "=== ITF M15 Example ===\n"
             "Live Match One | Live Match Two\n"
             "New Match One | New Match Two\n"
         )
-        replaced, retained, added, removed = replace_master_text(existing, incoming)
-        self.assertIn("Live Match One | Live Match Two", replaced)
-        self.assertIn("New Match One | New Match Two", replaced)
-        self.assertNotIn("Stale Match One | Stale Match Two", replaced)
-        self.assertEqual((retained, added, removed), (1, 1, 1))
+        merged, retained, added, removed = replace_master_text(existing, incoming)
+        self.assertIn("Live Match One | Live Match Two", merged)
+        self.assertIn("New Match One | New Match Two", merged)
+        self.assertIn("Temporarily Missing One | Temporarily Missing Two", merged)
+        self.assertEqual((retained, added, removed), (1, 1, 0))
 
-    def test_source_snapshot_replaces_all_tournaments_and_player_pairs(self):
+    def test_merge_preserves_old_tournaments_and_adds_new_tournaments(self):
         existing = "=== Old Tournament ===\nOld Player A | Old Player B\n"
         incoming = "=== Current Tournament ===\nCurrent Player A | Current Player B\n"
-        replaced, retained, added, removed = replace_master_text(existing, incoming)
-        self.assertNotIn("Old Tournament", replaced)
-        self.assertIn("Current Tournament", replaced)
-        self.assertEqual((retained, added, removed), (0, 1, 1))
+        merged, retained, added, removed = replace_master_text(existing, incoming)
+        self.assertIn("Old Tournament", merged)
+        self.assertIn("Current Tournament", merged)
+        self.assertEqual((retained, added, removed), (0, 1, 0))
 
-    def test_refresh_does_not_erase_existing_watchlist_on_zero_eligible_rows(self):
+    def test_full_refresh_with_empty_feed_preserves_master_file(self):
+        import refresh_watchlist
+
         with tempfile.TemporaryDirectory() as folder:
             master = Path(folder) / "Matches.txt"
             original = "=== ITF M15 Example ===\nPlayer One | Player Two\n"
             master.write_text(original, encoding="utf-8")
-            with patch("refresh_watchlist.MASTER_PATH", master), \\
-                 patch("refresh_watchlist.fetch_live_board", return_value=[]):
-                with self.assertRaisesRegex(RuntimeError, "zero eligible matches"):
-                    from refresh_watchlist import refresh
-                    refresh()
+            manifest = [{"match_count": 1, "tournament_groups": [{"tournament_name": "ITF M15 Example"}]}]
+            with patch.object(refresh_watchlist, "MASTER_PATH", master), \
+                 patch.object(refresh_watchlist, "fetch_live_board", return_value=[]), \
+                 patch.object(refresh_watchlist, "archive_incoming_batch"), \
+                 patch.object(refresh_watchlist, "compile_match_outputs", return_value=manifest), \
+                 patch.object(refresh_watchlist, "load_resource_matches", return_value=[{"match_id": "kept"}]):
+                self.assertEqual(refresh_watchlist.refresh(), 1)
             self.assertEqual(master.read_text(encoding="utf-8"), original)
 
     def test_duplicate_tournament_pair_fails_closed(self):
