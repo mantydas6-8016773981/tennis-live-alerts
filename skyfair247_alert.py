@@ -155,6 +155,12 @@ def _raw_status_filter(row, parsed_status=""):
             return True, f"accepted:{label}"
     if parsed_status in {"live", "deciding_set"}:
         return True, f"accepted:parsed_{parsed_status}"
+    # A blank-score row with a valid market start time is an upcoming fixture,
+    # not a malformed/unknown status. It remains eligible for matching and
+    # must not be reported as a status-gate failure in coverage diagnostics.
+    market_start = str(row.get("marketStartTime") or "").strip()
+    if parsed_status == "active" and market_start:
+        return True, "accepted:scheduled_market"
     return False, f"unexpected_status:{'|'.join(labels) or 'EMPTY'}"
 
 
