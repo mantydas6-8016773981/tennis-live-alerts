@@ -65,18 +65,27 @@ def build_master_text(board, allow_empty=False):
 
 
 def replace_master_text(existing_content, incoming_content):
-    """Replace historical identities with exactly the latest Skyfair snapshot."""
+    """Merge newly discovered Skyfair rows; absence is never proof of completion."""
     existing_rows = parse_rows(str(existing_content or "").splitlines(), source_name="existing Matches.txt") if str(existing_content or "").strip() else []
     current_rows = parse_rows(str(incoming_content or "").splitlines(), source_name="current Skyfair snapshot") if str(incoming_content or "").strip() else []
 
-    existing_ids = {(row["tournament_key"], row["key"]) for row in existing_rows}
-    current_ids = {(row["tournament_key"], row["key"]) for row in current_rows}
-    added = len(current_ids - existing_ids)
-    removed = len(existing_ids - current_ids)
-    retained = len(existing_ids & current_ids)
+    existing_by_id = {
+        (row["tournament_key"], row["key"]): row
+        for row in existing_rows
+    }
+    current_by_id = {
+        (row["tournament_key"], row["key"]): row
+        for row in current_rows
+    }
+    retained = len(existing_by_id.keys() & current_by_id.keys())
+    added = len(current_by_id.keys() - existing_by_id.keys())
 
-    # Reformat only current source rows. No historical or third-party rows survive.
-    return _format_rows(current_rows), retained, added, removed
+    # Preserve every existing watch entry when the live board omits it. A feed
+    # omission may be caused by visibility, market availability, or a partial
+    # response; only Resource B's exact, verified-finished rule may delete it.
+    merged = dict(existing_by_id)
+    merged.update(current_by_id)
+    return _format_rows(list(merged.values())), retained, added, 0
 
 
 def refresh():
@@ -84,15 +93,6 @@ def refresh():
     board = fetch_live_board()
     incoming = build_master_text(board, allow_empty=True)
     existing = MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
-    # A zero-row response can mean a genuinely empty board, but it can also
-    # mean a partial/schema-shifted feed whose rows were all skipped. Never let
-    # that ambiguous snapshot erase a previously populated watchlist.
-    if not incoming and str(existing).strip():
-        raise RuntimeError(
-            "Skyfair snapshot contains zero eligible matches while the master "
-            "watchlist is populated; refusing to erase Matches.txt. Retry on "
-            "the next feed poll and inspect SKYFAIR_RAW_ROW_DIAG records."
-        )
     content, retained, added, removed = replace_master_text(existing, incoming)
 
     archive_incoming_batch(content)
@@ -103,13 +103,15 @@ def refresh():
     if len(alert_rows) != len(cleanup_rows) or len(alert_rows) != alert[0]["match_count"]:
         raise AssertionError("Refreshed Resource A/B coverage does not match the current Skyfair snapshot.")
 
+    current_source_count = len(parse_rows(incoming.splitlines(), source_name="current Skyfair snapshot")) if incoming.strip() else 0
     print("SKYFAIR_WATCHLIST_RETAINED_CURRENT_SOURCE", retained)
     print("SKYFAIR_WATCHLIST_ADDED_FROM_CURRENT_SOURCE", added)
     print("SKYFAIR_WATCHLIST_REMOVED_NOT_IN_CURRENT_SOURCE", removed)
-    print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", len(alert_rows))
+    print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", current_source_count)
+    print("SKYFAIR_WATCHLIST_ACTIVE_WATCHLIST_MATCHES", len(alert_rows))
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")
-    print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live")
+    print("SKYFAIR_WATCHLIST_SOURCE_OF_TRUTH", "skyfair247.live discovery; Resource B verified-finished removal")
     print("SKYFAIR_WATCHLIST_RESOURCE_PARITY", "PASS")
     return len(alert_rows)
 
