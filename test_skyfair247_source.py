@@ -21,6 +21,30 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertTrue(is_deciding_set_started(zero_zero))
         self.assertTrue(is_deciding_set_started(started))
         self.assertTrue(is_deciding_set_started(explicit))
+    def test_deciding_set_transition_matrix(self):
+        first_set_lead = parse_skyfair_lines([
+            "A Player | B Player | live | 1-0 | 6-4 | ATP Test"
+        ])[0]
+        between_sets = parse_skyfair_lines([
+            "A Player | B Player | live | 1-1 | 6-4,3-6 | ATP Test"
+        ])[0]
+        third_set_zero_zero = parse_skyfair_lines([
+            "A Player | B Player | live | 1-1 | 6-4,3-6,0-0 | ATP Test"
+        ])[0]
+        third_set_underway = parse_skyfair_lines([
+            "A Player | B Player | live | 1-1 | 6-4,3-6,2-1 | ATP Test"
+        ])[0]
+        completed = parse_skyfair_lines([
+            "A Player | B Player | finished | 2-1 | 6-4,3-6,6-3 | ATP Test"
+        ])[0]
+
+        self.assertFalse(is_deciding_set_started(first_set_lead))
+        self.assertFalse(is_deciding_set_started(between_sets))
+        self.assertTrue(is_deciding_set_started(third_set_zero_zero))
+        self.assertTrue(is_deciding_set_started(third_set_underway))
+        self.assertFalse(is_deciding_set_started(completed))
+        self.assertTrue(is_confirmed_finished(completed))
+
     def test_finished_is_explicit(self):
         live = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,2-1 | ATP Test"])[0]
         done = parse_skyfair_lines(["A Player | B Player | finished | 2-1 | 6-4,3-6,6-3 | ATP Test"])[0]
