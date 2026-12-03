@@ -1,0 +1,34 @@
+name: Skyfair247 Resource A — Recovery Watchdog
+on:
+  workflow_run:
+    workflows:
+      - Skyfair247 Resource A — Deciding-Set Alerts
+    types:
+      - completed
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: skyfair247-resource-a-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: ${{ github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restart Resource A if no monitor is already running
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          active_ids="$(gh api "repos/$REPO/actions/runs?branch=$BRANCH&per_page=30" --jq '[.workflow_runs[] | select(.name == "Skyfair247 Resource A — Deciding-Set Alerts" and .status == "in_progress") | .id] | .[]' || true)"
+          if [ -n "$active_ids" ]; then
+            echo "RESOURCE_A_RECOVERY_SKIPPED_ACTIVE_RUN $active_ids"
+            exit 0
+          fi
+          echo "RESOURCE_A_RECOVERY_RESTARTING_AFTER_RUN $FAILED_RUN_ID"
+          gh workflow run tennis-alert.yml --repo "$REPO" --ref "$BRANCH"
+          echo "RESOURCE_A_RECOVERY_DISPATCH_REQUESTED"
