@@ -39,6 +39,30 @@ jobs:
                   for line in re.findall(r'.{0,100}(?:data-matches-feed|data-feed|tennis|in-play|sports).{0,180}',page,re.I)[:12]:
                       print("ROUTE_CONTEXT",path,re.sub(r"\s+"," ",line)[:300])
               except Exception as e: print("ROUTE_CHECK",path,"FAILED",type(e).__name__,str(e)[:180])
+          for path in ("/sports?type=2","/in-play"):
+              page_url=urllib.parse.urljoin(BASE,path)
+              try:
+                  page=get(page_url)
+                  attrs=re.findall(r"data-matches-feed=\"([^\"]+)\"",page,re.I)
+                  print("FEED_URLS",path,attrs)
+                  for feed_path in attrs:
+                      feed_url=urllib.parse.urljoin(BASE,feed_path)
+                      try:
+                          req=urllib.request.Request(feed_url,headers={**H,"Referer":page_url,"X-Requested-With":"XMLHttpRequest"})
+                          with urllib.request.urlopen(req,timeout=20) as response:
+                              body=response.read(12000000).decode("utf-8","replace")
+                              print("FEED_RESPONSE",path,"STATUS",response.status,"URL",feed_url,"BYTES",len(body),"CONTENT_TYPE",response.headers.get("Content-Type"))
+                          try:
+                              data=json.loads(body)
+                              print("FEED_JSON_TYPE",type(data).__name__)
+                              if isinstance(data,dict):
+                                  print("FEED_TOP_KEYS",list(data.keys())[:80])
+                                  for key,value in data.items():
+                                      if isinstance(value,list): print("FEED_LIST",key,"COUNT",len(value),"SAMPLE",json.dumps(value[:2],ensure_ascii=False)[:4000])
+                              elif isinstance(data,list): print("FEED_LIST_COUNT",len(data),"SAMPLE",json.dumps(data[:3],ensure_ascii=False)[:5000])
+                          except Exception: print("FEED_BODY_PREVIEW",body[:2500])
+                      except Exception as e: print("FEED_FETCH_FAILED",feed_url,type(e).__name__,str(e)[:240])
+              except Exception as e: print("FEED_PAGE_FAILED",path,type(e).__name__,str(e)[:200])
           for src in re.findall(r'<script[^>]+data-state=["\']([^"\']+)',html,re.I):
               url=urllib.parse.urljoin(BASE,src)
               try:
