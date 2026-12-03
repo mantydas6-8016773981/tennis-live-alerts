@@ -61,6 +61,25 @@ jobs:
           current_count = len(current_rows)
           timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
+          # Submitted batches are counted only from their own ledger, never provider files.
+          import json
+          from datetime import date
+          batch = json.loads(Path("audits/submitted_batches.json").read_text(encoding="utf-8"))
+          entries = batch["entries"]
+          ids = [entry["id"] for entry in entries]
+          if not entries or len(ids) != len(set(ids)):
+              raise SystemExit("ERROR: submitted-batch ledger is empty or has duplicate IDs")
+          if len(entries) != 12:
+              raise SystemExit(f"ERROR: submitted batch baseline changed unexpectedly: {len(entries)}")
+          today = datetime.now(timezone.utc).date()
+          upcoming_submitted = sum(1 for entry in entries if date.fromisoformat(entry["scheduled_date"]) >= today)
+          verified_completed = sum(1 for entry in entries if entry["result_status"].startswith("verified_completed"))
+          unresolved_results = len(entries) - verified_completed
+          print("USER-SUBMITTED BATCH:", batch["batch_id"])
+          print("USER-SUBMITTED TOTAL:", len(entries))
+          print("USER-SUBMITTED STILL SCHEDULED (DATE-BASED):", upcoming_submitted)
+          print("USER-SUBMITTED VERIFIED RESULTS:", verified_completed)
+          print("USER-SUBMITTED UNRESOLVED RESULTS:", unresolved_results)
           print("CURRENT ACTIVE FEED MATCHES:", current_count)
           print("RETAINED WATCHLIST ENTRIES (NOT CURRENT FEED COUNT):", retained_count)
           print("RESOURCE A/B IDENTITY CHECK: PASS")
@@ -71,6 +90,13 @@ jobs:
 
           summary = [
               "# Match List Update Report",
+              "",
+              f"## USER-SUBMITTED BATCH ({batch['batch_id']}): **{len(entries)} total**",
+              "",
+              f"- Still scheduled by date: **{upcoming_submitted}**",
+              f"- Verified completed results: **{verified_completed}**",
+              f"- Result checks unresolved: **{unresolved_results}**",
+              "- Source: audits/submitted_batches.json; never inferred from provider/watchlist files.",
               "",
               f"## CURRENT ACTIVE FEED MATCHES: **{current_count}**",
               "",
