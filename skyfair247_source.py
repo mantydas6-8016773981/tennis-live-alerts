@@ -159,7 +159,9 @@ def parse_live_rows(rows):
             "SET_3", "DECIDING", "DECIDING_SET", "INPLAY"
         }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
-        live_signal = in_play or bool(live_labels)
+        # Skyfair also sets isInPlay for markets that are merely about to start.
+        # Require an actual score payload before treating that flag as a live-match signal.
+        live_signal = bool(live_labels) or (in_play and bool(score_match))
         terminal_score = bool(score_match and sets in ((2, 0), (0, 2), (2, 1), (1, 2)))
         status = ("deciding_set" if explicit_set_three and sets == (1, 1)
                   else "live" if live_signal
