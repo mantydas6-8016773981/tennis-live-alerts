@@ -67,28 +67,38 @@ jobs:
           path: logs/watchlist_diag.jsonl
           if-no-files-found: warn
           retention-days: 14
-      - name: Persist alert state
+      - name: Persist Telegram alert state only
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Persist the exact current Skyfair247.live snapshot and both manifests
-          # alongside alert state so stale historical fixtures do not remain active.
-          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json resource_a/alerted_events.json
+          # Resource B is the sole writer of Matches.txt and both manifests.
+          # Resource A must persist only its delivery state to avoid cross-workflow
+          # commits/rebase conflicts with the Resource B watchlist writer.
+          git add resource_a/alerted_events.json
           if git diff --cached --quiet; then
-            echo "No watchlist, resource-manifest, or alert-state change; no push-back."
+            echo "No Telegram alert-state change; no push-back."
             exit 0
           fi
-          changed="$(git diff --cached --name-only)"
-          while IFS= read -r path; do
-            case "$path" in
-              Matches.txt|resource_a/alerted_events.json|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json) ;;
-              *) echo "Unexpected staged path: $path"; exit 1 ;;
-            esac
-          done <<< "$changed"
-          git commit -m "Persist current Skyfair247 watchlist and alert state"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin HEAD:"$GITHUB_REF_NAME"
+          git commit -m "Persist Telegram deciding-set alert state"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin HEAD:"$GITHUB_REF_NAME"; then
+              echo "RESOURCE_A_ALERT_STATE_PERSISTED"
+              exit 0
+            fi
+            echo "RESOURCE_A_ALERT_STATE_PUSH_RETRY $attempt"
+          done
+          echo "Unable to persist alert state after three push attempts."
+          exit 1
+
+      - name: Queue Resource B watchlist refresh and verified cleanup
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run cleanup-completed-matches.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          echo "RESOURCE_B_REFRESH_DISPATCH_REQUESTED"
 
       - name: Queue next Resource A monitoring cycle
         if: success()
