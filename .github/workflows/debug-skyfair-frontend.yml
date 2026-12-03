@@ -26,13 +26,10 @@ jobs:
                   self.urls = []
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
-                  if tag.lower() == "script":
-                      src = attrs.get("src")
-                      if src:
-                          self.urls.append(urllib.parse.urljoin(BASE, src))
-                  feed = attrs.get("data-matches-feed")
-                  if feed:
-                      self.urls.append("MATCHES_FEED:" + urllib.parse.urljoin(BASE, feed))
+                  if tag.lower() == "script" and attrs.get("src"):
+                      self.urls.append(urllib.parse.urljoin(BASE, attrs["src"]))
+                  if attrs.get("data-matches-feed"):
+                      self.urls.append("MATCHES_FEED:" + urllib.parse.urljoin(BASE, attrs["data-matches-feed"]))
 
           def get(url):
               req = urllib.request.Request(url, headers=HEADERS)
@@ -42,10 +39,13 @@ jobs:
           try:
               html = get(BASE)
               print("FRONTEND_HTML_OK bytes=", len(html))
-              for match in re.finditer(r"data-matches-feed\\s*=\\s*[\"']([^\"']+)", html, re.I):
-                  print("HTML_MATCHES_FEED_ATTR", urllib.parse.urljoin(BASE, match.group(1)))
-              for match in re.finditer(r"matchesFeed|matches-feed|data-matches", html, re.I):
-                  print("HTML_MATCHES_FEED_CONTEXT", re.sub(r"\\s+", " ", html[max(0, match.start()-250):match.end()+400])[:700])
+              for token in ("data-matches-feed", "matchesFeed", "matches-feed", "matches_feed"):
+                  start = 0
+                  while True:
+                      pos = html.find(token, start)
+                      if pos < 0: break
+                      print("HTML_TOKEN_CONTEXT", token, re.sub(r"\s+", " ", html[max(0,pos-300):pos+600])[:900])
+                      start = pos + len(token)
               parser = Scripts()
               parser.feed(html)
               found = list(dict.fromkeys(parser.urls))
@@ -57,39 +57,21 @@ jobs:
               print("MATCHES_FEED_COUNT", len(feeds))
               for feed_url in feeds:
                   try:
-                      req = urllib.request.Request(feed_url, headers=HEADERS)
-                      with urllib.request.urlopen(req, timeout=20) as response:
-                          payload = response.read(8_000_000).decode("utf-8", "replace")
-                          print("MATCHES_FEED_HTTP", response.status, "bytes=", len(payload), "url=", feed_url)
-                      try:
-                          import json
-                          data = json.loads(payload)
-                          print("MATCHES_FEED_ROOT_TYPE", type(data).__name__)
-                          if isinstance(data, dict):
-                              print("MATCHES_FEED_ROOT_KEYS", sorted(data.keys())[:80])
-                              rows = next((v for v in data.values() if isinstance(v, list)), [])
-                          elif isinstance(data, list):
-                              rows = data
-                          else:
-                              rows = []
-                          print("MATCHES_FEED_ROW_COUNT", len(rows))
-                          for row in rows[:5]:
-                              if isinstance(row, dict):
-                                  print("MATCHES_FEED_ROW_KEYS", sorted(row.keys()))
-                                  print("MATCHES_FEED_ROW_SAMPLE", {k: row.get(k) for k in row if re.search(r"name|team|score|set|game|point|live|status|event|sport|id|competition", k, re.I)})
-                      except Exception as exc:
-                          print("MATCHES_FEED_JSON_ERROR", type(exc).__name__, str(exc)[:200], "preview=", payload[:500])
+                      payload = get(feed_url)
+                      print("MATCHES_FEED_BYTES", len(payload), "url=", feed_url)
+                      import json
+                      data = json.loads(payload)
+                      print("MATCHES_FEED_ROOT_TYPE", type(data).__name__)
+                      rows = data if isinstance(data, list) else next((v for v in data.values() if isinstance(v,list)), []) if isinstance(data,dict) else []
+                      print("MATCHES_FEED_ROW_COUNT", len(rows))
+                      for row in rows[:5]:
+                          if isinstance(row,dict):
+                              print("MATCHES_FEED_ROW_KEYS", sorted(row.keys()))
+                              print("MATCHES_FEED_ROW_SAMPLE", {k:row.get(k) for k in row if re.search(r"name|team|score|set|game|point|live|status|event|sport|id|competition",k,re.I)})
                   except Exception as exc:
                       print("MATCHES_FEED_FETCH_FAILED", type(exc).__name__, str(exc)[:300], "url=", feed_url)
 
-              patterns = [
-                  ("SCORE_FIELDS", r"score1|score2|setScore|set_score|score"),
-                  ("NETWORK_CALLS", r"fetch\s*\(|XMLHttpRequest|\.ajax\s*\(|axios|\.get\s*\(|\.post\s*\("),
-                  ("SOCKETS", r"WebSocket|socket\.io|wss?://|EventSource"),
-                  ("POLLING", r"setInterval|setTimeout|poll"),
-                  ("API_PATHS", r"""["'][^"']*(?:/api/|/feed|/event|/match|graphql)[^"']*["']"""),
-                  ("JSON_PATHS", r"[\\\"'][^\\\"']+\\.json(?:\\?[^\\\"']*)?[\\\"']"),
-              ]
+              tokens = ("matchesFeed", "matches-feed", "data-matches-feed", "matches_feed", "dataset.matches", "dataset[")
               total = 0
               for url in scripts[:40]:
                   try:
@@ -98,23 +80,19 @@ jobs:
                       print("SCRIPT_FETCH_FAILED", url, type(exc).__name__, str(exc)[:180])
                       continue
                   print("JS_ASSET_OK", url, "bytes=", len(js))
-              for match in re.finditer(r"matchesFeed|matches-feed|data-matches-feed|dataset\\.matches", js, re.I):
-                  snippet = re.sub(r"\\s+", " ", js[max(0, match.start()-500):match.end()+700])
-                  print("JS_FEED_INIT_CONTEXT", url, snippet[:1200])
-                  for label, pattern in patterns:
-                      matches = []
-                      for m in re.finditer(pattern, js, re.I):
-                          start, end = max(0, m.start()-220), min(len(js), m.end()+420)
-                          snippet = re.sub(r"\\s+", " ", js[start:end])
-                          matches.append(snippet[:700])
-                          if len(matches) >= 16:
-                              break
-                      if matches:
-                          total += len(matches)
-                          print("JS_SECTION", label, url, "count=", len(matches))
-                          for item in matches:
-                              print("JS_DETAIL", label, item)
-              print("TOTAL_JS_DETAILS", total)
+                  for token in tokens:
+                      start = 0
+                      while True:
+                          pos = js.find(token, start)
+                          if pos < 0: break
+                          snippet = re.sub(r"\s+", " ", js[max(0,pos-600):pos+1000])
+                          print("JS_FEED_INIT_CONTEXT", token, url, snippet[:1500])
+                          total += 1
+                          start = pos + len(token)
+                          if total >= 100: break
+                      if total >= 100: break
+                  if total >= 100: break
+              print("TOTAL_JS_FEED_CONTEXTS", total)
           except Exception as exc:
               print("FRONTEND_DISCOVERY_FAILED", type(exc).__name__, str(exc)[:300])
               raise
