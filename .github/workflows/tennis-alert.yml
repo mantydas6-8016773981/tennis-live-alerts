@@ -2,6 +2,7 @@ name: Skyfair247 Resource A — Deciding-Set Alerts
 # Resource A: scheduled deciding-set Telegram monitoring.
 # GitHub's minimum scheduled cadence is 5 minutes. Keep the poll window
 # below 4 minutes to leave startup/queue headroom and avoid overlapping runs.
+# Offset from minute 0 to reduce contention during GitHub's busiest hour boundary.
 on:
   push:
     paths:
@@ -17,7 +18,7 @@ on:
       - 'test_alert_delivery.py'
       - 'test_refresh_watchlist.py'
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
