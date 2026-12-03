@@ -81,13 +81,27 @@ jobs:
             exit 0
           fi
           git commit -m "Persist Telegram deciding-set alert state"
+          # A failed git pull/rebase must not terminate the step before retry
+          # handling. Fetch first, rebase explicitly, and retry non-fast-forward
+          # push races. Resource B changes different paths, so these rebases
+          # should be clean; a real conflict is surfaced rather than discarded.
           for attempt in 1 2 3; do
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            if ! git fetch origin "$GITHUB_REF_NAME"; then
+              echo "RESOURCE_A_ALERT_STATE_FETCH_FAILED attempt=$attempt"
+              sleep "$attempt"
+              continue
+            fi
+            if ! git rebase "origin/$GITHUB_REF_NAME"; then
+              echo "RESOURCE_A_ALERT_STATE_REBASE_FAILED attempt=$attempt"
+              git rebase --abort || true
+              exit 1
+            fi
             if git push origin HEAD:"$GITHUB_REF_NAME"; then
               echo "RESOURCE_A_ALERT_STATE_PERSISTED"
               exit 0
             fi
             echo "RESOURCE_A_ALERT_STATE_PUSH_RETRY $attempt"
+            sleep "$attempt"
           done
           echo "Unable to persist alert state after three push attempts."
           exit 1
