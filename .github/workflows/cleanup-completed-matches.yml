@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/cleanup-completed-matches.yml'
       - 'Matches.txt'
+      - 'RetainedMatches.txt'
       - 'resource_b/**'
       - 'skyfair247_source.py'
       - 'match_identity.py'
@@ -51,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          git add Matches.txt RetainedMatches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
           if [ -f resource_b/completed_results.json ]; then
             git add resource_b/completed_results.json
           fi
@@ -62,7 +63,7 @@ jobs:
           changed="$(git diff --cached --name-only)"
           while IFS= read -r path; do
             case "$path" in
-              Matches.txt|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json|resource_b/completed_results.json) ;;
+              Matches.txt|RetainedMatches.txt|resource_a/deciding_set_matches.json|resource_b/completed_match_cleanup.json|resource_b/completed_results.json) ;;
               *) echo "Unexpected staged path: $path"; exit 1 ;;
             esac
           done <<EOF
@@ -88,6 +89,6 @@ jobs:
             echo "- Active matches left: **$ACTIVE_MATCHES**"
             echo "- Snapshot time (UTC): $SNAPSHOT_UTC"
             echo "- Source: fresh Skyfair247 non-finished feed snapshot"
-            echo "- This is not the retained master-watchlist count."
-            echo "- Retained Matches.txt rows are counted separately; they may include feed-absent matches."
+            echo "- Matches.txt is the current feed snapshot; RetainedMatches.txt is the durable watchlist."
+            echo "- Retained watchlist rows are counted separately and may include temporarily feed-absent matches."
           } >> "$GITHUB_STEP_SUMMARY"

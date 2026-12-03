@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "Matches.txt"
+      - "RetainedMatches.txt"
       - "match_processing.py"
       - "match_identity.py"
       - "source_name_aliases.json"
@@ -44,5 +44,5 @@ jobs:
             git pull --rebase origin main
             git push
           else
-            echo "Both resources already match Matches.txt."
+            echo "Both resources already match RetainedMatches.txt."
           fi

@@ -15,6 +15,7 @@ from match_processing import archive_incoming_batch, compile_match_outputs, load
 from skyfair247_source import fetch_live_board
 
 MASTER_PATH = Path("Matches.txt")
+RETAINED_PATH = Path("RetainedMatches.txt")
 
 
 def _format_rows(rows):
@@ -95,16 +96,21 @@ def refresh():
     board = fetch_live_board()
     snapshot_at_utc = datetime.now(timezone.utc).isoformat()
     incoming = build_master_text(board, allow_empty=True)
-    existing = MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
-    content, retained, added, removed = replace_master_text(existing, incoming)
+    # Matches.txt is the exact latest feed snapshot. RetainedMatches.txt is
+    # the durable watchlist used by Resource A/B; feed absence alone never deletes.
+    existing = RETAINED_PATH.read_text(encoding="utf-8") if RETAINED_PATH.is_file() else (
+        MASTER_PATH.read_text(encoding="utf-8") if MASTER_PATH.is_file() else ""
+    )
+    retained_content, retained, added, removed = replace_master_text(existing, incoming)
 
-    archive_incoming_batch(content)
-    MASTER_PATH.write_text(content, encoding="utf-8")
-    alert = compile_match_outputs(str(MASTER_PATH))
-    alert_rows = load_resource_matches("alert")
-    cleanup_rows = load_resource_matches("cleanup")
+    archive_incoming_batch(incoming)
+    MASTER_PATH.write_text(incoming, encoding="utf-8")
+    RETAINED_PATH.write_text(retained_content, encoding="utf-8")
+    alert = compile_match_outputs(str(RETAINED_PATH))
+    alert_rows = load_resource_matches("alert", str(RETAINED_PATH))
+    cleanup_rows = load_resource_matches("cleanup", str(RETAINED_PATH))
     if len(alert_rows) != len(cleanup_rows) or len(alert_rows) != alert[0]["match_count"]:
-        raise AssertionError("Refreshed Resource A/B coverage does not match the current Skyfair snapshot.")
+        raise AssertionError("Refreshed Resource A/B coverage does not match RetainedMatches.txt.")
 
     current_source_count = len(parse_rows(incoming.splitlines(), source_name="current Skyfair snapshot")) if incoming.strip() else 0
     print("SKYFAIR_WATCHLIST_RETAINED_CURRENT_SOURCE", retained)
@@ -112,6 +118,7 @@ def refresh():
     print("SKYFAIR_WATCHLIST_REMOVED_NOT_IN_CURRENT_SOURCE", removed)
     print("SKYFAIR_WATCHLIST_CURRENT_SOURCE_MATCHES", current_source_count)
     print("SKYFAIR_WATCHLIST_RETAINED_MATCHES", len(alert_rows))
+    print("SKYFAIR_MATCHES_TXT_CURRENT_ENTRIES", current_source_count)
     print("SKYFAIR_CURRENT_FEED_MATCH_COUNT", current_source_count)
     # This is the single authoritative operational count for the fetched snapshot.
     print("SKYFAIR_ACTIVE_MATCHES_LEFT", current_source_count)
@@ -131,7 +138,8 @@ def refresh():
                 "## Authoritative Skyfair247 active-match count\n"
                 f"- Active matches in this fresh feed snapshot: **{current_source_count}**\n"
                 f"- Snapshot time (UTC): `{snapshot_at_utc}`\n"
-                "- Count excludes finished matches and is not the retained watchlist size.\n"
+                "- Count excludes finished matches; Matches.txt is this current snapshot.\n"
+                "- RetainedMatches.txt is the separate durable alert/cleanup watchlist.\n"
             )
     print("SKYFAIR_WATCHLIST_TOURNAMENTS", len(alert[0]["tournament_groups"]))
     print("SKYFAIR_WATCHLIST_FINISHED_EXCLUDED", "yes")

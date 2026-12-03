@@ -49,11 +49,11 @@ def _tournament_groups(matches, player_a, player_b):
     ]
 
 
-def compile_match_outputs(master_path="Matches.txt"):
+def compile_match_outputs(master_path="RetainedMatches.txt"):
     """Build distinct resource schemas with exactly the same master identities."""
     master = Path(master_path)
     if not master.exists():
-        raise FileNotFoundError("Matches.txt is missing; refusing to compile empty outputs.")
+        raise FileNotFoundError("RetainedMatches.txt is missing; refusing to compile empty outputs.")
     raw = master.read_bytes()
     rows = parse_rows(raw.decode("utf-8").splitlines(), source_name=str(master))
     unlabeled = [row for row in rows if not str(row.get("tournament") or "").strip()]
@@ -154,7 +154,7 @@ def compile_match_outputs(master_path="Matches.txt"):
     ALERT_OUTPUT.write_text(json.dumps(alert_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     CLEANUP_OUTPUT.write_text(json.dumps(cleanup_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     specified = sum(bool(row["tournament"]) for row in rows)
-    print("MASTER MATCHES:", len(rows))
+    print("RETAINED WATCHLIST MATCHES:", len(rows))
     print("TOURNAMENT-LABELED MATCHES:", specified)
     print("UNLABELED MATCHES:", len(rows) - specified)
     print("TOURNAMENT GROUPS:", len(alert_doc["tournament_groups"]))
@@ -165,13 +165,13 @@ def compile_match_outputs(master_path="Matches.txt"):
     return alert_doc, cleanup_doc
 
 
-def load_resource_matches(resource, master_path="Matches.txt"):
+def load_resource_matches(resource, master_path="RetainedMatches.txt"):
     path = ALERT_OUTPUT if resource == "alert" else CLEANUP_OUTPUT if resource == "cleanup" else None
     if path is None:
         raise ValueError("resource must be 'alert' or 'cleanup'")
     master = Path(master_path)
     if not master.exists():
-        raise FileNotFoundError("Matches.txt is missing; refusing to use stale resource inputs.")
+        raise FileNotFoundError("RetainedMatches.txt is missing; refusing to use stale resource inputs.")
     raw = master.read_bytes()
     expected_digest = hashlib.sha256(raw).hexdigest()
     expected_rows = parse_rows(raw.decode("utf-8").splitlines(), source_name=str(master))
@@ -208,7 +208,7 @@ def load_resource_matches(resource, master_path="Matches.txt"):
             if item.get("lookup", {}).get("tournament_name", "") != (item.get("tournament_name") or ""):
                 raise ValueError("Compiled tournament lookup does not match its master identity.")
         if actual != expected:
-            raise ValueError("Resource manifest identities/order differ from Matches.txt.")
+            raise ValueError("Resource manifest identities/order differ from RetainedMatches.txt.")
         return document
 
     a = read_and_validate(ALERT_OUTPUT, "deciding_set_alerts", "skyfair247")
