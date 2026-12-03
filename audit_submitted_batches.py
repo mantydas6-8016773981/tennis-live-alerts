@@ -1,7 +1,8 @@
 """Validate and report user-submitted match batches independently of provider feeds."""
 from __future__ import annotations
 import argparse, json, os
-from datetime import date, datetime, timezone
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 LEDGER_PATH = Path("audits/submitted_batches.json")
 ALLOWED_RESULT_STATUSES = {"verified_completed", "verified_completed_retired", "result_unverified"}
@@ -32,15 +33,15 @@ def audit_batch(batch: dict, as_of: date) -> dict:
         if status.startswith("verified_completed"): verified += 1
     if len(ids) != len(set(ids)): raise ValueError("Duplicate submitted match IDs.")
     if len(identities) != len(set(identities)): raise ValueError("Duplicate player pair in submitted batch.")
-    return {"batch_id": batch["batch_id"], "as_of_utc_date": as_of.isoformat(), "total": len(entries), "future_dates": future, "today_time_unknown": today_unknown, "past_dates": past, "verified_completed": verified, "unresolved_results": len(entries) - verified}
+    return {"batch_id": batch["batch_id"], "as_of_date": as_of.isoformat(), "date_basis": "Asia/Kolkata", "total": len(entries), "future_dates": future, "today_time_unknown": today_unknown, "past_dates": past, "verified_completed": verified, "unresolved_results": len(entries) - verified}
 def render_report(report: dict) -> str:
-    return "\n".join([f"## USER-SUBMITTED BATCH: {report['batch_id']}", f"- Total submitted: **{report['total']}**", f"- Scheduled on future dates: **{report['future_dates']}**", f"- Scheduled today; time unavailable: **{report['today_time_unknown']}**", f"- Scheduled dates passed: **{report['past_dates']}**", f"- Verified completed results: **{report['verified_completed']}**", f"- Result checks unresolved: **{report['unresolved_results']}**", f"- Count evaluated as of UTC date: {report['as_of_utc_date']}", "- Source: audits/submitted_batches.json only; provider feed and retained watchlist are excluded."])
+    return "\n".join([f"## USER-SUBMITTED BATCH: {report['batch_id']}", f"- Total submitted: **{report['total']}**", f"- Scheduled on future dates: **{report['future_dates']}**", f"- Scheduled today; time unavailable: **{report['today_time_unknown']}**", f"- Scheduled dates passed: **{report['past_dates']}**", f"- Verified completed results: **{report['verified_completed']}**", f"- Result checks unresolved: **{report['unresolved_results']}**", f"- Count evaluated as of Asia/Kolkata date: {report['as_of_date']}", "- Source: audits/submitted_batches.json only; provider feed and retained watchlist are excluded."])
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--as-of", help="UTC date YYYY-MM-DD; defaults to current UTC date.")
+    parser.add_argument("--as-of", help="Date YYYY-MM-DD; defaults to current Asia/Kolkata date.")
     parser.add_argument("--ledger", default=str(LEDGER_PATH))
     args = parser.parse_args()
-    as_of = date.fromisoformat(args.as_of) if args.as_of else datetime.now(timezone.utc).date()
+    as_of = date.fromisoformat(args.as_of) if args.as_of else datetime.now(ZoneInfo('Asia/Kolkata')).date()
     batch = json.loads(Path(args.ledger).read_text(encoding="utf-8"))
     report = audit_batch(batch, as_of)
     print(json.dumps(report, indent=2, sort_keys=True))
