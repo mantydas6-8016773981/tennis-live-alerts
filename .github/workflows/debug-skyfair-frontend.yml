@@ -98,6 +98,9 @@ jobs:
                       print("SCRIPT_FETCH_FAILED", url, type(exc).__name__, str(exc)[:180])
                       continue
                   print("JS_ASSET_OK", url, "bytes=", len(js))
+              for match in re.finditer(r"matchesFeed|matches-feed|data-matches-feed|dataset\\.matches", js, re.I):
+                  snippet = re.sub(r"\\s+", " ", js[max(0, match.start()-500):match.end()+700])
+                  print("JS_FEED_INIT_CONTEXT", url, snippet[:1200])
                   for label, pattern in patterns:
                       matches = []
                       for m in re.finditer(pattern, js, re.I):
