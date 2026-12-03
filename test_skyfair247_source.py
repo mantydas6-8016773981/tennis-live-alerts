@@ -186,6 +186,17 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(records[1]["outcome"], "IDENTITY_ACCEPTED")
         self.assertEqual(len(matches), 1)
 
+    def test_raw_row_diagnostics_include_score_related_payload_fields(self):
+        row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
+               "eventId":"diag-1","isInPlay":True,"score":"",
+               "setScore":"1-1","currentGameScore":"0-0","unrelated":"ignored"}
+        output = io.StringIO()
+        with patch("sys.stdout", output):
+            parse_live_rows([row])
+        self.assertIn('"setScore": "1-1"', output.getvalue())
+        self.assertIn('"currentGameScore": "0-0"', output.getvalue())
+        self.assertNotIn('"unrelated"', output.getvalue())
+
     def test_raw_row_diagnostics_report_non_object_rows(self):
         output = io.StringIO()
         with patch("sys.stdout", output):
