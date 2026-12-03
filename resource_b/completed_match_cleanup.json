@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "7a882f3074c239fd8fc9417837d2f48ecc16bc299661cd7f47979e881e80f197",
-  "match_count": 29,
+  "master_sha256": "43afe10944b3e18f49519e0b5264193f9e313ceb80dfdb67552664e7bde48156",
+  "match_count": 27,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -23,11 +23,9 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "0a87c9c75579226332b7bdff337600b76970d48faa147b44314d50f06a57289a",
         "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
         "574637df89e000bdd0d22f6ed279a53167d2ecbf619ccbaf8796377749db7f7a",
         "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
-        "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
         "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
         "81267a7c987342fdce448b8f8a48ecbebb93dff7171a723cac468428ad0c1b86",
         "b9357b62f400f8c3842759a563457ebf8e2dc81e572b78332465e06069d9a4ca"
@@ -404,68 +402,6 @@
         "competitor_names": [
           "Menelaos Efstathiou",
           "Miles Jones"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0a87c9c75579226332b7bdff337600b76970d48faa147b44314d50f06a57289a",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Oleksii Krutykh",
-      "competitor_b": "Alexander Vasilev",
-      "identity_key": [
-        "alexander vasilev",
-        "oleksii krutykh"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Oleksii Krutykh",
-          "Alexander Vasilev"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Ryan Peniston",
-      "competitor_b": "Pavlos Tsitsipas",
-      "identity_key": [
-        "pavlos tsitsipas",
-        "ryan peniston"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ryan Peniston",
-          "Pavlos Tsitsipas"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
