@@ -4,9 +4,6 @@ Miguel Tobon | Radu David Turcanu
 Sergio Luis Hernandez R | Franco Agamenone
 Valerio Aboian | Johan Alexander Rodrigu
 
-=== Chisinau Challenger 2026 ===
-Benito Sanchez Martinez | Daniel Rincon
-
 === Hersonissos Challenger 2026 ===
 Benjamin Pietri | Luca Castagnola
 Dimitris Azoidis | Jacopo Bilardo
@@ -27,7 +24,6 @@ Ivan Dreycopp | Lucio Ratti
 === Trnava Challenger 2026 ===
 Daniel Siniakov | Matthew William Donald
 Lui Maxted | Vadym Ursu
-Tadeas Paroulek | Michael Vrbensky
 
 === WTA Angers 2026 ===
 Katarina Zavatska | Clara Burel

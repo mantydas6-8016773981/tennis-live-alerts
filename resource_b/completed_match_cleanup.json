@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "4408dd92dfd529dea1ef6513438cb745945d39a64e18053a9bbf3f0524611dfa",
-  "match_count": 27,
+  "master_sha256": "f6f621272e6b9be2f23a12f2818c5d7bab4e8a3e1bd8525a802379529897909a",
+  "match_count": 25,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -12,12 +12,6 @@
         "a220b95d956cad3d3ce86b8d8172d45328b86d5dbf4d518f7eb649edcf24c789",
         "bb56f9aaf1a67b6fe2edf4c86e16b0ec4bfa5c733a0ba4ecc13f14aac2966804",
         "c3580f88ce7f772123880879a009f7d7047ca741c7b7a82f57a9b1ac932c4a0c"
-      ]
-    },
-    {
-      "tournament_name": "Chisinau Challenger 2026",
-      "match_ids": [
-        "20582518a6e410af775f1faaba738a1625d67deafb14181dd646af965800cdd1"
       ]
     },
     {
@@ -49,7 +43,6 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "0bb52773e8e684d9691bd7214336b0ed10a56f220a9142109a2af31875f138fa",
         "ae9103189ba4aeab2b0ccb31bcf7d0b8a3853fcea50d58aa66eb22f4a098f361",
         "f8a67af85269aa51047f94a20dc80101df6ae3e1cb869f88e13e4494c033bd30"
       ]
@@ -185,37 +178,6 @@
         "competitor_names": [
           "Valerio Aboian",
           "Johan Alexander Rodrigu"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "20582518a6e410af775f1faaba738a1625d67deafb14181dd646af965800cdd1",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Benito Sanchez Martinez",
-      "competitor_b": "Daniel Rincon",
-      "identity_key": [
-        "benito sanchez martinez",
-        "daniel rincon"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Benito Sanchez Martinez",
-          "Daniel Rincon"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -619,37 +581,6 @@
         "competitor_names": [
           "Lui Maxted",
           "Vadym Ursu"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0bb52773e8e684d9691bd7214336b0ed10a56f220a9142109a2af31875f138fa",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Tadeas Paroulek",
-      "competitor_b": "Michael Vrbensky",
-      "identity_key": [
-        "michael vrbensky",
-        "tadeas paroulek"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Tadeas Paroulek",
-          "Michael Vrbensky"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
