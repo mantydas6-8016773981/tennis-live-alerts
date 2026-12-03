@@ -8,10 +8,13 @@ The system is best-effort. GitHub Actions scheduling, queue/startup delays, netw
 
 ## Match-count definitions
 
-There are two different counts. Do not use them interchangeably:
+There are separate lists and their counts must never be substituted for one another:
 
-- **Current Skyfair247 feed count / matches left:** the number of valid, non-finished tennis matches present in the latest successfully fetched Skyfair247 Live/Upcoming snapshot. This is the operational count to report when asked how many matches are currently left.
-- **Retained watchlist count:** all rows stored in `RetainedMatches.txt` and mirrored into Resource A and Resource B. This can be larger because a match missing from one feed response is retained until explicit completion evidence is obtained.
+- **User-submitted batch remaining:** count only matches from the specific batch the user supplied, minus matches whose scheduled time has passed or whose completion is verified. Never add provider-discovered matches. The Dec 2, 2026 submitted batch is audited in [the submitted match-list report](audits/submitted-match-list-2026-12-02.md): 12 submitted, 0 still scheduled in the future as of Dec 4, 9 final results independently located, and 3 result checks unresolved.
+- **Current Skyfair247 feed count:** valid, non-finished matches in the latest successfully fetched provider snapshot. This is a provider-feed count only; it is not the count remaining from a user-submitted batch.
+- **Retained watchlist count:** rows in `RetainedMatches.txt`. This is a monitoring-coverage count, not the current feed count or a submitted-batch count.
+
+When the user asks how many remain from their submitted list, use the dated submitted-batch audit or the exact batch baseline—not `Matches.txt`, `RetainedMatches.txt`, or the provider feed. If the batch identity cannot be established, report the count as unavailable rather than guessing.
 
 The refresh script reports these separately:
 
