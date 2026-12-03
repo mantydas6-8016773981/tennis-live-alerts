@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "7a161b6d42e99264fb36eb7e19d03748539a9ed64de62e43fba431ed73cb4d22",
-  "match_count": 30,
+  "master_sha256": "7a882f3074c239fd8fc9417837d2f48ecc16bc299661cd7f47979e881e80f197",
+  "match_count": 29,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -37,7 +37,6 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "78240a8a3a89e29c17f1804d1b89c5d3167d0c061d947f31dafdffd05b5954cb",
-        "8431eaa15080976e7296abb6adef6ab102a91a0b58258d5c0ec36d7d4319ab81",
         "d5ed06f7e5c3e00340a841d68b20d9e8566f5fd6539dada59e8b5104a189b243"
       ]
     },
@@ -529,37 +528,6 @@
         "competitor_names": [
           "Giles Hussey",
           "Leo Borg"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "8431eaa15080976e7296abb6adef6ab102a91a0b58258d5c0ec36d7d4319ab81",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Matyas Cerny",
-      "competitor_b": "Adrian Oetzbach",
-      "identity_key": [
-        "adrian oetzbach",
-        "matyas cerny"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Matyas Cerny",
-          "Adrian Oetzbach"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
