@@ -86,7 +86,8 @@ jobs:
           {
             echo "## Final authoritative active-match count"
             echo "- Active matches left: **$ACTIVE_MATCHES**"
-            echo "- Snapshot time (UTC): `$SNAPSHOT_UTC`"
+            echo "- Snapshot time (UTC): $SNAPSHOT_UTC"
             echo "- Source: fresh Skyfair247 non-finished feed snapshot"
             echo "- This is not the retained master-watchlist count."
+            echo "- Retained Matches.txt rows are counted separately; they may include feed-absent matches."
           } >> "$GITHUB_STEP_SUMMARY"
