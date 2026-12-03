@@ -47,10 +47,10 @@ jobs:
 
               patterns = [
                   ("SCORE_FIELDS", r"score1|score2|setScore|set_score|score"),
-                  ("NETWORK_CALLS", r"fetch\\s*\\(|XMLHttpRequest|\\.ajax\\s*\\(|axios|\\.get\\s*\\(|\\.post\\s*\\("),
-                  ("SOCKETS", r"WebSocket|socket\\.io|wss?://|EventSource"),
+                  ("NETWORK_CALLS", r"fetch\s*\(|XMLHttpRequest|\.ajax\s*\(|axios|\.get\s*\(|\.post\s*\("),
+                  ("SOCKETS", r"WebSocket|socket\.io|wss?://|EventSource"),
                   ("POLLING", r"setInterval|setTimeout|poll"),
-                  ("API_PATHS", r"[\\\"'][^\\\"']*(?:/api/|/feed|/event|/match|graphql)[^\\\"']*[\\\"']"),
+                  ("API_PATHS", r"""["'][^"']*(?:/api/|/feed|/event|/match|graphql)[^"']*["']"""),
                   ("JSON_PATHS", r"[\\\"'][^\\\"']+\\.json(?:\\?[^\\\"']*)?[\\\"']"),
               ]
               total = 0
