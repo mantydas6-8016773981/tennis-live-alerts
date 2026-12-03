@@ -1,9 +1,22 @@
 import unittest
 from types import SimpleNamespace
-from skyfair247_alert import find_watchlist_match, same_tournament_single_player_collisions
+from skyfair247_alert import find_watchlist_match, same_tournament_single_player_collisions, _raw_status_filter
 
 
 class ResourceAMatchingTests(unittest.TestCase):
+    def test_inplay_flag_without_valid_score_is_rejected(self):
+        accepted, reason = _raw_status_filter(
+            {"isInPlay": True, "score": ""}, "active"
+        )
+        self.assertFalse(accepted)
+        self.assertEqual(reason, "inPlay_without_valid_score")
+
+    def test_inplay_flag_with_valid_score_is_accepted(self):
+        accepted, reason = _raw_status_filter(
+            {"isInPlay": True, "score": "(1) 0 - 0 (1)"}, "live"
+        )
+        self.assertTrue(accepted)
+        self.assertEqual(reason, "accepted:isInPlay_with_score")
     def test_short_initial_and_diacritic_name_match(self):
         watchlist = [{
             "match_id": "m1", "player1": "Mathys Braun", "player2": "Joao Fonseca",
