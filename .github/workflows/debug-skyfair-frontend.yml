@@ -25,10 +25,14 @@ jobs:
                   super().__init__()
                   self.urls = []
               def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
                   if tag.lower() == "script":
-                      src = dict(attrs).get("src")
+                      src = attrs.get("src")
                       if src:
                           self.urls.append(urllib.parse.urljoin(BASE, src))
+                  feed = attrs.get("data-matches-feed")
+                  if feed:
+                      self.urls.append("MATCHES_FEED:" + urllib.parse.urljoin(BASE, feed))
 
           def get(url):
               req = urllib.request.Request(url, headers=HEADERS)
@@ -40,10 +44,39 @@ jobs:
               print("FRONTEND_HTML_OK bytes=", len(html))
               parser = Scripts()
               parser.feed(html)
-              scripts = list(dict.fromkeys(parser.urls))
+              found = list(dict.fromkeys(parser.urls))
+              feeds = [x.split(":", 1)[1] for x in found if x.startswith("MATCHES_FEED:")]
+              scripts = [x for x in found if not x.startswith("MATCHES_FEED:")]
               print("SCRIPT_COUNT", len(scripts))
               for url in scripts:
                   print("SCRIPT_URL", url)
+              print("MATCHES_FEED_COUNT", len(feeds))
+              for feed_url in feeds:
+                  try:
+                      req = urllib.request.Request(feed_url, headers=HEADERS)
+                      with urllib.request.urlopen(req, timeout=20) as response:
+                          payload = response.read(8_000_000).decode("utf-8", "replace")
+                          print("MATCHES_FEED_HTTP", response.status, "bytes=", len(payload), "url=", feed_url)
+                      try:
+                          import json
+                          data = json.loads(payload)
+                          print("MATCHES_FEED_ROOT_TYPE", type(data).__name__)
+                          if isinstance(data, dict):
+                              print("MATCHES_FEED_ROOT_KEYS", sorted(data.keys())[:80])
+                              rows = next((v for v in data.values() if isinstance(v, list)), [])
+                          elif isinstance(data, list):
+                              rows = data
+                          else:
+                              rows = []
+                          print("MATCHES_FEED_ROW_COUNT", len(rows))
+                          for row in rows[:5]:
+                              if isinstance(row, dict):
+                                  print("MATCHES_FEED_ROW_KEYS", sorted(row.keys()))
+                                  print("MATCHES_FEED_ROW_SAMPLE", {k: row.get(k) for k in row if re.search(r"name|team|score|set|game|point|live|status|event|sport|id|competition", k, re.I)})
+                      except Exception as exc:
+                          print("MATCHES_FEED_JSON_ERROR", type(exc).__name__, str(exc)[:200], "preview=", payload[:500])
+                  except Exception as exc:
+                      print("MATCHES_FEED_FETCH_FAILED", type(exc).__name__, str(exc)[:300], "url=", feed_url)
 
               patterns = [
                   ("SCORE_FIELDS", r"score1|score2|setScore|set_score|score"),
