@@ -83,13 +83,61 @@ jobs:
           $changed
           EOF
           git commit -m "Align active watchlist with Skyfair feed"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin HEAD:"$GITHUB_REF_NAME"
+          # Concurrent Resource B dispatches may start from the same old ref.
+          # Prefer the already-persisted upstream snapshot on conflicts, then
+          # rebuild manifests and verify exact identity parity before pushing.
+          for attempt in 1 2 3; do
+            if ! git fetch origin "$GITHUB_REF_NAME"; then
+              echo "RESOURCE_B_FETCH_RETRY $attempt"
+              sleep "$attempt"
+              continue
+            fi
+            if ! git rebase -X theirs "origin/$GITHUB_REF_NAME"; then
+              echo "RESOURCE_B_REBASE_FAILED attempt=$attempt"
+              git rebase --abort || true
+              sleep "$attempt"
+              continue
+            fi
+            python match_processing.py
+            python - <<'PY' >> "$GITHUB_ENV"
+          import json
+          from pathlib import Path
+          from match_identity import parse_rows
+          from match_processing import load_resource_matches
+          feed = parse_rows(Path("Matches.txt").read_text(encoding="utf-8").splitlines(), source_name="Matches.txt")
+          retained = parse_rows(Path("RetainedMatches.txt").read_text(encoding="utf-8").splitlines(), source_name="RetainedMatches.txt")
+          identity = lambda rows: {(row["tournament_key"], row["key"]) for row in rows}
+          a = load_resource_matches("alert")
+          b = load_resource_matches("cleanup")
+          counts = (len(feed), len(retained), len(a), len(b))
+          if len(set(counts)) != 1 or identity(feed) != identity(retained):
+              raise SystemExit(f"Post-rebase active identity parity failed: {counts}")
+          quarantine = json.loads(Path("resource_b/unmatched_watchlist.json").read_text(encoding="utf-8"))
+          print(f"ACTIVE_MATCHES_FINAL={len(feed)}")
+          print(f"SNAPSHOT_UTC_FINAL={quarantine.get('updated_at_utc', '')}")
+          print("SKYFAIR_POST_REBASE_PARITY=PASS")
+          PY
+            git add Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+            if [ -f resource_b/completed_results.json ]; then
+              git add resource_b/completed_results.json
+            fi
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            if git push origin HEAD:"$GITHUB_REF_NAME"; then
+              echo "RESOURCE_B_PUSH_SUCCESS attempt=$attempt"
+              exit 0
+            fi
+            echo "RESOURCE_B_PUSH_RETRY $attempt"
+            sleep "$attempt"
+          done
+          echo "Resource B could not persist its reconciled snapshot after three attempts."
+          exit 1
       - name: Publish final authoritative active-match count
         if: success()
         env:
-          ACTIVE_MATCHES: ${{ steps.refresh.outputs.active_matches }}
-          SNAPSHOT_UTC: ${{ steps.refresh.outputs.snapshot_utc }}
+          ACTIVE_MATCHES: ${{ env.ACTIVE_MATCHES_FINAL || steps.refresh.outputs.active_matches }}
+          SNAPSHOT_UTC: ${{ env.SNAPSHOT_UTC_FINAL || steps.refresh.outputs.snapshot_utc }}
         run: |
           test -n "$ACTIVE_MATCHES"
           test -n "$SNAPSHOT_UTC"
