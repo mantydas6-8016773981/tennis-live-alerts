@@ -71,21 +71,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add resource_a/alerted_events.json
+          # Persist the exact current Skyfair247.live snapshot and both manifests
+          # alongside alert state so stale historical fixtures do not remain active.
+          git add Matches.txt resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json resource_a/alerted_events.json
           if git diff --cached --quiet; then
-            echo "No alert-state change; no push-back."
+            echo "No watchlist, resource-manifest, or alert-state change; no push-back."
             exit 0
           fi
-          changed="$(git diff --cached --name-only)"
-          if [ "$changed" != "resource_a/alerted_events.json" ]; then
+          changed="$(git diff --cached --name-only | sort)"
+          expected="$(printf '%s\\n' Matches.txt resource_a/alerted_events.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json | sort)"
+          if [ "$changed" != "$expected" ]; then
             echo "Unexpected staged path(s): $changed"
             exit 1
           fi
-          git commit -m "Record Skyfair247 deciding-set alerts"
-          # Runtime refreshes may modify tracked watchlist files. They are not
-          # part of the alert-state commit; discard only those local worktree
-          # edits before rebasing the already-committed alert state.
-          git restore --worktree --source=HEAD -- .
+          git commit -m "Persist current Skyfair247 watchlist and alert state"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
 
