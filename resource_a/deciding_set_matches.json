@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "3f975bdf9034355f8f978b4df16327690786714962be9f2d613a7c28cc6caf91",
-  "match_count": 33,
+  "master_sha256": "a451f907c29df8282b5b4a841cd06e81eccc81a5ba165298d95c9c4568915b83",
+  "match_count": 31,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -12,12 +12,6 @@
         "a220b95d956cad3d3ce86b8d8172d45328b86d5dbf4d518f7eb649edcf24c789",
         "bb56f9aaf1a67b6fe2edf4c86e16b0ec4bfa5c733a0ba4ecc13f14aac2966804",
         "c3580f88ce7f772123880879a009f7d7047ca741c7b7a82f57a9b1ac932c4a0c"
-      ]
-    },
-    {
-      "tournament_name": "Chisinau Challenger 2026",
-      "match_ids": [
-        "20582518a6e410af775f1faaba738a1625d67deafb14181dd646af965800cdd1"
       ]
     },
     {
@@ -36,7 +30,6 @@
     {
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
-        "78240a8a3a89e29c17f1804d1b89c5d3167d0c061d947f31dafdffd05b5954cb",
         "8431eaa15080976e7296abb6adef6ab102a91a0b58258d5c0ec36d7d4319ab81",
         "d5ed06f7e5c3e00340a841d68b20d9e8566f5fd6539dada59e8b5104a189b243"
       ]
@@ -233,51 +226,6 @@
         "player_names": [
           "Valerio Aboian",
           "Johan Alexander Rodrigu"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "20582518a6e410af775f1faaba738a1625d67deafb14181dd646af965800cdd1",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "player1": "Benito Sanchez Martinez",
-      "player2": "Daniel Rincon",
-      "identity_key": [
-        "benito sanchez martinez",
-        "daniel rincon"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Benito Sanchez Martinez",
-          "Daniel Rincon"
         ],
         "require_unique_match": true
       },
@@ -683,51 +631,6 @@
         "player_names": [
           "Anton Arzhankin",
           "Marwan Ehab"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "78240a8a3a89e29c17f1804d1b89c5d3167d0c061d947f31dafdffd05b5954cb",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Giles Hussey",
-      "player2": "Leo Borg",
-      "identity_key": [
-        "giles hussey",
-        "leo borg"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Giles Hussey",
-          "Leo Borg"
         ],
         "require_unique_match": true
       },

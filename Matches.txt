@@ -4,9 +4,6 @@ Miguel Tobon | Radu David Turcanu
 Sergio Luis Hernandez R | Franco Agamenone
 Valerio Aboian | Johan Alexander Rodrigu
 
-=== Chisinau Challenger 2026 ===
-Benito Sanchez Martinez | Daniel Rincon
-
 === Hersonissos Challenger 2026 ===
 Benjamin Pietri | Luca Castagnola
 Dimitris Azoidis | Jacopo Bilardo
@@ -19,7 +16,6 @@ Ryan Peniston | Pavlos Tsitsipas
 
 === Soma Bay Challenger 2026 ===
 Anton Arzhankin | Marwan Ehab
-Giles Hussey | Leo Borg
 Matyas Cerny | Adrian Oetzbach
 
 === Temuco Challenger 2026 ===
