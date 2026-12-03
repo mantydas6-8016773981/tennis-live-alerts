@@ -43,10 +43,10 @@ A successful workflow or Telegram API acceptance does not by itself prove that a
 ## Validation snapshot
 
 - Offline regression workflow run #57 completed successfully and includes the new `test_refresh_watchlist.py` retention tests.
-- Resource B workflow run #404 completed successfully on the merge logic; it saw 23 feed rows and no explicitly verified finished matches. That run used the pre-restoration 23-match checkout, so it is not the final 25-match manifest verification.
+- Resource B workflow run #405 completed successfully after restoration: the live feed returned 24 matches, the master watchlist remained at 25, zero matches were verified finished, and zero were deleted. The one watchlist entry absent from that feed snapshot was retained.
 - The resource compiler workflow run #63 completed successfully after the two omitted matches were restored, rebuilding both manifests from the 25-entry master list.
-- The previous push-triggered integrity audit (#63) raced the manifest compiler and failed on a temporary stale-hash state. The audit trigger has now been changed to run after the list-writing workflows complete; its post-change result is still pending.
-- A completed Resource A cycle against the restored 25-match watchlist is still required before claiming the full alert path has been re-verified end to end.
+- The revised integrity audit workflow run #64 completed successfully after the writer workflow. It verified the master/resource identity and manifest consistency.
+- Resource A run #579 passed its tests and watchlist-refresh steps, but was still monitoring when this audit was recorded. It started from the pre-restoration 23-entry checkout; a completed Resource A cycle using the restored 25-entry list is still required before claiming end-to-end alert verification.
 
 ## Secrets and repository visibility
 
