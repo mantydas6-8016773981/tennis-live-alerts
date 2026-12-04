@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T10:18:16.358434+00:00",
+  "updated_at_utc": "2026-12-04T10:22:25.597132+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -79,6 +79,32 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Chisinau Challenger 2026",
+      "tournament_key": "chisinau 2 challenger",
+      "player1": "Kilian Feldbausch",
+      "player2": "Kai Wehnelt",
+      "identity_key": [
+        "kai wehnelt",
+        "kilian feldbausch"
+      ],
+      "first_quarantined_utc": "2026-12-04T10:22:25.597132+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T10:22:25.597132+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Chisinau Challenger 2026",
+      "tournament_key": "chisinau 2 challenger",
+      "player1": "Luka Talan Lopatic",
+      "player2": "Jack Loge",
+      "identity_key": [
+        "jack loge",
+        "luka talan lopatic"
+      ],
+      "first_quarantined_utc": "2026-12-04T10:22:25.597132+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T10:22:25.597132+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "3b52c8c63b134f14fdf12cd2ca44f09d36caab7cbaed4b4f796c5e3f9f051152",
-  "match_count": 31,
+  "master_sha256": "059e23950dcb8dda7492e5131e5e952af789eeea579eaef63c64a66d1818d228",
+  "match_count": 29,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -15,10 +15,8 @@
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
-        "80fd7d2491ca4b806154cd3f36895ae7a9a78233a2941a5948bee2933378defa",
         "9fd87fbbc14bf6e55afc2a842f2780fb45a65807a696e53e62b5ed58ace4015c",
-        "b99bc9fe5b18d453905803aeb4e2d1fd46cf3fe2b92cfab36c0f69799cacc4f2",
-        "e7415f60023a488eb5f93b4116604f4b42fcd2ae0a73bfc3fddf9f923567d873"
+        "b99bc9fe5b18d453905803aeb4e2d1fd46cf3fe2b92cfab36c0f69799cacc4f2"
       ]
     },
     {
@@ -189,68 +187,6 @@
         "competitor_names": [
           "Johannus Monday",
           "Thomas Faurel"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "80fd7d2491ca4b806154cd3f36895ae7a9a78233a2941a5948bee2933378defa",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Kilian Feldbausch",
-      "competitor_b": "Kai Wehnelt",
-      "identity_key": [
-        "kai wehnelt",
-        "kilian feldbausch"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Kilian Feldbausch",
-          "Kai Wehnelt"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "e7415f60023a488eb5f93b4116604f4b42fcd2ae0a73bfc3fddf9f923567d873",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Luka Talan Lopatic",
-      "competitor_b": "Jack Loge",
-      "identity_key": [
-        "jack loge",
-        "luka talan lopatic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Luka Talan Lopatic",
-          "Jack Loge"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
