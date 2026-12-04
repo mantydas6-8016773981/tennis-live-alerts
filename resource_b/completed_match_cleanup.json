@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "dfad375281eff6ba84e6f9b02a9f275d3c44e3a61c52b2bc9cc4079654f4b8c7",
-  "match_count": 12,
+  "master_sha256": "c3a988902a5eae22cb88f3854fa725afeae46534c8a14ebb399a42a33b1aad90",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -15,7 +15,6 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
         "c7e5a475cefda6fd54b22a1d28e05505243003b7838aea2a8e5b46aa3a5be802"
       ]
     },
@@ -124,37 +123,6 @@
         "competitor_names": [
           "Jacopo Bilardo",
           "Mees Rottgering"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Lorenzo Angelini",
-      "competitor_b": "Sergey Fomin",
-      "identity_key": [
-        "lorenzo angelini",
-        "sergey fomin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lorenzo Angelini",
-          "Sergey Fomin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
