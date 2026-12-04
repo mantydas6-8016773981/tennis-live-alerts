@@ -11,6 +11,7 @@ Ioannis Xilas | Miles Jones
 Lorenzo Angelini | Jiri Cizek
 Michael Geerts | Leo Raquillet
 Philip Henning | Benjamin Pietri
+Pierluigi Basile | Alejo Sanchez Quilez
 Ryan Peniston | Pavlos Tsitsipas
 
 === Soma Bay Challenger 2026 ===

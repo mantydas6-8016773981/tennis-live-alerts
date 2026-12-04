@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "94d0d10375e56357212f0358d6da165edeab49590f1f453294d337fa0952f378",
-  "match_count": 22,
+  "master_sha256": "7664542ddfb24e3e2656915622978fa6e6f0ff50c5db86c85ac343973264a70f",
+  "match_count": 23,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -26,7 +26,8 @@
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
         "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
-        "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb"
+        "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
+        "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a"
       ]
     },
     {
@@ -304,6 +305,37 @@
         "competitor_names": [
           "Philip Henning",
           "Benjamin Pietri"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "competitor_a": "Pierluigi Basile",
+      "competitor_b": "Alejo Sanchez Quilez",
+      "identity_key": [
+        "alejo sanchez quilez",
+        "pierluigi basile"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Hersonissos Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Pierluigi Basile",
+          "Alejo Sanchez Quilez"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
