@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "f10bbe603cd57f08f7ca6358147a43d39e9576019d5e187c90d02a8cec6c6aa7",
-  "match_count": 11,
+  "master_sha256": "dfad375281eff6ba84e6f9b02a9f275d3c44e3a61c52b2bc9cc4079654f4b8c7",
+  "match_count": 12,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -38,7 +38,8 @@
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
         "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
-        "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114"
+        "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114",
+        "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105"
       ]
     }
   ],
@@ -421,6 +422,51 @@
         "player_names": [
           "Sonay Kartal",
           "Clara Burel"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "player1": "Julia Riera",
+      "player2": "Ipek Oz",
+      "identity_key": [
+        "ipek oz",
+        "julia riera"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Julia Riera",
+          "Ipek Oz"
         ],
         "require_unique_match": true
       },
