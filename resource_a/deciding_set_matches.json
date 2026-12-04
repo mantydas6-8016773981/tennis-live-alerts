@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "6b7aca76ed43165f00328809fc82c0876572a08f38eff9ec24d27cf6be5e9f0a",
-  "match_count": 18,
+  "master_sha256": "2732da67f1ec373952baa0b27516b4b6d92c45f2274d1d14f717193aae72dca1",
+  "match_count": 19,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -15,6 +15,7 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
+        "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
@@ -118,6 +119,51 @@
         "player_names": [
           "Valerio Aboian",
           "Franco Agamenone"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Ioannis Xilas",
+      "player2": "Miles Jones",
+      "identity_key": [
+        "ioannis xilas",
+        "miles jones"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Hersonissos Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ioannis Xilas",
+          "Miles Jones"
         ],
         "require_unique_match": true
       },
