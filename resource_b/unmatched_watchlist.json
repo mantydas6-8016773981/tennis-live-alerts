@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T10:10:22.132759+00:00",
+  "updated_at_utc": "2026-12-04T10:14:19.508581+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -97,6 +97,19 @@
     {
       "tournament_name": "Soma Bay Challenger 2026",
       "tournament_key": "soma bay 2 challenger",
+      "player1": "Filip Misolic",
+      "player2": "Hazem Naw",
+      "identity_key": [
+        "filip misolic",
+        "hazem naw"
+      ],
+      "first_quarantined_utc": "2026-12-04T10:14:19.508581+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T10:14:19.508581+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Soma Bay Challenger 2026",
+      "tournament_key": "soma bay 2 challenger",
       "player1": "Giles Hussey",
       "player2": "Leo Borg",
       "identity_key": [
@@ -105,6 +118,32 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Soma Bay Challenger 2026",
+      "tournament_key": "soma bay 2 challenger",
+      "player1": "Peter Makk",
+      "player2": "Adrian Oetzbach",
+      "identity_key": [
+        "adrian oetzbach",
+        "peter makk"
+      ],
+      "first_quarantined_utc": "2026-12-04T10:14:19.508581+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T10:14:19.508581+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Soma Bay Challenger 2026",
+      "tournament_key": "soma bay 2 challenger",
+      "player1": "Viktor Durasovic",
+      "player2": "Svyatoslav Gulin",
+      "identity_key": [
+        "svyatoslav gulin",
+        "viktor durasovic"
+      ],
+      "first_quarantined_utc": "2026-12-04T10:14:19.508581+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T10:14:19.508581+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

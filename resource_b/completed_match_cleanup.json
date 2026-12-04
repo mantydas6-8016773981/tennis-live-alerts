@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "638d569ce9da994f2a5dcd7d751eafd0f8968a00b968067bf676afeb51f95006",
-  "match_count": 32,
+  "master_sha256": "9dab5c14aa9a98537050bcd420d216957b5bf4a5dbd9dcea99e8a864a7ada525",
+  "match_count": 29,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -37,10 +37,7 @@
     {
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
-        "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
-        "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e",
-        "87c94053ec8744c319f250eaaf0e1fbc2bf4b854ef16531f09e57b25f3ea951d"
+        "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e"
       ]
     },
     {
@@ -514,37 +511,6 @@
       }
     },
     {
-      "match_id": "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Filip Misolic",
-      "competitor_b": "Hazem Naw",
-      "identity_key": [
-        "filip misolic",
-        "hazem naw"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Filip Misolic",
-          "Hazem Naw"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e",
       "tournament_name": "Soma Bay Challenger 2026",
       "tournament_group": "Soma Bay Challenger 2026",
@@ -562,68 +528,6 @@
         "competitor_names": [
           "Leo Borg",
           "Anton Arzhankin"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Peter Makk",
-      "competitor_b": "Adrian Oetzbach",
-      "identity_key": [
-        "adrian oetzbach",
-        "peter makk"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Peter Makk",
-          "Adrian Oetzbach"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "87c94053ec8744c319f250eaaf0e1fbc2bf4b854ef16531f09e57b25f3ea951d",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Viktor Durasovic",
-      "competitor_b": "Svyatoslav Gulin",
-      "identity_key": [
-        "svyatoslav gulin",
-        "viktor durasovic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Viktor Durasovic",
-          "Svyatoslav Gulin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
