@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T18:28:55.590194+00:00",
+  "updated_at_utc": "2026-12-04T18:32:49.182752+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -45,19 +45,6 @@
     {
       "tournament_name": "Bogota Challenger 2026",
       "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Nicolas Jarry",
-      "player2": "Felipe Meligeni Alves",
-      "identity_key": [
-        "felipe meligeni alves",
-        "nicolas jarry"
-      ],
-      "first_quarantined_utc": "2026-12-04T00:11:30.774444+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T00:11:30.774444+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
       "player1": "Sergio Luis Hernandez R",
       "player2": "Franco Agamenone",
       "identity_key": [
@@ -66,19 +53,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Stefan Horia Haita",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "stefan horia haita",
-        "stefan kozlov"
-      ],
-      "first_quarantined_utc": "2026-12-04T00:11:30.774444+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T00:11:30.774444+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -417,19 +391,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Carlos Maria Zarate",
-      "player2": "Igor Marcondes",
-      "identity_key": [
-        "carlos maria zarate",
-        "igor marcondes"
-      ],
-      "first_quarantined_utc": "2026-12-04T18:25:09.639278+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T18:25:09.639278+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
