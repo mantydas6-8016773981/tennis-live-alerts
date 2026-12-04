@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T12:28:27.558487+00:00",
+  "updated_at_utc": "2026-12-04T12:32:22.599289+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -183,6 +183,19 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Lorenzo Angelini",
+      "player2": "Jiri Cizek",
+      "identity_key": [
+        "jiri cizek",
+        "lorenzo angelini"
+      ],
+      "first_quarantined_utc": "2026-12-04T12:32:22.599289+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T12:32:22.599289+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
