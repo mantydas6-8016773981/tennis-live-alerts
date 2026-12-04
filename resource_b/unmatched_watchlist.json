@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T03:59:52.343840+00:00",
+  "updated_at_utc": "2026-12-04T04:03:48.020278+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -253,19 +253,6 @@
     {
       "tournament_name": "WTA Quito 2026",
       "tournament_key": "wta 125 quito",
-      "player1": "Diletta Cherubini",
-      "player2": "Darja Semenistaja",
-      "identity_key": [
-        "darja semenistaja",
-        "diletta cherubini"
-      ],
-      "first_quarantined_utc": "2026-12-04T03:44:11.515664+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T03:44:11.515664+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
       "player1": "Fernanda Labrana",
       "player2": "Darja Semenistaja",
       "identity_key": [
@@ -274,19 +261,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Laura Pigossi",
-      "player2": "Marie Vogt",
-      "identity_key": [
-        "laura pigossi",
-        "marie vogt"
-      ],
-      "first_quarantined_utc": "2026-12-04T03:44:11.515664+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T03:44:11.515664+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -313,19 +287,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Valeriya Strakhova",
-      "player2": "Anastasia Zolotareva",
-      "identity_key": [
-        "anastasia zolotareva",
-        "valeriya strakhova"
-      ],
-      "first_quarantined_utc": "2026-12-04T03:44:11.515664+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T03:44:11.515664+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
