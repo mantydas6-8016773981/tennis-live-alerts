@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a55b84c99857c425e942149b11ef3689d490e599862d8a0f0c53f0dab56faccf",
-  "match_count": 15,
+  "master_sha256": "0eb5304b151acd78c0a0005aaa4dba3612a365f5edb275d441e6ae0629850b79",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -32,16 +32,12 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
-        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
-        "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6"
+        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d"
       ]
     },
     {
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
-        "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
-        "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114",
-        "b0c8f3ce21852a7c50e19aff1f5ffa70028b77c1014d8049b17f8d5acfbb913a",
         "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105"
       ]
     }
@@ -453,51 +449,6 @@
       }
     },
     {
-      "match_id": "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Aliona Falei",
-      "player2": "Elena Pridankina",
-      "identity_key": [
-        "aliona falei",
-        "elena pridankina"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Aliona Falei",
-          "Elena Pridankina"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
       "tournament_name": "WTA Angers 2026",
       "tournament_group": "WTA Angers 2026",
@@ -543,51 +494,6 @@
       }
     },
     {
-      "match_id": "b0c8f3ce21852a7c50e19aff1f5ffa70028b77c1014d8049b17f8d5acfbb913a",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Diletta Cherubini",
-      "player2": "Darja Semenistaja",
-      "identity_key": [
-        "darja semenistaja",
-        "diletta cherubini"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Diletta Cherubini",
-          "Darja Semenistaja"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105",
       "tournament_name": "WTA Quito 2026",
       "tournament_group": "WTA Quito 2026",
@@ -605,96 +511,6 @@
         "player_names": [
           "Julia Riera",
           "Ipek Oz"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "3787abf626540609c9a3474a99aa60e978935c22a2306ffc5ac12f3486636114",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Laura Pigossi",
-      "player2": "Marie Vogt",
-      "identity_key": [
-        "laura pigossi",
-        "marie vogt"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Laura Pigossi",
-          "Marie Vogt"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Valeriya Strakhova",
-      "player2": "Anastasia Zolotareva",
-      "identity_key": [
-        "anastasia zolotareva",
-        "valeriya strakhova"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Valeriya Strakhova",
-          "Anastasia Zolotareva"
         ],
         "require_unique_match": true
       },
