@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "1936cfd37ae8b03274797b545d6ab5770a8fff71a4d70b2dba3b8f16f57cb47e",
-  "match_count": 6,
+  "master_sha256": "2421dc035002ec960ec91040662d38587444072e911daca602a13974b2d4a5f3",
+  "match_count": 7,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -17,6 +17,12 @@
       "match_ids": [
         "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
         "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007"
+      ]
+    },
+    {
+      "tournament_name": "WTA Angers 2026",
+      "match_ids": [
+        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d"
       ]
     },
     {
@@ -181,6 +187,51 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Lucio Ratti"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Sonay Kartal",
+      "player2": "Clara Burel",
+      "identity_key": [
+        "clara burel",
+        "sonay kartal"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Sonay Kartal",
+          "Clara Burel"
         ],
         "require_unique_match": true
       },
