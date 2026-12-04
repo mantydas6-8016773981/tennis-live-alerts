@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "b32011f02823ac77bdab5f1db0471106fb7fd3c06881368d2931c14bcf97e3e2",
-  "match_count": 18,
+  "master_sha256": "ba33207ef5af12b785e0a3e576864488a0c2c8c8ccef3b27a37bdaa244de2fd3",
+  "match_count": 17,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -38,8 +38,7 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
-        "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760"
+        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa"
       ]
     },
     {
@@ -393,37 +392,6 @@
         "competitor_names": [
           "Federico Agustin Gomez",
           "Gonzalo Villanueva"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Nicolas Kicker",
-      "competitor_b": "Matias Soto",
-      "identity_key": [
-        "matias soto",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Nicolas Kicker",
-          "Matias Soto"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

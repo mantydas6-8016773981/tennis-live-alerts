@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T22:13:17.172590+00:00",
+  "updated_at_utc": "2026-12-04T22:17:11.536043+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -495,6 +495,19 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Nicolas Kicker",
+      "player2": "Matias Soto",
+      "identity_key": [
+        "matias soto",
+        "nicolas kicker"
+      ],
+      "first_quarantined_utc": "2026-12-04T22:17:11.536043+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T22:17:11.536043+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
