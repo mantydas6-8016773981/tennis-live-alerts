@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T11:25:25.845165+00:00",
+  "updated_at_utc": "2026-12-04T11:29:19.170501+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -170,19 +170,6 @@
       ],
       "first_quarantined_utc": "2026-12-04T10:38:07.767871+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T10:38:07.767871+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Filip Misolic",
-      "player2": "Hazem Naw",
-      "identity_key": [
-        "filip misolic",
-        "hazem naw"
-      ],
-      "first_quarantined_utc": "2026-12-04T11:25:25.845165+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T11:25:25.845165+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
