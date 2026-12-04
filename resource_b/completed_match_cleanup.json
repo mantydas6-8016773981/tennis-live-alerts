@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "feddc30f712cb7db72d57381912c2d84aa96b0f8ef553725c0d0fb163e532ccd",
-  "match_count": 17,
+  "master_sha256": "085819e53d4b1df70edeb53540606cfbc64212b32fe78f32d6be12e53852edf0",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -51,6 +51,7 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
+        "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
         "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
         "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
       ]
@@ -516,6 +517,37 @@
         "competitor_names": [
           "Sonay Kartal",
           "Clara Burel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Weronika Falkowska",
+      "competitor_b": "Teodora Kostovic",
+      "identity_key": [
+        "teodora kostovic",
+        "weronika falkowska"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Weronika Falkowska",
+          "Teodora Kostovic"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
