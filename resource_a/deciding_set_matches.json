@@ -2,9 +2,15 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "e63a8d081c7f53194dc55e7d260c3e6ed500510de2b2d1c247579e23259f4c80",
-  "match_count": 5,
+  "master_sha256": "4f7c552aa570b0cbf86722fbd7c6f2d0179dcf6b695bf644d6d83b948fa96fe9",
+  "match_count": 6,
   "tournament_groups": [
+    {
+      "tournament_name": "Bogota Challenger 2026",
+      "match_ids": [
+        "6727a54e5d287a06b49deffe42075584e56d9f8c80f09285d8851157af5bb2ef"
+      ]
+    },
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
@@ -27,6 +33,51 @@
     }
   ],
   "matches": [
+    {
+      "match_id": "6727a54e5d287a06b49deffe42075584e56d9f8c80f09285d8851157af5bb2ef",
+      "tournament_name": "Bogota Challenger 2026",
+      "tournament_group": "Bogota Challenger 2026",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "player1": "Valerio Aboian",
+      "player2": "Franco Agamenone",
+      "identity_key": [
+        "franco agamenone",
+        "valerio aboian"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Bogota Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Valerio Aboian",
+          "Franco Agamenone"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
     {
       "match_id": "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
       "tournament_name": "Temuco Challenger 2026",
