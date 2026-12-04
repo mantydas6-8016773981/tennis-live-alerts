@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a49aeef2931d862cfb2e3b194d631adecce2a657a691f635a34c40f6741bae89",
-  "match_count": 21,
+  "master_sha256": "836951b460f36c7a6eb7b77dfa2d43710b5714ce5c14b55b3928b803d55a394c",
+  "match_count": 20,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -40,7 +40,6 @@
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
         "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
-        "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007",
         "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760"
       ]
     },
@@ -581,51 +580,6 @@
         "player_names": [
           "Carlos Maria Zarate",
           "Igor Marcondes"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Federico Agustin Gomez",
-      "player2": "Lucio Ratti",
-      "identity_key": [
-        "federico agustin gomez",
-        "lucio ratti"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Federico Agustin Gomez",
-          "Lucio Ratti"
         ],
         "require_unique_match": true
       },
