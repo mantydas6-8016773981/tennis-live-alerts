@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a3566cf0e2c2a2400e4f3612c50b783b89ac2593fbe65c2124448a2cf8bc199b",
-  "match_count": 17,
+  "master_sha256": "53172bacc3c36bb280b2d2836562f7ed9c2753e46d992d8c248cfa28b46335b3",
+  "match_count": 16,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -17,7 +17,6 @@
       "match_ids": [
         "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
-        "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
         "c7e5a475cefda6fd54b22a1d28e05505243003b7838aea2a8e5b46aa3a5be802",
         "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a"
@@ -191,37 +190,6 @@
         "competitor_names": [
           "Lorenzo Angelini",
           "Sergey Fomin"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Michael Geerts",
-      "competitor_b": "Leo Raquillet",
-      "identity_key": [
-        "leo raquillet",
-        "michael geerts"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Michael Geerts",
-          "Leo Raquillet"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
