@@ -2,16 +2,14 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "1e8c78bbaa4a98f88e86cd97ff4184501bafeb07bf7d4e6e5c9a5b30572f60c6",
-  "match_count": 34,
+  "master_sha256": "638d569ce9da994f2a5dcd7d751eafd0f8968a00b968067bf676afeb51f95006",
+  "match_count": 32,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
         "42ef1f5eb2a4d6570a8ab1259526f17b180787ba0b69d27ac4080ad901e29956",
-        "6727a54e5d287a06b49deffe42075584e56d9f8c80f09285d8851157af5bb2ef",
-        "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
-        "fcd3ef80f3433c6c17919190169cdd6d201f53e0e0fc87b39c7586f1306dffaa"
+        "6727a54e5d287a06b49deffe42075584e56d9f8c80f09285d8851157af5bb2ef"
       ]
     },
     {
@@ -99,68 +97,6 @@
         "competitor_names": [
           "Facundo Mena",
           "Radu David Turcanu"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "fcd3ef80f3433c6c17919190169cdd6d201f53e0e0fc87b39c7586f1306dffaa",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Nicolas Jarry",
-      "competitor_b": "Felipe Meligeni Alves",
-      "identity_key": [
-        "felipe meligeni alves",
-        "nicolas jarry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Nicolas Jarry",
-          "Felipe Meligeni Alves"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Stefan Horia Haita",
-      "competitor_b": "Stefan Kozlov",
-      "identity_key": [
-        "stefan horia haita",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Stefan Horia Haita",
-          "Stefan Kozlov"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
