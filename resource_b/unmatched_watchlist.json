@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T11:48:54.094949+00:00",
+  "updated_at_utc": "2026-12-04T11:52:50.004807+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -131,6 +131,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T11:21:31.426368+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T11:21:31.426368+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Imanol Lopez Morillo",
+      "player2": "Alejo Sanchez Quilez",
+      "identity_key": [
+        "alejo sanchez quilez",
+        "imanol lopez morillo"
+      ],
+      "first_quarantined_utc": "2026-12-04T11:52:50.004807+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T11:52:50.004807+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -300,6 +313,19 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Lui Maxted",
+      "player2": "Michael Vrbensky",
+      "identity_key": [
+        "lui maxted",
+        "michael vrbensky"
+      ],
+      "first_quarantined_utc": "2026-12-04T11:52:50.004807+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T11:52:50.004807+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

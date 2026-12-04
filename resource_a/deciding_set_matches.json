@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "4134074774614a73c6d53a44d79f706868524411318a2d1729b55308fe8d8101",
-  "match_count": 24,
+  "master_sha256": "94d0d10375e56357212f0358d6da165edeab49590f1f453294d337fa0952f378",
+  "match_count": 22,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -22,7 +22,6 @@
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
         "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
-        "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
@@ -48,8 +47,7 @@
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
         "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde",
-        "32276d860a4dbbfe6b42675212aee41fec511eea0449561085ad99fe295a4084",
-        "ff2348ec894f2be187b934463ecaade2eae082aef2c61a301d1c45e514da1499"
+        "32276d860a4dbbfe6b42675212aee41fec511eea0449561085ad99fe295a4084"
       ]
     },
     {
@@ -224,51 +222,6 @@
         "player_names": [
           "Dimitris Azoidis",
           "Jacopo Bilardo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Imanol Lopez Morillo",
-      "player2": "Alejo Sanchez Quilez",
-      "identity_key": [
-        "alejo sanchez quilez",
-        "imanol lopez morillo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Imanol Lopez Morillo",
-          "Alejo Sanchez Quilez"
         ],
         "require_unique_match": true
       },
@@ -764,51 +717,6 @@
         "player_names": [
           "Ivan Ivanov",
           "Max Wiskandt"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ff2348ec894f2be187b934463ecaade2eae082aef2c61a301d1c45e514da1499",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Lui Maxted",
-      "player2": "Michael Vrbensky",
-      "identity_key": [
-        "lui maxted",
-        "michael vrbensky"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lui Maxted",
-          "Michael Vrbensky"
         ],
         "require_unique_match": true
       },
