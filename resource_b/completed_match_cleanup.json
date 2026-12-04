@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "ba33207ef5af12b785e0a3e576864488a0c2c8c8ccef3b27a37bdaa244de2fd3",
-  "match_count": 17,
+  "master_sha256": "010842732eda2e9c05a144b16ad88194cbb4be308fa359d50f13b5453f7b46e1",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -38,7 +38,8 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa"
+        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
+        "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
     {
@@ -361,6 +362,37 @@
         "competitor_names": [
           "Svyatoslav Gulin",
           "Leo Borg"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b",
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_group": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "competitor_a": "Carlos Maria Zarate",
+      "competitor_b": "Nicolas Kicker",
+      "identity_key": [
+        "carlos maria zarate",
+        "nicolas kicker"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Temuco Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Carlos Maria Zarate",
+          "Nicolas Kicker"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
