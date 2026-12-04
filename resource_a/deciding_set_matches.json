@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "059e23950dcb8dda7492e5131e5e952af789eeea579eaef63c64a66d1818d228",
-  "match_count": 29,
+  "master_sha256": "d976f09e27c9c21540f6e9f7a152db7eee762e46d73ca0ea475631f836c64bad",
+  "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -36,7 +36,6 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
         "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e"
       ]
     },
@@ -589,51 +588,6 @@
         "player_names": [
           "Ryan Peniston",
           "Pavlos Tsitsipas"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Filip Misolic",
-      "player2": "Hazem Naw",
-      "identity_key": [
-        "filip misolic",
-        "hazem naw"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Filip Misolic",
-          "Hazem Naw"
         ],
         "require_unique_match": true
       },
