@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "9ce2aef5bc4452c89b3dac9fed8e3b8cca1e5b4e6789ba53f145aec2cd1b780a",
-  "match_count": 21,
+  "master_sha256": "790005df4cf22a297e7566a3037cb707d1a2e4e7b568e559a5357bbaeb1d1017",
+  "match_count": 22,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -18,6 +18,7 @@
         "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
+        "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
         "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
         "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
         "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a"
@@ -174,6 +175,37 @@
         "competitor_names": [
           "Ioannis Xilas",
           "Miles Jones"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "competitor_a": "Lorenzo Angelini",
+      "competitor_b": "Sergey Fomin",
+      "identity_key": [
+        "lorenzo angelini",
+        "sergey fomin"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Hersonissos Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lorenzo Angelini",
+          "Sergey Fomin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
