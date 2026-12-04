@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "ad703981b8281f093a5a5549dd2376194609795ff37e717fd5eeebf50b70dc57",
-  "match_count": 27,
+  "master_sha256": "49515d889b306aaf3e358afb2507455e780a3ac6a1d7aa013cef98bcc5f46451",
+  "match_count": 26,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -51,7 +51,6 @@
       "match_ids": [
         "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde",
         "32276d860a4dbbfe6b42675212aee41fec511eea0449561085ad99fe295a4084",
-        "8f7be877f6c4dc79ef158ef5283c1fb26be22f352fb748834cf3352fb4efe7ac",
         "ff2348ec894f2be187b934463ecaade2eae082aef2c61a301d1c45e514da1499"
       ]
     },
@@ -902,51 +901,6 @@
         "player_names": [
           "Lui Maxted",
           "Michael Vrbensky"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "8f7be877f6c4dc79ef158ef5283c1fb26be22f352fb748834cf3352fb4efe7ac",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Milos Karol",
-      "player2": "Robin Catry",
-      "identity_key": [
-        "milos karol",
-        "robin catry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Milos Karol",
-          "Robin Catry"
         ],
         "require_unique_match": true
       },
