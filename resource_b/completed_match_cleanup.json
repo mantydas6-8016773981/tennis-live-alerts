@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "d976f09e27c9c21540f6e9f7a152db7eee762e46d73ca0ea475631f836c64bad",
+  "master_sha256": "fc0aac6c23354006767b4a8a5590f75f8fb3247548bc5715869a1af1978c5bd4",
   "match_count": 28,
   "tournament_groups": [
     {
@@ -22,7 +22,6 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "0a87c9c75579226332b7bdff337600b76970d48faa147b44314d50f06a57289a",
         "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
         "456881b46b9af6040f82da468d43163158c8aa54098ecdaab866336ef9d0f038",
         "574637df89e000bdd0d22f6ed279a53167d2ecbf619ccbaf8796377749db7f7a",
@@ -36,6 +35,7 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
+        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
         "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e"
       ]
     },
@@ -386,37 +386,6 @@
       }
     },
     {
-      "match_id": "0a87c9c75579226332b7bdff337600b76970d48faa147b44314d50f06a57289a",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Oleksii Krutykh",
-      "competitor_b": "Alexander Vasilev",
-      "identity_key": [
-        "alexander vasilev",
-        "oleksii krutykh"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Oleksii Krutykh",
-          "Alexander Vasilev"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
       "tournament_name": "Hersonissos Challenger 2026",
       "tournament_group": "Hersonissos Challenger 2026",
@@ -434,6 +403,37 @@
         "competitor_names": [
           "Ryan Peniston",
           "Pavlos Tsitsipas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
+      "tournament_name": "Soma Bay Challenger 2026",
+      "tournament_group": "Soma Bay Challenger 2026",
+      "tournament_key": "soma bay 2 challenger",
+      "competitor_a": "Filip Misolic",
+      "competitor_b": "Hazem Naw",
+      "identity_key": [
+        "filip misolic",
+        "hazem naw"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Soma Bay Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Filip Misolic",
+          "Hazem Naw"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
