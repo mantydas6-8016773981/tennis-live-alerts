@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "b8d839448006fb76c2a933d0c34fecc611586885ac41ae33945d1336662d7070",
-  "match_count": 18,
+  "master_sha256": "fc7402960471492e471e54354c46dcf0c9c30513af4f77a9dcbca46b4faafe01",
+  "match_count": 17,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -28,12 +28,6 @@
         "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
         "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007",
         "31bba4ec3cc40b8b1b51db2f0083541350d81526538dcb0d763eb56c75d57456"
-      ]
-    },
-    {
-      "tournament_name": "Trnava Challenger 2026",
-      "match_ids": [
-        "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde"
       ]
     },
     {
@@ -352,37 +346,6 @@
         "competitor_names": [
           "Gonzalo Villanueva",
           "Paulo Andre Saraiva Dos"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Ivan Ivanov",
-      "competitor_b": "Max Wiskandt",
-      "identity_key": [
-        "ivan ivanov",
-        "max wiskandt"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ivan Ivanov",
-          "Max Wiskandt"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
