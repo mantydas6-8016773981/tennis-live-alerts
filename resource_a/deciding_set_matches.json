@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "091058f4998ffb6d2668131c726b796c4e9041bda3ef660ad9dec7017c551e9d",
+  "master_sha256": "0dd2ae526cd370ecc946fa89936b9a4e75bb85adfc0d6b07d075187e3338d051",
   "match_count": 27,
   "tournament_groups": [
     {
@@ -24,6 +24,7 @@
       "match_ids": [
         "280dced879f6cdcf56a79334842d7794237d88656b60741afcf5bf924f1078f1",
         "417145cdc9a3938aff39d51aa3aad9e11a94129e36e038248e79af781ac173aa",
+        "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6c69e93f602c48e1cea14b45230ff54718bf39ed2353951a4a55c37274b1d12d",
         "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
@@ -34,7 +35,6 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
         "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e"
       ]
     },
@@ -480,23 +480,23 @@
       }
     },
     {
-      "match_id": "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
+      "match_id": "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
       "tournament_name": "Hersonissos Challenger 2026",
       "tournament_group": "Hersonissos Challenger 2026",
       "tournament_key": "hersonissos 5 challenger",
-      "player1": "Ryan Peniston",
-      "player2": "Pavlos Tsitsipas",
+      "player1": "Philip Henning",
+      "player2": "Benjamin Pietri",
       "identity_key": [
-        "pavlos tsitsipas",
-        "ryan peniston"
+        "benjamin pietri",
+        "philip henning"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "Hersonissos Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Ryan Peniston",
-          "Pavlos Tsitsipas"
+          "Philip Henning",
+          "Benjamin Pietri"
         ],
         "require_unique_match": true
       },
@@ -525,23 +525,23 @@
       }
     },
     {
-      "match_id": "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Filip Misolic",
-      "player2": "Hazem Naw",
+      "match_id": "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Ryan Peniston",
+      "player2": "Pavlos Tsitsipas",
       "identity_key": [
-        "filip misolic",
-        "hazem naw"
+        "pavlos tsitsipas",
+        "ryan peniston"
       ],
       "provider": "skyfair247",
       "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
+        "tournament_name": "Hersonissos Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Filip Misolic",
-          "Hazem Naw"
+          "Ryan Peniston",
+          "Pavlos Tsitsipas"
         ],
         "require_unique_match": true
       },
