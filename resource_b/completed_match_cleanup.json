@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "8040ea1712a8c0fa47f88ff7b5d11523f2711b85419c1325b6d67acd91c64f11",
-  "match_count": 28,
+  "master_sha256": "ad703981b8281f093a5a5549dd2376194609795ff37e717fd5eeebf50b70dc57",
+  "match_count": 27,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -35,8 +35,7 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210",
-        "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e"
+        "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210"
       ]
     },
     {
@@ -434,37 +433,6 @@
         "competitor_names": [
           "Filip Misolic",
           "Hazem Naw"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "81d6dd38ba6294e08eaf044d1a23cec871490264576656549f37b033684b5c0e",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Leo Borg",
-      "competitor_b": "Anton Arzhankin",
-      "identity_key": [
-        "anton arzhankin",
-        "leo borg"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Leo Borg",
-          "Anton Arzhankin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
