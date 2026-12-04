@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "49515d889b306aaf3e358afb2507455e780a3ac6a1d7aa013cef98bcc5f46451",
-  "match_count": 26,
+  "master_sha256": "4134074774614a73c6d53a44d79f706868524411318a2d1729b55308fe8d8101",
+  "match_count": 24,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -15,8 +15,7 @@
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
-        "9fd87fbbc14bf6e55afc2a842f2780fb45a65807a696e53e62b5ed58ace4015c",
-        "b99bc9fe5b18d453905803aeb4e2d1fd46cf3fe2b92cfab36c0f69799cacc4f2"
+        "9fd87fbbc14bf6e55afc2a842f2780fb45a65807a696e53e62b5ed58ace4015c"
       ]
     },
     {
@@ -34,7 +33,6 @@
     {
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
-        "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
         "52fabcd43ad554752a2d2f688cc877a2bd620972fa05fc27217426687f0e1210"
       ]
     },
@@ -122,37 +120,6 @@
         "competitor_names": [
           "Valerio Aboian",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "b99bc9fe5b18d453905803aeb4e2d1fd46cf3fe2b92cfab36c0f69799cacc4f2",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Geoffrey Blancaneaux",
-      "competitor_b": "Daniel Rincon",
-      "identity_key": [
-        "daniel rincon",
-        "geoffrey blancaneaux"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Geoffrey Blancaneaux",
-          "Daniel Rincon"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -432,37 +399,6 @@
         "competitor_names": [
           "Filip Misolic",
           "Hazem Naw"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "1069acdc7a8d167438c0227ed99a00f3f9a30caefc9c25bcda1ba95b394b3020",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "competitor_a": "Peter Makk",
-      "competitor_b": "Adrian Oetzbach",
-      "identity_key": [
-        "adrian oetzbach",
-        "peter makk"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Peter Makk",
-          "Adrian Oetzbach"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
