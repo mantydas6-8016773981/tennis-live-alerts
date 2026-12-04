@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "cad2fa7208052c9b622d4d68f5b984b1b61c3f8740db2069e8e3823b5dab4f8f",
-  "match_count": 16,
+  "master_sha256": "d5d80ce7c8d88340f58032439f3bc1436a46193b0616b668fef90eb0005f164a",
+  "match_count": 17,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -51,6 +51,7 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
+        "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac",
         "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
       ]
     },
@@ -666,6 +667,51 @@
         "player_names": [
           "Aliona Falei",
           "Shuai Zhang"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Clara Burel",
+      "player2": "Teodora Kostovic",
+      "identity_key": [
+        "clara burel",
+        "teodora kostovic"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Clara Burel",
+          "Teodora Kostovic"
         ],
         "require_unique_match": true
       },
