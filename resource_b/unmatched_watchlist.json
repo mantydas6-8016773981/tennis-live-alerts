@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T20:19:27.977463+00:00",
+  "updated_at_utc": "2026-12-04T20:23:33.336896+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -664,19 +664,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Weronika Falkowska",
-      "player2": "Teodora Kostovic",
-      "identity_key": [
-        "teodora kostovic",
-        "weronika falkowska"
-      ],
-      "first_quarantined_utc": "2026-12-04T20:19:27.977463+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T20:19:27.977463+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
