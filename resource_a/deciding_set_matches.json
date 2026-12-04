@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "2732da67f1ec373952baa0b27516b4b6d92c45f2274d1d14f717193aae72dca1",
-  "match_count": 19,
+  "master_sha256": "b8d839448006fb76c2a933d0c34fecc611586885ac41ae33945d1336662d7070",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -33,8 +33,7 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde",
-        "32276d860a4dbbfe6b42675212aee41fec511eea0449561085ad99fe295a4084"
+        "04912f6d6d472f15b3136580a9416ea03e5f1090ed2121818ea18307af23abde"
       ]
     },
     {
@@ -479,51 +478,6 @@
         "player_names": [
           "Gonzalo Villanueva",
           "Paulo Andre Saraiva Dos"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "32276d860a4dbbfe6b42675212aee41fec511eea0449561085ad99fe295a4084",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Gavin Young",
-      "player2": "Daniel Siniakov",
-      "identity_key": [
-        "daniel siniakov",
-        "gavin young"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Gavin Young",
-          "Daniel Siniakov"
         ],
         "require_unique_match": true
       },
