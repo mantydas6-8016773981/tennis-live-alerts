@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "940a24c57d709e20ba0a0e4d501dcf9d54ac92d8b767b4ac38177bb16e0fb628",
-  "match_count": 19,
+  "master_sha256": "131913bfd8f34bb75264298f820f5e958fbeccb5b4dde2d0981287b0ff2ce84d",
+  "match_count": 21,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -39,6 +39,7 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
+        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
         "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
         "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760"
       ]
@@ -53,6 +54,7 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
+        "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
         "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
         "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
       ]
@@ -439,6 +441,37 @@
       }
     },
     {
+      "match_id": "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_group": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "competitor_a": "Federico Agustin Gomez",
+      "competitor_b": "Gonzalo Villanueva",
+      "identity_key": [
+        "federico agustin gomez",
+        "gonzalo villanueva"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Temuco Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Federico Agustin Gomez",
+          "Gonzalo Villanueva"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
       "match_id": "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760",
       "tournament_name": "Temuco Challenger 2026",
       "tournament_group": "Temuco Challenger 2026",
@@ -580,6 +613,37 @@
         "competitor_names": [
           "Sonay Kartal",
           "Clara Burel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Weronika Falkowska",
+      "competitor_b": "Teodora Kostovic",
+      "identity_key": [
+        "teodora kostovic",
+        "weronika falkowska"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Weronika Falkowska",
+          "Teodora Kostovic"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
