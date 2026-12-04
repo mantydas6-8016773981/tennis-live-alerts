@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "52b280b6a672543256786c518303bd7948073c002966c06ee2d6c2ba6a7cb5b6",
-  "match_count": 20,
+  "master_sha256": "2d55a9c1f35dc2faf15283b9b102f61f45c6d5f8c8bd678d61592bce6841ca3f",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -39,8 +39,7 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
-        "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760"
+        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa"
       ]
     },
     {
@@ -53,7 +52,6 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
-        "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
         "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
         "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
       ]
@@ -608,51 +606,6 @@
       }
     },
     {
-      "match_id": "81b9ae5176f7ded93ff78fd814314220ec744f749f06e2d561bd3ac4fa78d760",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Nicolas Kicker",
-      "player2": "Matias Soto",
-      "identity_key": [
-        "matias soto",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Nicolas Kicker",
-          "Matias Soto"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "fa43f25bf389917285f6b9d56521bac72e974f44c164c4460f9e881fb1171e52",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
@@ -805,51 +758,6 @@
         "player_names": [
           "Sonay Kartal",
           "Clara Burel"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Weronika Falkowska",
-      "player2": "Teodora Kostovic",
-      "identity_key": [
-        "teodora kostovic",
-        "weronika falkowska"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Weronika Falkowska",
-          "Teodora Kostovic"
         ],
         "require_unique_match": true
       },
