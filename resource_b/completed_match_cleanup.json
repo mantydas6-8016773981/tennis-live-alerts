@@ -2,15 +2,9 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "085819e53d4b1df70edeb53540606cfbc64212b32fe78f32d6be12e53852edf0",
-  "match_count": 18,
+  "master_sha256": "3ef618ddbe9cb4ed816ca9273007483d40a8b4bd003d1ebedac08b1fe37b62cd",
+  "match_count": 16,
   "tournament_groups": [
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "match_ids": [
-        "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9"
-      ]
-    },
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
@@ -52,7 +46,6 @@
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "79fc65050756173ec53c4fce902c8aca291bf2fc6af1da70e96404368b79f45e",
-        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
         "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
       ]
     },
@@ -65,37 +58,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Stefan Horia Haita",
-      "competitor_b": "Stefan Kozlov",
-      "identity_key": [
-        "stefan horia haita",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Stefan Horia Haita",
-          "Stefan Kozlov"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "570f8ccf3eaafc1f688cbf7e87eeca3a1c465594e0709375841cdee8c559fcbd",
       "tournament_name": "Chisinau Challenger 2026",
@@ -486,37 +448,6 @@
         "competitor_names": [
           "Aliona Falei",
           "Shuai Zhang"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "competitor_a": "Sonay Kartal",
-      "competitor_b": "Clara Burel",
-      "identity_key": [
-        "clara burel",
-        "sonay kartal"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Sonay Kartal",
-          "Clara Burel"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

@@ -1,6 +1,3 @@
-=== Bogota Challenger 2026 ===
-Stefan Horia Haita | Stefan Kozlov
-
 === Chisinau Challenger 2026 ===
 Kilian Feldbausch | Luka Talan Lopatic
 Thomas Faurel | Geoffrey Blancaneaux
@@ -25,7 +22,6 @@ Lui Maxted | Robin Catry
 
 === WTA Angers 2026 ===
 Aliona Falei | Shuai Zhang
-Sonay Kartal | Clara Burel
 Weronika Falkowska | Teodora Kostovic
 
 === WTA Quito 2026 ===
