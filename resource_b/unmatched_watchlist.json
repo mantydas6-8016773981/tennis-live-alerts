@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T19:24:20.316905+00:00",
+  "updated_at_utc": "2026-12-04T19:28:27.265864+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -45,19 +45,6 @@
     {
       "tournament_name": "Bogota Challenger 2026",
       "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Nicolas Jarry",
-      "player2": "Felipe Meligeni Alves",
-      "identity_key": [
-        "felipe meligeni alves",
-        "nicolas jarry"
-      ],
-      "first_quarantined_utc": "2026-12-04T19:24:20.316905+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T19:24:20.316905+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
       "player1": "Sergio Luis Hernandez R",
       "player2": "Franco Agamenone",
       "identity_key": [
@@ -66,19 +53,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Stefan Horia Haita",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "stefan horia haita",
-        "stefan kozlov"
-      ],
-      "first_quarantined_utc": "2026-12-04T19:24:20.316905+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T19:24:20.316905+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -651,19 +625,6 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Weronika Falkowska",
-      "player2": "Teodora Kostovic",
-      "identity_key": [
-        "teodora kostovic",
-        "weronika falkowska"
-      ],
-      "first_quarantined_utc": "2026-12-04T19:24:20.316905+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-04T19:24:20.316905+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
