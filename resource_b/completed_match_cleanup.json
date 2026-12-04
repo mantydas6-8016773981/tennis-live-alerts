@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "f7e0aa333567bab4bde5ff78916e44e39976380a4edbac6dabf67bde633982c4",
-  "match_count": 21,
+  "master_sha256": "3b2a9c275bc33599d34f4e8c85e8998ff1bffd88cd4ef1b306f011b6bab88be1",
+  "match_count": 20,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -19,7 +19,6 @@
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
-        "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
         "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a"
       ]
     },
@@ -112,37 +111,6 @@
         "competitor_names": [
           "Valerio Aboian",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Dimitris Azoidis",
-      "competitor_b": "Jacopo Bilardo",
-      "identity_key": [
-        "dimitris azoidis",
-        "jacopo bilardo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Dimitris Azoidis",
-          "Jacopo Bilardo"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
