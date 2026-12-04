@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "790005df4cf22a297e7566a3037cb707d1a2e4e7b568e559a5357bbaeb1d1017",
-  "match_count": 22,
+  "master_sha256": "f7e0aa333567bab4bde5ff78916e44e39976380a4edbac6dabf67bde633982c4",
+  "match_count": 21,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -19,7 +19,6 @@
         "60566222536fef224263fd5350dff8a15619d9cc846b34e9c5dd4c7b00594716",
         "6bc180a7146ff2eeb8525b0d5b363d74246f92543dd5c74d6158f8959993733e",
         "6d7effda6af583927d4be23b56f81536020e9bc2cf4c1c702e9e714b524f5a75",
-        "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
         "7ab2ad7d6c24249d1862633d3458d253500e2d2a4a0d39ea58707904c83d81fb",
         "d94f9ccaf57c921cb313f99a74a3198d4326b6942a50baf25f4d0f0d7935437a"
       ]
@@ -397,51 +396,6 @@
         "player_names": [
           "Pierluigi Basile",
           "Alejo Sanchez Quilez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "6e0cb877e858bb269afad3d77009feeb6e366d82998bafd2509172144ddab969",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Ryan Peniston",
-      "player2": "Pavlos Tsitsipas",
-      "identity_key": [
-        "pavlos tsitsipas",
-        "ryan peniston"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ryan Peniston",
-          "Pavlos Tsitsipas"
         ],
         "require_unique_match": true
       },
