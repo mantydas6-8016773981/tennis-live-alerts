@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "929e531c86739b9abac16e2b5d07238e1b12149dd63b0bf7f8dfa3250bf01c95",
-  "match_count": 10,
+  "master_sha256": "78bc2d9a13499a2a889f92eb2cf312573ea9d3719f607bbdc00e109ca3495137",
+  "match_count": 9,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -22,8 +22,7 @@
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
         "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
-        "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007",
-        "31bba4ec3cc40b8b1b51db2f0083541350d81526538dcb0d763eb56c75d57456"
+        "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007"
       ]
     },
     {
@@ -184,37 +183,6 @@
         "competitor_names": [
           "Federico Agustin Gomez",
           "Lucio Ratti"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "31bba4ec3cc40b8b1b51db2f0083541350d81526538dcb0d763eb56c75d57456",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Gonzalo Villanueva",
-      "competitor_b": "Paulo Andre Saraiva Dos",
-      "identity_key": [
-        "gonzalo villanueva",
-        "paulo andre saraiva dos santos"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Gonzalo Villanueva",
-          "Paulo Andre Saraiva Dos"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
