@@ -2,20 +2,14 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "7664542ddfb24e3e2656915622978fa6e6f0ff50c5db86c85ac343973264a70f",
-  "match_count": 23,
+  "master_sha256": "a4125725ab88d996203e4bb45874ec05103d4a5551f3c012e5c0704706a20b4d",
+  "match_count": 22,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
         "42ef1f5eb2a4d6570a8ab1259526f17b180787ba0b69d27ac4080ad901e29956",
         "6727a54e5d287a06b49deffe42075584e56d9f8c80f09285d8851157af5bb2ef"
-      ]
-    },
-    {
-      "tournament_name": "Chisinau Challenger 2026",
-      "match_ids": [
-        "9fd87fbbc14bf6e55afc2a842f2780fb45a65807a696e53e62b5ed58ace4015c"
       ]
     },
     {
@@ -119,37 +113,6 @@
         "competitor_names": [
           "Valerio Aboian",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "9fd87fbbc14bf6e55afc2a842f2780fb45a65807a696e53e62b5ed58ace4015c",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Johannus Monday",
-      "competitor_b": "Thomas Faurel",
-      "identity_key": [
-        "johannus monday",
-        "thomas faurel"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Johannus Monday",
-          "Thomas Faurel"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

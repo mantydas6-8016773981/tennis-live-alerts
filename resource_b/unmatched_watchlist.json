@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T12:20:41.660867+00:00",
+  "updated_at_utc": "2026-12-04T12:24:38.060129+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -92,6 +92,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T11:48:54.094949+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T11:48:54.094949+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Chisinau Challenger 2026",
+      "tournament_key": "chisinau 2 challenger",
+      "player1": "Johannus Monday",
+      "player2": "Thomas Faurel",
+      "identity_key": [
+        "johannus monday",
+        "thomas faurel"
+      ],
+      "first_quarantined_utc": "2026-12-04T12:24:38.060129+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T12:24:38.060129+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
