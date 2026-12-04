@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "78bc2d9a13499a2a889f92eb2cf312573ea9d3719f607bbdc00e109ca3495137",
-  "match_count": 9,
+  "master_sha256": "84789d19da47638d7a4cd51050b22d1342b5f8a9a8fc455904c96839f1521fd2",
+  "match_count": 8,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -28,8 +28,7 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
-        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d",
-        "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6"
+        "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d"
       ]
     },
     {
@@ -239,51 +238,6 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Lucio Ratti"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "b9cc74282100b7cd8ddeff825fafdd199e6c4fdee6e403c3e448613c5f86eef6",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Aliona Falei",
-      "player2": "Elena Pridankina",
-      "identity_key": [
-        "aliona falei",
-        "elena pridankina"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Aliona Falei",
-          "Elena Pridankina"
         ],
         "require_unique_match": true
       },
