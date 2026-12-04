@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "4f7c552aa570b0cbf86722fbd7c6f2d0179dcf6b695bf644d6d83b948fa96fe9",
-  "match_count": 6,
+  "master_sha256": "aa1891f3f05ffc40c7845cf9105b0abe97589c313b933f7dc864cc28c56a8434",
+  "match_count": 5,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -27,8 +27,7 @@
     {
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
-        "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
-        "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105"
+        "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2"
       ]
     }
   ],
@@ -144,37 +143,6 @@
         "competitor_names": [
           "Sonay Kartal",
           "Clara Burel"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "ec4131ecda2793eacab9f15bdadcb49e31f2fe070cec580d334299bd53900105",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "competitor_a": "Julia Riera",
-      "competitor_b": "Ipek Oz",
-      "identity_key": [
-        "ipek oz",
-        "julia riera"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Julia Riera",
-          "Ipek Oz"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
