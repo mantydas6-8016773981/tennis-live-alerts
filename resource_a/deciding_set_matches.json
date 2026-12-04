@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "aa1891f3f05ffc40c7845cf9105b0abe97589c313b933f7dc864cc28c56a8434",
-  "match_count": 5,
+  "master_sha256": "22f0a840827a41e243503eca335e8ab1b419f45c12b450db727a83395a95be44",
+  "match_count": 3,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -14,7 +14,6 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
         "256b311aeb235cdf14fe3e83942e17de39849f68270a9ef6e86045ae1c119007"
       ]
     },
@@ -22,12 +21,6 @@
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "a7a0f528b31ba37bda158ac3e28b7a685c2ac460b83fc88806fee544617fdf5d"
-      ]
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "match_ids": [
-        "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2"
       ]
     }
   ],
@@ -50,51 +43,6 @@
         "player_names": [
           "Valerio Aboian",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1e2fc5b9faef309aa8228d21cd260b9127c08c4b6b6d09002a19e1cada0070db",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Carlos Maria Zarate",
-      "player2": "Igor Marcondes",
-      "identity_key": [
-        "carlos maria zarate",
-        "igor marcondes"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Carlos Maria Zarate",
-          "Igor Marcondes"
         ],
         "require_unique_match": true
       },
@@ -185,51 +133,6 @@
         "player_names": [
           "Sonay Kartal",
           "Clara Burel"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "18f5b0eefd51a9fc75f26d5fcb2977ce0b308884dada4bd5388f21ad8b226af2",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Valeriya Strakhova",
-      "player2": "Anastasia Zolotareva",
-      "identity_key": [
-        "anastasia zolotareva",
-        "valeriya strakhova"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Valeriya Strakhova",
-          "Anastasia Zolotareva"
         ],
         "require_unique_match": true
       },
