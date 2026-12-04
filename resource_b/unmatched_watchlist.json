@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-04T14:43:08.207745+00:00",
+  "updated_at_utc": "2026-12-04T14:47:15.319973+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -248,6 +248,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T10:38:07.767871+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T10:38:07.767871+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Philip Henning",
+      "player2": "Benjamin Pietri",
+      "identity_key": [
+        "benjamin pietri",
+        "philip henning"
+      ],
+      "first_quarantined_utc": "2026-12-04T14:47:15.319973+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-04T14:47:15.319973+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
