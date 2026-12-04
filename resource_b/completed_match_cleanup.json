@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "010842732eda2e9c05a144b16ad88194cbb4be308fa359d50f13b5453f7b46e1",
-  "match_count": 18,
+  "master_sha256": "eafcdf628248569d1b218574227a590ec911b8bfb826a639062dbc6f400c5290",
+  "match_count": 17,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
-        "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
         "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
       ]
     },
@@ -83,37 +82,6 @@
         "competitor_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "b3c674718395b8d2767e1c1c4a44dc490cc4af0a2a85b5d10ec6d6709e173fb9",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Stefan Horia Haita",
-      "competitor_b": "Stefan Kozlov",
-      "identity_key": [
-        "stefan horia haita",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Stefan Horia Haita",
-          "Stefan Kozlov"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
