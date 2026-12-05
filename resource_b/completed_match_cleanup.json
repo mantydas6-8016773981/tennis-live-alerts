@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "58c01b27cc68a2b8f53948564d72bddd0094f56f5bce78009826c4c57e8f30c0",
-  "match_count": 44,
+  "master_sha256": "300716480c07ebac81f16197c7a21489e701aef455e8e46bf16bae4d749ba6a7",
+  "match_count": 45,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -92,6 +92,12 @@
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac"
+      ]
+    },
+    {
+      "tournament_name": "WTA Quito 2026",
+      "match_ids": [
+        "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1"
       ]
     }
   ],
@@ -1447,6 +1453,37 @@
         "competitor_names": [
           "Clara Burel",
           "Teodora Kostovic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "competitor_a": "Ipek Oz",
+      "competitor_b": "Darja Semenistaja",
+      "identity_key": [
+        "darja semenistaja",
+        "ipek oz"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Ipek Oz",
+          "Darja Semenistaja"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

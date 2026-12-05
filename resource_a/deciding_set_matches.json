@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "58c01b27cc68a2b8f53948564d72bddd0094f56f5bce78009826c4c57e8f30c0",
-  "match_count": 44,
+  "master_sha256": "300716480c07ebac81f16197c7a21489e701aef455e8e46bf16bae4d749ba6a7",
+  "match_count": 45,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -92,6 +92,12 @@
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac"
+      ]
+    },
+    {
+      "tournament_name": "WTA Quito 2026",
+      "match_ids": [
+        "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1"
       ]
     }
   ],
@@ -2049,6 +2055,51 @@
         "player_names": [
           "Clara Burel",
           "Teodora Kostovic"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1",
+      "tournament_name": "WTA Quito 2026",
+      "tournament_group": "WTA Quito 2026",
+      "tournament_key": "wta 125 quito",
+      "player1": "Ipek Oz",
+      "player2": "Darja Semenistaja",
+      "identity_key": [
+        "darja semenistaja",
+        "ipek oz"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Quito 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ipek Oz",
+          "Darja Semenistaja"
         ],
         "require_unique_match": true
       },
