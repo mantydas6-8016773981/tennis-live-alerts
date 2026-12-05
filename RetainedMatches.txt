@@ -1,6 +1,3 @@
-=== Bogota Challenger 2026 ===
-Felipe Meligeni Alves | Stefan Kozlov
-
 === Chisinau Challenger 2026 ===
 Luka Talan Lopatic | Thomas Faurel
 
@@ -51,6 +48,9 @@ Veerawit Kamput | Nitin Kumar Sinha
 
 === Soma Bay Challenger 2026 ===
 Svyatoslav Gulin | Filip Misolic
+
+=== Temuco Challenger 2026 ===
+Carlos Maria Zarate | Nicolas Kicker
 
 === Trnava Challenger 2026 ===
 Dominik Recek | Kalin Ivanovski
