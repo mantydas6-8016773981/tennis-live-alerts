@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "345038655d06192fe811e8b1e54091410e57466cf61d8b6bc4ac1823b6f1e30f",
-  "match_count": 15,
+  "master_sha256": "dc50f15b56deab2c3d5e5f7b23d4f208d4828a4b894273590811832361cea2c2",
+  "match_count": 16,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -25,6 +25,12 @@
         "cc883779421ab3d650ee6838a844112c9be6f92e2d2ca5ebc0aee411cc85d80a",
         "dc34b23bd2c30a3e51a417e8d7882043eda1863b5541907426bb9a34d6015cb4",
         "f8ecbeb2530953b1f3cb207548c6c0b8b1acbd679cff8ace186aa7eeac354389"
+      ]
+    },
+    {
+      "tournament_name": "Soma Bay Challenger 2026",
+      "match_ids": [
+        "c315b78f20f143447dfa190649c51640c60ff7d3fb06f7ab2ebab8a7ece6418a"
       ]
     },
     {
@@ -261,6 +267,37 @@
         "competitor_names": [
           "Ryan Peniston",
           "Oleksii Krutykh"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "c315b78f20f143447dfa190649c51640c60ff7d3fb06f7ab2ebab8a7ece6418a",
+      "tournament_name": "Soma Bay Challenger 2026",
+      "tournament_group": "Soma Bay Challenger 2026",
+      "tournament_key": "soma bay 2 challenger",
+      "competitor_a": "Peter Makk",
+      "competitor_b": "Filip Misolic",
+      "identity_key": [
+        "filip misolic",
+        "peter makk"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Soma Bay Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Peter Makk",
+          "Filip Misolic"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
