@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T20:53:39.636349+00:00",
+  "updated_at_utc": "2026-12-05T20:57:36.267410+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -40,19 +40,6 @@
       ],
       "first_quarantined_utc": "2026-12-05T20:49:46.610997+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-05T20:49:46.610997+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Felipe Meligeni Alves",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "felipe meligeni alves",
-        "stefan kozlov"
-      ],
-      "first_quarantined_utc": "2026-12-05T20:53:39.636349+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-05T20:53:39.636349+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
