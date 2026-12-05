@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "f23a658e2162d44e6d67022fdb71de726a63ca06bd12b47e0f8056d78a507dc0",
-  "match_count": 11,
+  "master_sha256": "a7f36514997b9726efc0c10ae116813c0e4a32ecbcd45989636462e5100cddf0",
+  "match_count": 10,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -29,12 +29,6 @@
       "match_ids": [
         "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
         "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
-      ]
-    },
-    {
-      "tournament_name": "Trnava Challenger 2026",
-      "match_ids": [
-        "fa43f25bf389917285f6b9d56521bac72e974f44c164c4460f9e881fb1171e52"
       ]
     },
     {
@@ -296,51 +290,6 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Gonzalo Villanueva"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "fa43f25bf389917285f6b9d56521bac72e974f44c164c4460f9e881fb1171e52",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Gavin Young",
-      "player2": "Ivan Ivanov",
-      "identity_key": [
-        "gavin young",
-        "ivan ivanov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Gavin Young",
-          "Ivan Ivanov"
         ],
         "require_unique_match": true
       },
