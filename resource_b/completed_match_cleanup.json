@@ -2,9 +2,15 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "de5ca3c6d9dc69aa06a321d8af0c472b86713d2c53ef73cd1efa8af6fd0172b8",
-  "match_count": 43,
+  "master_sha256": "6dcd13a0de6982ba330be2dc206f88fcbe2a65eb72b7b2427e32af03d8f710f7",
+  "match_count": 44,
   "tournament_groups": [
+    {
+      "tournament_name": "Bogota Challenger 2026",
+      "match_ids": [
+        "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11"
+      ]
+    },
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
@@ -95,6 +101,37 @@
     }
   ],
   "matches": [
+    {
+      "match_id": "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11",
+      "tournament_name": "Bogota Challenger 2026",
+      "tournament_group": "Bogota Challenger 2026",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "competitor_a": "Felipe Meligeni Alves",
+      "competitor_b": "Stefan Kozlov",
+      "identity_key": [
+        "felipe meligeni alves",
+        "stefan kozlov"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Bogota Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Felipe Meligeni Alves",
+          "Stefan Kozlov"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
     {
       "match_id": "c2de80b2f26c9ec5aa56b406840553d264f91c24490aa41f3a23af4b90b67146",
       "tournament_name": "Chisinau Challenger 2026",
