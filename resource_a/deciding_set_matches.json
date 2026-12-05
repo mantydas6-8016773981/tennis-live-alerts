@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "862bfd2a509ad63925b795aeae4b561b53b214b7287187c4ea3f28fa27c784c8",
-  "match_count": 11,
+  "master_sha256": "e4cf9da49ba4f6b105989b4af7292aec550cbd9e09b2cbb593444bb5aa94738e",
+  "match_count": 10,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -20,7 +20,6 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
         "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35"
       ]
     },
@@ -161,51 +160,6 @@
         "player_names": [
           "Mees Rottgering",
           "Sergey Fomin"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Philip Henning",
-      "player2": "Alejo Sanchez Quilez",
-      "identity_key": [
-        "alejo sanchez quilez",
-        "philip henning"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Philip Henning",
-          "Alejo Sanchez Quilez"
         ],
         "require_unique_match": true
       },
