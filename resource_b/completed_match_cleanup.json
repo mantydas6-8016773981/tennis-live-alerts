@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "d636967c690099302fb58f1c22f439a2439efac22572574c67291bc1301a27be",
-  "match_count": 6,
+  "master_sha256": "ffc5e8ef8b5ae1e6605621d2dac67e8018d4b8428ddae798007d70143b303f99",
+  "match_count": 7,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -22,6 +22,12 @@
       "match_ids": [
         "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
         "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
+      ]
+    },
+    {
+      "tournament_name": "WTA Angers 2026",
+      "match_ids": [
+        "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac"
       ]
     },
     {
@@ -144,6 +150,37 @@
         "competitor_names": [
           "Federico Agustin Gomez",
           "Gonzalo Villanueva"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Clara Burel",
+      "competitor_b": "Teodora Kostovic",
+      "identity_key": [
+        "clara burel",
+        "teodora kostovic"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Clara Burel",
+          "Teodora Kostovic"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
