@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "1284ce2da02ab494968c85e154e759c3a4f28f31d47364709d42441dd311daee",
-  "match_count": 11,
+  "master_sha256": "61a1a534140a478a14f6cb459189c234258343f0dbb4253681d7952bcfc12bee",
+  "match_count": 12,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -20,7 +20,8 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea"
+        "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
+        "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35"
       ]
     },
     {
@@ -102,6 +103,37 @@
         "competitor_names": [
           "Thomas Faurel",
           "Geoffrey Blancaneaux"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "competitor_a": "Mees Rottgering",
+      "competitor_b": "Sergey Fomin",
+      "identity_key": [
+        "mees rottgering",
+        "sergey fomin"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Hersonissos Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Mees Rottgering",
+          "Sergey Fomin"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
