@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "0631cce3276cf4ce3324828aca45b291fa88f8c996174212029306103f464b4a",
-  "match_count": 44,
+  "master_sha256": "ef641b7939709625a82af69a0f2baba05ad7dcef6e96b5987a45c589590b09da",
+  "match_count": 45,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -86,6 +86,12 @@
         "d15700355befb9a6a652ee35e1d21df8378e6fb4a444cdeb1e3b6578a71e6fad",
         "d57612f315040935e7d5e8aabd5e2754ef092f605b30ab834bcd44067f57b0c6",
         "f86b9ecf6cf47db1c99fc9de0b6ab7c3ea9b8bee088b7346af70da7600b002fd"
+      ]
+    },
+    {
+      "tournament_name": "WTA Angers 2026",
+      "match_ids": [
+        "a1a2a82eb5053f8702fb55e07bdfea55cefc1cd487c1602bac0b1986463f71ee"
       ]
     },
     {
@@ -1416,6 +1422,37 @@
         "competitor_names": [
           "Robin Catry",
           "Jelle Sels"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "a1a2a82eb5053f8702fb55e07bdfea55cefc1cd487c1602bac0b1986463f71ee",
+      "tournament_name": "WTA Angers 2026",
+      "tournament_group": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "competitor_a": "Clara Burel",
+      "competitor_b": "Aliona Falei",
+      "identity_key": [
+        "aliona falei",
+        "clara burel"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "WTA Angers 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Clara Burel",
+          "Aliona Falei"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
