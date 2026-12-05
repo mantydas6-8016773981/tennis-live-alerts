@@ -2,15 +2,9 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "d5d80ce7c8d88340f58032439f3bc1436a46193b0616b668fef90eb0005f164a",
-  "match_count": 17,
+  "master_sha256": "f8b1e67e2b7725072ad24c2522de574c3d5060c4559aba1f54d4d46204cc0942",
+  "match_count": 16,
   "tournament_groups": [
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "match_ids": [
-        "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
-      ]
-    },
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
@@ -64,37 +58,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Facundo Mena",
-      "competitor_b": "Valerio Aboian",
-      "identity_key": [
-        "facundo mena",
-        "valerio aboian"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Facundo Mena",
-          "Valerio Aboian"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "570f8ccf3eaafc1f688cbf7e87eeca3a1c465594e0709375841cdee8c559fcbd",
       "tournament_name": "Chisinau Challenger 2026",
