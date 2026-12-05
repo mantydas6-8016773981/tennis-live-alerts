@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a401e94a69e49f207958e72461d28f6a345b57b3ad848c58a28e5cada4093e8f",
-  "match_count": 55,
+  "master_sha256": "2b0e3e984349bd268c2db854208fcf6dbb56678ee920e5f451aa09c7117818a9",
+  "match_count": 54,
   "tournament_groups": [
     {
       "tournament_name": "Chisinau Challenger 2026",
@@ -72,12 +72,6 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "c11836066e8b892e43948e9b807b22dc5d3138ba342d18d1c653fc4c6eef1d9a"
-      ]
-    },
-    {
-      "tournament_name": "Temuco Challenger 2026",
-      "match_ids": [
-        "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
     {
@@ -1308,37 +1302,6 @@
         "competitor_names": [
           "Svyatoslav Gulin",
           "Filip Misolic"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Carlos Maria Zarate",
-      "competitor_b": "Nicolas Kicker",
-      "identity_key": [
-        "carlos maria zarate",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Carlos Maria Zarate",
-          "Nicolas Kicker"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

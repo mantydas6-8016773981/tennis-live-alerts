@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a401e94a69e49f207958e72461d28f6a345b57b3ad848c58a28e5cada4093e8f",
-  "match_count": 55,
+  "master_sha256": "2b0e3e984349bd268c2db854208fcf6dbb56678ee920e5f451aa09c7117818a9",
+  "match_count": 54,
   "tournament_groups": [
     {
       "tournament_name": "Chisinau Challenger 2026",
@@ -72,12 +72,6 @@
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
         "c11836066e8b892e43948e9b807b22dc5d3138ba342d18d1c653fc4c6eef1d9a"
-      ]
-    },
-    {
-      "tournament_name": "Temuco Challenger 2026",
-      "match_ids": [
-        "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
     {
@@ -1840,51 +1834,6 @@
         "player_names": [
           "Svyatoslav Gulin",
           "Filip Misolic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Carlos Maria Zarate",
-      "player2": "Nicolas Kicker",
-      "identity_key": [
-        "carlos maria zarate",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Carlos Maria Zarate",
-          "Nicolas Kicker"
         ],
         "require_unique_match": true
       },
