@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T13:37:28.189234+00:00",
+  "updated_at_utc": "2026-12-05T13:41:26.916803+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -170,6 +170,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T10:22:25.597132+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T10:22:25.597132+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Chisinau Challenger 2026",
+      "tournament_key": "chisinau 2 challenger",
+      "player1": "Thomas Faurel",
+      "player2": "Geoffrey Blancaneaux",
+      "identity_key": [
+        "geoffrey blancaneaux",
+        "thomas faurel"
+      ],
+      "first_quarantined_utc": "2026-12-05T13:41:26.916803+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-05T13:41:26.916803+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

@@ -2,19 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a7f36514997b9726efc0c10ae116813c0e4a32ecbcd45989636462e5100cddf0",
-  "match_count": 10,
+  "master_sha256": "f11bcccedb3b8ee0238822680483fb1fe2a694f1d84b30a17f6dbd091380c9bd",
+  "match_count": 9,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
         "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
-      ]
-    },
-    {
-      "tournament_name": "Chisinau Challenger 2026",
-      "match_ids": [
-        "d9a47c0d721693ba9137e8df3a500a018c48737c50cf94c5a1397eed3cd50c65"
       ]
     },
     {
@@ -65,37 +59,6 @@
         "competitor_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "d9a47c0d721693ba9137e8df3a500a018c48737c50cf94c5a1397eed3cd50c65",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Thomas Faurel",
-      "competitor_b": "Geoffrey Blancaneaux",
-      "identity_key": [
-        "geoffrey blancaneaux",
-        "thomas faurel"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Thomas Faurel",
-          "Geoffrey Blancaneaux"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

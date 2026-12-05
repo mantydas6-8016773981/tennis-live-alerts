@@ -1,9 +1,6 @@
 === Bogota Challenger 2026 ===
 Facundo Mena | Valerio Aboian
 
-=== Chisinau Challenger 2026 ===
-Thomas Faurel | Geoffrey Blancaneaux
-
 === Hersonissos Challenger 2026 ===
 Mees Rottgering | Sergey Fomin
 Philip Henning | Ryan Peniston
