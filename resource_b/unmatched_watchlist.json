@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T18:08:15.911441+00:00",
+  "updated_at_utc": "2026-12-05T18:12:08.222244+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -27,19 +27,6 @@
       ],
       "first_quarantined_utc": "2026-12-04T17:45:19.243691+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T17:45:19.243691+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Facundo Mena",
-      "player2": "Valerio Aboian",
-      "identity_key": [
-        "facundo mena",
-        "valerio aboian"
-      ],
-      "first_quarantined_utc": "2026-12-05T18:08:15.911441+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-05T18:08:15.911441+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
