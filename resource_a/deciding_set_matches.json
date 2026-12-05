@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "1c96cdb236de800be064b51aaec0e5bb18c3eae3071480f7ce2f13f82ec1f808",
-  "match_count": 14,
+  "master_sha256": "28403cf7828083f2e31bc37243c9e8d1a2df8f1f7f5e5933805614330b23cfd1",
+  "match_count": 13,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -23,12 +23,6 @@
       "match_ids": [
         "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
         "f8ecbeb2530953b1f3cb207548c6c0b8b1acbd679cff8ace186aa7eeac354389"
-      ]
-    },
-    {
-      "tournament_name": "Soma Bay Challenger 2026",
-      "match_ids": [
-        "c315b78f20f143447dfa190649c51640c60ff7d3fb06f7ab2ebab8a7ece6418a"
       ]
     },
     {
@@ -259,51 +253,6 @@
         "player_names": [
           "Philip Henning",
           "Alejo Sanchez Quilez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "c315b78f20f143447dfa190649c51640c60ff7d3fb06f7ab2ebab8a7ece6418a",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Peter Makk",
-      "player2": "Filip Misolic",
-      "identity_key": [
-        "filip misolic",
-        "peter makk"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Peter Makk",
-          "Filip Misolic"
         ],
         "require_unique_match": true
       },
