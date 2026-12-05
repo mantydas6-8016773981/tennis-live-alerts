@@ -2,19 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "ffc5e8ef8b5ae1e6605621d2dac67e8018d4b8428ddae798007d70143b303f99",
-  "match_count": 7,
+  "master_sha256": "f83336ca6be5a149f5fab21e8cc52b85979501d77263dba592352ef07479a185",
+  "match_count": 6,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
         "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
-      ]
-    },
-    {
-      "tournament_name": "Hersonissos Challenger 2026",
-      "match_ids": [
-        "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271"
       ]
     },
     {
@@ -57,37 +51,6 @@
         "competitor_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Philip Henning",
-      "competitor_b": "Ryan Peniston",
-      "identity_key": [
-        "philip henning",
-        "ryan peniston"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Philip Henning",
-          "Ryan Peniston"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
