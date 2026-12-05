@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "f11bcccedb3b8ee0238822680483fb1fe2a694f1d84b30a17f6dbd091380c9bd",
-  "match_count": 9,
+  "master_sha256": "5d3a00f9ac7e43a9d835ee4d6a200c3dbef88c2d89453dfc4821b225f2f37e9c",
+  "match_count": 8,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -14,8 +14,7 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271",
-        "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35"
+        "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271"
       ]
     },
     {
@@ -59,51 +58,6 @@
         "player_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Mees Rottgering",
-      "player2": "Sergey Fomin",
-      "identity_key": [
-        "mees rottgering",
-        "sergey fomin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Mees Rottgering",
-          "Sergey Fomin"
         ],
         "require_unique_match": true
       },
