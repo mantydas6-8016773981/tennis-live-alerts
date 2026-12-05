@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T22:24:38.377303+00:00",
+  "updated_at_utc": "2026-12-05T22:28:34.129452+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -586,6 +586,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T19:20:10.464207+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T19:20:10.464207+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Carlos Maria Zarate",
+      "player2": "Nicolas Kicker",
+      "identity_key": [
+        "carlos maria zarate",
+        "nicolas kicker"
+      ],
+      "first_quarantined_utc": "2026-12-05T22:28:34.129452+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-05T22:28:34.129452+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
