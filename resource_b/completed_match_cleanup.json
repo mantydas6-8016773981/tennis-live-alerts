@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "5d3a00f9ac7e43a9d835ee4d6a200c3dbef88c2d89453dfc4821b225f2f37e9c",
-  "match_count": 8,
+  "master_sha256": "ffc5e8ef8b5ae1e6605621d2dac67e8018d4b8428ddae798007d70143b303f99",
+  "match_count": 7,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -27,8 +27,7 @@
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
-        "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac",
-        "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab"
+        "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac"
       ]
     },
     {
@@ -151,37 +150,6 @@
         "competitor_names": [
           "Federico Agustin Gomez",
           "Gonzalo Villanueva"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "e3729fd92213904c7d78d57a651e6f3cdf9ff3a5f0d126e0224b14a23ea59eab",
-      "tournament_name": "WTA Angers 2026",
-      "tournament_group": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "competitor_a": "Aliona Falei",
-      "competitor_b": "Shuai Zhang",
-      "identity_key": [
-        "aliona falei",
-        "shuai zhang"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Angers 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Aliona Falei",
-          "Shuai Zhang"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
