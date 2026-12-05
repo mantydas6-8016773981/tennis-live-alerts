@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "d5d80ce7c8d88340f58032439f3bc1436a46193b0616b668fef90eb0005f164a",
-  "match_count": 17,
+  "master_sha256": "dc50f15b56deab2c3d5e5f7b23d4f208d4828a4b894273590811832361cea2c2",
+  "match_count": 16,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -30,7 +30,6 @@
     {
       "tournament_name": "Soma Bay Challenger 2026",
       "match_ids": [
-        "2b16ab195c5a0c652e8d6cca352ce3b241b8e6a5060f87c358ce413a4192d9c5",
         "c315b78f20f143447dfa190649c51640c60ff7d3fb06f7ab2ebab8a7ece6418a"
       ]
     },
@@ -397,51 +396,6 @@
         "player_names": [
           "Peter Makk",
           "Filip Misolic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2b16ab195c5a0c652e8d6cca352ce3b241b8e6a5060f87c358ce413a4192d9c5",
-      "tournament_name": "Soma Bay Challenger 2026",
-      "tournament_group": "Soma Bay Challenger 2026",
-      "tournament_key": "soma bay 2 challenger",
-      "player1": "Svyatoslav Gulin",
-      "player2": "Leo Borg",
-      "identity_key": [
-        "leo borg",
-        "svyatoslav gulin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Soma Bay Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Svyatoslav Gulin",
-          "Leo Borg"
         ],
         "require_unique_match": true
       },
