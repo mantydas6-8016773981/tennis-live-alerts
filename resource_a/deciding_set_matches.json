@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "f83336ca6be5a149f5fab21e8cc52b85979501d77263dba592352ef07479a185",
-  "match_count": 6,
+  "master_sha256": "8f0815fc5313b08cdd8528b0175cd59062bde327960f89de9016b308a98cc03b",
+  "match_count": 5,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -27,7 +27,6 @@
     {
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
-        "09a6e4ccf2b26498044b0122ccb4a259192de68ae1cdf0394f8549da7722e093",
         "3d03c3da7b3fe908093955fba1093b682cc547d655682b4aaad32b17c46c1d6b"
       ]
     }
@@ -231,51 +230,6 @@
         "player_names": [
           "Darja Semenistaja",
           "Anastasia Zolotareva"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "09a6e4ccf2b26498044b0122ccb4a259192de68ae1cdf0394f8549da7722e093",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Laura Pigossi",
-      "player2": "Ipek Oz",
-      "identity_key": [
-        "ipek oz",
-        "laura pigossi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Laura Pigossi",
-          "Ipek Oz"
         ],
         "require_unique_match": true
       },
