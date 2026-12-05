@@ -1,6 +1,5 @@
 === Bogota Challenger 2026 ===
 Facundo Mena | Valerio Aboian
-Felipe Meligeni Alves | Stefan Kozlov
 
 === Chisinau Challenger 2026 ===
 Luka Talan Lopatic | Thomas Faurel
@@ -59,6 +58,3 @@ Robin Catry | Jelle Sels
 
 === WTA Angers 2026 ===
 Clara Burel | Teodora Kostovic
-
-=== WTA Quito 2026 ===
-Darja Semenistaja | Anastasia Zolotareva

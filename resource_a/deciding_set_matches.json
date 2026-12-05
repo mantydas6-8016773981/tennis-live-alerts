@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "00b9e7e2a36d59174d282430098c6bbf1f8c67c97f03e0b7b4fe34640ad83ce7",
-  "match_count": 45,
+  "master_sha256": "a7051bb2d7916c16a047472d6b3c09b26b062b9165b559f1da112288dbaf0bb2",
+  "match_count": 43,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
-        "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11",
         "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
       ]
     },
@@ -93,12 +92,6 @@
       "match_ids": [
         "aada66f7ba71a5b73692e0982b7218432d433456548665f30228313b028e46ac"
       ]
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "match_ids": [
-        "3d03c3da7b3fe908093955fba1093b682cc547d655682b4aaad32b17c46c1d6b"
-      ]
     }
   ],
   "matches": [
@@ -120,51 +113,6 @@
         "player_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Felipe Meligeni Alves",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "felipe meligeni alves",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Felipe Meligeni Alves",
-          "Stefan Kozlov"
         ],
         "require_unique_match": true
       },
@@ -2055,51 +2003,6 @@
         "player_names": [
           "Clara Burel",
           "Teodora Kostovic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "3d03c3da7b3fe908093955fba1093b682cc547d655682b4aaad32b17c46c1d6b",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Darja Semenistaja",
-      "player2": "Anastasia Zolotareva",
-      "identity_key": [
-        "anastasia zolotareva",
-        "darja semenistaja"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Darja Semenistaja",
-          "Anastasia Zolotareva"
         ],
         "require_unique_match": true
       },
