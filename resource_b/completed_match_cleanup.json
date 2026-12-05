@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "6dcd13a0de6982ba330be2dc206f88fcbe2a65eb72b7b2427e32af03d8f710f7",
-  "match_count": 44,
+  "master_sha256": "690f17d13ae1657bbf7d3a3867bab66d5426ff024b09f98594cc933d1434203c",
+  "match_count": 56,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -15,6 +15,23 @@
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
         "c2de80b2f26c9ec5aa56b406840553d264f91c24490aa41f3a23af4b90b67146"
+      ]
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "match_ids": [
+        "0235506c423315ade365ab6bb15672dfa05cbe473152d071104f95fc73fd10c6",
+        "051062950fac6fb7d0348ea70e2f238ab3726bad235375ab45022d04fcd407df",
+        "0e52d1940e35fd2a1a105161edccf80163e1ee5e06c922f4639e53efec52728c",
+        "384a4505dc8ada4a442fee4d10c233507b8108f9b0704fe9c82a47e05ee92271",
+        "53d5e19bde5b541b853677a39763767018898a4271dc5bf797f9fdaf229cd889",
+        "8e8472e4ce3e8814d94b0b0e3f5a62fd3038a42bb54bcb859b0834370f73de6d",
+        "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
+        "b006e43d48728ada56b88f064ee16e2106dc7aae3f956d80d09dc86c7ea91d88",
+        "e2cc6b88103b5010df474ff3aca5b7ffd3bf3e1a07b6776a9e644a8a7237b785",
+        "e30839c09c1b297de31a335512d5e14383ef689c7a19efa44292016f7baef4e5",
+        "efd230bf5fd357a74f549b570006a67100503ecc6be91b0cc6a4eade1bf7f767",
+        "f390ba202cb2a69cf837ec22ceee3d5b3f0d244ce45e8dec426db86524edc657"
       ]
     },
     {
@@ -150,6 +167,378 @@
         "competitor_names": [
           "Luka Talan Lopatic",
           "Thomas Faurel"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "8e8472e4ce3e8814d94b0b0e3f5a62fd3038a42bb54bcb859b0834370f73de6d",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Alec Deckers",
+      "competitor_b": "Carl Filip Bak Weller",
+      "identity_key": [
+        "alec deckers",
+        "carl filip bak weller"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Alec Deckers",
+          "Carl Filip Bak Weller"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "0235506c423315ade365ab6bb15672dfa05cbe473152d071104f95fc73fd10c6",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Arthur Cazaux",
+      "competitor_b": "Vladislav Melnic",
+      "identity_key": [
+        "arthur cazaux",
+        "vladislav melnic"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Arthur Cazaux",
+          "Vladislav Melnic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "f390ba202cb2a69cf837ec22ceee3d5b3f0d244ce45e8dec426db86524edc657",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Flynn Thomas",
+      "competitor_b": "Nikola Slavic",
+      "identity_key": [
+        "flynn thomas",
+        "nikola slavic"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Flynn Thomas",
+          "Nikola Slavic"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "efd230bf5fd357a74f549b570006a67100503ecc6be91b0cc6a4eade1bf7f767",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Hunter Heck",
+      "competitor_b": "Ben Jones",
+      "identity_key": [
+        "ben jones",
+        "hunter heck"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Hunter Heck",
+          "Ben Jones"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e2cc6b88103b5010df474ff3aca5b7ffd3bf3e1a07b6776a9e644a8a7237b785",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Jan Simonsson",
+      "competitor_b": "Karl Friberg",
+      "identity_key": [
+        "jan simonsson",
+        "karl friberg"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Jan Simonsson",
+          "Karl Friberg"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "0e52d1940e35fd2a1a105161edccf80163e1ee5e06c922f4639e53efec52728c",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Johannes Ingildsen",
+      "competitor_b": "Rares Teodor Pieleanu",
+      "identity_key": [
+        "johannes ingildsen",
+        "rares teodor pieleanu"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Johannes Ingildsen",
+          "Rares Teodor Pieleanu"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "b006e43d48728ada56b88f064ee16e2106dc7aae3f956d80d09dc86c7ea91d88",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "John Hallquist Lithen",
+      "competitor_b": "Filip Pieczonka",
+      "identity_key": [
+        "filip pieczonka",
+        "john hallquist lithen"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "John Hallquist Lithen",
+          "Filip Pieczonka"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "384a4505dc8ada4a442fee4d10c233507b8108f9b0704fe9c82a47e05ee92271",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Joshua Charlton",
+      "competitor_b": "Conor Gannon",
+      "identity_key": [
+        "conor gannon",
+        "joshua charlton"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Joshua Charlton",
+          "Conor Gannon"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "53d5e19bde5b541b853677a39763767018898a4271dc5bf797f9fdaf229cd889",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Oliver Bonding",
+      "competitor_b": "Oliver Okonkwo",
+      "identity_key": [
+        "oliver bonding",
+        "oliver okonkwo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oliver Bonding",
+          "Oliver Okonkwo"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Sebastian Grundtvig Jor",
+      "competitor_b": "Joshua Sheehy",
+      "identity_key": [
+        "joshua sheehy",
+        "sebastian grundtvig jor"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Sebastian Grundtvig Jor",
+          "Joshua Sheehy"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "051062950fac6fb7d0348ea70e2f238ab3726bad235375ab45022d04fcd407df",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "Tanguy Genier",
+      "competitor_b": "Niklas Guttau",
+      "identity_key": [
+        "niklas guttau",
+        "tanguy genier"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Tanguy Genier",
+          "Niklas Guttau"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "e30839c09c1b297de31a335512d5e14383ef689c7a19efa44292016f7baef4e5",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "competitor_a": "William Rejchtman Vinci",
+      "competitor_b": "Luc Alexandre Fomba",
+      "identity_key": [
+        "luc alexandre fomba",
+        "william rejchtman vinci"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "William Rejchtman Vinci",
+          "Luc Alexandre Fomba"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
