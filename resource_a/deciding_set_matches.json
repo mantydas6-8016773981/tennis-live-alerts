@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "300716480c07ebac81f16197c7a21489e701aef455e8e46bf16bae4d749ba6a7",
-  "match_count": 45,
+  "master_sha256": "cbce97807ed67c159538b5ecaa8f5c9cc3b92cb0b1c0cf64d79c320f3cc9ae39",
+  "match_count": 44,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
       "match_ids": [
-        "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11",
         "f9621bf5648865aae446de0a2cbc2480d92db266b2172058a38db02dfbee386a"
       ]
     },
@@ -120,51 +119,6 @@
         "player_names": [
           "Facundo Mena",
           "Valerio Aboian"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "39d9ab41a1c088f23e6f80e2f2c927e05e2067131d81448c647e917ceaca2e11",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "player1": "Felipe Meligeni Alves",
-      "player2": "Stefan Kozlov",
-      "identity_key": [
-        "felipe meligeni alves",
-        "stefan kozlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Felipe Meligeni Alves",
-          "Stefan Kozlov"
         ],
         "require_unique_match": true
       },
