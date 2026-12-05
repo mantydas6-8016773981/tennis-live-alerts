@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "f83336ca6be5a149f5fab21e8cc52b85979501d77263dba592352ef07479a185",
-  "match_count": 6,
+  "master_sha256": "5094b7816c90222e9e416921d7191cc4e15311378015704b466f7e4c3b22bb21",
+  "match_count": 5,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -27,8 +27,7 @@
     {
       "tournament_name": "WTA Quito 2026",
       "match_ids": [
-        "09a6e4ccf2b26498044b0122ccb4a259192de68ae1cdf0394f8549da7722e093",
-        "3d03c3da7b3fe908093955fba1093b682cc547d655682b4aaad32b17c46c1d6b"
+        "09a6e4ccf2b26498044b0122ccb4a259192de68ae1cdf0394f8549da7722e093"
       ]
     }
   ],
@@ -144,37 +143,6 @@
         "competitor_names": [
           "Clara Burel",
           "Teodora Kostovic"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "3d03c3da7b3fe908093955fba1093b682cc547d655682b4aaad32b17c46c1d6b",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "competitor_a": "Darja Semenistaja",
-      "competitor_b": "Anastasia Zolotareva",
-      "identity_key": [
-        "anastasia zolotareva",
-        "darja semenistaja"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Darja Semenistaja",
-          "Anastasia Zolotareva"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
