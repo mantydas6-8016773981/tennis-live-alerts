@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "dc50f15b56deab2c3d5e5f7b23d4f208d4828a4b894273590811832361cea2c2",
-  "match_count": 16,
+  "master_sha256": "ead297b631e7650fd723e99bc8d070f4ceb74d724a83fad57641b38dfcebe67e",
+  "match_count": 15,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -22,7 +22,6 @@
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
         "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
-        "cc883779421ab3d650ee6838a844112c9be6f92e2d2ca5ebc0aee411cc85d80a",
         "dc34b23bd2c30a3e51a417e8d7882043eda1863b5541907426bb9a34d6015cb4",
         "f8ecbeb2530953b1f3cb207548c6c0b8b1acbd679cff8ace186aa7eeac354389"
       ]
@@ -216,51 +215,6 @@
         "player_names": [
           "Ioannis Xilas",
           "Mees Rottgering"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "cc883779421ab3d650ee6838a844112c9be6f92e2d2ca5ebc0aee411cc85d80a",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "player1": "Leo Raquillet",
-      "player2": "Sergey Fomin",
-      "identity_key": [
-        "leo raquillet",
-        "sergey fomin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Leo Raquillet",
-          "Sergey Fomin"
         ],
         "require_unique_match": true
       },
