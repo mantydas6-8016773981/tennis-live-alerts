@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T15:35:07.560640+00:00",
+  "updated_at_utc": "2026-12-05T15:39:04.029579+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -755,19 +755,6 @@
       ],
       "first_quarantined_utc": "2026-12-04T17:21:34.221475+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T17:21:34.221475+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "WTA Angers 2026",
-      "tournament_key": "open in arte angers loire",
-      "player1": "Clara Burel",
-      "player2": "Teodora Kostovic",
-      "identity_key": [
-        "clara burel",
-        "teodora kostovic"
-      ],
-      "first_quarantined_utc": "2026-12-05T15:35:07.560640+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-05T15:35:07.560640+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
