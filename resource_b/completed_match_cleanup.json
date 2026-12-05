@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "e4cf9da49ba4f6b105989b4af7292aec550cbd9e09b2cbb593444bb5aa94738e",
-  "match_count": 10,
+  "master_sha256": "f23a658e2162d44e6d67022fdb71de726a63ca06bd12b47e0f8056d78a507dc0",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -20,6 +20,7 @@
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
+        "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271",
         "fced41257f87d711771b14c13b357a200da44009b242d463ae761d1be1c3fe35"
       ]
     },
@@ -132,6 +133,37 @@
         "competitor_names": [
           "Mees Rottgering",
           "Sergey Fomin"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "67fef71b0c2b560e77344bfa34a90e86aacaac7fffb9a14c700aeeb58b4cc271",
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_group": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "competitor_a": "Philip Henning",
+      "competitor_b": "Ryan Peniston",
+      "identity_key": [
+        "philip henning",
+        "ryan peniston"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Hersonissos Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Philip Henning",
+          "Ryan Peniston"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
