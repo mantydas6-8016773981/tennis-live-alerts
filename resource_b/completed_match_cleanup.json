@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "61a1a534140a478a14f6cb459189c234258343f0dbb4253681d7952bcfc12bee",
-  "match_count": 12,
+  "master_sha256": "862bfd2a509ad63925b795aeae4b561b53b214b7287187c4ea3f28fa27c784c8",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -34,7 +34,6 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "0ec2e4a1bf140ddbcd6c058bc126e6cff55302020007bffaebc5a3fe429adf2c",
         "fa43f25bf389917285f6b9d56521bac72e974f44c164c4460f9e881fb1171e52"
       ]
     },
@@ -258,37 +257,6 @@
         "competitor_names": [
           "Gavin Young",
           "Ivan Ivanov"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0ec2e4a1bf140ddbcd6c058bc126e6cff55302020007bffaebc5a3fe429adf2c",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Lui Maxted",
-      "competitor_b": "Robin Catry",
-      "identity_key": [
-        "lui maxted",
-        "robin catry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lui Maxted",
-          "Robin Catry"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
