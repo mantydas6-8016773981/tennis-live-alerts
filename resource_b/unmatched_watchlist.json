@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T17:52:37.009538+00:00",
+  "updated_at_utc": "2026-12-05T17:56:32.144197+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -573,6 +573,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T19:20:10.464207+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T19:20:10.464207+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Federico Agustin Gomez",
+      "player2": "Gonzalo Villanueva",
+      "identity_key": [
+        "federico agustin gomez",
+        "gonzalo villanueva"
+      ],
+      "first_quarantined_utc": "2026-12-05T17:56:32.144197+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-05T17:56:32.144197+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

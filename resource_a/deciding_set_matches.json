@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "8f0815fc5313b08cdd8528b0175cd59062bde327960f89de9016b308a98cc03b",
-  "match_count": 5,
+  "master_sha256": "7b1a69863cf941ff0bf764a13497a2b0cc3b1d2b85e3d7598b352ae2cd58ea3e",
+  "match_count": 4,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -14,7 +14,6 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
         "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
@@ -95,51 +94,6 @@
         "player_names": [
           "Carlos Maria Zarate",
           "Nicolas Kicker"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "player1": "Federico Agustin Gomez",
-      "player2": "Gonzalo Villanueva",
-      "identity_key": [
-        "federico agustin gomez",
-        "gonzalo villanueva"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Federico Agustin Gomez",
-          "Gonzalo Villanueva"
         ],
         "require_unique_match": true
       },

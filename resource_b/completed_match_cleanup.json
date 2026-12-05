@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "8f0815fc5313b08cdd8528b0175cd59062bde327960f89de9016b308a98cc03b",
-  "match_count": 5,
+  "master_sha256": "7b1a69863cf941ff0bf764a13497a2b0cc3b1d2b85e3d7598b352ae2cd58ea3e",
+  "match_count": 4,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -14,7 +14,6 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
-        "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
         "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
@@ -81,37 +80,6 @@
         "competitor_names": [
           "Carlos Maria Zarate",
           "Nicolas Kicker"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "09ef8eb142407906925d0d86792e42d4e759ed4bdf72a08fe4b5f5f2b54efeaa",
-      "tournament_name": "Temuco Challenger 2026",
-      "tournament_group": "Temuco Challenger 2026",
-      "tournament_key": "dove men care challenger de temuco",
-      "competitor_a": "Federico Agustin Gomez",
-      "competitor_b": "Gonzalo Villanueva",
-      "identity_key": [
-        "federico agustin gomez",
-        "gonzalo villanueva"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Temuco Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Agustin Gomez",
-          "Gonzalo Villanueva"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
