@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-05T11:51:16.876523+00:00",
+  "updated_at_utc": "2026-12-05T11:55:18.440554+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -149,6 +149,19 @@
     {
       "tournament_name": "Chisinau Challenger 2026",
       "tournament_key": "chisinau 2 challenger",
+      "player1": "Kilian Feldbausch",
+      "player2": "Luka Talan Lopatic",
+      "identity_key": [
+        "kilian feldbausch",
+        "luka talan lopatic"
+      ],
+      "first_quarantined_utc": "2026-12-05T11:55:18.440554+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-05T11:55:18.440554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Chisinau Challenger 2026",
+      "tournament_key": "chisinau 2 challenger",
       "player1": "Luka Talan Lopatic",
       "player2": "Jack Loge",
       "identity_key": [
@@ -196,6 +209,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T11:52:50.004807+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T11:52:50.004807+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Hersonissos Challenger 2026",
+      "tournament_key": "hersonissos 5 challenger",
+      "player1": "Ioannis Xilas",
+      "player2": "Mees Rottgering",
+      "identity_key": [
+        "ioannis xilas",
+        "mees rottgering"
+      ],
+      "first_quarantined_utc": "2026-12-05T11:55:18.440554+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-05T11:55:18.440554+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

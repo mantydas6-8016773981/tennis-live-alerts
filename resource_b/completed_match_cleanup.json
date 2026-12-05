@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "28403cf7828083f2e31bc37243c9e8d1a2df8f1f7f5e5933805614330b23cfd1",
-  "match_count": 13,
+  "master_sha256": "1284ce2da02ab494968c85e154e759c3a4f28f31d47364709d42441dd311daee",
+  "match_count": 11,
   "tournament_groups": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -14,15 +14,13 @@
     {
       "tournament_name": "Chisinau Challenger 2026",
       "match_ids": [
-        "570f8ccf3eaafc1f688cbf7e87eeca3a1c465594e0709375841cdee8c559fcbd",
         "d9a47c0d721693ba9137e8df3a500a018c48737c50cf94c5a1397eed3cd50c65"
       ]
     },
     {
       "tournament_name": "Hersonissos Challenger 2026",
       "match_ids": [
-        "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea",
-        "f8ecbeb2530953b1f3cb207548c6c0b8b1acbd679cff8ace186aa7eeac354389"
+        "06f59300394450fab7fcdea4518b9429f4ab5b11af067322644b80ee4a4a3eea"
       ]
     },
     {
@@ -87,37 +85,6 @@
       }
     },
     {
-      "match_id": "570f8ccf3eaafc1f688cbf7e87eeca3a1c465594e0709375841cdee8c559fcbd",
-      "tournament_name": "Chisinau Challenger 2026",
-      "tournament_group": "Chisinau Challenger 2026",
-      "tournament_key": "chisinau 2 challenger",
-      "competitor_a": "Kilian Feldbausch",
-      "competitor_b": "Luka Talan Lopatic",
-      "identity_key": [
-        "kilian feldbausch",
-        "luka talan lopatic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Chisinau Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Kilian Feldbausch",
-          "Luka Talan Lopatic"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "d9a47c0d721693ba9137e8df3a500a018c48737c50cf94c5a1397eed3cd50c65",
       "tournament_name": "Chisinau Challenger 2026",
       "tournament_group": "Chisinau Challenger 2026",
@@ -135,37 +102,6 @@
         "competitor_names": [
           "Thomas Faurel",
           "Geoffrey Blancaneaux"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f8ecbeb2530953b1f3cb207548c6c0b8b1acbd679cff8ace186aa7eeac354389",
-      "tournament_name": "Hersonissos Challenger 2026",
-      "tournament_group": "Hersonissos Challenger 2026",
-      "tournament_key": "hersonissos 5 challenger",
-      "competitor_a": "Ioannis Xilas",
-      "competitor_b": "Mees Rottgering",
-      "identity_key": [
-        "ioannis xilas",
-        "mees rottgering"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Hersonissos Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ioannis Xilas",
-          "Mees Rottgering"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
