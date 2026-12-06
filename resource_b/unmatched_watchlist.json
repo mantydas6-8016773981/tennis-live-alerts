@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T21:42:22.828679+00:00",
+  "updated_at_utc": "2026-12-06T22:29:02.850554+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -695,6 +695,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Anders Matta",
+      "player2": "Guillermo Tunas",
+      "identity_key": [
+        "anders matta",
+        "guillermo tunas"
+      ],
+      "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Andres Urrea",
       "player2": "Santiago Lora",
       "identity_key": [
@@ -1111,6 +1124,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Felipe Argolo",
+      "player2": "Enzo Camargo Lima",
+      "identity_key": [
+        "enzo camargo lima",
+        "felipe argolo"
+      ],
+      "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Glauco Pinheiro Da Cruz Junior",
       "player2": "Valentino Grippo",
       "identity_key": [
@@ -1197,6 +1223,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Pedro Andre De Almeida",
+      "player2": "Gabriel Schenekenberg",
+      "identity_key": [
+        "gabriel schenekenberg",
+        "pedro andre de almeida"
+      ],
+      "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

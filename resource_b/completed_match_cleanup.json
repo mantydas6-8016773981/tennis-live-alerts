@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "b083c639969b32be7495db14b85eae09ebfe1735a4ef0b18b635ca24a380a3af",
-  "match_count": 58,
+  "master_sha256": "d8df2bac1640a61a300baad3046fcf810ff78c6f84d5da866d2a26f569424dcc",
+  "match_count": 55,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -23,7 +23,6 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
-        "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
         "10269a1a881623c94a3944fe18b1935608b6d7eb13e35e900afa69e0f8142314",
         "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
         "9e135035545a336dd9aa43e77a74adb456c9dcfbc1bdcee4d843ba46b810f18c",
@@ -69,8 +68,6 @@
         "06b55539f159d4d4882f6ff7ce8984251c2ebe4d9aba6d91379a332a88d4381e",
         "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
         "0d7fbef81256b24a9bea1732ab532db8b2fa7015ec5d9d7e0e5d18623b794ffc",
-        "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
-        "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
         "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
         "99467fb65edf64198c8945a849b8b2024e75032455532bb8bca5a6e5b1362b2e",
         "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
@@ -392,37 +389,6 @@
         "competitor_names": [
           "Adhithya Ganesan",
           "Pedro Liborio"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Anders Matta",
-      "competitor_b": "Guillermo Tunas",
-      "identity_key": [
-        "anders matta",
-        "guillermo tunas"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Anders Matta",
-          "Guillermo Tunas"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1336,37 +1302,6 @@
       }
     },
     {
-      "match_id": "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Felipe Argolo",
-      "competitor_b": "Enzo Camargo Lima",
-      "identity_key": [
-        "enzo camargo lima",
-        "felipe argolo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Felipe Argolo",
-          "Enzo Camargo Lima"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -1477,37 +1412,6 @@
         "competitor_names": [
           "Miguel Damas",
           "Pedro Sakamoto"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Pedro Andre De Almeida",
-      "competitor_b": "Gabriel Schenekenberg",
-      "identity_key": [
-        "gabriel schenekenberg",
-        "pedro andre de almeida"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Pedro Andre De Almeida",
-          "Gabriel Schenekenberg"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
