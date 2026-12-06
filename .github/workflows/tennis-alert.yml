@@ -34,10 +34,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Load shared runtime state
+      - name: Load persisted Telegram deduplication state
         run: |
           git fetch origin runtime-state
-          git checkout origin/runtime-state -- Matches.txt RetainedMatches.txt resource_a/alerted_events.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          git checkout origin/runtime-state -- resource_a/alerted_events.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -60,7 +60,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # Poll for 220 seconds; the successful run chains the next monitor.
           POLL_SECONDS: "220"
-          POLL_INTERVAL_SECONDS: "10"
+          POLL_INTERVAL_SECONDS: "5"
         run: |
           # Every chain cycle monitors the full window before dispatching its successor.
           python skyfair247_alert.py
@@ -109,14 +109,6 @@ jobs:
           done
           echo "Unable to persist alert state after three attempts."
           exit 1
-
-      - name: Queue Resource B watchlist refresh and verified cleanup
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run cleanup-completed-matches.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
-          echo "RESOURCE_B_REFRESH_DISPATCH_REQUESTED"
 
       - name: Queue next Resource A monitoring cycle
         if: success()
