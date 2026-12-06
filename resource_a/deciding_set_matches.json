@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "284cfc4c183ba294dff5410efbe3bf30e709c5af9ead9cbe47478f4385a9b7a7",
-  "match_count": 24,
+  "master_sha256": "0e95a30c0347cb7c0d34d2eb44306ff793dae25988db3d3a1f3fb8c36c4ce0e2",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
-        "5aee14add635a4f404bda6bc6307784266b18d0feec7a22c75f052dbd04adcf7",
         "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
         "e2cc6b88103b5010df474ff3aca5b7ffd3bf3e1a07b6776a9e644a8a7237b785",
         "e30839c09c1b297de31a335512d5e14383ef689c7a19efa44292016f7baef4e5"
@@ -20,15 +19,7 @@
         "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
         "78ad8d3440ff14d09037c9029559dfa8020b1dbd96a1b0d4be3c0b605f1cb584",
         "7f6627e8eda0c0226382f8bf3cb58fd80643d69d684c34cbc6f04faf69b2f875",
-        "8aa258a2d266768930ad999812591103529980a41837750e0fd6ec9ae1b32f3a",
-        "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc",
-        "ec7f2ac05b9b8bc82a81ae6aa8d8e59fb167c11a15274f7d6f8fbe421be25f86"
-      ]
-    },
-    {
-      "tournament_name": "Monastir Challenger 2026",
-      "match_ids": [
-        "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb"
+        "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc"
       ]
     },
     {
@@ -53,20 +44,13 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "4aa9edaa0f607bf3c5b4853ddc9410a66354a05b6a0468313d6f8c0e54614a54",
-        "f86b9ecf6cf47db1c99fc9de0b6ab7c3ea9b8bee088b7346af70da7600b002fd"
+        "4aa9edaa0f607bf3c5b4853ddc9410a66354a05b6a0468313d6f8c0e54614a54"
       ]
     },
     {
       "tournament_name": "WTA Angers 2026",
       "match_ids": [
         "a1a2a82eb5053f8702fb55e07bdfea55cefc1cd487c1602bac0b1986463f71ee"
-      ]
-    },
-    {
-      "tournament_name": "WTA Quito 2026",
-      "match_ids": [
-        "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1"
       ]
     }
   ],
@@ -89,51 +73,6 @@
         "player_names": [
           "Jan Simonsson",
           "Karl Friberg"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "5aee14add635a4f404bda6bc6307784266b18d0feec7a22c75f052dbd04adcf7",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "S Mert Ozdemir",
-      "player2": "Filip Pieczonka",
-      "identity_key": [
-        "filip pieczonka",
-        "s mert ozdemir"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "S Mert Ozdemir",
-          "Filip Pieczonka"
         ],
         "require_unique_match": true
       },
@@ -342,51 +281,6 @@
       }
     },
     {
-      "match_id": "8aa258a2d266768930ad999812591103529980a41837750e0fd6ec9ae1b32f3a",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Gray Voelzke",
-      "player2": "Franco Arancibia",
-      "identity_key": [
-        "franco arancibia",
-        "gray voelzke"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Gray Voelzke",
-          "Franco Arancibia"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -432,51 +326,6 @@
       }
     },
     {
-      "match_id": "ec7f2ac05b9b8bc82a81ae6aa8d8e59fb167c11a15274f7d6f8fbe421be25f86",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Oliver Andre Solis Enci",
-      "player2": "Pedro Liborio",
-      "identity_key": [
-        "oliver andre solis enci",
-        "pedro liborio"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Oliver Andre Solis Enci",
-          "Pedro Liborio"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "78ad8d3440ff14d09037c9029559dfa8020b1dbd96a1b0d4be3c0b605f1cb584",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -494,51 +343,6 @@
         "player_names": [
           "Robin Eldin",
           "Brandon Perez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Louis Allen",
-      "player2": "STEFANO D`AGOSTINO",
-      "identity_key": [
-        "louis allen",
-        "stefano d agostino"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Louis Allen",
-          "STEFANO D`AGOSTINO"
         ],
         "require_unique_match": true
       },
@@ -972,51 +776,6 @@
       }
     },
     {
-      "match_id": "f86b9ecf6cf47db1c99fc9de0b6ab7c3ea9b8bee088b7346af70da7600b002fd",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Lorenzo Rottoli",
-      "player2": "Andrea Colombo",
-      "identity_key": [
-        "andrea colombo",
-        "lorenzo rottoli"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lorenzo Rottoli",
-          "Andrea Colombo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "4aa9edaa0f607bf3c5b4853ddc9410a66354a05b6a0468313d6f8c0e54614a54",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
@@ -1079,51 +838,6 @@
         "player_names": [
           "Clara Burel",
           "Aliona Falei"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "60374987ffdb99be865055895d2e292b652ddce31ec9a8c9293c3bf539345aa1",
-      "tournament_name": "WTA Quito 2026",
-      "tournament_group": "WTA Quito 2026",
-      "tournament_key": "wta 125 quito",
-      "player1": "Ipek Oz",
-      "player2": "Darja Semenistaja",
-      "identity_key": [
-        "darja semenistaja",
-        "ipek oz"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "WTA Quito 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ipek Oz",
-          "Darja Semenistaja"
         ],
         "require_unique_match": true
       },
