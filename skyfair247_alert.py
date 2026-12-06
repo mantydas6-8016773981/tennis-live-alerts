@@ -1,4 +1,4 @@
-"""Resource A: one Telegram alert when a watched Skyfair247 match enters set three."""
+"""Resource A: one Telegram alert when any Skyfair247 feed match enters set three."""
 from __future__ import annotations
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -387,7 +387,7 @@ def main():
     poll_seconds = int(os.environ.get("POLL_SECONDS", "280" if not once else "0"))
     if once:
         poll_seconds = 0
-    interval = max(10, int(os.environ.get("POLL_INTERVAL_SECONDS", "10")))
+    interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")) )
     deadline = time.monotonic() + poll_seconds
     total = 0
     try:
