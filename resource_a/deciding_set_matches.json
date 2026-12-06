@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "189c004eebd01a3a828f5e9bcd0273cf0eec7c54150e95611ac82d08d4fa97f1",
-  "match_count": 27,
+  "master_sha256": "284cfc4c183ba294dff5410efbe3bf30e709c5af9ead9cbe47478f4385a9b7a7",
+  "match_count": 24,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -28,9 +28,7 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb",
-        "998f8cd3b7a9e3031e684af52fc1e64cd22a3cb5950e3cef2cab4c71c4da7edd",
-        "e8486cf5604332e6de5be3ad47f99d06c282d2c9f036bc1b8850e1d6287d2d79"
+        "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb"
       ]
     },
     {
@@ -55,7 +53,6 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "37a6d1479900d97f6c091dbd3b0cc672fdd200e89ced1f6024f96dd7bf209d56",
         "4aa9edaa0f607bf3c5b4853ddc9410a66354a05b6a0468313d6f8c0e54614a54",
         "f86b9ecf6cf47db1c99fc9de0b6ab7c3ea9b8bee088b7346af70da7600b002fd"
       ]
@@ -497,96 +494,6 @@
         "player_names": [
           "Robin Eldin",
           "Brandon Perez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "998f8cd3b7a9e3031e684af52fc1e64cd22a3cb5950e3cef2cab4c71c4da7edd",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Billy Blaydes",
-      "player2": "Giulio Perego",
-      "identity_key": [
-        "billy blaydes",
-        "giulio perego"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Billy Blaydes",
-          "Giulio Perego"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "e8486cf5604332e6de5be3ad47f99d06c282d2c9f036bc1b8850e1d6287d2d79",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Federico Iannaccone",
-      "player2": "Atharva Sharma",
-      "identity_key": [
-        "atharva sharma",
-        "federico iannaccone"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Federico Iannaccone",
-          "Atharva Sharma"
         ],
         "require_unique_match": true
       },
@@ -1082,51 +989,6 @@
         "player_names": [
           "Lorenzo Rottoli",
           "Andrea Colombo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "37a6d1479900d97f6c091dbd3b0cc672fdd200e89ced1f6024f96dd7bf209d56",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Michael Vrbensky",
-      "player2": "Martin Borisiouk",
-      "identity_key": [
-        "martin borisiouk",
-        "michael vrbensky"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Michael Vrbensky",
-          "Martin Borisiouk"
         ],
         "require_unique_match": true
       },
