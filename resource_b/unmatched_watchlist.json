@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T19:06:04.687939+00:00",
+  "updated_at_utc": "2026-12-06T20:04:48.012507+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -669,14 +669,14 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Anders Matta",
-      "player2": "Guillermo Tunas",
+      "player1": "Andres Urrea",
+      "player2": "Santiago Lora",
       "identity_key": [
-        "anders matta",
-        "guillermo tunas"
+        "andres urrea",
+        "santiago lora"
       ],
-      "first_quarantined_utc": "2026-12-06T19:06:04.687939+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T19:06:04.687939+00:00",
+      "first_quarantined_utc": "2026-12-06T20:04:48.012507+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T20:04:48.012507+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -695,19 +695,6 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Lucas Trigo",
-      "player2": "Manuel Mouilleron Salvo",
-      "identity_key": [
-        "lucas trigo",
-        "manuel mouilleron salvo"
-      ],
-      "first_quarantined_utc": "2026-12-06T19:06:04.687939+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T19:06:04.687939+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
       "player1": "Oliver Andre Solis Enci",
       "player2": "Pedro Liborio",
       "identity_key": [
@@ -716,6 +703,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T17:28:39.436786+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T17:28:39.436786+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Robin Eldin",
+      "player2": "Brandon Perez",
+      "identity_key": [
+        "brandon perez",
+        "robin eldin"
+      ],
+      "first_quarantined_utc": "2026-12-06T20:04:48.012507+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T20:04:48.012507+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1067,6 +1067,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:12:45.421187+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:12:45.421187+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Tomas Martinez",
+      "player2": "Henrique Pissetti Viall",
+      "identity_key": [
+        "henrique pissetti viall",
+        "tomas martinez"
+      ],
+      "first_quarantined_utc": "2026-12-06T20:04:48.012507+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T20:04:48.012507+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

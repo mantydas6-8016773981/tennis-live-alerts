@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a38f89b9f17af6fbfabfc4fb6a853b271c3d01388c4a518d3fce5e85f602e7ca",
+  "master_sha256": "147ae6ef8f75557941b6aadc1e93abf7717aff27dd25b974ac3cba6965ce445b",
   "match_count": 65,
   "tournament_groups": [
     {
@@ -28,11 +28,12 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
+        "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
+        "10269a1a881623c94a3944fe18b1935608b6d7eb13e35e900afa69e0f8142314",
         "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
-        "78ad8d3440ff14d09037c9029559dfa8020b1dbd96a1b0d4be3c0b605f1cb584",
-        "7f6627e8eda0c0226382f8bf3cb58fd80643d69d684c34cbc6f04faf69b2f875",
         "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
-        "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e"
+        "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e",
+        "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc"
       ]
     },
     {
@@ -71,7 +72,6 @@
       "match_ids": [
         "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
         "17b383d1366da6038e7bae40afddb1004669d97de020d92d1ba994a66b4f07d3",
-        "21f0aee3ad482830590d7a11b616571023d95f175675e27c81dee4ed7b45bf36",
         "2a3813d1068e648720a04acaa61979999bc4bc339a264968a304209424c1998b",
         "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
@@ -418,23 +418,54 @@
       }
     },
     {
-      "match_id": "7f6627e8eda0c0226382f8bf3cb58fd80643d69d684c34cbc6f04faf69b2f875",
+      "match_id": "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Andres Urrea",
-      "competitor_b": "Santiago Lora",
+      "competitor_a": "Anders Matta",
+      "competitor_b": "Guillermo Tunas",
       "identity_key": [
-        "andres urrea",
-        "santiago lora"
+        "anders matta",
+        "guillermo tunas"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "competitor_names": [
-          "Andres Urrea",
-          "Santiago Lora"
+          "Anders Matta",
+          "Guillermo Tunas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "10269a1a881623c94a3944fe18b1935608b6d7eb13e35e900afa69e0f8142314",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Felipe De Dios",
+      "competitor_b": "Brandon Perez",
+      "identity_key": [
+        "brandon perez",
+        "felipe de dios"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Felipe De Dios",
+          "Brandon Perez"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -466,6 +497,37 @@
         "competitor_names": [
           "Lorenzo Sverzut Corsini",
           "Nicolas Hollender"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Lucas Trigo",
+      "competitor_b": "Manuel Mouilleron Salvo",
+      "identity_key": [
+        "lucas trigo",
+        "manuel mouilleron salvo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lucas Trigo",
+          "Manuel Mouilleron Salvo"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -528,37 +590,6 @@
         "competitor_names": [
           "Matteo Covato",
           "Andrey Chepelev"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "78ad8d3440ff14d09037c9029559dfa8020b1dbd96a1b0d4be3c0b605f1cb584",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Robin Eldin",
-      "competitor_b": "Brandon Perez",
-      "identity_key": [
-        "brandon perez",
-        "robin eldin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Robin Eldin",
-          "Brandon Perez"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1675,37 +1706,6 @@
         "competitor_names": [
           "Pedro Boscardin Dias",
           "Leonardo Storck Franca"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "21f0aee3ad482830590d7a11b616571023d95f175675e27c81dee4ed7b45bf36",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Tomas Martinez",
-      "competitor_b": "Henrique Pissetti Viall",
-      "identity_key": [
-        "henrique pissetti viall",
-        "tomas martinez"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Tomas Martinez",
-          "Henrique Pissetti Viall"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
