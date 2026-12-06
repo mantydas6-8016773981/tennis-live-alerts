@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a401e94a69e49f207958e72461d28f6a345b57b3ad848c58a28e5cada4093e8f",
-  "match_count": 55,
+  "master_sha256": "e3810e2fc1e50539708e2bd110cb2e62613967d539267b223f6325c65c34f3df",
+  "match_count": 56,
   "tournament_groups": [
     {
       "tournament_name": "Chisinau Challenger 2026",
@@ -77,6 +77,7 @@
     {
       "tournament_name": "Temuco Challenger 2026",
       "match_ids": [
+        "d8c37c66529eb0392730821083bd9420ec4dd6245e0ed0d7c59d772ea09dfc32",
         "e78972bf451fe38a012911be7a1f400e975ea675e889e43bb6082abc75185d7b"
       ]
     },
@@ -1338,6 +1339,37 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Carlos Maria Zarate",
+          "Nicolas Kicker"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "d8c37c66529eb0392730821083bd9420ec4dd6245e0ed0d7c59d772ea09dfc32",
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_group": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "competitor_a": "Federico Agustin Gomez",
+      "competitor_b": "Nicolas Kicker",
+      "identity_key": [
+        "federico agustin gomez",
+        "nicolas kicker"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Temuco Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Federico Agustin Gomez",
           "Nicolas Kicker"
         ],
         "require_unique_match": true,
