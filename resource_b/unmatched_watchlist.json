@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T14:13:01.421460+00:00",
+  "updated_at_utc": "2026-12-06T14:16:46.890712+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -287,6 +287,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T13:34:26.656426+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T13:34:26.656426+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Joshua Charlton",
+      "player2": "Conor Gannon",
+      "identity_key": [
+        "conor gannon",
+        "joshua charlton"
+      ],
+      "first_quarantined_utc": "2026-12-06T14:16:46.890712+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T14:16:46.890712+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

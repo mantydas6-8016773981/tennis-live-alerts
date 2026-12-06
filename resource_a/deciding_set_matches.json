@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "d98498cdc30589d3675a9465057607bd2575f032ad3a110bd2aef2dae4ea68f1",
-  "match_count": 37,
+  "master_sha256": "dabf231cbdd7aa7f45c11755fdce9a6964eade19cced8ed124734b5a2155768d",
+  "match_count": 36,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "0e52d1940e35fd2a1a105161edccf80163e1ee5e06c922f4639e53efec52728c",
-        "384a4505dc8ada4a442fee4d10c233507b8108f9b0704fe9c82a47e05ee92271",
         "53d5e19bde5b541b853677a39763767018898a4271dc5bf797f9fdaf229cd889",
         "5aee14add635a4f404bda6bc6307784266b18d0feec7a22c75f052dbd04adcf7",
         "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
@@ -147,51 +146,6 @@
         "player_names": [
           "Johannes Ingildsen",
           "Rares Teodor Pieleanu"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "384a4505dc8ada4a442fee4d10c233507b8108f9b0704fe9c82a47e05ee92271",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Joshua Charlton",
-      "player2": "Conor Gannon",
-      "identity_key": [
-        "conor gannon",
-        "joshua charlton"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Joshua Charlton",
-          "Conor Gannon"
         ],
         "require_unique_match": true
       },
