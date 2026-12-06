@@ -2,6 +2,7 @@ name: Skyfair247 Resource B — Explicit Finished Cleanup
 # Resource B owns the active feed snapshot, quarantine and compiled watchlist manifests.
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/cleanup-completed-matches.yml'
       - 'Matches.txt'
@@ -30,6 +31,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Load shared runtime watchlist state
+        run: |
+          git fetch origin runtime-state
+          git checkout origin/runtime-state -- Matches.txt RetainedMatches.txt resource_a/deciding_set_matches.json resource_b/unmatched_watchlist.json resource_b/completed_match_cleanup.json resource_b/completed_results.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -61,16 +66,14 @@ jobs:
               raise SystemExit("Active feed, retained list and Resource A/B counts differ.")
           print("SKYFAIR_ACTIVE_COUNT_PARITY PASS")
           PY
-      - name: Commit active list, quarantine and rebuilt manifests
+      - name: Commit active list, quarantine and rebuilt manifests to runtime-state branch
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
           if [ -f resource_b/completed_results.json ]; then
             git add resource_b/completed_results.json
           fi
           if git diff --cached --quiet; then
-            echo "No tracked cleanup-state change; no push-back."
+            echo "No tracked cleanup-state change; no state push-back."
             exit 0
           fi
           changed="$(git diff --cached --name-only)"
@@ -82,18 +85,36 @@ jobs:
           done <<EOF
           $changed
           EOF
-          git commit -m "Align active watchlist with Skyfair feed"
-          # Concurrent Resource B dispatches may start from the same old ref.
-          # Prefer the already-persisted upstream snapshot on conflicts, then
-          # rebuild manifests and verify exact identity parity before pushing.
+          state_dir="$(mktemp -d)"
+          for path in Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json resource_b/completed_results.json; do
+            if [ -f "$path" ]; then
+              mkdir -p "$state_dir/$(dirname "$path")"
+              cp "$path" "$state_dir/$path"
+            fi
+          done
+          git fetch origin runtime-state
+          git switch --create resource-b-state origin/runtime-state
+          cp "$state_dir/Matches.txt" Matches.txt
+          cp "$state_dir/RetainedMatches.txt" RetainedMatches.txt
+          cp "$state_dir/resource_b/unmatched_watchlist.json" resource_b/unmatched_watchlist.json
+          cp "$state_dir/resource_a/deciding_set_matches.json" resource_a/deciding_set_matches.json
+          cp "$state_dir/resource_b/completed_match_cleanup.json" resource_b/completed_match_cleanup.json
+          if [ -f "$state_dir/resource_b/completed_results.json" ]; then
+            cp "$state_dir/resource_b/completed_results.json" resource_b/completed_results.json
+          fi
+          git add Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
+          if [ -f resource_b/completed_results.json ]; then
+            git add resource_b/completed_results.json
+          fi
+          git commit -m "Persist Resource B watchlist and cleanup state"
           for attempt in 1 2 3; do
-            if ! git fetch origin "$GITHUB_REF_NAME"; then
-              echo "RESOURCE_B_FETCH_RETRY $attempt"
+            if ! git fetch origin runtime-state; then
+              echo "RESOURCE_B_STATE_FETCH_RETRY $attempt"
               sleep "$attempt"
               continue
             fi
-            if ! git rebase -X theirs "origin/$GITHUB_REF_NAME"; then
-              echo "RESOURCE_B_REBASE_FAILED attempt=$attempt"
+            if ! git rebase -X theirs origin/runtime-state; then
+              echo "RESOURCE_B_STATE_REBASE_FAILED attempt=$attempt"
               git rebase --abort || true
               sleep "$attempt"
               continue
@@ -124,15 +145,16 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi
-            if git push origin HEAD:"$GITHUB_REF_NAME"; then
-              echo "RESOURCE_B_PUSH_SUCCESS attempt=$attempt"
+            if git push origin HEAD:runtime-state; then
+              echo "RESOURCE_B_STATE_PUSH_SUCCESS attempt=$attempt"
               exit 0
             fi
-            echo "RESOURCE_B_PUSH_RETRY $attempt"
+            echo "RESOURCE_B_STATE_PUSH_RETRY $attempt"
             sleep "$attempt"
           done
           echo "Resource B could not persist its reconciled snapshot after three attempts."
           exit 1
+
       - name: Publish final authoritative active-match count
         if: success()
         env:
