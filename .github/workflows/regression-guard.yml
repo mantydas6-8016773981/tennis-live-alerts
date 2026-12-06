@@ -1,0 +1,33 @@
+name: Production Regression Guard
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: production-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile production modules
+        run: |
+          python -m py_compile skyfair247_source.py skyfair247_alert.py match_identity.py match_processing.py refresh_watchlist.py resource_b/cleanup_completed_matches.py
+      - name: Run complete alert and watchlist regression suite
+        run: |
+          python -m unittest -v \
+            test_skyfair247_source.py \
+            test_match_identity.py \
+            test_match_processing.py \
+            test_resource_a_matching.py \
+            test_alert_delivery.py \
+            test_resource_b_current_cleanup.py \
+            test_refresh_watchlist.py
