@@ -19,7 +19,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         explicit = parse_skyfair_lines(["A Player | B Player | deciding_set | 1-1 | 6-4,3-6 | ATP Test"])[0]
         self.assertFalse(is_deciding_set_started(between))
         self.assertTrue(is_deciding_set_started(zero_zero))
-        self.assertFalse(is_deciding_set_started(started))
+        self.assertTrue(is_deciding_set_started(started))
         self.assertFalse(is_deciding_set_started(explicit))
     def test_deciding_set_transition_matrix(self):
         first_set_lead = parse_skyfair_lines([
@@ -41,7 +41,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(first_set_lead))
         self.assertFalse(is_deciding_set_started(between_sets))
         self.assertTrue(is_deciding_set_started(third_set_zero_zero))
-        self.assertFalse(is_deciding_set_started(third_set_underway))
+        self.assertTrue(is_deciding_set_started(third_set_underway))
         self.assertFalse(is_deciding_set_started(completed))
         self.assertTrue(is_confirmed_finished(completed))
 
@@ -124,11 +124,11 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(match.status, "deciding_set")
         self.assertTrue(is_deciding_set_started(match))
 
-    def test_live_api_nonzero_deciding_game_score_does_not_trigger(self):
+    def test_live_api_nonzero_deciding_game_score_still_triggers(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
                "eventId":"123","isInPlay":1,"score":"(1) 1 - 0 (1)"}
         match = parse_live_rows([row])[0]
-        self.assertFalse(is_deciding_set_started(match))
+        self.assertTrue(is_deciding_set_started(match))
 
     def test_live_api_requires_terminal_set_count_for_cleanup(self):
         rows = [
