@@ -299,24 +299,26 @@ def _score_has_progress(score):
     return bool(match and (int(match.group(1)) > 0 or int(match.group(2)) > 0))
 
 def is_deciding_set_started(match):
-    """Alert only on the verified opening scoreboard of set three (1-1, 0-0)."""
+    """Alert on the first observed live snapshot showing the match at 1-1 in sets.
+
+    The feed may skip the exact 0-0 opening snapshot between polls. Requiring
+    0-0 therefore misses a match once the first game has begun. Accept any
+    valid live third-set game score; persistent event-key deduplication still
+    guarantees one notification per match.
+    """
     if match.sets != (1, 1) or match.status not in {"live", "deciding_set"}:
         return False
 
     # Skyfair API format: (sets won) current games (sets won).
-    # A 1-1 set count with 1-0, 4-0, etc. is already underway and must not
-    # be described as the start of the deciding set.
     live_score = LIVE_SCORE_RE.fullmatch(str(match.raw_score or ""))
     if live_score:
-        games = (int(live_score.group(2)), int(live_score.group(3)))
-        return games == (0, 0)
+        return True
 
-    # Local snapshots need an explicit third-set score and it must be 0-0.
+    # Local snapshots need an explicit, valid third-set score.
     if len(match.set_scores) >= 3:
-        third_set = SET_PAIR_RE.fullmatch(match.set_scores[2])
-        return bool(third_set and int(third_set.group(1)) == 0
-                    and int(third_set.group(2)) == 0)
-    # An explicit SET_3/deciding label without its opening score is not enough.
+        return SET_PAIR_RE.fullmatch(match.set_scores[2]) is not None
+
+    # A set-three status without a readable score is insufficient evidence.
     return False
 
 def is_confirmed_finished(match):
