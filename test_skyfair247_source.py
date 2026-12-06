@@ -124,6 +124,22 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(match.status, "deciding_set")
         self.assertTrue(is_deciding_set_started(match))
 
+    def test_provider_event_id_keeps_alert_identity_stable_if_labels_change(self):
+        first = {
+            "runnerName1":"Player One","runnerName2":"Player Two",
+            "CompetionName":"ATP Challenger","eventId":"stable-123",
+            "isInPlay":1,"score":"(1) 0 - 0 (1)"
+        }
+        renamed = {
+            "runnerName1":"Player One","runnerName2":"Player Two",
+            "CompetionName":"ATP Challenger 2026","eventId":"stable-123",
+            "isInPlay":1,"score":"(1) 1 - 0 (1)"
+        }
+        first_match = parse_live_rows([first])[0]
+        renamed_match = parse_live_rows([renamed])[0]
+        self.assertEqual(first_match.event_key, renamed_match.event_key)
+        self.assertEqual(first_match.source_event_id, "stable-123")
+
     def test_live_api_nonzero_deciding_game_score_still_triggers(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
                "eventId":"123","isInPlay":1,"score":"(1) 1 - 0 (1)"}
