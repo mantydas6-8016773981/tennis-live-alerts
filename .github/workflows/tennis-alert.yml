@@ -81,6 +81,7 @@ jobs:
           fi
           state_tmp="$(mktemp)"
           cp resource_a/alerted_events.json "$state_tmp"
+          git restore --source=HEAD -- resource_a/alerted_events.json
           git fetch origin runtime-state
           git switch --create resource-a-state origin/runtime-state
           cp "$state_tmp" resource_a/alerted_events.json
