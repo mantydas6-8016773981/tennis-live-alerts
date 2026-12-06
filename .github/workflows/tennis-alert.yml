@@ -85,6 +85,8 @@ jobs:
           git fetch origin runtime-state
           git switch --create resource-a-state origin/runtime-state
           cp "$state_tmp" resource_a/alerted_events.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add resource_a/alerted_events.json
           git commit -m "Persist Telegram deciding-set alert state"
           for attempt in 1 2 3; do
