@@ -4,7 +4,6 @@ import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
-from match_processing import load_resource_matches
 from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
 
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -311,32 +310,50 @@ def diagnose_watchlist(watchlist, board):
                         "matched_count":matched_total,"script_ended_at":utc_now()})
 
 
-def scan_once(dry_run=False):
-    watchlist, board, state = load_resource_matches("alert"), fetch_live_board(), load_state()
-    diagnose_watchlist(watchlist, board)
-    alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
-    eligible, matched_ids = [], set()
+def diagnose_live_feed(board):
+    """Record coverage and exact rule decisions for every match in the provider feed."""
+    _diagnostic_record({
+        "event": "FULL_FEED_SCAN",
+        "feed_count": len(board),
+        "watchlist_required": False,
+        "timestamp_utc": utc_now(),
+    })
     for source in board:
-        matched = find_watchlist_match(source, watchlist)
-        if not matched:
-            continue
-        matched_ids.add(matched["match_id"])
-        if is_deciding_set_started(source) and source.event_key not in alerted:
-            eligible.append((source, matched))
-    print("RESOURCE_A_WATCHLIST_MATCHES", len(watchlist))
+        eligible = is_deciding_set_started(source)
+        _diagnostic_record({
+            "event": "LIVE_FEED_MATCH",
+            "event_id": source.source_event_id,
+            "match": f"{source.player1} vs {source.player2}",
+            "tournament": source.tournament_name,
+            "status": source.status,
+            "sets": source.sets,
+            "raw_score": source.raw_score,
+            "deciding_set_start": eligible,
+        })
+
+
+def scan_once(dry_run=False):
+    # No user-maintained list or Resource B manifest is consulted. Every valid
+    # event in the latest Skyfair247 all-events snapshot is evaluated.
+    board, state = fetch_live_board(), load_state()
+    diagnose_live_feed(board)
+    alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
+    eligible = [
+        source for source in board
+        if is_deciding_set_started(source) and source.event_key not in alerted
+    ]
+    print("RESOURCE_A_MONITORING_MODE FULL_SKYFAIR247_FEED")
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
-    print("RESOURCE_A_WATCHLIST_MATCHED", len(matched_ids))
-    print("RESOURCE_A_WATCHLIST_UNMATCHED", len(watchlist) - len(matched_ids))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
-    for source, matched in eligible:
+    for source in eligible:
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
-        message = ("🎾 DECIDING SET STARTED\n"
-                   f"{matched['player1']} vs {matched['player2']}\n"
-                   f"Sets: {sets_text}\nLive score: {score_text}\n"
-                   f"Tournament: {matched['tournament_name']}")
+        message = ("🎾 DECIDING SET STARTED\\n"
+                   f"{source.player1} vs {source.player2}\\n"
+                   f"Sets: {sets_text}\\nLive score: {score_text}\\n"
+                   f"Tournament: {source.tournament_name}")
         if dry_run:
-            print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
+            print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\\n", " | "))
             continue
         try:
             telegram_send(message)
@@ -346,7 +363,7 @@ def scan_once(dry_run=False):
             alerted.add(source.event_key)
             state["deciding_set_alerted_event_ids"] = sorted(alerted)
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
             print("TELEGRAM_DELIVERY_UNKNOWN_SUPPRESSED_FROM_RESEND", source.event_key, repr(exc))
             continue
         except Exception as exc:
@@ -355,7 +372,7 @@ def scan_once(dry_run=False):
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
         print("TELEGRAM_SENT_DECIDING_SET", source.event_key)
     return len(eligible)
 
