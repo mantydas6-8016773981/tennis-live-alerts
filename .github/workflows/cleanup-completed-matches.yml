@@ -103,6 +103,8 @@ jobs:
           if [ -f "$state_dir/resource_b/completed_results.json" ]; then
             cp "$state_dir/resource_b/completed_results.json" resource_b/completed_results.json
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
           if [ -f resource_b/completed_results.json ]; then
             git add resource_b/completed_results.json
