@@ -5,6 +5,7 @@ name: Skyfair247 Resource A — Deciding-Set Alerts
 # GitHub Actions queue/startup delays still prevent an exact five-minute SLA.
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/tennis-alert.yml'
       - 'skyfair247_source.py'
@@ -33,6 +34,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Load shared runtime state
+        run: |
+          git fetch origin runtime-state
+          git checkout origin/runtime-state -- resource_a/alerted_events.json resource_a/deciding_set_matches.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -67,43 +72,39 @@ jobs:
           path: logs/watchlist_diag.jsonl
           if-no-files-found: warn
           retention-days: 14
-      - name: Persist Telegram alert state only
+      - name: Persist Telegram alert state to runtime-state branch
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Resource B is the sole writer of Matches.txt and both manifests.
-          # Resource A must persist only its delivery state to avoid cross-workflow
-          # commits/rebase conflicts with the Resource B watchlist writer.
-          git add resource_a/alerted_events.json
-          if git diff --cached --quiet; then
-            echo "No Telegram alert-state change; no push-back."
+          if git diff --quiet -- resource_a/alerted_events.json; then
+            echo "No Telegram alert-state change; no state commit."
             exit 0
           fi
+          state_tmp="$(mktemp)"
+          cp resource_a/alerted_events.json "$state_tmp"
+          git fetch origin runtime-state
+          git switch --create resource-a-state origin/runtime-state
+          cp "$state_tmp" resource_a/alerted_events.json
+          git add resource_a/alerted_events.json
           git commit -m "Persist Telegram deciding-set alert state"
-          # A failed git pull/rebase must not terminate the step before retry
-          # handling. Fetch first, rebase explicitly, and retry non-fast-forward
-          # push races. Resource B changes different paths, so these rebases
-          # should be clean; a real conflict is surfaced rather than discarded.
           for attempt in 1 2 3; do
-            if ! git fetch origin "$GITHUB_REF_NAME"; then
-              echo "RESOURCE_A_ALERT_STATE_FETCH_FAILED attempt=$attempt"
+            if ! git fetch origin runtime-state; then
+              echo "RESOURCE_A_STATE_FETCH_FAILED attempt=$attempt"
               sleep "$attempt"
               continue
             fi
-            if ! git rebase "origin/$GITHUB_REF_NAME"; then
-              echo "RESOURCE_A_ALERT_STATE_REBASE_FAILED attempt=$attempt"
+            if ! git rebase origin/runtime-state; then
+              echo "RESOURCE_A_STATE_REBASE_FAILED attempt=$attempt"
               git rebase --abort || true
               exit 1
             fi
-            if git push origin HEAD:"$GITHUB_REF_NAME"; then
+            if git push origin HEAD:runtime-state; then
               echo "RESOURCE_A_ALERT_STATE_PERSISTED"
               exit 0
             fi
-            echo "RESOURCE_A_ALERT_STATE_PUSH_RETRY $attempt"
+            echo "RESOURCE_A_STATE_PUSH_RETRY $attempt"
             sleep "$attempt"
           done
-          echo "Unable to persist alert state after three push attempts."
+          echo "Unable to persist alert state after three attempts."
           exit 1
 
       - name: Queue Resource B watchlist refresh and verified cleanup
