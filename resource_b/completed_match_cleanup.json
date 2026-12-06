@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "dabf231cbdd7aa7f45c11755fdce9a6964eade19cced8ed124734b5a2155768d",
-  "match_count": 36,
+  "master_sha256": "257bd4a6f27f754f0aece629162ff1339a4e643b1c2523cbe2156e0b4d80c151",
+  "match_count": 35,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -48,7 +48,6 @@
         "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
         "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
         "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
-        "c1dee98916e8904aca2fdcf32f0f1b866f1ff4290add122b43ec0f39b44d0fdc",
         "f43898a2954455895f645fac05d412e268063391ec3ca8a23795f388b0ad8c02",
         "f4a3d5eaf9f74d5c42d67f3044d383104e542adac6b5edeef8384bcfd8d188b1"
       ]
@@ -814,37 +813,6 @@
         "competitor_names": [
           "Joao Victor Couto Loure",
           "Henrique Ortenblad Nogu"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "c1dee98916e8904aca2fdcf32f0f1b866f1ff4290add122b43ec0f39b44d0fdc",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Joao Vitor Goncalves Ceolin",
-      "competitor_b": "Breno Braga",
-      "identity_key": [
-        "breno braga",
-        "joao vitor goncalves ceolin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Joao Vitor Goncalves Ceolin",
-          "Breno Braga"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
