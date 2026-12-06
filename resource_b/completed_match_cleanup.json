@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "1136dac1c7b21205e4da3521b4b17dbe0e89e4b7266bda3e6a27a061b655ac7a",
-  "match_count": 34,
+  "master_sha256": "cd9c6ff14c815544a4e02b07a9f455946553bb89aa770d66a00e5c9a9eee1a3c",
+  "match_count": 33,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -30,7 +30,6 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "1dffcc3161636b0f165d6406d06b492dfe0aa480ec5b8feab19c286cab2e6d02",
         "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb",
         "954a8ae087f0838b1073defdd7fd44908dd55da918f24f733fde4c43f6ddc8c7",
         "998f8cd3b7a9e3031e684af52fc1e64cd22a3cb5950e3cef2cab4c71c4da7edd",
@@ -564,37 +563,6 @@
         "competitor_names": [
           "Louis Allen",
           "STEFANO D`AGOSTINO"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "1dffcc3161636b0f165d6406d06b492dfe0aa480ec5b8feab19c286cab2e6d02",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "competitor_a": "Luca Potenza",
-      "competitor_b": "Isaac Nortey",
-      "identity_key": [
-        "isaac nortey",
-        "luca potenza"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Luca Potenza",
-          "Isaac Nortey"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

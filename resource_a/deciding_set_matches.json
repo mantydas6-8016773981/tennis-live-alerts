@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "1136dac1c7b21205e4da3521b4b17dbe0e89e4b7266bda3e6a27a061b655ac7a",
-  "match_count": 34,
+  "master_sha256": "cd9c6ff14c815544a4e02b07a9f455946553bb89aa770d66a00e5c9a9eee1a3c",
+  "match_count": 33,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -30,7 +30,6 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "1dffcc3161636b0f165d6406d06b492dfe0aa480ec5b8feab19c286cab2e6d02",
         "8721e98faa9402e932e23c29db28852f801234cd53eb921e67159e5dd8f0c7bb",
         "954a8ae087f0838b1073defdd7fd44908dd55da918f24f733fde4c43f6ddc8c7",
         "998f8cd3b7a9e3031e684af52fc1e64cd22a3cb5950e3cef2cab4c71c4da7edd",
@@ -774,51 +773,6 @@
         "player_names": [
           "Louis Allen",
           "STEFANO D`AGOSTINO"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1dffcc3161636b0f165d6406d06b492dfe0aa480ec5b8feab19c286cab2e6d02",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Luca Potenza",
-      "player2": "Isaac Nortey",
-      "identity_key": [
-        "isaac nortey",
-        "luca potenza"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Luca Potenza",
-          "Isaac Nortey"
         ],
         "require_unique_match": true
       },
