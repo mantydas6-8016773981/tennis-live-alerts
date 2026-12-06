@@ -37,9 +37,7 @@ Baoluo Zheng | Maxim Zhukov
 Corban Crowther | Grigoriy Lomakin
 Courtney John Lock | Egor Agafonov
 Filip Peliwo | Ali Habib
-Julien De Cuyper | Yan Cheng Chen
 Max Purcell | Brian Dal Zilio
-S D Prajwal Dev | Penn Charusorn
 Seongchan Hong | Parth Aggarwal
 Tai Leonard Sach | Eric Padgham
 Tri Srisen | Jesse Delaney
