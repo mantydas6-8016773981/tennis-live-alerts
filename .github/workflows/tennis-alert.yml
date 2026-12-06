@@ -14,6 +14,7 @@ on:
       - 'match_processing.py'
       - 'refresh_watchlist.py'
       - 'test_skyfair247_source.py'
+      - 'test_full_feed_monitoring.py'
       - 'test_match_identity.py'
       - 'test_resource_a_matching.py'
       - 'test_alert_delivery.py'
@@ -58,7 +59,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # Poll for 220 seconds; the successful run chains the next monitor.
           POLL_SECONDS: "220"
-          POLL_INTERVAL_SECONDS: "10"
+          POLL_INTERVAL_SECONDS: "5"
         run: |
           # Every chain cycle monitors the full window before dispatching its successor.
           python skyfair247_alert.py
