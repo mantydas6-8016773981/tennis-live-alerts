@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T17:28:39.436786+00:00",
+  "updated_at_utc": "2026-12-06T18:13:47.245557+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -274,6 +274,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T13:34:26.656426+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T13:34:26.656426+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Jan Simonsson",
+      "player2": "Karl Friberg",
+      "identity_key": [
+        "jan simonsson",
+        "karl friberg"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -981,6 +994,58 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Bruno Malacarne",
+      "player2": "Federico Aguilar Cardoz",
+      "identity_key": [
+        "bruno malacarne",
+        "federico aguilar cardoz"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Enrique Bogo",
+      "player2": "Julian Cundom",
+      "identity_key": [
+        "enrique bogo",
+        "julian cundom"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Eric Martins",
+      "player2": "Victor Braga",
+      "identity_key": [
+        "eric martins",
+        "victor braga"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Felipe Argolo",
+      "player2": "Enzo Camargo Lima",
+      "identity_key": [
+        "enzo camargo lima",
+        "felipe argolo"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Fermin Tenti",
       "player2": "Tsz Fu Wong",
       "identity_key": [
@@ -1007,6 +1072,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Joao Victor Couto Loure",
+      "player2": "Henrique Ortenblad Nogu",
+      "identity_key": [
+        "henrique ortenblad nogu",
+        "joao victor couto loure"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Joao Vitor Goncalves Ceolin",
       "player2": "Breno Braga",
       "identity_key": [
@@ -1028,6 +1106,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:12:45.421187+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:12:45.421187+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Victor Hugo Remondy Pag",
+      "player2": "Marcelo Zormann",
+      "identity_key": [
+        "marcelo zormann",
+        "victor hugo remondy pag"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1210,6 +1301,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T18:44:53.141125+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T18:44:53.141125+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Temuco Challenger 2026",
+      "tournament_key": "dove men care challenger de temuco",
+      "player1": "Federico Agustin Gomez",
+      "player2": "Nicolas Kicker",
+      "identity_key": [
+        "federico agustin gomez",
+        "nicolas kicker"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1525,6 +1629,19 @@
       "status": "feed_absent_not_confirmed_finished"
     },
     {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Robin Catry",
+      "player2": "Jelle Sels",
+      "identity_key": [
+        "jelle sels",
+        "robin catry"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
       "tournament_name": "WTA Angers 2026",
       "tournament_key": "open in arte angers loire",
       "player1": "Aliona Falei",
@@ -1548,6 +1665,19 @@
       ],
       "first_quarantined_utc": "2026-12-05T15:50:56.273518+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-05T15:50:56.273518+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "WTA Angers 2026",
+      "tournament_key": "open in arte angers loire",
+      "player1": "Clara Burel",
+      "player2": "Aliona Falei",
+      "identity_key": [
+        "aliona falei",
+        "clara burel"
+      ],
+      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
