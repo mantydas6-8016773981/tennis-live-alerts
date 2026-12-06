@@ -348,12 +348,12 @@ def scan_once(dry_run=False):
     for source in eligible:
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
-        message = ("🎾 DECIDING SET STARTED\\n"
-                   f"{source.player1} vs {source.player2}\\n"
-                   f"Sets: {sets_text}\\nLive score: {score_text}\\n"
+        message = ("🎾 DECIDING SET STARTED\n"
+                   f"{source.player1} vs {source.player2}\n"
+                   f"Sets: {sets_text}\nLive score: {score_text}\n"
                    f"Tournament: {source.tournament_name}")
         if dry_run:
-            print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\\n", " | "))
+            print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
         try:
             telegram_send(message)
@@ -363,7 +363,7 @@ def scan_once(dry_run=False):
             alerted.add(source.event_key)
             state["deciding_set_alerted_event_ids"] = sorted(alerted)
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-            STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             print("TELEGRAM_DELIVERY_UNKNOWN_SUPPRESSED_FROM_RESEND", source.event_key, repr(exc))
             continue
         except Exception as exc:
@@ -372,7 +372,7 @@ def scan_once(dry_run=False):
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         print("TELEGRAM_SENT_DECIDING_SET", source.event_key)
     return len(eligible)
 
