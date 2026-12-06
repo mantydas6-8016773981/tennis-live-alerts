@@ -37,7 +37,7 @@ jobs:
       - name: Load shared runtime state
         run: |
           git fetch origin runtime-state
-          git checkout origin/runtime-state -- resource_a/alerted_events.json resource_a/deciding_set_matches.json
+          git checkout origin/runtime-state -- Matches.txt RetainedMatches.txt resource_a/alerted_events.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
