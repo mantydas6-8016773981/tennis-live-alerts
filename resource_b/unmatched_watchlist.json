@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T22:29:02.850554+00:00",
+  "updated_at_utc": "2026-12-06T23:14:33.639797+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -729,6 +729,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T17:28:39.436786+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T17:28:39.436786+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Lorenzo Sverzut Corsini",
+      "player2": "Nicolas Hollender",
+      "identity_key": [
+        "lorenzo sverzut corsini",
+        "nicolas hollender"
+      ],
+      "first_quarantined_utc": "2026-12-06T23:14:33.639797+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T23:14:33.639797+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

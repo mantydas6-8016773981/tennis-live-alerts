@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "d8df2bac1640a61a300baad3046fcf810ff78c6f84d5da866d2a26f569424dcc",
-  "match_count": 55,
+  "master_sha256": "d8af5515c48564b1152e24bc21f1d9e3421663cfd51a87668dc5ff789e862434",
+  "match_count": 57,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -25,8 +25,9 @@
         "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
         "10269a1a881623c94a3944fe18b1935608b6d7eb13e35e900afa69e0f8142314",
         "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
+        "2f481c5dbec7f7097c65c66e5034772d915049283758b8e04d3471e6e7d9838f",
+        "9b636df399fa24c475ed83c6294fc931962664e4e73aa18d8075a2e40a6072b9",
         "9e135035545a336dd9aa43e77a74adb456c9dcfbc1bdcee4d843ba46b810f18c",
-        "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
         "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e",
         "f5595ea7de26add22f68fd944eeea86d26d781052da5aada2104faf33fa9afcd"
       ]
@@ -65,6 +66,7 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
+        "06842d58318e0481db28d9259113701ff7a675e28e2c297eea4be335642e69a7",
         "06b55539f159d4d4882f6ff7ce8984251c2ebe4d9aba6d91379a332a88d4381e",
         "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
         "0d7fbef81256b24a9bea1732ab532db8b2fa7015ec5d9d7e0e5d18623b794ffc",
@@ -465,37 +467,6 @@
       }
     },
     {
-      "match_id": "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Lorenzo Sverzut Corsini",
-      "competitor_b": "Nicolas Hollender",
-      "identity_key": [
-        "lorenzo sverzut corsini",
-        "nicolas hollender"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lorenzo Sverzut Corsini",
-          "Nicolas Hollender"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -544,6 +515,68 @@
         "competitor_names": [
           "Matteo Covato",
           "Andrey Chepelev"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2f481c5dbec7f7097c65c66e5034772d915049283758b8e04d3471e6e7d9838f",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Preston Brown",
+      "competitor_b": "Guillermo Tunas",
+      "identity_key": [
+        "guillermo tunas",
+        "preston brown"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Preston Brown",
+          "Guillermo Tunas"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "9b636df399fa24c475ed83c6294fc931962664e4e73aa18d8075a2e40a6072b9",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Stefan Cooper",
+      "competitor_b": "Nicolas Hollender",
+      "identity_key": [
+        "nicolas hollender",
+        "stefan cooper"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Stefan Cooper",
+          "Nicolas Hollender"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1381,6 +1414,37 @@
         "competitor_names": [
           "Joao Victor Couto Loure",
           "Henrique Ortenblad Nogu"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "06842d58318e0481db28d9259113701ff7a675e28e2c297eea4be335642e69a7",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "competitor_a": "Lorenzo Gagliardo",
+      "competitor_b": "Gabriel Schenekenberg",
+      "identity_key": [
+        "gabriel schenekenberg",
+        "lorenzo gagliardo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Lorenzo Gagliardo",
+          "Gabriel Schenekenberg"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

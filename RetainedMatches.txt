@@ -13,9 +13,10 @@ William Rejchtman Vinci | Karl Friberg
 Adhithya Ganesan | Pedro Liborio
 Felipe De Dios | Brandon Perez
 Gray Voelzke | Manuel Mouilleron Salvo
-Lorenzo Sverzut Corsini | Nicolas Hollender
 Luis Carlos Alvarez Val | Radu David Turcanu
 Matteo Covato | Andrey Chepelev
+Preston Brown | Guillermo Tunas
+Stefan Cooper | Nicolas Hollender
 Victor Bini | Andres Urrea
 
 === Monastir Challenger 2026 ===
@@ -49,6 +50,7 @@ Enrique Bogo | Julian Cundom
 Fermin Tenti | Tsz Fu Wong
 Joao Goncalves | Eric Martins
 Joao Victor Couto Loure | Henrique Ortenblad Nogu
+Lorenzo Gagliardo | Gabriel Schenekenberg
 Miguel Damas | Pedro Sakamoto
 Tomas Martinez | Valentino Grippo
 Victor Hugo Remondy Pag | Marcelo Zormann
