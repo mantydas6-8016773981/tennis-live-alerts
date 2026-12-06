@@ -1,6 +1,3 @@
-=== Bogota Challenger 2026 ===
-Valerio Aboian | Stefan Kozlov
-
 === Copenhagen Challenger 2026 ===
 Alec Deckers | Nikola Slavic
 Anton Shepp | Carl Emil Overbeck
@@ -16,8 +13,8 @@ William Rejchtman Vinci | Karl Friberg
 Adhithya Ganesan | Pedro Liborio
 Anders Matta | Guillermo Tunas
 Felipe De Dios | Brandon Perez
+Gray Voelzke | Manuel Mouilleron Salvo
 Lorenzo Sverzut Corsini | Nicolas Hollender
-Lucas Trigo | Manuel Mouilleron Salvo
 Luis Carlos Alvarez Val | Radu David Turcanu
 Matteo Covato | Andrey Chepelev
 Victor Bini | Andres Urrea
@@ -50,9 +47,9 @@ Thijs Boogaard | Maximus Jones
 === Rio de Janeiro Challenger 2026 ===
 Bruno Malacarne | Federico Aguilar Cardoz
 Enrique Bogo | Julian Cundom
-Eric Martins | Victor Braga
 Felipe Argolo | Enzo Camargo Lima
 Fermin Tenti | Tsz Fu Wong
+Joao Goncalves | Eric Martins
 Joao Victor Couto Loure | Henrique Ortenblad Nogu
 Miguel Damas | Pedro Sakamoto
 Pedro Andre De Almeida | Gabriel Schenekenberg

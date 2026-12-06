@@ -2,15 +2,9 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "c4b7a5979e10191e6f2de3263fc7fd043b3420eec35f4b85c9a7a7301ed42e55",
-  "match_count": 59,
+  "master_sha256": "b083c639969b32be7495db14b85eae09ebfe1735a4ef0b18b635ca24a380a3af",
+  "match_count": 58,
   "tournament_groups": [
-    {
-      "tournament_name": "Bogota Challenger 2026",
-      "match_ids": [
-        "82b025d0a0eed2f7c266e7cd70304316a25a487f70851f22abf185f964c0e3e5"
-      ]
-    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
@@ -35,7 +29,7 @@
         "9e135035545a336dd9aa43e77a74adb456c9dcfbc1bdcee4d843ba46b810f18c",
         "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
         "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e",
-        "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc"
+        "f5595ea7de26add22f68fd944eeea86d26d781052da5aada2104faf33fa9afcd"
       ]
     },
     {
@@ -72,10 +66,10 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
+        "06b55539f159d4d4882f6ff7ce8984251c2ebe4d9aba6d91379a332a88d4381e",
         "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
         "0d7fbef81256b24a9bea1732ab532db8b2fa7015ec5d9d7e0e5d18623b794ffc",
         "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
-        "33c0c2c9900795e14ad9be17b280928b57c7af196a401172a1ad18b265f6b793",
         "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
         "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
         "99467fb65edf64198c8945a849b8b2024e75032455532bb8bca5a6e5b1362b2e",
@@ -101,37 +95,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "82b025d0a0eed2f7c266e7cd70304316a25a487f70851f22abf185f964c0e3e5",
-      "tournament_name": "Bogota Challenger 2026",
-      "tournament_group": "Bogota Challenger 2026",
-      "tournament_key": "challenger seguros del estado bogota challenger",
-      "competitor_a": "Valerio Aboian",
-      "competitor_b": "Stefan Kozlov",
-      "identity_key": [
-        "stefan kozlov",
-        "valerio aboian"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Bogota Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Valerio Aboian",
-          "Stefan Kozlov"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -505,6 +468,37 @@
       }
     },
     {
+      "match_id": "f5595ea7de26add22f68fd944eeea86d26d781052da5aada2104faf33fa9afcd",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Gray Voelzke",
+      "competitor_b": "Manuel Mouilleron Salvo",
+      "identity_key": [
+        "gray voelzke",
+        "manuel mouilleron salvo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Gray Voelzke",
+          "Manuel Mouilleron Salvo"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
       "match_id": "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -522,37 +516,6 @@
         "competitor_names": [
           "Lorenzo Sverzut Corsini",
           "Nicolas Hollender"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Lucas Trigo",
-      "competitor_b": "Manuel Mouilleron Salvo",
-      "identity_key": [
-        "lucas trigo",
-        "manuel mouilleron salvo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lucas Trigo",
-          "Manuel Mouilleron Salvo"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1373,37 +1336,6 @@
       }
     },
     {
-      "match_id": "33c0c2c9900795e14ad9be17b280928b57c7af196a401172a1ad18b265f6b793",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Eric Martins",
-      "competitor_b": "Victor Braga",
-      "identity_key": [
-        "eric martins",
-        "victor braga"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Eric Martins",
-          "Victor Braga"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -1452,6 +1384,37 @@
         "competitor_names": [
           "Fermin Tenti",
           "Tsz Fu Wong"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "06b55539f159d4d4882f6ff7ce8984251c2ebe4d9aba6d91379a332a88d4381e",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "competitor_a": "Joao Goncalves",
+      "competitor_b": "Eric Martins",
+      "identity_key": [
+        "eric martins",
+        "joao goncalves"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Joao Goncalves",
+          "Eric Martins"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

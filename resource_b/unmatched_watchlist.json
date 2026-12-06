@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T21:00:00.735291+00:00",
+  "updated_at_utc": "2026-12-06T21:42:22.828679+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -131,6 +131,19 @@
       ],
       "first_quarantined_utc": "2026-12-03T23:00:11.098038+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-03T23:00:11.098038+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Bogota Challenger 2026",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "player1": "Valerio Aboian",
+      "player2": "Stefan Kozlov",
+      "identity_key": [
+        "stefan kozlov",
+        "valerio aboian"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:42:22.828679+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:42:22.828679+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -708,6 +721,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Lucas Trigo",
+      "player2": "Manuel Mouilleron Salvo",
+      "identity_key": [
+        "lucas trigo",
+        "manuel mouilleron salvo"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:42:22.828679+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:42:22.828679+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Oliver Andre Solis Enci",
       "player2": "Pedro Liborio",
       "identity_key": [
@@ -1054,6 +1080,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Eric Martins",
+      "player2": "Victor Braga",
+      "identity_key": [
+        "eric martins",
+        "victor braga"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:42:22.828679+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:42:22.828679+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
