@@ -92,7 +92,8 @@ jobs:
               cp "$path" "$state_dir/$path"
             fi
           done
-          git restore --source=HEAD -- Matches.txt RetainedMatches.txt resource_b/unmatched_watchlist.json resource_a/deciding_set_matches.json resource_b/completed_match_cleanup.json resource_b/completed_results.json
+          # State has already been copied to state_dir; clear both staged and working-tree edits.
+          git reset --hard HEAD
           # Some runtime-state files do not exist on main and therefore remain untracked
           # after git restore. Their updated contents are safely copied to state_dir above.
           # Remove only those copied state paths before switching branches.
