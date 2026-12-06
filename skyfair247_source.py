@@ -219,13 +219,18 @@ def parse_live_rows(rows):
                   else "live" if live_signal
                   else "finished" if terminal_score
                   else "active")
-        key = _stable_event_key(tournament, p1, p2)
+        source_event_id = str(row.get("eventId") or "").strip()
+        # Prefer the provider's event ID for alert identity. Player/tournament
+        # labels can be reformatted during a live event; using those labels as
+        # the primary key could otherwise cause a second Telegram alert.
+        key = (f"skyfair247:event:{source_event_id}" if source_event_id
+               else _stable_event_key(tournament, p1, p2))
         if key in seen:
             raise ValueError(f"Duplicate Skyfair live event identity at row {index}.")
         seen.add(key)
         matches.append(SkyfairMatch(
             p1, p2, status, sets, (), tournament, key,
-            raw_score=raw_score, source_event_id=str(row.get("eventId") or ""), raw_payload=dict(row)
+            raw_score=raw_score, source_event_id=source_event_id, raw_payload=dict(row)
         ))
     return matches
 
