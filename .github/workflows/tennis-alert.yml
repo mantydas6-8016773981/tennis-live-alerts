@@ -50,8 +50,8 @@ jobs:
           echo "GITHUB_RUN_STARTED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("run_started_at",""))')" >> "$GITHUB_ENV"
       - name: Test live-feed rules
         run: |
-          python -m py_compile skyfair247_source.py skyfair247_alert.py
-          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py
+          python -m py_compile skyfair247_source.py skyfair247_alert.py test_full_feed_monitoring.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py
       - name: Verify Resource A/B manifests against retained watchlist
         run: python -c "from match_processing import load_resource_matches; print('RESOURCE_A_RETAINED_WATCHLIST_MATCHES', len(load_resource_matches('alert')))"
       - name: Send deciding-set Telegram alerts
