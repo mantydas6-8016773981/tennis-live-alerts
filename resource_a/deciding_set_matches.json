@@ -2,34 +2,471 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a7e642c4de6ed6a553b6e02f991323b72f6ed83bc3b7c6c92f70a498831a8c39",
-  "match_count": 8,
+  "master_sha256": "a38f89b9f17af6fbfabfc4fb6a853b271c3d01388c4a518d3fce5e85f602e7ca",
+  "match_count": 65,
   "tournament_groups": [
+    {
+      "tournament_name": "Bogota Challenger 2026",
+      "match_ids": [
+        "82b025d0a0eed2f7c266e7cd70304316a25a487f70851f22abf185f964c0e3e5"
+      ]
+    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
+        "4cb6648c37f31cf80dc72a176ccc87345f83acb2fdde045abcfb74840e25347f",
+        "7f5b39317e71068d83dff8ba8bff6cc92593a57c4d3b810a922d8ff270ecd028",
+        "af3d87783f43f40c90cbbcf9d6fff0f946a8f72e84c9af22f56f545d5cc74cee",
         "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
-        "e30839c09c1b297de31a335512d5e14383ef689c7a19efa44292016f7baef4e5"
+        "b976a46fd469ebff730a95aaeb39f763f184e45db98c8a1b68a1bc7af67b9fad",
+        "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
+        "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
+        "feefec0cdea968fddf50c26c889c73cf6f835875b81e2c1bc9973edf0a4f6c8c"
       ]
     },
     {
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
-        "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
+        "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
+        "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
         "78ad8d3440ff14d09037c9029559dfa8020b1dbd96a1b0d4be3c0b605f1cb584",
         "7f6627e8eda0c0226382f8bf3cb58fd80643d69d684c34cbc6f04faf69b2f875",
-        "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc"
+        "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
+        "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e"
+      ]
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "match_ids": [
+        "2cfcbad59953b3a3ccc86565f7cd9a197bb9b3d040769478755816c2f450b7fa",
+        "36270f927669e77e0cf06a5d1938ecbb5e21d06fb4ffbb3e3b81ef8580242899",
+        "3887595fb991b745ace31398aad003df30174da212f2d9e3933cf3ab9cefb385",
+        "46541da548334386215d58b5c25d6430c503ebc2ad7443112010796ce751f1ee",
+        "5ba2054066ea161f1693940fa1400322d9099cda545c60f26db9b3eaf298a58e",
+        "732e82ebbc9fb1bdb83acfdab6ab070441aba6116250a05d2021b4d1642609b3",
+        "78d52c930a32f54eaded54482b68672d3529d153ee011adb46bdaaade5a5c428",
+        "cb18b1f32bbfd2a1912bc0a2447085674466f4dd3bc3339c335b87597aa308a8",
+        "d0c38ef53b1d1d4215c75e01c11b6e2e64bda8f3c30f42ba59e5c45ed37e3e02",
+        "f5c1bb00a14de342506274ebdf34bce809e1e7042e585ef0a8da3de7011ae6fd"
+      ]
+    },
+    {
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "match_ids": [
+        "0330ee1f3e2c7eec4c3c748a3c0922aa0870c0d0f4a43f6e3b219cb7454ebafb",
+        "1391344d0d4b74c59a9381c96ea801b0878c88b06fcba0629539581900dad24d",
+        "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
+        "1eef1fd36bc0cce04167ff457b195babe534218a01c8b9b4143f0fb32c63f704",
+        "737a46cec44a59f221c59d8e514e28349e140a462408ac8c9e7d412f934a004b",
+        "a97ae02a6fa92e4a4387fe51ff17035da21a79d4a6cb92b6f22974977e8b05c1",
+        "b97805c1783503281e5e5bb3b5b7b19243f70dec3799b5b880160a0481b7bb3e",
+        "bdefb91e99e431194fbd1557f55f807fb76b12326d2c6443c2b67e0fb47a7cc6",
+        "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
+        "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4",
+        "ef65948aa42b5a8c96f02c4b086d88918d8fbc9c4dede27b98a19b772ade5b27"
       ]
     },
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
+        "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
+        "17b383d1366da6038e7bae40afddb1004669d97de020d92d1ba994a66b4f07d3",
         "21f0aee3ad482830590d7a11b616571023d95f175675e27c81dee4ed7b45bf36",
-        "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8"
+        "2a3813d1068e648720a04acaa61979999bc4bc339a264968a304209424c1998b",
+        "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
+        "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
+        "33c0c2c9900795e14ad9be17b280928b57c7af196a401172a1ad18b265f6b793",
+        "515f1c891e453a935f2fe074f8ef9ee66422c46bc0f298eb158fe1b47b998632",
+        "56486219b945f717c4ab6904c0a9e0e1ed7fca37726fae31d76a9018e9ab1099",
+        "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
+        "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
+        "99467fb65edf64198c8945a849b8b2024e75032455532bb8bca5a6e5b1362b2e",
+        "aea0bc3596e2c383bfccacaec4a58fc4fda84c017c8f0134c3d594367f5caf15",
+        "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
+        "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
+        "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
+        "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730",
+        "f43898a2954455895f645fac05d412e268063391ec3ca8a23795f388b0ad8c02",
+        "f4a3d5eaf9f74d5c42d67f3044d383104e542adac6b5edeef8384bcfd8d188b1"
+      ]
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "match_ids": [
+        "0934ea99cde75f4176dd649a8614515d95bc9ef561ea1f1352391e15d3b358cf",
+        "391774dcadee2832b93e35055978c63aa7872bbbd8257828b0daa29382dcf304",
+        "41bb88ebf2d73531140d14c9c4de6894dae05716041b85340ef50b27621bd007",
+        "473e95d7a8fffc32239779c61541de291938bf1c13202ae9a1c25f010da5b3c5",
+        "6e8803aa541c8c2272482fff01bf2542a89babbb0bf8d37b5439d5ce40fba274",
+        "815c69ceac397935458c98e833ad88091931a5ae10af34c99a9ddc06d2d065e6",
+        "c25d7ebb08c013b607ee3fa19dfc514145f5dc43f5715027378c6185df9eeff7",
+        "c3cab29eb3060439b072f3fcef377254d008abb6c562fccffad748ddc6470d0c",
+        "d19a3396ffdd3c3ebea2bd5a34086a434f6671e3dfffb6a35ab038bdb001b319",
+        "d79b3cc3f241449ae1389ccf6a9a2b4d24635133cad81d340890fc759dd01fec"
       ]
     }
   ],
   "matches": [
+    {
+      "match_id": "82b025d0a0eed2f7c266e7cd70304316a25a487f70851f22abf185f964c0e3e5",
+      "tournament_name": "Bogota Challenger 2026",
+      "tournament_group": "Bogota Challenger 2026",
+      "tournament_key": "challenger seguros del estado bogota challenger",
+      "player1": "Valerio Aboian",
+      "player2": "Stefan Kozlov",
+      "identity_key": [
+        "stefan kozlov",
+        "valerio aboian"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Bogota Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Valerio Aboian",
+          "Stefan Kozlov"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Alec Deckers",
+      "player2": "Nikola Slavic",
+      "identity_key": [
+        "alec deckers",
+        "nikola slavic"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Alec Deckers",
+          "Nikola Slavic"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Anton Shepp",
+      "player2": "Carl Emil Overbeck",
+      "identity_key": [
+        "anton shepp",
+        "carl emil overbeck"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Anton Shepp",
+          "Carl Emil Overbeck"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b976a46fd469ebff730a95aaeb39f763f184e45db98c8a1b68a1bc7af67b9fad",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Arthur Cazaux",
+      "player2": "Tanguy Genier",
+      "identity_key": [
+        "arthur cazaux",
+        "tanguy genier"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Arthur Cazaux",
+          "Tanguy Genier"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "af3d87783f43f40c90cbbcf9d6fff0f946a8f72e84c9af22f56f545d5cc74cee",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Hunter Heck",
+      "player2": "Rares Teodor Pieleanu",
+      "identity_key": [
+        "hunter heck",
+        "rares teodor pieleanu"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Hunter Heck",
+          "Rares Teodor Pieleanu"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7f5b39317e71068d83dff8ba8bff6cc92593a57c4d3b810a922d8ff270ecd028",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Lewie Lane",
+      "player2": "Leonardo Rossi",
+      "identity_key": [
+        "leonardo rossi",
+        "lewie lane"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Lewie Lane",
+          "Leonardo Rossi"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "4cb6648c37f31cf80dc72a176ccc87345f83acb2fdde045abcfb74840e25347f",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Matisse Bobichon",
+      "player2": "Daniel Rincon",
+      "identity_key": [
+        "daniel rincon",
+        "matisse bobichon"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Matisse Bobichon",
+          "Daniel Rincon"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "feefec0cdea968fddf50c26c889c73cf6f835875b81e2c1bc9973edf0a4f6c8c",
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_group": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Oliver Okonkwo",
+      "player2": "Joshua Charlton",
+      "identity_key": [
+        "joshua charlton",
+        "oliver okonkwo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Copenhagen Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Oliver Okonkwo",
+          "Joshua Charlton"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
     {
       "match_id": "afcff20a2897154f66a85cd840f016bf9b0d93ecde2d1235ea634ceb4a7dc377",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -76,68 +513,23 @@
       }
     },
     {
-      "match_id": "e30839c09c1b297de31a335512d5e14383ef689c7a19efa44292016f7baef4e5",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "William Rejchtman Vinci",
-      "player2": "Luc Alexandre Fomba",
-      "identity_key": [
-        "luc alexandre fomba",
-        "william rejchtman vinci"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "William Rejchtman Vinci",
-          "Luc Alexandre Fomba"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "0c2311711fc7f051e0fcda4e88da6baecc2e670220339ba11ea7488dd1939c65",
+      "match_id": "bf1d6e5a12225eed82a34eeeaf32222285a3ba56291e095e1580371116f4040e",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Anders Matta",
-      "player2": "Guillermo Tunas",
+      "player1": "Adhithya Ganesan",
+      "player2": "Pedro Liborio",
       "identity_key": [
-        "anders matta",
-        "guillermo tunas"
+        "adhithya ganesan",
+        "pedro liborio"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Anders Matta",
-          "Guillermo Tunas"
+          "Adhithya Ganesan",
+          "Pedro Liborio"
         ],
         "require_unique_match": true
       },
@@ -211,23 +603,113 @@
       }
     },
     {
-      "match_id": "da5e21b47814b80612c294f68bbb237793af2490dbfb2701acd7035821a48adc",
+      "match_id": "ab916995911ed6eb148d1eb97006ad3ba24f8ce57481acd076c66ad3f3ef822e",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Lucas Trigo",
-      "player2": "Manuel Mouilleron Salvo",
+      "player1": "Lorenzo Sverzut Corsini",
+      "player2": "Nicolas Hollender",
       "identity_key": [
-        "lucas trigo",
-        "manuel mouilleron salvo"
+        "lorenzo sverzut corsini",
+        "nicolas hollender"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Lucas Trigo",
-          "Manuel Mouilleron Salvo"
+          "Lorenzo Sverzut Corsini",
+          "Nicolas Hollender"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Luis Carlos Alvarez Val",
+      "player2": "Radu David Turcanu",
+      "identity_key": [
+        "luis carlos alvarez val",
+        "radu david turcanu"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Luis Carlos Alvarez Val",
+          "Radu David Turcanu"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Matteo Covato",
+      "player2": "Andrey Chepelev",
+      "identity_key": [
+        "andrey chepelev",
+        "matteo covato"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Matteo Covato",
+          "Andrey Chepelev"
         ],
         "require_unique_match": true
       },
@@ -301,6 +783,1536 @@
       }
     },
     {
+      "match_id": "2cfcbad59953b3a3ccc86565f7cd9a197bb9b3d040769478755816c2f450b7fa",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Benjamin Willwerth",
+      "player2": "Tiago Pereira",
+      "identity_key": [
+        "benjamin willwerth",
+        "tiago pereira"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Benjamin Willwerth",
+          "Tiago Pereira"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "36270f927669e77e0cf06a5d1938ecbb5e21d06fb4ffbb3e3b81ef8580242899",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Daniel Jade",
+      "player2": "STEFANO D`AGOSTINO",
+      "identity_key": [
+        "daniel jade",
+        "stefano d agostino"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Daniel Jade",
+          "STEFANO D`AGOSTINO"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3887595fb991b745ace31398aad003df30174da212f2d9e3933cf3ab9cefb385",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Federico Iannaccone",
+      "player2": "Alberto Barroso Campos",
+      "identity_key": [
+        "alberto barroso campos",
+        "federico iannaccone"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Federico Iannaccone",
+          "Alberto Barroso Campos"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "732e82ebbc9fb1bdb83acfdab6ab070441aba6116250a05d2021b4d1642609b3",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Giorgio Tabacco",
+      "player2": "Grigory Shebekin",
+      "identity_key": [
+        "giorgio tabacco",
+        "grigory shebekin"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Giorgio Tabacco",
+          "Grigory Shebekin"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "cb18b1f32bbfd2a1912bc0a2447085674466f4dd3bc3339c335b87597aa308a8",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Lorenzo Carboni",
+      "player2": "Toufik Sahtali",
+      "identity_key": [
+        "lorenzo carboni",
+        "toufik sahtali"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Lorenzo Carboni",
+          "Toufik Sahtali"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "5ba2054066ea161f1693940fa1400322d9099cda545c60f26db9b3eaf298a58e",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Luca Potenza",
+      "player2": "Billy Blaydes",
+      "identity_key": [
+        "billy blaydes",
+        "luca potenza"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Luca Potenza",
+          "Billy Blaydes"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "46541da548334386215d58b5c25d6430c503ebc2ad7443112010796ce751f1ee",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Oleksandr Ovcharenko",
+      "player2": "Amir Omarkhanov",
+      "identity_key": [
+        "amir omarkhanov",
+        "oleksandr ovcharenko"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Oleksandr Ovcharenko",
+          "Amir Omarkhanov"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f5c1bb00a14de342506274ebdf34bce809e1e7042e585ef0a8da3de7011ae6fd",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Petr Bar Biryukov",
+      "player2": "Semen Pankin",
+      "identity_key": [
+        "petr bar biryukov",
+        "semen pankin"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Petr Bar Biryukov",
+          "Semen Pankin"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "d0c38ef53b1d1d4215c75e01c11b6e2e64bda8f3c30f42ba59e5c45ed37e3e02",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Romain Faucon",
+      "player2": "Pavel Lagutin",
+      "identity_key": [
+        "pavel lagutin",
+        "romain faucon"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Romain Faucon",
+          "Pavel Lagutin"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "78d52c930a32f54eaded54482b68672d3529d153ee011adb46bdaaade5a5c428",
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_group": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Zangar Nurlanuly",
+      "player2": "Jacopo Berrettini",
+      "identity_key": [
+        "jacopo berrettini",
+        "zangar nurlanuly"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Monastir Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Zangar Nurlanuly",
+          "Jacopo Berrettini"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b97805c1783503281e5e5bb3b5b7b19243f70dec3799b5b880160a0481b7bb3e",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Filip Peliwo",
+      "player2": "Baoluo Zheng",
+      "identity_key": [
+        "baoluo zheng",
+        "filip peliwo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Filip Peliwo",
+          "Baoluo Zheng"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1eef1fd36bc0cce04167ff457b195babe534218a01c8b9b4143f0fb32c63f704",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Josip Simundza",
+      "player2": "Yan Cheng Chen",
+      "identity_key": [
+        "josip simundza",
+        "yan cheng chen"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Josip Simundza",
+          "Yan Cheng Chen"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Karan   Singh",
+      "player2": "Moerani Bouzige",
+      "identity_key": [
+        "karan singh",
+        "moerani bouzige"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Karan   Singh",
+          "Moerani Bouzige"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Markus Malaszszak",
+      "player2": "Yasutaka Uchiyama",
+      "identity_key": [
+        "markus malaszszak",
+        "yasutaka uchiyama"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Markus Malaszszak",
+          "Yasutaka Uchiyama"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "737a46cec44a59f221c59d8e514e28349e140a462408ac8c9e7d412f934a004b",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Max Purcell",
+      "player2": "Jesse Delaney",
+      "identity_key": [
+        "jesse delaney",
+        "max purcell"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Max Purcell",
+          "Jesse Delaney"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Ognjen Milic",
+      "player2": "Robert Strombachs",
+      "identity_key": [
+        "ognjen milic",
+        "robert strombachs"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ognjen Milic",
+          "Robert Strombachs"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "a97ae02a6fa92e4a4387fe51ff17035da21a79d4a6cb92b6f22974977e8b05c1",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Pierre Delage",
+      "player2": "James Van Herzeele",
+      "identity_key": [
+        "james van herzeele",
+        "pierre delage"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Pierre Delage",
+          "James Van Herzeele"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0330ee1f3e2c7eec4c3c748a3c0922aa0870c0d0f4a43f6e3b219cb7454ebafb",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "S D Prajwal Dev",
+      "player2": "Veerawit Kamput",
+      "identity_key": [
+        "s d prajwal dev",
+        "veerawit kamput"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "S D Prajwal Dev",
+          "Veerawit Kamput"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "1391344d0d4b74c59a9381c96ea801b0878c88b06fcba0629539581900dad24d",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Seongchan Hong",
+      "player2": "Corban Crowther",
+      "identity_key": [
+        "corban crowther",
+        "seongchan hong"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Seongchan Hong",
+          "Corban Crowther"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "ef65948aa42b5a8c96f02c4b086d88918d8fbc9c4dede27b98a19b772ade5b27",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Tai Leonard Sach",
+      "player2": "Courtney John Lock",
+      "identity_key": [
+        "courtney john lock",
+        "tai leonard sach"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Tai Leonard Sach",
+          "Courtney John Lock"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "bdefb91e99e431194fbd1557f55f807fb76b12326d2c6443c2b67e0fb47a7cc6",
+      "tournament_name": "Nonthaburi Challenger 2026",
+      "tournament_group": "Nonthaburi Challenger 2026",
+      "tournament_key": "nonthaburi challenger 2026",
+      "player1": "Thijs Boogaard",
+      "player2": "Maximus Jones",
+      "identity_key": [
+        "maximus jones",
+        "thijs boogaard"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Nonthaburi Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Thijs Boogaard",
+          "Maximus Jones"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f4a3d5eaf9f74d5c42d67f3044d383104e542adac6b5edeef8384bcfd8d188b1",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Bruno Malacarne",
+      "player2": "Federico Aguilar Cardoz",
+      "identity_key": [
+        "bruno malacarne",
+        "federico aguilar cardoz"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Bruno Malacarne",
+          "Federico Aguilar Cardoz"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Carlos Eduardo Lino",
+      "player2": "Nicolas Kicker",
+      "identity_key": [
+        "carlos eduardo lino",
+        "nicolas kicker"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Carlos Eduardo Lino",
+          "Nicolas Kicker"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Enrique Bogo",
+      "player2": "Julian Cundom",
+      "identity_key": [
+        "enrique bogo",
+        "julian cundom"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Enrique Bogo",
+          "Julian Cundom"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "33c0c2c9900795e14ad9be17b280928b57c7af196a401172a1ad18b265f6b793",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Eric Martins",
+      "player2": "Victor Braga",
+      "identity_key": [
+        "eric martins",
+        "victor braga"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Eric Martins",
+          "Victor Braga"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Federico Agustin Gomez",
+      "player2": "Thiago Cigarran",
+      "identity_key": [
+        "federico agustin gomez",
+        "thiago cigarran"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Federico Agustin Gomez",
+          "Thiago Cigarran"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "82a6b21127abee61542b08ec3367e6d643fdab2a73640ddcf4f387217d717729",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Felipe Argolo",
+      "player2": "Enzo Camargo Lima",
+      "identity_key": [
+        "enzo camargo lima",
+        "felipe argolo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Felipe Argolo",
+          "Enzo Camargo Lima"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Fermin Tenti",
+      "player2": "Tsz Fu Wong",
+      "identity_key": [
+        "fermin tenti",
+        "tsz fu wong"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Fermin Tenti",
+          "Tsz Fu Wong"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "56486219b945f717c4ab6904c0a9e0e1ed7fca37726fae31d76a9018e9ab1099",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Javier Barranco Cosano",
+      "player2": "Joaquin Aguilar Cardozo",
+      "identity_key": [
+        "javier barranco cosano",
+        "joaquin aguilar cardozo"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Javier Barranco Cosano",
+          "Joaquin Aguilar Cardozo"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "f43898a2954455895f645fac05d412e268063391ec3ca8a23795f388b0ad8c02",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Joao Victor Couto Loure",
+      "player2": "Henrique Ortenblad Nogu",
+      "identity_key": [
+        "henrique ortenblad nogu",
+        "joao victor couto loure"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Joao Victor Couto Loure",
+          "Henrique Ortenblad Nogu"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "515f1c891e453a935f2fe074f8ef9ee66422c46bc0f298eb158fe1b47b998632",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Lorenzo Joaquin Rodrigu",
+      "player2": "Federico Coria",
+      "identity_key": [
+        "federico coria",
+        "lorenzo joaquin rodrigu"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Lorenzo Joaquin Rodrigu",
+          "Federico Coria"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "99467fb65edf64198c8945a849b8b2024e75032455532bb8bca5a6e5b1362b2e",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Miguel Damas",
+      "player2": "Pedro Sakamoto",
+      "identity_key": [
+        "miguel damas",
+        "pedro sakamoto"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Miguel Damas",
+          "Pedro Sakamoto"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "2a3813d1068e648720a04acaa61979999bc4bc339a264968a304209424c1998b",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Nicolas Zanellato",
+      "player2": "Maxime Janvier",
+      "identity_key": [
+        "maxime janvier",
+        "nicolas zanellato"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Nicolas Zanellato",
+          "Maxime Janvier"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Oriol Roca Batalla",
+      "player2": "Daniel Dutra da Silva",
+      "identity_key": [
+        "daniel dutra da silva",
+        "oriol roca batalla"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Oriol Roca Batalla",
+          "Daniel Dutra da Silva"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "32b17423ecc58fe4b33f18d1341ce5f68f773c5a6ab550cc151cd2419d2e33f8",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -346,6 +2358,51 @@
       }
     },
     {
+      "match_id": "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Pedro Boscardin Dias",
+      "player2": "Leonardo Storck Franca",
+      "identity_key": [
+        "leonardo storck franca",
+        "pedro boscardin dias"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Pedro Boscardin Dias",
+          "Leonardo Storck Franca"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "21f0aee3ad482830590d7a11b616571023d95f175675e27c81dee4ed7b45bf36",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -363,6 +2420,591 @@
         "player_names": [
           "Tomas Martinez",
           "Henrique Pissetti Viall"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Victor Hugo Remondy Pag",
+      "player2": "Marcelo Zormann",
+      "identity_key": [
+        "marcelo zormann",
+        "victor hugo remondy pag"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Victor Hugo Remondy Pag",
+          "Marcelo Zormann"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "17b383d1366da6038e7bae40afddb1004669d97de020d92d1ba994a66b4f07d3",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Vladyslav Orlov",
+      "player2": "Franco Ribero",
+      "identity_key": [
+        "franco ribero",
+        "vladyslav orlov"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Vladyslav Orlov",
+          "Franco Ribero"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "aea0bc3596e2c383bfccacaec4a58fc4fda84c017c8f0134c3d594367f5caf15",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Wilson Leite",
+      "player2": "Paulo Andre Saraiva Dos",
+      "identity_key": [
+        "paulo andre saraiva dos santos",
+        "wilson leite"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Wilson Leite",
+          "Paulo Andre Saraiva Dos"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c3cab29eb3060439b072f3fcef377254d008abb6c562fccffad748ddc6470d0c",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Alastair Gray",
+      "player2": "Milos Karol",
+      "identity_key": [
+        "alastair gray",
+        "milos karol"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Alastair Gray",
+          "Milos Karol"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "c25d7ebb08c013b607ee3fa19dfc514145f5dc43f5715027378c6185df9eeff7",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Filip Jeff Planinsek",
+      "player2": "Daniel Siniakov",
+      "identity_key": [
+        "daniel siniakov",
+        "filip jeff planinsek"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Filip Jeff Planinsek",
+          "Daniel Siniakov"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0934ea99cde75f4176dd649a8614515d95bc9ef561ea1f1352391e15d3b358cf",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Ivan Ivanov",
+      "player2": "Jack Loge",
+      "identity_key": [
+        "ivan ivanov",
+        "jack loge"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Ivan Ivanov",
+          "Jack Loge"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "d79b3cc3f241449ae1389ccf6a9a2b4d24635133cad81d340890fc759dd01fec",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Janos Fekete",
+      "player2": "Michal Krajci",
+      "identity_key": [
+        "janos fekete",
+        "michal krajci"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Janos Fekete",
+          "Michal Krajci"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "391774dcadee2832b93e35055978c63aa7872bbbd8257828b0daa29382dcf304",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Jelle Sels",
+      "player2": "Lorenzo Rottoli",
+      "identity_key": [
+        "jelle sels",
+        "lorenzo rottoli"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Jelle Sels",
+          "Lorenzo Rottoli"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "473e95d7a8fffc32239779c61541de291938bf1c13202ae9a1c25f010da5b3c5",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "John Sperle",
+      "player2": "Michael Vrbensky",
+      "identity_key": [
+        "john sperle",
+        "michael vrbensky"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "John Sperle",
+          "Michael Vrbensky"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "d19a3396ffdd3c3ebea2bd5a34086a434f6671e3dfffb6a35ab038bdb001b319",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Nikolai Barsukov",
+      "player2": "Dominik Recek",
+      "identity_key": [
+        "dominik recek",
+        "nikolai barsukov"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Nikolai Barsukov",
+          "Dominik Recek"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "815c69ceac397935458c98e833ad88091931a5ae10af34c99a9ddc06d2d065e6",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Nino Ehrenschneider",
+      "player2": "Iiro Vasa",
+      "identity_key": [
+        "iiro vasa",
+        "nino ehrenschneider"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Nino Ehrenschneider",
+          "Iiro Vasa"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "41bb88ebf2d73531140d14c9c4de6894dae05716041b85340ef50b27621bd007",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Oskari Paldanius",
+      "player2": "Aidan Mchugh",
+      "identity_key": [
+        "aidan mchugh",
+        "oskari paldanius"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Oskari Paldanius",
+          "Aidan Mchugh"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "6e8803aa541c8c2272482fff01bf2542a89babbb0bf8d37b5439d5ce40fba274",
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_group": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Vitaliy Sachko",
+      "player2": "Oleg Prihodko",
+      "identity_key": [
+        "oleg prihodko",
+        "vitaliy sachko"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Trnava Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Vitaliy Sachko",
+          "Oleg Prihodko"
         ],
         "require_unique_match": true
       },

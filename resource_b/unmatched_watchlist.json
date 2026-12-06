@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T18:13:47.245557+00:00",
+  "updated_at_utc": "2026-12-06T19:06:04.687939+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -368,6 +368,19 @@
       "status": "feed_absent_not_confirmed_finished"
     },
     {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "William Rejchtman Vinci",
+      "player2": "Luc Alexandre Fomba",
+      "identity_key": [
+        "luc alexandre fomba",
+        "william rejchtman vinci"
+      ],
+      "first_quarantined_utc": "2026-12-06T19:06:04.687939+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T19:06:04.687939+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
       "tournament_name": "Hersonissos Challenger 2026",
       "tournament_key": "hersonissos 5 challenger",
       "player1": "Benjamin Pietri",
@@ -656,6 +669,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Anders Matta",
+      "player2": "Guillermo Tunas",
+      "identity_key": [
+        "anders matta",
+        "guillermo tunas"
+      ],
+      "first_quarantined_utc": "2026-12-06T19:06:04.687939+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T19:06:04.687939+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Gray Voelzke",
       "player2": "Franco Arancibia",
       "identity_key": [
@@ -664,6 +690,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T17:28:39.436786+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T17:28:39.436786+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Lucas Trigo",
+      "player2": "Manuel Mouilleron Salvo",
+      "identity_key": [
+        "lucas trigo",
+        "manuel mouilleron salvo"
+      ],
+      "first_quarantined_utc": "2026-12-06T19:06:04.687939+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T19:06:04.687939+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -994,71 +1033,6 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Bruno Malacarne",
-      "player2": "Federico Aguilar Cardoz",
-      "identity_key": [
-        "bruno malacarne",
-        "federico aguilar cardoz"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Enrique Bogo",
-      "player2": "Julian Cundom",
-      "identity_key": [
-        "enrique bogo",
-        "julian cundom"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Eric Martins",
-      "player2": "Victor Braga",
-      "identity_key": [
-        "eric martins",
-        "victor braga"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Felipe Argolo",
-      "player2": "Enzo Camargo Lima",
-      "identity_key": [
-        "enzo camargo lima",
-        "felipe argolo"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Fermin Tenti",
-      "player2": "Tsz Fu Wong",
-      "identity_key": [
-        "fermin tenti",
-        "tsz fu wong"
-      ],
-      "first_quarantined_utc": "2026-12-06T15:59:13.602883+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T15:59:13.602883+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Glauco Pinheiro Da Cruz Junior",
       "player2": "Valentino Grippo",
       "identity_key": [
@@ -1067,19 +1041,6 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:53:28.967593+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:53:28.967593+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Joao Victor Couto Loure",
-      "player2": "Henrique Ortenblad Nogu",
-      "identity_key": [
-        "henrique ortenblad nogu",
-        "joao victor couto loure"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1106,19 +1067,6 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:12:45.421187+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:12:45.421187+00:00",
-      "status": "feed_absent_not_confirmed_finished"
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Victor Hugo Remondy Pag",
-      "player2": "Marcelo Zormann",
-      "identity_key": [
-        "marcelo zormann",
-        "victor hugo remondy pag"
-      ],
-      "first_quarantined_utc": "2026-12-06T18:13:47.245557+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-06T18:13:47.245557+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
