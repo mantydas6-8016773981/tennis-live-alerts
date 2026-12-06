@@ -30,4 +30,5 @@ jobs:
             test_resource_a_matching.py \
             test_alert_delivery.py \
             test_resource_b_current_cleanup.py \
-            test_refresh_watchlist.py \\\n            test_full_feed_monitoring.py
+            test_refresh_watchlist.py \
+            test_full_feed_monitoring.py
