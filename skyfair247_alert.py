@@ -57,8 +57,12 @@ def load_state():
     return data
 
 
+class TelegramDeliveryUnknown(RuntimeError):
+    """The request may have reached Telegram; never resend it automatically."""
+
+
 def telegram_send(message, retries=3, base_delay=1):
-    """Send an alert with bounded retries and actionable Telegram API diagnostics."""
+    """Send once; only retry Telegram's explicit 429 rejection (known not accepted)."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
@@ -69,7 +73,6 @@ def telegram_send(message, retries=3, base_delay=1):
         "text": message,
         "disable_web_page_preview": True
     }).encode("utf-8")
-    last_error = None
     for attempt in range(retries + 1):
         request = urllib.request.Request(
             url, data=body,
@@ -93,25 +96,22 @@ def telegram_send(message, retries=3, base_delay=1):
                 retry_after = error_data.get("parameters", {}).get("retry_after")
             except Exception:
                 detail, retry_after = f"HTTP {exc.code}", None
-            if exc.code not in (408, 425, 429) and exc.code < 500:
-                raise RuntimeError(f"Telegram rejected the alert: {detail}") from exc
-            last_error = RuntimeError(f"HTTP {exc.code}: {detail}")
-            if exc.code == 429 and retry_after:
-                delay = min(max(int(retry_after), 1), 60)
-            else:
-                delay = base_delay * (2 ** attempt)
+            if exc.code == 429 and attempt < retries:
+                delay = min(max(int(retry_after or base_delay), 1), 60)
+                print("TELEGRAM_RATE_LIMIT_RETRY", attempt + 1, "after", delay, "seconds")
+                time.sleep(delay)
+                continue
+            if exc.code >= 500 or exc.code in (408, 425):
+                raise TelegramDeliveryUnknown(
+                    f"Telegram response HTTP {exc.code}; delivery outcome is uncertain. "
+                    "Marked locally to prevent a duplicate resend."
+                ) from exc
+            raise RuntimeError(f"Telegram rejected the alert: {detail}") from exc
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-            last_error = exc
-            delay = base_delay * (2 ** attempt)
-        if attempt < retries:
-            print(
-                "TELEGRAM_SEND_RETRY", attempt + 1, "of", retries,
-                "after", type(last_error).__name__, str(last_error)
-            )
-            time.sleep(delay)
-    raise RuntimeError(
-        f"Telegram delivery failed after {retries + 1} attempts: {last_error}"
-    ) from last_error
+            raise TelegramDeliveryUnknown(
+                f"Telegram connection/response failed ({exc}); delivery outcome is uncertain. "
+                "Marked locally to prevent a duplicate resend."
+            ) from exc
 
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
@@ -340,10 +340,17 @@ def scan_once(dry_run=False):
             continue
         try:
             telegram_send(message)
+        except TelegramDeliveryUnknown as exc:
+            # Telegram may have accepted the POST before the connection failed.
+            # Mark the event as consumed to guarantee no duplicate automatic resend.
+            alerted.add(source.event_key)
+            state["deciding_set_alerted_event_ids"] = sorted(alerted)
+            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+            print("TELEGRAM_DELIVERY_UNKNOWN_SUPPRESSED_FROM_RESEND", source.event_key, repr(exc))
+            continue
         except Exception as exc:
-            # Do not mark the event as sent. A later poll can retry this alert,
-            # and one failed delivery must not suppress other eligible matches.
-            print("TELEGRAM_SEND_FAILED_WILL_RETRY", source.event_key, repr(exc))
+            print("TELEGRAM_SEND_REJECTED", source.event_key, repr(exc))
             continue
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
