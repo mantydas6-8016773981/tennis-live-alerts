@@ -1,0 +1,56 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from skyfair247_alert import scan_once
+
+
+class FullFeedMonitoringTests(unittest.TestCase):
+    def match(self, event_key, score, sets=(1, 1)):
+        return SimpleNamespace(
+            player1="Player One",
+            player2="Player Two",
+            tournament_name="ATP Test",
+            event_key=event_key,
+            source_event_id=event_key,
+            status="live",
+            sets=sets,
+            set_scores=(),
+            raw_score=score,
+            raw_payload={},
+        )
+
+    def test_scan_alerts_qualifying_feed_event_without_any_watchlist(self):
+        qualifying = self.match("event-qualifies", "(1) 0 - 0 (1)")
+        progressed = self.match("event-progressed", "(1) 2 - 0 (1)")
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            with patch("skyfair247_alert.STATE_PATH", state_path), \
+                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying, progressed]), \
+                 patch("skyfair247_alert.diagnose_live_feed"), \
+                 patch("skyfair247_alert.telegram_send") as send:
+                self.assertEqual(scan_once(), 1)
+                send.assert_called_once()
+                self.assertIn("Player One vs Player Two", send.call_args.args[0])
+                self.assertIn("Tournament: ATP Test", send.call_args.args[0])
+                state = json.loads(state_path.read_text(encoding="utf-8"))
+                self.assertEqual(state["deciding_set_alerted_event_ids"], ["event-qualifies"])
+
+    def test_same_feed_event_is_not_sent_twice(self):
+        qualifying = self.match("event-once-only", "(1) 0 - 0 (1)")
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            with patch("skyfair247_alert.STATE_PATH", state_path), \
+                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]), \
+                 patch("skyfair247_alert.diagnose_live_feed"), \
+                 patch("skyfair247_alert.telegram_send") as send:
+                self.assertEqual(scan_once(), 1)
+                self.assertEqual(scan_once(), 0)
+                send.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()
