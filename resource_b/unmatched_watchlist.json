@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-06T20:04:48.012507+00:00",
+  "updated_at_utc": "2026-12-06T21:00:00.735291+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -352,6 +352,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T17:28:39.436786+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T17:28:39.436786+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Sebastian Grundtvig Jor",
+      "player2": "Joshua Sheehy",
+      "identity_key": [
+        "joshua sheehy",
+        "sebastian grundtvig jor"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1033,6 +1046,32 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Carlos Eduardo Lino",
+      "player2": "Nicolas Kicker",
+      "identity_key": [
+        "carlos eduardo lino",
+        "nicolas kicker"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Federico Agustin Gomez",
+      "player2": "Thiago Cigarran",
+      "identity_key": [
+        "federico agustin gomez",
+        "thiago cigarran"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Glauco Pinheiro Da Cruz Junior",
       "player2": "Valentino Grippo",
       "identity_key": [
@@ -1041,6 +1080,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:53:28.967593+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:53:28.967593+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Javier Barranco Cosano",
+      "player2": "Joaquin Aguilar Cardozo",
+      "identity_key": [
+        "javier barranco cosano",
+        "joaquin aguilar cardozo"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1072,6 +1124,58 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Lorenzo Joaquin Rodrigu",
+      "player2": "Federico Coria",
+      "identity_key": [
+        "federico coria",
+        "lorenzo joaquin rodrigu"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Nicolas Zanellato",
+      "player2": "Maxime Janvier",
+      "identity_key": [
+        "maxime janvier",
+        "nicolas zanellato"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Oriol Roca Batalla",
+      "player2": "Daniel Dutra da Silva",
+      "identity_key": [
+        "daniel dutra da silva",
+        "oriol roca batalla"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Pedro Boscardin Dias",
+      "player2": "Leonardo Storck Franca",
+      "identity_key": [
+        "leonardo storck franca",
+        "pedro boscardin dias"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Tomas Martinez",
       "player2": "Henrique Pissetti Viall",
       "identity_key": [
@@ -1080,6 +1184,32 @@
       ],
       "first_quarantined_utc": "2026-12-06T20:04:48.012507+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T20:04:48.012507+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Vladyslav Orlov",
+      "player2": "Franco Ribero",
+      "identity_key": [
+        "franco ribero",
+        "vladyslav orlov"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Wilson Leite",
+      "player2": "Paulo Andre Saraiva Dos",
+      "identity_key": [
+        "paulo andre saraiva dos santos",
+        "wilson leite"
+      ],
+      "first_quarantined_utc": "2026-12-06T21:00:00.735291+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-06T21:00:00.735291+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
