@@ -24,9 +24,9 @@ Alert identity is derived from the tournament and both player names. The event i
 
 ## Continuous monitoring and limitations
 
-Resource A runs a chained GitHub Actions monitoring cycle. Each cycle polls the feed repeatedly for 220 seconds at a 5-second interval, then queues the next cycle. A five-minute scheduled workflow is the recovery watchdog if a chained run fails or is delayed.
+Resource A runs a chained GitHub Actions monitoring cycle. Each cycle polls the feed repeatedly for 220 seconds at a 10-second interval, then queues the next cycle. A five-minute scheduled workflow is the recovery watchdog if a chained run fails or is delayed.
 
-This is continuous best-effort monitoring, not a guaranteed always-on service. GitHub Actions queue/startup delays, workflow dispatch delays, upstream feed update latency, outages, and Telegram delivery can create gaps. It cannot guarantee an exact five-second or one-minute alert SLA.
+This is continuous best-effort monitoring, not a guaranteed always-on service. GitHub Actions queue/startup delays, workflow dispatch delays, upstream feed update latency, outages, and Telegram delivery can create gaps. It cannot guarantee an exact ten-second or one-minute alert SLA.
 
 The adapter currently uses the Skyfair247 all-events endpoint. Monitoring every valid row returned by this endpoint does not independently prove that the endpoint contains every competition or every match shown anywhere on the Skyfair247 website. Provider coverage must be validated against the website separately.
 
