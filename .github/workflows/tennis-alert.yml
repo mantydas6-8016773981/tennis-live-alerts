@@ -36,10 +36,19 @@ jobs:
           echo "GITHUB_RUN_STARTED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("run_started_at",""))')" >> "$GITHUB_ENV"
       - name: Install Betfair WebSocket client
         run: python -m pip install -r requirements.txt
-      - name: Test live-feed rules
+      - name: Test live-feed and Betfair volume rules
         run: |
-          python -m py_compile skyfair247_source.py skyfair247_alert.py test_full_feed_monitoring.py
-          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py
+          python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py test_tennis_betfair_volume.py test_full_feed_monitoring.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py
+      - name: Check Betfair API key configuration (value is never printed)
+        env:
+          BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
+        run: |
+          if [ -n "$BETFAIR_ODDS_API_KEY" ]; then
+            echo "BETFAIR_ODDS_API_KEY_CONFIGURED"
+          else
+            echo "::warning::BETFAIR_ODDS_API_KEY is missing; Skyfair247 alerts will continue, but volume snapshots will be unavailable."
+          fi
       - name: Send deciding-set Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
