@@ -411,22 +411,14 @@ def main():
     api_key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
     volume_monitor = None
     if api_key:
-        # A one-shot REST snapshot at alert time avoids taking a second
-        # WebSocket slot from the same API key used by the cricket service.
+        # Poll REST in a background thread so Betfair latency never blocks Skyfair.
         volume_monitor = BetfairTennisVolumeMonitor(api_key)
-        print("BETFAIR_TENNIS_VOLUME_MODE REST_SNAPSHOT_ON_SKYFAIR_TRIGGER")
+        volume_monitor.start(interval_seconds=interval)
+        print("BETFAIR_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
     else:
         print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
     try:
-        volume_ready_logged = False
         while True:
-            if volume_monitor is not None:
-                if volume_monitor.refresh():
-                    if not volume_ready_logged:
-                        print("BETFAIR_TENNIS_VOLUME_BOARD_READY")
-                        volume_ready_logged = True
-                else:
-                    print("BETFAIR_TENNIS_VOLUME_REFRESH_FAILED", volume_monitor.last_error)
             try:
                 total += scan_once(dry_run=dry_run, volume_monitor=volume_monitor)
             except SkyfairFetchError as exc:
@@ -436,6 +428,8 @@ def main():
             time.sleep(min(interval, max(0, deadline - time.monotonic())))
         print("RESOURCE_A_MONITOR_COMPLETE", total)
     finally:
+        if volume_monitor is not None:
+            volume_monitor.stop()
         ended_at = utc_now()
         if Path("logs/watchlist_diag.jsonl").exists():
             _diagnostic_record({"event":"RUN_END","script_ended_at":ended_at,
