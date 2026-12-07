@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
 from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
+from tennis_betfair_volume import BetfairTennisVolumeMonitor, format_volume_snapshot
 
 STATE_PATH = Path("resource_a/alerted_events.json")
 RUN_STARTED_MONOTONIC = None
@@ -332,9 +333,9 @@ def diagnose_live_feed(board):
         })
 
 
-def scan_once(dry_run=False):
-    # No user-maintained list or Resource B manifest is consulted. Every valid
-    # event in the latest Skyfair247 all-events snapshot is evaluated.
+def scan_once(dry_run=False, volume_monitor=None):
+    # Skyfair247 remains the sole deciding-set trigger. Betfair contributes
+    # only a separately sourced volume snapshot to the same Telegram message.
     board, state = fetch_live_board(), load_state()
     diagnose_live_feed(board)
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
@@ -348,18 +349,35 @@ def scan_once(dry_run=False):
     for source in eligible:
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
+        volume_snapshot = None
+        volume_reason = ""
+        if volume_monitor is not None:
+            try:
+                volume_snapshot = volume_monitor.snapshot_for_match(
+                    source.player1, source.player2, source.tournament_name
+                )
+                if volume_snapshot is None:
+                    volume_reason = volume_monitor.last_error or (
+                        "no unique, verified OPEN live Match Odds market for this match"
+                    )
+            except Exception as exc:
+                volume_reason = f"volume lookup failed: {type(exc).__name__}"
+                print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+        else:
+            volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
+
+        volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         message = ("🎾 DECIDING SET STARTED\n"
                    f"{source.player1} vs {source.player2}\n"
                    f"Sets: {sets_text}\nLive score: {score_text}\n"
-                   f"Tournament: {source.tournament_name}")
+                   f"Tournament: {source.tournament_name}\n\n"
+                   f"{volume_text}")
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
         try:
             telegram_send(message)
         except TelegramDeliveryUnknown as exc:
-            # Telegram may have accepted the POST before the connection failed.
-            # Mark the event as consumed to guarantee no duplicate automatic resend.
             alerted.add(source.event_key)
             state["deciding_set_alerted_event_ids"] = sorted(alerted)
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -387,21 +405,31 @@ def main():
     poll_seconds = int(os.environ.get("POLL_SECONDS", "280" if not once else "0"))
     if once:
         poll_seconds = 0
-    interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")) )
+    interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")))
     deadline = time.monotonic() + poll_seconds
     total = 0
+    volume_monitor = None
+    api_key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
     try:
+        if api_key:
+            volume_monitor = BetfairTennisVolumeMonitor(api_key)
+            volume_monitor.start()
+            ready = volume_monitor.wait_for_initial_frame(timeout=8.0)
+            print("BETFAIR_TENNIS_VOLUME_STREAM_READY", ready)
+        else:
+            print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
         while True:
             try:
-                total += scan_once(dry_run=dry_run)
+                total += scan_once(dry_run=dry_run, volume_monitor=volume_monitor)
             except SkyfairFetchError as exc:
-                # A transient outage must not kill the remaining polling window.
                 print("RESOURCE_A_FEED_FETCH_FAILED_THIS_POLL", str(exc))
             if time.monotonic() >= deadline:
                 break
             time.sleep(min(interval, max(0, deadline - time.monotonic())))
         print("RESOURCE_A_MONITOR_COMPLETE", total)
     finally:
+        if volume_monitor is not None:
+            volume_monitor.stop()
         ended_at = utc_now()
         if Path("logs/watchlist_diag.jsonl").exists():
             _diagnostic_record({"event":"RUN_END","script_ended_at":ended_at,
