@@ -40,15 +40,41 @@ jobs:
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py test_tennis_betfair_volume.py test_full_feed_monitoring.py
           python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py
-      - name: Check Betfair API key configuration (value is never printed)
+      - name: Verify Betfair REST access (API key is never printed)
         env:
           BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
         run: |
-          if [ -n "$BETFAIR_ODDS_API_KEY" ]; then
-            echo "BETFAIR_ODDS_API_KEY_CONFIGURED"
-          else
-            echo "::warning::BETFAIR_ODDS_API_KEY is missing; Skyfair247 alerts will continue, but volume snapshots will be unavailable."
-          fi
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+          if not key:
+              print("::warning::BETFAIR_ODDS_API_KEY is missing; Skyfair247 alerts will continue, but volume snapshots will be unavailable.")
+              raise SystemExit(0)
+
+          request = urllib.request.Request(
+              "https://betfair-odds.com/betfair/v1/me",
+              headers={"x-portal-apikey": key, "Accept": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  account = json.loads(response.read().decode("utf-8"))
+          except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+              print(f"::warning::Betfair account check failed ({type(exc).__name__}); volume snapshots may be unavailable.")
+              raise SystemExit(0)
+
+          capabilities = set(account.get("capabilities") or [])
+          if account.get("active") is True and "rest_live" in capabilities:
+              print("BETFAIR_TENNIS_REST_ACCESS_READY")
+              print("BETFAIR_ACCOUNT_TIER", account.get("tier") or "unknown")
+          else:
+              print("::warning::Betfair key is present but active REST live-data access is not confirmed; volume snapshots may be unavailable.")
+              print("BETFAIR_ACCOUNT_ACTIVE", bool(account.get("active")))
+              print("BETFAIR_REST_LIVE_ENTITLED", "rest_live" in capabilities)
+          PY
       - name: Send deciding-set Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
