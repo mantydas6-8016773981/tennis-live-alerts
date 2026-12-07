@@ -14,6 +14,8 @@ def event(
     market_id="1.123",
     volume_a=125.50,
     volume_b=98.25,
+    traded_team1=((2.0, 10.0),),
+    traded_team2=((3.0, 5.0),),
 ):
     return {
         "team1": team1,
@@ -25,11 +27,13 @@ def event(
                 "marketId": market_id, "marketType": "MATCH_ODDS",
                 "runner": team1, "runnerId": 1, "handicap": 0,
                 "matched": volume_a,
+                "tradedVolume": [list(point) for point in traded_team1],
             },
             {
                 "marketId": market_id, "marketType": "MATCH_ODDS",
                 "runner": team2, "runnerId": 2, "handicap": 0,
                 "matched": volume_b,
+                "tradedVolume": [list(point) for point in traded_team2],
             },
         ],
     }
@@ -52,15 +56,19 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.monitor = BetfairTennisVolumeMonitor("test-key")
 
     @patch("urllib.request.urlopen")
-    def test_fetches_one_live_tennis_rest_snapshot_and_sums_runner_volumes(self, urlopen):
+    def test_fetches_one_live_tennis_rest_snapshot_and_applies_cross_runner_formula(self, urlopen):
         urlopen.return_value = response_for({"event-1": event()})
         self.assertTrue(self.monitor.refresh())
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
 
         self.assertIsNotNone(result)
-        self.assertEqual(result["volume_a"], 125.50)
-        self.assertEqual(result["volume_b"], 98.25)
-        self.assertEqual(result["total_market_volume"], 223.75)
+        self.assertEqual(result["backed_a"], 125.50)
+        self.assertEqual(result["layed_b"], 15.00)
+        self.assertEqual(result["backed_b"], 98.25)
+        self.assertEqual(result["layed_a"], 20.00)
+        self.assertEqual(result["volume_a"], 140.50)
+        self.assertEqual(result["volume_b"], 118.25)
+        self.assertEqual(result["total_market_volume"], 258.75)
         request = urlopen.call_args.args[0]
         self.assertIn("feed=live", request.full_url)
         self.assertIn("sports=tennis", request.full_url)
@@ -75,8 +83,8 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertTrue(self.monitor.refresh())
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
         self.assertIsNotNone(result)
-        self.assertEqual(result["volume_a"], 125.50)
-        self.assertEqual(result["volume_b"], 98.25)
+        self.assertEqual(result["volume_a"], 145.50)
+        self.assertEqual(result["volume_b"], 113.25)
 
     @patch("urllib.request.urlopen")
     def test_rejects_stale_feed(self, urlopen):
@@ -119,6 +127,16 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertTrue(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
+
+    @patch("urllib.request.urlopen")
+    def test_refuses_to_substitute_available_lay_liquidity_when_traded_ladder_missing(self, urlopen):
+        row_event = event()
+        row_event["markets"][1].pop("tradedVolume")
+        urlopen.return_value = response_for({"event-1": row_event})
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("lacks the EX_TRADED tradedVolume ladder", self.monitor.last_error)
+
     @patch("urllib.request.urlopen")
     def test_rejects_ambiguous_duplicate_markets(self, urlopen):
         first = event()
@@ -160,9 +178,9 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "captured_at": "2026-12-07T12:00:00+00:00",
         }
         text = format_volume_snapshot(snapshot)
-        self.assertIn("Player One Matched: £125.50", text)
-        self.assertIn("Player Two Matched: £98.25", text)
-        self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", text)
+        self.assertIn("Player A Volume (Player One): £125.50", text)
+        self.assertIn("Player B Volume (Player Two): £98.25", text)
+        self.assertIn("TOTAL MATCH VOLUME: £223.75", text)
 
 
 if __name__ == "__main__":
