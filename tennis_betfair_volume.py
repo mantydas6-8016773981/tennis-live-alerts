@@ -107,11 +107,10 @@ class BetfairTennisVolumeMonitor:
         age_ms = meta.get("age_ms")
         if not isinstance(age_ms, (int, float)) or isinstance(age_ms, bool):
             raise RuntimeError("Betfair response did not provide valid age_ms freshness.")
-        if age_ms < 0 or age_ms > self.max_data_age_ms:
-            raise RuntimeError(
-                f"Betfair live data is too old ({age_ms:.0f} ms; "
-                f"maximum {self.max_data_age_ms} ms)."
-            )
+        if age_ms < 0:
+            raise RuntimeError("Betfair response reported an invalid negative age_ms.")
+        # age_ms is time since the last market change, not board-snapshot age.
+        # A quiet market can legitimately have a high age_ms while meta.stale is false.
         live_map = payload.get("liveMap")
         if not isinstance(live_map, dict):
             raise RuntimeError("Betfair REST response did not contain a liveMap.")
