@@ -70,6 +70,17 @@ class BetfairTennisVolumeMonitor:
     def stop(self) -> None:
         self._stop.set()
 
+    def wait_for_initial_frame(self, timeout: float = 8.0) -> bool:
+        """Wait briefly for the initial subscription snapshot; never block indefinitely."""
+        deadline = time.monotonic() + max(0.0, timeout)
+        while time.monotonic() < deadline:
+            with self._lock:
+                if self._authenticated and self._last_frame:
+                    return True
+            if self._stop.wait(0.1):
+                break
+        return False
+
     @property
     def last_error(self) -> str:
         with self._lock:
@@ -162,7 +173,7 @@ class BetfairTennisVolumeMonitor:
                     if isinstance(row, dict)
                 }
                 self._book[self._event_key(feed, str(event_id))] = {
-                    "feed": feed,
+                    "feed": feed, "event_id": str(event_id),
                     "head": {
                         key: raw.get(key) for key in
                         ("team1", "team2", "sport", "tournament", "openTimestamp")
@@ -181,13 +192,13 @@ class BetfairTennisVolumeMonitor:
                 key = self._event_key(feed, str(event_id))
                 if patch.get("new"):
                     event = {
-                        "feed": feed, "head": patch.get("head") or {},
+                        "feed": feed, "event_id": str(event_id), "head": patch.get("head") or {},
                         "rows": {}, "statuses": {},
                     }
                     self._book[key] = event
                 else:
                     event = self._book.setdefault(key, {
-                        "feed": feed, "head": {}, "rows": {}, "statuses": {},
+                        "feed": feed, "event_id": str(event_id), "head": {}, "rows": {}, "statuses": {},
                     })
                 if patch.get("head"):
                     event["head"].update(patch["head"])
@@ -270,10 +281,7 @@ class BetfairTennisVolumeMonitor:
                     "volume_a": float(va), "volume_b": float(vb),
                     "total_market_volume": float(va) + float(vb),
                     "currency": "GBP", "market_id": market_id,
-                    "event_id": next(
-                        (key.split(":", 1)[1] for key, value in self._book.items()
-                         if value is event), ""
-                    ),
+                    "event_id": event["event_id"],
                     "tournament": str(head.get("tournament") or ""),
                     "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 })
