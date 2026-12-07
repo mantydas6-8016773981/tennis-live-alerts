@@ -83,10 +83,18 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIn("marked stale", self.monitor.last_error)
 
     @patch("urllib.request.urlopen")
-    def test_rejects_old_feed_even_if_stale_flag_is_false(self, urlopen):
-        urlopen.return_value = response_for({"event-1": event()}, age_ms=30_001)
+    def test_accepts_quiet_market_when_provider_confirms_board_is_not_stale(self, urlopen):
+        # age_ms measures time since the last change, not the board heartbeat.
+        urlopen.return_value = response_for({"event-1": event()}, age_ms=90_000)
+        result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertIsNotNone(result)
+        self.assertEqual(result["source_age_ms"], 90_000)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_invalid_negative_change_age(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()}, age_ms=-1)
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
-        self.assertIn("too old", self.monitor.last_error)
+        self.assertIn("negative age_ms", self.monitor.last_error)
 
     @patch("urllib.request.urlopen")
     def test_rejects_other_sports_and_tournaments(self, urlopen):
