@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "47ac6eb1c14153b923d66ab5e3d9d77cd3f34e4cb96f8ff4a3c57ffa0d3825fc",
-  "match_count": 63,
+  "master_sha256": "2ee52e88ec8956f25474a5ec5309ac155cbdfb83706e348f06871f0c2bc42397",
+  "match_count": 62,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -29,7 +29,6 @@
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
         "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
         "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
-        "9bb9930049e1c9deded77f7d77f147622d5c14d3357e46aadebe435a6526bee2",
         "9c2dad124898d9d04d07d93474299eba785d2fca1eba35e89648c605394c9920",
         "cd75650a91c4e4a0b64d6072a520355ea9a47a1c35956f7075a94e4147e54a00",
         "e866c3bef618b658fca77c1143e70291e1758263a964859febed25b7b85f4cb3"
@@ -793,51 +792,6 @@
         "player_names": [
           "Ryan Dickerson",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "9bb9930049e1c9deded77f7d77f147622d5c14d3357e46aadebe435a6526bee2",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Samuel Heredia",
-      "player2": "Juan Sebastian Osorio",
-      "identity_key": [
-        "juan sebastian osorio",
-        "samuel heredia"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Samuel Heredia",
-          "Juan Sebastian Osorio"
         ],
         "require_unique_match": true
       },
