@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import time
+import threading
 from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -55,6 +56,9 @@ class BetfairTennisVolumeMonitor:
             raise ValueError("A Betfair Odds API key is required.")
         self.api_key = api_key.strip()
         self.timeout_seconds = timeout_seconds
+        self._lock = threading.RLock()
+        self._stop_event = threading.Event()
+        self._thread: threading.Thread | None = None
         self._last_error = ""
         self._last_meta: dict[str, Any] = {}
         self._live_map: dict[str, Any] | None = None
@@ -62,11 +66,36 @@ class BetfairTennisVolumeMonitor:
 
     @property
     def last_error(self) -> str:
-        return self._last_error
+        with self._lock:
+            return self._last_error
 
     @property
     def last_meta(self) -> dict[str, Any]:
-        return dict(self._last_meta)
+        with self._lock:
+            return dict(self._last_meta)
+
+    def start(self, *, interval_seconds: float = 5.0) -> None:
+        """Refresh Betfair independently so REST latency cannot delay Skyfair polling."""
+        if self._thread and self._thread.is_alive():
+            return
+        self._stop_event.clear()
+        self._thread = threading.Thread(
+            target=self._refresh_loop,
+            args=(max(1.0, float(interval_seconds)),),
+            name="tennis-betfair-rest-refresh",
+            daemon=True,
+        )
+        self._thread.start()
+
+    def stop(self) -> None:
+        self._stop_event.set()
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=1.0)
+
+    def _refresh_loop(self, interval_seconds: float) -> None:
+        while not self._stop_event.is_set():
+            self.refresh()
+            self._stop_event.wait(interval_seconds)
 
     def _fetch_live_tennis_board(self) -> dict[str, Any]:
         query = urllib.parse.urlencode({"feed": "live", "sports": "tennis"})
@@ -94,13 +123,14 @@ class BetfairTennisVolumeMonitor:
         meta = payload.get("meta") or {}
         if not isinstance(meta, dict):
             raise RuntimeError("Betfair REST response has invalid freshness metadata.")
-        self._last_meta = {
-            "feed": meta.get("feed"),
-            "stale": meta.get("stale"),
-            "age_ms": meta.get("age_ms"),
-            "event_count": meta.get("event_count"),
-            "receivedAt": meta.get("receivedAt"),
-        }
+        with self._lock:
+            self._last_meta = {
+                "feed": meta.get("feed"),
+                "stale": meta.get("stale"),
+                "age_ms": meta.get("age_ms"),
+                "event_count": meta.get("event_count"),
+                "receivedAt": meta.get("receivedAt"),
+            }
         if meta.get("stale") is True:
             raise RuntimeError("Betfair live tennis feed is marked stale.")
         age_ms = meta.get("age_ms")
@@ -121,27 +151,32 @@ class BetfairTennisVolumeMonitor:
         try:
             live_map = self._fetch_live_tennis_board()
         except Exception as exc:
-            self._live_map = None
-            self._fetched_at_monotonic = 0.0
-            self._last_error = str(exc)
+            with self._lock:
+                self._live_map = None
+                self._fetched_at_monotonic = 0.0
+                self._last_error = str(exc)
             return False
-        self._live_map = live_map
-        self._fetched_at_monotonic = time.monotonic()
-        self._last_error = ""
+        with self._lock:
+            self._live_map = live_map
+            self._fetched_at_monotonic = time.monotonic()
+            self._last_error = ""
         return True
 
     def snapshot_for_match(
         self, player_a: str, player_b: str, tournament: str
     ) -> dict[str, Any] | None:
         """Return exactly one verified market from a recent cached board, or None."""
-        if self._live_map is None:
-            self._last_error = self._last_error or "Betfair tennis board has not been loaded yet"
-            return None
-        cache_age = time.monotonic() - self._fetched_at_monotonic
-        if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
-            self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
-            return None
-        live_map = self._live_map
+        with self._lock:
+            live_map = self._live_map
+            fetched_at = self._fetched_at_monotonic
+            last_meta = dict(self._last_meta)
+            if live_map is None:
+                self._last_error = self._last_error or "Betfair tennis board has not been loaded yet"
+                return None
+            cache_age = time.monotonic() - fetched_at
+            if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
+                self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
+                return None
         try:
             matches: list[dict[str, Any]] = []
             for event_id, event in live_map.items():
@@ -202,8 +237,8 @@ class BetfairTennisVolumeMonitor:
                         "event_id": str(event_id),
                         "tournament": str(event_tournament),
                         "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                        "source_received_at": self._last_meta.get("receivedAt"),
-                        "source_age_ms": self._last_meta.get("age_ms"),
+                        "source_received_at": last_meta.get("receivedAt"),
+                        "source_age_ms": last_meta.get("age_ms"),
                     })
 
             if len(matches) != 1:
