@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "d8af5515c48564b1152e24bc21f1d9e3421663cfd51a87668dc5ff789e862434",
-  "match_count": 57,
+  "master_sha256": "218df880d47d6ef4f9ddff1848056a145a1fc31ceaa33668268289430ae515f0",
+  "match_count": 49,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -50,17 +50,11 @@
     {
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
-        "0330ee1f3e2c7eec4c3c748a3c0922aa0870c0d0f4a43f6e3b219cb7454ebafb",
-        "1391344d0d4b74c59a9381c96ea801b0878c88b06fcba0629539581900dad24d",
         "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
-        "1eef1fd36bc0cce04167ff457b195babe534218a01c8b9b4143f0fb32c63f704",
-        "737a46cec44a59f221c59d8e514e28349e140a462408ac8c9e7d412f934a004b",
         "a97ae02a6fa92e4a4387fe51ff17035da21a79d4a6cb92b6f22974977e8b05c1",
-        "b97805c1783503281e5e5bb3b5b7b19243f70dec3799b5b880160a0481b7bb3e",
         "bdefb91e99e431194fbd1557f55f807fb76b12326d2c6443c2b67e0fb47a7cc6",
         "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
-        "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4",
-        "ef65948aa42b5a8c96f02c4b086d88918d8fbc9c4dede27b98a19b772ade5b27"
+        "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4"
       ]
     },
     {
@@ -70,21 +64,19 @@
         "06b55539f159d4d4882f6ff7ce8984251c2ebe4d9aba6d91379a332a88d4381e",
         "0b18a61649dc4969552d8dbc2f49e70f6205b64dac71995151dad35462331e62",
         "0d7fbef81256b24a9bea1732ab532db8b2fa7015ec5d9d7e0e5d18623b794ffc",
+        "2f60318971fe670cdc9d8e12d225b3df232dfd8199cbcb44be40601b5352e24d",
         "8be8a53809b585d770c8c85908f221f3646163d8fbd5dd7eb806925018a210c1",
         "99467fb65edf64198c8945a849b8b2024e75032455532bb8bca5a6e5b1362b2e",
         "b9334f51cd1e77798bd343d059c50f40d881ef927722ee5ad43945e7ff7acfe5",
-        "f43898a2954455895f645fac05d412e268063391ec3ca8a23795f388b0ad8c02",
         "f4a3d5eaf9f74d5c42d67f3044d383104e542adac6b5edeef8384bcfd8d188b1"
       ]
     },
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "0934ea99cde75f4176dd649a8614515d95bc9ef561ea1f1352391e15d3b358cf",
         "391774dcadee2832b93e35055978c63aa7872bbbd8257828b0daa29382dcf304",
         "41bb88ebf2d73531140d14c9c4de6894dae05716041b85340ef50b27621bd007",
         "473e95d7a8fffc32239779c61541de291938bf1c13202ae9a1c25f010da5b3c5",
-        "6e8803aa541c8c2272482fff01bf2542a89babbb0bf8d37b5439d5ce40fba274",
         "815c69ceac397935458c98e833ad88091931a5ae10af34c99a9ddc06d2d065e6",
         "c25d7ebb08c013b607ee3fa19dfc514145f5dc43f5715027378c6185df9eeff7",
         "c3cab29eb3060439b072f3fcef377254d008abb6c562fccffad748ddc6470d0c",
@@ -1310,96 +1302,6 @@
       }
     },
     {
-      "match_id": "b97805c1783503281e5e5bb3b5b7b19243f70dec3799b5b880160a0481b7bb3e",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Filip Peliwo",
-      "player2": "Baoluo Zheng",
-      "identity_key": [
-        "baoluo zheng",
-        "filip peliwo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Filip Peliwo",
-          "Baoluo Zheng"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1eef1fd36bc0cce04167ff457b195babe534218a01c8b9b4143f0fb32c63f704",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Josip Simundza",
-      "player2": "Yan Cheng Chen",
-      "identity_key": [
-        "josip simundza",
-        "yan cheng chen"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Josip Simundza",
-          "Yan Cheng Chen"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
       "tournament_name": "Nonthaburi Challenger 2026",
       "tournament_group": "Nonthaburi Challenger 2026",
@@ -1490,51 +1392,6 @@
       }
     },
     {
-      "match_id": "737a46cec44a59f221c59d8e514e28349e140a462408ac8c9e7d412f934a004b",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Max Purcell",
-      "player2": "Jesse Delaney",
-      "identity_key": [
-        "jesse delaney",
-        "max purcell"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Max Purcell",
-          "Jesse Delaney"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
       "tournament_name": "Nonthaburi Challenger 2026",
       "tournament_group": "Nonthaburi Challenger 2026",
@@ -1597,141 +1454,6 @@
         "player_names": [
           "Pierre Delage",
           "James Van Herzeele"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "0330ee1f3e2c7eec4c3c748a3c0922aa0870c0d0f4a43f6e3b219cb7454ebafb",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "S D Prajwal Dev",
-      "player2": "Veerawit Kamput",
-      "identity_key": [
-        "s d prajwal dev",
-        "veerawit kamput"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "S D Prajwal Dev",
-          "Veerawit Kamput"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1391344d0d4b74c59a9381c96ea801b0878c88b06fcba0629539581900dad24d",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Seongchan Hong",
-      "player2": "Corban Crowther",
-      "identity_key": [
-        "corban crowther",
-        "seongchan hong"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Seongchan Hong",
-          "Corban Crowther"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "ef65948aa42b5a8c96f02c4b086d88918d8fbc9c4dede27b98a19b772ade5b27",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Tai Leonard Sach",
-      "player2": "Courtney John Lock",
-      "identity_key": [
-        "courtney john lock",
-        "tai leonard sach"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Tai Leonard Sach",
-          "Courtney John Lock"
         ],
         "require_unique_match": true
       },
@@ -1985,14 +1707,14 @@
       }
     },
     {
-      "match_id": "f43898a2954455895f645fac05d412e268063391ec3ca8a23795f388b0ad8c02",
+      "match_id": "2f60318971fe670cdc9d8e12d225b3df232dfd8199cbcb44be40601b5352e24d",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Joao Victor Couto Loure",
-      "player2": "Henrique Ortenblad Nogu",
+      "player2": "Enzo Camargo Lima",
       "identity_key": [
-        "henrique ortenblad nogu",
+        "enzo camargo lima",
         "joao victor couto loure"
       ],
       "provider": "skyfair247",
@@ -2001,7 +1723,7 @@
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Joao Victor Couto Loure",
-          "Henrique Ortenblad Nogu"
+          "Enzo Camargo Lima"
         ],
         "require_unique_match": true
       },
@@ -2300,51 +2022,6 @@
       }
     },
     {
-      "match_id": "0934ea99cde75f4176dd649a8614515d95bc9ef561ea1f1352391e15d3b358cf",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Ivan Ivanov",
-      "player2": "Jack Loge",
-      "identity_key": [
-        "ivan ivanov",
-        "jack loge"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ivan Ivanov",
-          "Jack Loge"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "d79b3cc3f241449ae1389ccf6a9a2b4d24635133cad81d340890fc759dd01fec",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
@@ -2587,51 +2264,6 @@
         "player_names": [
           "Oskari Paldanius",
           "Aidan Mchugh"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "6e8803aa541c8c2272482fff01bf2542a89babbb0bf8d37b5439d5ce40fba274",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Vitaliy Sachko",
-      "player2": "Oleg Prihodko",
-      "identity_key": [
-        "oleg prihodko",
-        "vitaliy sachko"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Vitaliy Sachko",
-          "Oleg Prihodko"
         ],
         "require_unique_match": true
       },
