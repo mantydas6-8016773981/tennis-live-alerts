@@ -54,3 +54,24 @@ A successful workflow run should show:
 - `TELEGRAM_SENT_DECIDING_SET` only when a qualifying match is accepted by Telegram
 
 A successful workflow run proves only that the code ran. It does not prove that the upstream feed is complete, that a match was eligible, or that an iPhone displayed a notification. Check Telegram receipt on the device when an alert is sent.
+
+
+## Betfair tennis volume snapshots
+
+Skyfair247 remains the only deciding-set trigger. A separate Betfair Odds API WebSocket connection subscribes to the tennis live and prematch feeds and keeps a current in-play book in memory. When Skyfair247 identifies a deciding-set alert, the alert process looks up exactly one OPEN Betfair Match Odds market by both player names and tournament.
+
+The alert includes:
+- Player A's own cumulative runner-level `matched` amount.
+- Player B's own cumulative runner-level `matched` amount.
+- Total market volume calculated with the cricket formula: Player A matched + Player B matched.
+- The capture timestamp.
+
+No market-wide amount is split between players, and available Back/Lay sizes are never substituted for matched volume. If the Betfair market cannot be matched uniquely, is not OPEN, has missing runner values, or the stream is stale/disconnected, the Skyfair247 alert still sends and labels Betfair volume as unavailable. Skyfair247 alert detection and duplicate suppression are not dependent on Betfair.
+
+### Required additional GitHub Actions secret
+
+Add `BETFAIR_ODDS_API_KEY` in repository Settings → Secrets and variables → Actions. This is the same provider key used by the separate cricket Betfair feed, but must be added to this tennis repository's secret store; secret values are not copied between projects automatically.
+
+The workflow installs `requirements.txt` for the WebSocket client. Each chained Resource A run opens its own tennis stream for the duration of that monitoring cycle. This is best-effort continuous coverage across chained GitHub Actions runs, not a permanently connected socket. The account must have both live and prematch WebSocket entitlements and the key must authenticate successfully.
+
+Cricket's Railway service and code are not modified by this tennis integration.

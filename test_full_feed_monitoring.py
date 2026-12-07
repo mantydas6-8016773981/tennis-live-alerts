@@ -28,28 +28,65 @@ class FullFeedMonitoringTests(unittest.TestCase):
         progressed = self.match("event-progressed", "(1) 2 - 0 (1)")
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "alerted_events.json"
-            with patch("skyfair247_alert.STATE_PATH", state_path), \
-                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying, progressed]), \
-                 patch("skyfair247_alert.diagnose_live_feed"), \
-                 patch("skyfair247_alert.telegram_send") as send:
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[qualifying, progressed]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_send") as send,
+            ):
                 self.assertEqual(scan_once(), 2)
                 self.assertEqual(send.call_count, 2)
                 self.assertIn("Player One vs Player Two", send.call_args.args[0])
                 self.assertIn("Tournament: ATP Test", send.call_args.args[0])
                 state = json.loads(state_path.read_text(encoding="utf-8"))
-                self.assertEqual(set(state["deciding_set_alerted_event_ids"]), {"event-qualifies", "event-progressed"})
+                self.assertEqual(
+                    set(state["deciding_set_alerted_event_ids"]),
+                    {"event-qualifies", "event-progressed"},
+                )
 
     def test_same_feed_event_is_not_sent_twice(self):
         qualifying = self.match("event-once-only", "(1) 0 - 0 (1)")
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "alerted_events.json"
-            with patch("skyfair247_alert.STATE_PATH", state_path), \
-                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]), \
-                 patch("skyfair247_alert.diagnose_live_feed"), \
-                 patch("skyfair247_alert.telegram_send") as send:
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_send") as send,
+            ):
                 self.assertEqual(scan_once(), 1)
                 self.assertEqual(scan_once(), 0)
                 send.assert_called_once()
+
+    def test_deciding_set_alert_includes_both_betfair_runner_volumes(self):
+        qualifying = self.match("event-with-volume", "(1) 0 - 0 (1)")
+
+        class VolumeStub:
+            last_error = ""
+
+            def snapshot_for_match(self, player_a, player_b, tournament):
+                return {
+                    "player_a": player_a,
+                    "player_b": player_b,
+                    "volume_a": 125.5,
+                    "volume_b": 98.25,
+                    "total_market_volume": 223.75,
+                    "captured_at": "2026-12-07T12:00:00+00:00",
+                }
+
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_send") as send,
+            ):
+                scan_once(volume_monitor=VolumeStub())
+                message = send.call_args.args[0]
+                self.assertIn("Player One Matched: £125.50", message)
+                self.assertIn("Player Two Matched: £98.25", message)
+                self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", message)
 
 
 if __name__ == "__main__":
