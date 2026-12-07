@@ -56,22 +56,18 @@ A successful workflow run should show:
 A successful workflow run proves only that the code ran. It does not prove that the upstream feed is complete, that a match was eligible, or that an iPhone displayed a notification. Check Telegram receipt on the device when an alert is sent.
 
 
-## Betfair tennis volume snapshots
+## Betfair tennis matched-side volume and Telegram updates
 
-Skyfair247 remains the only deciding-set trigger. The tennis workflow continuously refreshes the Betfair live tennis board through REST at the same five-second polling interval used by Skyfair247. When Skyfair247 identifies a qualifying alert, the alert process reads the latest cached Betfair snapshot (maximum cache age 15 seconds). This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it. REST polling stays within the provider's published request-rate limits on the Pro / Pro + WS plans.
+Skyfair247 remains the sole deciding-set trigger. The first Telegram message is sent when a BO3 match is 1–1 in sets and the third set has started. The same Telegram message is edited every 120 seconds while the match remains live. When Skyfair247 explicitly marks the match finished, the same message is edited with the finished status and periodic edits stop. A match temporarily missing from one feed snapshot is not treated as finished.
 
-The alert includes:
-- Player A's own cumulative runner-level `matched` amount from the Betfair Match Odds market.
-- Player B's own cumulative runner-level `matched` amount from the same market.
-- Total market volume calculated with the cricket formula: Player A matched + Player B matched.
-- The local capture timestamp and provider freshness metadata in the internal snapshot.
+The required calculation is:
 
-The integration requires a unique match by both player names and tournament, exactly two Match Odds runners, numeric non-negative matched amounts, and a provider board not marked stale. A quiet market is still valid when the provider's board freshness flag is healthy; `age_ms` is recorded as time since the last market change, not treated as a board heartbeat. If the Betfair request fails or the match cannot be verified uniquely, the Skyfair247 alert still sends and labels Betfair volume as unavailable. Skyfair247 alert detection and duplicate suppression do not depend on Betfair.
+- Player A Volume = Player A BACKED amount + Player B LAYED amount.
+- Player B Volume = Player B BACKED amount + Player A LAYED amount.
+- Total Match Volume = Player A Volume + Player B Volume.
 
-### Required additional GitHub Actions secret
+The data adapter treats Betfair runner-level `matched` / `totalMatched` as matched back stake and derives lay liability from the Betfair `EX_TRADED` price/size ladder by summing `price × matched size`. It explicitly refuses to substitute `backSize`, `laySize`, `backLadder`, or `layLadder`, because those are available unmatched offers, not historical matched volume.
 
-Add `BETFAIR_ODDS_API_KEY` in repository Settings → Secrets and variables → Actions. This is the same provider key used by the separate cricket Betfair feed, but must be added to this tennis repository's secret store; secret values are not copied between projects automatically.
+**Current provider limitations:** the documented `betfair-odds.com` livemap schema exposes `matched` and available back/lay ladders, but does not currently document the `EX_TRADED` ladder required for the lay calculation. The current implementation also does not yet subtract a pre-match baseline, so it cannot guarantee that the volume counter begins at the actual match start. Until both the traded ladder and a persisted match-start baseline are available, the bot must report the volume as unavailable rather than invent a value. The Telegram message-edit lifecycle is implemented independently of these data limitations.
 
-The tennis REST board is refreshed continuously during each active Resource A monitoring cycle and the alert uses the latest verified cache. This does not consume the API key's WebSocket connection. The account must have an active Betfair REST live-data entitlement. Pro + WebSocket also includes REST access.
-
-Cricket's Railway service and code are not modified by this tennis integration.
+The monitor uses REST rather than opening a second WebSocket connection, so it does not interfere with the separate cricket service. The Telegram message ID and next-edit time are stored with Resource A's persistent alert state on the `runtime-state` branch. Cricket code and services are not modified.

@@ -45,6 +45,17 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(completed))
         self.assertTrue(is_confirmed_finished(completed))
 
+
+    def test_explicit_finished_status_is_recognized_even_without_terminal_score(self):
+        row = {
+            "runnerName1": "A Player", "runnerName2": "B Player",
+            "CompetionName": "ATP Test", "eventId": "finished-explicit",
+            "isInPlay": False, "status": "FINISHED", "score": "(1) 2 - 3 (1)"
+        }
+        match = parse_live_rows([row])[0]
+        self.assertEqual(match.status, "finished")
+        self.assertTrue(is_confirmed_finished(match))
+
     def test_finished_is_explicit(self):
         live = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,2-1 | ATP Test"])[0]
         done = parse_skyfair_lines(["A Player | B Player | finished | 2-1 | 6-4,3-6,6-3 | ATP Test"])[0]

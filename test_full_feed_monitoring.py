@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from skyfair247_alert import scan_once
+from skyfair247_alert import scan_once, _update_active_messages
 
 
 class FullFeedMonitoringTests(unittest.TestCase):
@@ -43,6 +43,33 @@ class FullFeedMonitoringTests(unittest.TestCase):
                     set(state["deciding_set_alerted_event_ids"]),
                     {"event-qualifies", "event-progressed"},
                 )
+
+
+    def test_active_telegram_message_is_edited_after_two_minutes(self):
+        live = self.match("event-active", "(1) 2 - 1 (1)")
+        record = {"message_id": 777, "next_update_epoch": 1000}
+        state = {"active_deciding_messages": {"event-active": record}}
+        with patch("skyfair247_alert.telegram_edit") as edit:
+            changed = _update_active_messages([live], state, None, now=1001)
+        self.assertTrue(changed)
+        edit.assert_called_once()
+        self.assertEqual(edit.call_args.args[0], 777)
+        self.assertIn("DECIDING SET LIVE", edit.call_args.args[1])
+        self.assertEqual(record["next_update_epoch"], 1121)
+
+    def test_active_message_stops_and_marks_same_message_finished(self):
+        finished = self.match("event-finished", "(1) 0 - 0 (1)")
+        finished.status = "finished"
+        state = {"active_deciding_messages": {
+            "event-finished": {"message_id": 778, "next_update_epoch": 999999}
+        }}
+        with patch("skyfair247_alert.telegram_edit") as edit:
+            changed = _update_active_messages([finished], state, None, now=1000)
+        self.assertTrue(changed)
+        edit.assert_called_once()
+        self.assertEqual(edit.call_args.args[0], 778)
+        self.assertIn("MATCH FINISHED", edit.call_args.args[1])
+        self.assertEqual(state["active_deciding_messages"], {})
 
     def test_same_feed_event_is_not_sent_twice(self):
         qualifying = self.match("event-once-only", "(1) 0 - 0 (1)")
@@ -84,9 +111,9 @@ class FullFeedMonitoringTests(unittest.TestCase):
             ):
                 scan_once(volume_monitor=VolumeStub())
                 message = send.call_args.args[0]
-                self.assertIn("Player One Matched: £125.50", message)
-                self.assertIn("Player Two Matched: £98.25", message)
-                self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", message)
+                self.assertIn("Player A Volume (Player One): £125.50", message)
+                self.assertIn("Player B Volume (Player Two): £98.25", message)
+                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
 
 
 if __name__ == "__main__":
