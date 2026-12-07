@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "d08153e524d22076aad60b16ff95b65951b367130c2e95121bf97e4e2ab82088",
-  "match_count": 46,
+  "master_sha256": "edb2ff9162fc87a02e8ad858a25548ce292acdd31253d44b2f283bd7e192212b",
+  "match_count": 45,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -12,7 +12,6 @@
         "74d88d56ec2cc3d67202e773aed11339a120eac896fd2516adcab0bc7f4d8b30",
         "7f5b39317e71068d83dff8ba8bff6cc92593a57c4d3b810a922d8ff270ecd028",
         "af3d87783f43f40c90cbbcf9d6fff0f946a8f72e84c9af22f56f545d5cc74cee",
-        "b976a46fd469ebff730a95aaeb39f763f184e45db98c8a1b68a1bc7af67b9fad",
         "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
         "c50de71cc9ffa6a73f2a6f5fd167358a93f804565466e99e09d860ac716d776b",
         "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
@@ -146,51 +145,6 @@
         "player_names": [
           "Anton Shepp",
           "Carl Emil Overbeck"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "b976a46fd469ebff730a95aaeb39f763f184e45db98c8a1b68a1bc7af67b9fad",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Arthur Cazaux",
-      "player2": "Tanguy Genier",
-      "identity_key": [
-        "arthur cazaux",
-        "tanguy genier"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Arthur Cazaux",
-          "Tanguy Genier"
         ],
         "require_unique_match": true
       },
