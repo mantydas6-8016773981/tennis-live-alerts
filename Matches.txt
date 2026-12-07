@@ -1,9 +1,7 @@
 === Copenhagen Challenger 2026 ===
 Anton Shepp | Carl Emil Overbeck
-Filip Pieczonka | Joshua Sheehy
 Lewie Lane | Leonardo Rossi
 Matisse Bobichon | Daniel Rincon
-Oliver Okonkwo | Joshua Charlton
 William Rejchtman Vinci | Karl Friberg
 
 === La Paz Challenger 2026 ===
@@ -18,9 +16,9 @@ Victor Bini | Andres Urrea
 
 === Monastir Challenger 2026 ===
 Benjamin Willwerth | Tiago Pereira
-Daniel Jade | STEFANO D`AGOSTINO
 Federico Iannaccone | Alberto Barroso Campos
 Luca Potenza | Billy Blaydes
+Petr Bar Biryukov | Semen Pankin
 Romain Faucon | Pavel Lagutin
 Zangar Nurlanuly | Jacopo Berrettini
 
@@ -39,6 +37,4 @@ Victor Hugo Remondy Pag | Marcelo Zormann
 Alastair Gray | Milos Karol
 Filip Jeff Planinsek | Daniel Siniakov
 Jelle Sels | Lorenzo Rottoli
-John Sperle | Michael Vrbensky
-Nikolai Barsukov | Dominik Recek
 Oskari Paldanius | Aidan Mchugh
