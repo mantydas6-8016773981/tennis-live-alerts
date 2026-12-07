@@ -208,6 +208,7 @@ class BetfairTennisVolumeMonitor:
                 return None
         try:
             matches: list[dict[str, Any]] = []
+            missing_traded_ladder = False
             for event_id, event in live_map.items():
                 if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
                     continue
@@ -260,11 +261,7 @@ class BetfairTennisVolumeMonitor:
                         _valid_money(backed_a) and _valid_money(backed_b)
                         and layed_a is not None and layed_b is not None
                     ):
-                        self._last_error = (
-                            "Betfair feed lacks the EX_TRADED tradedVolume ladder "
-                            "needed to calculate matched lay liability; refusing "
-                            "to substitute available liquidity."
-                        )
+                        missing_traded_ladder = True
                         continue
                     volume_a = float(backed_a) + float(layed_b)
                     volume_b = float(backed_b) + float(layed_a)
@@ -289,7 +286,10 @@ class BetfairTennisVolumeMonitor:
 
             if len(matches) != 1:
                 reason = (
-                    "no verified live Match Odds market matched this player pair and tournament"
+                    "Betfair feed lacks the EX_TRADED tradedVolume ladder needed to calculate "
+                    "matched lay liability; refusing to substitute available liquidity."
+                    if not matches and missing_traded_ladder
+                    else "no verified live Match Odds market matched this player pair and tournament"
                     if not matches
                     else "multiple Betfair markets matched; refusing an ambiguous volume snapshot"
                 )
