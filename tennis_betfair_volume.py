@@ -55,6 +55,7 @@ class BetfairTennisVolumeMonitor:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._book: dict[str, dict[str, Any]] = {}
+        self._snapshot_seq_by_feed: dict[str, Any] = {}
         self._last_frame = 0.0
         self._last_error = ""
         self._authenticated = False
@@ -107,6 +108,13 @@ class BetfairTennisVolumeMonitor:
     async def _socket_session(self) -> None:
         import websockets
 
+        # Reconnects always begin with a clean book; do not carry stale runner values.
+        with self._lock:
+            self._book.clear()
+            self._snapshot_seq_by_feed.clear()
+            self._last_frame = 0.0
+            self._authenticated = False
+
         async with websockets.connect(
             WS_URL, open_timeout=15, close_timeout=5,
             ping_interval=20, ping_timeout=20, max_size=32 * 1024 * 1024,
@@ -135,6 +143,8 @@ class BetfairTennisVolumeMonitor:
                         "sports": ["tennis"],
                         "mode": "delta",
                     }))
+                elif kind == "subscribed":
+                    LOG.info("BETFAIR_TENNIS_WS_SUBSCRIBED feed=%s", frame.get("feed"))
                 elif kind == "snapshot":
                     self.apply_snapshot(frame)
                 elif kind == "delta":
@@ -164,7 +174,14 @@ class BetfairTennisVolumeMonitor:
 
     def apply_snapshot(self, frame: dict) -> None:
         feed = str(frame.get("feed") or "live")
+        seq = frame.get("seq")
         with self._lock:
+            previous_seq = self._snapshot_seq_by_feed.get(feed)
+            if seq is None or previous_seq != seq:
+                prefix = f"{feed}:"
+                for key in [key for key in self._book if key.startswith(prefix)]:
+                    self._book.pop(key, None)
+            self._snapshot_seq_by_feed[feed] = seq
             for event_id, raw in (frame.get("liveMap") or {}).items():
                 if not isinstance(raw, dict):
                     continue
