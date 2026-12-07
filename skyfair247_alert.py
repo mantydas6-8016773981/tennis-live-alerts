@@ -408,16 +408,16 @@ def main():
     interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")))
     deadline = time.monotonic() + poll_seconds
     total = 0
-    volume_monitor = None
     api_key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+    volume_monitor = None
+    if api_key:
+        # A one-shot REST snapshot at alert time avoids taking a second
+        # WebSocket slot from the same API key used by the cricket service.
+        volume_monitor = BetfairTennisVolumeMonitor(api_key)
+        print("BETFAIR_TENNIS_VOLUME_MODE REST_SNAPSHOT_ON_SKYFAIR_TRIGGER")
+    else:
+        print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
     try:
-        if api_key:
-            volume_monitor = BetfairTennisVolumeMonitor(api_key)
-            volume_monitor.start()
-            ready = volume_monitor.wait_for_initial_frame(timeout=8.0)
-            print("BETFAIR_TENNIS_VOLUME_STREAM_READY", ready)
-        else:
-            print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
         while True:
             try:
                 total += scan_once(dry_run=dry_run, volume_monitor=volume_monitor)
@@ -428,8 +428,6 @@ def main():
             time.sleep(min(interval, max(0, deadline - time.monotonic())))
         print("RESOURCE_A_MONITOR_COMPLETE", total)
     finally:
-        if volume_monitor is not None:
-            volume_monitor.stop()
         ended_at = utc_now()
         if Path("logs/watchlist_diag.jsonl").exists():
             _diagnostic_record({"event":"RUN_END","script_ended_at":ended_at,

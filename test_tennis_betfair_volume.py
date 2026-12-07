@@ -1,85 +1,130 @@
-import time
+import json
 import unittest
+from unittest.mock import MagicMock, patch
 
 from tennis_betfair_volume import BetfairTennisVolumeMonitor, format_volume_snapshot
 
 
-def runner(name, runner_id, matched, market="1.123"):
+def event(
+    *,
+    team1="Player One",
+    team2="Player Two",
+    tournament="ATP Test",
+    sport="tennis",
+    market_id="1.123",
+    volume_a=125.50,
+    volume_b=98.25,
+):
     return {
-        "marketId": market, "marketType": "MATCH_ODDS", "runner": name,
-        "runnerId": runner_id, "handicap": 0, "matched": matched,
+        "team1": team1,
+        "team2": team2,
+        "sport": sport,
+        "tournament": tournament,
+        "markets": [
+            {
+                "marketId": market_id, "marketType": "MATCH_ODDS",
+                "runner": team1, "runnerId": 1, "handicap": 0,
+                "matched": volume_a,
+            },
+            {
+                "marketId": market_id, "marketType": "MATCH_ODDS",
+                "runner": team2, "runnerId": 2, "handicap": 0,
+                "matched": volume_b,
+            },
+        ],
     }
 
 
-class TennisBetfairVolumeTests(unittest.TestCase):
-    def make_monitor(self):
-        monitor = BetfairTennisVolumeMonitor("test-key")
-        monitor._authenticated = True
-        monitor.apply_snapshot({
-            "feed": "live",
-            "seq": 1,
-            "liveMap": {
-                "tennis-event": {
-                    "team1": "Player One", "team2": "Player Two",
-                    "sport": "tennis", "tournament": "ATP Test",
-                    "markets": [
-                        runner("Player One", 1, 125.50),
-                        runner("Player Two", 2, 98.25),
-                    ],
-                }
-            },
-        })
-        monitor._book["live:tennis-event"]["statuses"]["1.123"] = "OPEN"
-        monitor._last_frame = time.monotonic()
-        return monitor
+def response_for(live_map, *, stale=False, age_ms=500, received_at="2026-12-07T12:00:00Z"):
+    response = MagicMock()
+    response.__enter__.return_value.read.return_value = json.dumps({
+        "meta": {
+            "feed": "live", "stale": stale, "age_ms": age_ms,
+            "event_count": len(live_map), "receivedAt": received_at,
+        },
+        "liveMap": live_map,
+    }).encode("utf-8")
+    return response
 
-    def test_uses_each_runner_matched_amount_and_sum_as_market_total(self):
-        monitor = self.make_monitor()
-        result = monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+
+class TennisBetfairVolumeTests(unittest.TestCase):
+    def setUp(self):
+        self.monitor = BetfairTennisVolumeMonitor("test-key")
+
+    @patch("urllib.request.urlopen")
+    def test_fetches_one_live_tennis_rest_snapshot_and_sums_runner_volumes(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()})
+        result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+
         self.assertIsNotNone(result)
         self.assertEqual(result["volume_a"], 125.50)
         self.assertEqual(result["volume_b"], 98.25)
         self.assertEqual(result["total_market_volume"], 223.75)
+        request = urlopen.call_args.args[0]
+        self.assertIn("feed=live", request.full_url)
+        self.assertIn("sports=tennis", request.full_url)
+        self.assertEqual(request.get_header("X-portal-apikey"), "test-key")
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
-    def test_new_snapshot_sequence_replaces_old_feed_events(self):
-        monitor = self.make_monitor()
-        monitor.apply_snapshot({
-            "feed": "live",
-            "seq": 2,
-            "liveMap": {
-                "different-event": {
-                    "team1": "Other One", "team2": "Other Two",
-                    "sport": "tennis", "tournament": "ATP Other",
-                    "markets": [
-                        runner("Other One", 3, 20.0),
-                        runner("Other Two", 4, 30.0),
-                    ],
-                }
-            },
+    @patch("urllib.request.urlopen")
+    def test_maps_players_correctly_when_betfair_order_is_reversed(self, urlopen):
+        urlopen.return_value = response_for({
+            "event-1": event(team1="Player Two", team2="Player One", volume_a=98.25, volume_b=125.50)
         })
-        self.assertNotIn("live:tennis-event", monitor._book)
-        self.assertIn("live:different-event", monitor._book)
+        result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertIsNotNone(result)
+        self.assertEqual(result["volume_a"], 125.50)
+        self.assertEqual(result["volume_b"], 98.25)
 
+    @patch("urllib.request.urlopen")
+    def test_rejects_stale_feed(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()}, stale=True)
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("marked stale", self.monitor.last_error)
 
-    def test_rejects_other_sports(self):
-        monitor = self.make_monitor()
-        monitor._book["live:tennis-event"]["head"]["sport"] = "cricket"
-        self.assertIsNone(monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+    @patch("urllib.request.urlopen")
+    def test_accepts_quiet_market_when_provider_confirms_board_is_not_stale(self, urlopen):
+        # age_ms measures time since the last change, not the board heartbeat.
+        urlopen.return_value = response_for({"event-1": event()}, age_ms=90_000)
+        result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertIsNotNone(result)
+        self.assertEqual(result["source_age_ms"], 90_000)
 
-    def test_rejects_non_open_market(self):
-        monitor = self.make_monitor()
-        monitor._book["live:tennis-event"]["statuses"]["1.123"] = "SUSPENDED"
-        self.assertIsNone(monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+    @patch("urllib.request.urlopen")
+    def test_rejects_invalid_negative_change_age(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()}, age_ms=-1)
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("negative age_ms", self.monitor.last_error)
 
-    def test_rejects_missing_runner_volume(self):
-        monitor = self.make_monitor()
-        monitor._book["live:tennis-event"]["rows"][("1.123", "2", "0")]["matched"] = None
-        self.assertIsNone(monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+    @patch("urllib.request.urlopen")
+    def test_rejects_other_sports_and_tournaments(self, urlopen):
+        urlopen.return_value = response_for({
+            "cricket": event(sport="cricket"),
+            "other-tournament": event(tournament="WTA Other"),
+        })
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
-    def test_rejects_stale_stream(self):
-        monitor = self.make_monitor()
-        monitor._last_frame = time.monotonic() - 60
-        self.assertIsNone(monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+    @patch("urllib.request.urlopen")
+    def test_rejects_non_match_odds_and_missing_volume(self, urlopen):
+        row_event = event()
+        row_event["markets"][0]["marketType"] = "SET_WINNER"
+        row_event["markets"][1]["matched"] = None
+        urlopen.return_value = response_for({"event-1": row_event})
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_ambiguous_duplicate_markets(self, urlopen):
+        first = event()
+        second = event(market_id="1.124")
+        urlopen.return_value = response_for({"event-1": first, "event-2": second})
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("multiple Betfair markets", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_negative_or_non_numeric_runner_volume(self, urlopen):
+        invalid = event(volume_a=-1)
+        urlopen.return_value = response_for({"event-1": invalid})
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     def test_alert_section_displays_both_runners_and_sum(self):
         snapshot = {

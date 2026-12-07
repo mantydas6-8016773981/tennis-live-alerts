@@ -1,27 +1,25 @@
-"""Independent Betfair tennis runner-volume snapshot for Skyfair247 alerts.
+"""Fetch a fresh Betfair tennis volume snapshot when Skyfair247 triggers.
 
-Uses the same runner-level matched-volume semantics as cricket_monitor:
-each runner's own cumulative matched amount; market total is Player A + Player B.
-No market-level total is split or inferred.
+This deliberately uses REST rather than a second WebSocket connection:
+the provider permits one concurrent WebSocket per API key, and cricket may
+already own that connection. REST returns the current live runner matched
+amounts without disturbing cricket.
 """
 from __future__ import annotations
 
-import asyncio
-import copy
 import json
-import logging
 import math
-import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from match_identity import names_compatible, same_tournament
 
-WS_URL = "wss://betfair-odds.com/betfair/v1/stream"
-LOG = logging.getLogger("tennis-betfair-volume")
-
+LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
 
 def _norm(value: Any) -> str:
     return " ".join(str(value or "").casefold().split())
@@ -44,272 +42,164 @@ def _valid_money(value: Any) -> bool:
 
 
 class BetfairTennisVolumeMonitor:
-    """Maintains a live Betfair tennis book in a background WebSocket thread."""
+    """Fetch one fresh live tennis board snapshot per deciding-set alert."""
 
-    def __init__(self, api_key: str, *, max_frame_age_seconds: float = 45.0):
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        timeout_seconds: float = 15.0,
+    ):
         if not api_key or not api_key.strip():
             raise ValueError("A Betfair Odds API key is required.")
         self.api_key = api_key.strip()
-        self.max_frame_age_seconds = max_frame_age_seconds
-        self._lock = threading.RLock()
-        self._stop = threading.Event()
-        self._thread: threading.Thread | None = None
-        self._book: dict[str, dict[str, Any]] = {}
-        self._snapshot_seq_by_feed: dict[str, Any] = {}
-        self._last_frame = 0.0
+        self.timeout_seconds = timeout_seconds
         self._last_error = ""
-        self._authenticated = False
-
-    def start(self) -> None:
-        if self._thread and self._thread.is_alive():
-            return
-        self._stop.clear()
-        self._thread = threading.Thread(
-            target=self._thread_main, name="betfair-tennis-volume", daemon=True
-        )
-        self._thread.start()
-
-    def stop(self) -> None:
-        self._stop.set()
-
-    def wait_for_initial_frame(self, timeout: float = 8.0) -> bool:
-        """Wait briefly for the initial subscription snapshot; never block indefinitely."""
-        deadline = time.monotonic() + max(0.0, timeout)
-        while time.monotonic() < deadline:
-            with self._lock:
-                if self._authenticated and self._last_frame:
-                    return True
-            if self._stop.wait(0.1):
-                break
-        return False
+        self._last_meta: dict[str, Any] = {}
 
     @property
     def last_error(self) -> str:
-        with self._lock:
-            return self._last_error
+        return self._last_error
 
-    def _thread_main(self) -> None:
-        delay = 2
-        while not self._stop.is_set():
-            try:
-                asyncio.run(self._socket_session())
-                if not self._stop.is_set():
-                    raise RuntimeError("Betfair tennis WebSocket closed.")
-            except Exception as exc:
-                with self._lock:
-                    self._last_error = str(exc)
-                    self._authenticated = False
-                LOG.warning("Betfair tennis volume stream disconnected: %s", exc)
-                self._stop.wait(delay)
-                delay = min(delay * 2, 60)
-            else:
-                delay = 2
+    @property
+    def last_meta(self) -> dict[str, Any]:
+        return dict(self._last_meta)
 
-    async def _socket_session(self) -> None:
-        import websockets
-
-        # Reconnects always begin with a clean book; do not carry stale runner values.
-        with self._lock:
-            self._book.clear()
-            self._snapshot_seq_by_feed.clear()
-            self._last_frame = 0.0
-            self._authenticated = False
-
-        async with websockets.connect(
-            WS_URL, open_timeout=15, close_timeout=5,
-            ping_interval=20, ping_timeout=20, max_size=32 * 1024 * 1024,
-        ) as ws:
-            await ws.send(json.dumps({
-                "action": "authenticate", "apiKey": self.api_key
-            }))
-            async for raw in ws:
-                if self._stop.is_set():
-                    return
-                frame = json.loads(raw)
-                kind = frame.get("type")
-                if kind == "authenticated":
-                    capabilities = set(frame.get("capabilities") or [])
-                    required = {"ws_live", "ws_prematch"}
-                    if frame.get("ws_addon") is not True or not required.issubset(capabilities):
-                        raise RuntimeError(
-                            "Betfair account needs live and prematch WebSocket entitlements."
-                        )
-                    with self._lock:
-                        self._authenticated = True
-                        self._last_error = ""
-                    await ws.send(json.dumps({
-                        "action": "subscribe",
-                        "feeds": ["live", "prematch"],
-                        "sports": ["tennis"],
-                        "mode": "delta",
-                    }))
-                elif kind == "subscribed":
-                    LOG.info("BETFAIR_TENNIS_WS_SUBSCRIBED feed=%s", frame.get("feed"))
-                elif kind == "snapshot":
-                    self.apply_snapshot(frame)
-                elif kind == "delta":
-                    self.apply_delta(frame)
-                elif kind == "ping":
-                    with self._lock:
-                        self._last_frame = time.monotonic()
-                    await ws.send(json.dumps({"action": "pong"}))
-                elif kind == "stale":
-                    raise RuntimeError("Betfair provider marked tennis stream stale.")
-                elif kind == "error":
-                    raise RuntimeError(
-                        f"Betfair provider error: {frame.get('code')} {frame.get('message')}"
-                    )
-
-    @staticmethod
-    def _event_key(feed: str, event_id: str) -> str:
-        return f"{feed}:{event_id}"
-
-    @staticmethod
-    def _row_key(row: dict) -> tuple[str, str, str]:
-        return (
-            str(row.get("marketId")),
-            str(row.get("runnerId")),
-            str(row.get("handicap", 0)),
+    def _fetch_live_tennis_board(self) -> dict[str, Any]:
+        query = urllib.parse.urlencode({"feed": "live", "sports": "tennis"})
+        request = urllib.request.Request(
+            f"{LIVEMAP_URL}?{query}",
+            headers={
+                "x-portal-apikey": self.api_key,
+                "Accept": "application/json",
+            },
+            method="GET",
         )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # Do not include request headers or the API key in diagnostics.
+            raise RuntimeError(f"Betfair REST returned HTTP {exc.code}.") from exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(
+                f"Betfair REST request failed: {type(exc).__name__}."
+            ) from exc
 
-    def apply_snapshot(self, frame: dict) -> None:
-        feed = str(frame.get("feed") or "live")
-        seq = frame.get("seq")
-        with self._lock:
-            previous_seq = self._snapshot_seq_by_feed.get(feed)
-            if seq is None or previous_seq != seq:
-                prefix = f"{feed}:"
-                for key in [key for key in self._book if key.startswith(prefix)]:
-                    self._book.pop(key, None)
-            self._snapshot_seq_by_feed[feed] = seq
-            for event_id, raw in (frame.get("liveMap") or {}).items():
-                if not isinstance(raw, dict):
-                    continue
-                rows = {
-                    self._row_key(row): row
-                    for row in (raw.get("markets") or [])
-                    if isinstance(row, dict)
-                }
-                self._book[self._event_key(feed, str(event_id))] = {
-                    "feed": feed, "event_id": str(event_id),
-                    "head": {
-                        key: raw.get(key) for key in
-                        ("team1", "team2", "sport", "tournament", "openTimestamp")
-                    },
-                    "rows": rows,
-                    "statuses": {},
-                }
-            self._last_frame = time.monotonic()
-
-    def apply_delta(self, frame: dict) -> None:
-        feed = str(frame.get("feed") or "live")
-        with self._lock:
-            for event_id in frame.get("removed") or []:
-                self._book.pop(self._event_key(feed, str(event_id)), None)
-            for event_id, patch in (frame.get("events") or {}).items():
-                key = self._event_key(feed, str(event_id))
-                if patch.get("new"):
-                    event = {
-                        "feed": feed, "event_id": str(event_id), "head": patch.get("head") or {},
-                        "rows": {}, "statuses": {},
-                    }
-                    self._book[key] = event
-                else:
-                    event = self._book.setdefault(key, {
-                        "feed": feed, "event_id": str(event_id), "head": {}, "rows": {}, "statuses": {},
-                    })
-                if patch.get("head"):
-                    event["head"].update(patch["head"])
-                for row in patch.get("rows") or []:
-                    if isinstance(row, dict):
-                        event["rows"][self._row_key(row)] = row
-                for removed in patch.get("removedRows") or []:
-                    parts = str(removed).split()
-                    if len(parts) == 3:
-                        event["rows"].pop((parts[0], parts[1], parts[2]), None)
-                market_ids = {
-                    str(row.get("marketId")) for row in patch.get("rows") or []
-                    if isinstance(row, dict) and row.get("marketId") is not None
-                }
-                market_ids.update(
-                    str(str(item).split()[0])
-                    for item in patch.get("removedRows") or [] if str(item).split()
-                )
-                if patch.get("status") is not None:
-                    for market_id in market_ids:
-                        event["statuses"][market_id] = str(patch["status"]).upper()
-            self._last_frame = time.monotonic()
+        if not isinstance(payload, dict):
+            raise RuntimeError("Betfair REST returned an invalid response.")
+        meta = payload.get("meta") or {}
+        if not isinstance(meta, dict):
+            raise RuntimeError("Betfair REST response has invalid freshness metadata.")
+        self._last_meta = {
+            "feed": meta.get("feed"),
+            "stale": meta.get("stale"),
+            "age_ms": meta.get("age_ms"),
+            "event_count": meta.get("event_count"),
+            "receivedAt": meta.get("receivedAt"),
+        }
+        if meta.get("stale") is True:
+            raise RuntimeError("Betfair live tennis feed is marked stale.")
+        age_ms = meta.get("age_ms")
+        if not isinstance(age_ms, (int, float)) or isinstance(age_ms, bool):
+            raise RuntimeError("Betfair response did not provide valid age_ms freshness.")
+        if age_ms < 0:
+            raise RuntimeError("Betfair response reported an invalid negative age_ms.")
+        # age_ms is time since the last market change, not board-snapshot age.
+        # A quiet market can legitimately have a high age_ms while meta.stale is false.
+        live_map = payload.get("liveMap")
+        if not isinstance(live_map, dict):
+            raise RuntimeError("Betfair REST response did not contain a liveMap.")
+        self._last_error = ""
+        return live_map
 
     def snapshot_for_match(
         self, player_a: str, player_b: str, tournament: str
     ) -> dict[str, Any] | None:
-        """Return one uniquely matched, OPEN live Match Odds market; otherwise None."""
-        now = time.monotonic()
-        with self._lock:
-            if not self._authenticated:
+        """Return exactly one verified live Match Odds market, or None."""
+        self._last_error = ""
+        try:
+            live_map = self._fetch_live_tennis_board()
+            matches: list[dict[str, Any]] = []
+            for event_id, event in live_map.items():
+                if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
+                    continue
+                event_tournament = event.get("tournament") or ""
+                if not same_tournament(tournament, event_tournament):
+                    continue
+                team1, team2 = event.get("team1"), event.get("team2")
+                direct = names_compatible(player_a, team1) and names_compatible(player_b, team2)
+                reverse = names_compatible(player_a, team2) and names_compatible(player_b, team1)
+                if not (direct or reverse):
+                    continue
+
+                grouped: dict[str, list[dict[str, Any]]] = {}
+                for row in event.get("markets") or []:
+                    if (
+                        isinstance(row, dict)
+                        and row.get("marketType") == "MATCH_ODDS"
+                        and _zero_handicap(row.get("handicap", 0))
+                    ):
+                        grouped.setdefault(str(row.get("marketId")), []).append(row)
+
+                for market_id, rows in grouped.items():
+                    # A tennis Match Odds market must contain exactly these two runners.
+                    if len(rows) != 2:
+                        continue
+                    mapped: dict[str, dict[str, Any]] = {}
+                    for row in rows:
+                        runner_name = str(row.get("runner") or "")
+                        if names_compatible(player_a, runner_name):
+                            runner_key = "a"
+                        elif names_compatible(player_b, runner_name):
+                            runner_key = "b"
+                        else:
+                            mapped = {}
+                            break
+                        if runner_key in mapped:
+                            mapped = {}
+                            break
+                        mapped[runner_key] = row
+                    if set(mapped) != {"a", "b"}:
+                        continue
+
+                    volume_a = mapped["a"].get("matched")
+                    volume_b = mapped["b"].get("matched")
+                    if not (_valid_money(volume_a) and _valid_money(volume_b)):
+                        continue
+                    matches.append({
+                        "player_a": player_a,
+                        "player_b": player_b,
+                        "volume_a": float(volume_a),
+                        "volume_b": float(volume_b),
+                        # Keep the same A + B calculation used by the cricket alerts.
+                        "total_market_volume": float(volume_a) + float(volume_b),
+                        "currency": "GBP",
+                        "market_id": market_id,
+                        "event_id": str(event_id),
+                        "tournament": str(event_tournament),
+                        "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "source_received_at": self._last_meta.get("receivedAt"),
+                        "source_age_ms": self._last_meta.get("age_ms"),
+                    })
+
+            if len(matches) != 1:
+                reason = (
+                    "no verified live Match Odds market matched this player pair and tournament"
+                    if not matches
+                    else "multiple Betfair markets matched; refusing an ambiguous volume snapshot"
+                )
+                self._last_error = reason
                 return None
-            if not self._last_frame or now - self._last_frame > self.max_frame_age_seconds:
-                return None
-            events = copy.deepcopy(list(self._book.values()))
-
-        matches = []
-        for event in events:
-            head = event["head"]
-            if event["feed"] != "live" or _norm(head.get("sport")) != "tennis":
-                continue
-            if not same_tournament(tournament, head.get("tournament") or ""):
-                continue
-            if not (
-                names_compatible(player_a, head.get("team1"))
-                and names_compatible(player_b, head.get("team2"))
-                or names_compatible(player_a, head.get("team2"))
-                and names_compatible(player_b, head.get("team1"))
-            ):
-                continue
-
-            grouped: dict[str, list[dict]] = {}
-            for row in event["rows"].values():
-                if row.get("marketType") == "MATCH_ODDS" and _zero_handicap(row.get("handicap", 0)):
-                    grouped.setdefault(str(row.get("marketId")), []).append(row)
-
-            for market_id, rows in grouped.items():
-                if len(rows) != 2 or event["statuses"].get(market_id) != "OPEN":
-                    continue
-                mapped: dict[str, dict] = {}
-                for row in rows:
-                    runner = str(row.get("runner") or "")
-                    if names_compatible(player_a, runner):
-                        key = "a"
-                    elif names_compatible(player_b, runner):
-                        key = "b"
-                    else:
-                        mapped = {}
-                        break
-                    if key in mapped:
-                        mapped = {}
-                        break
-                    mapped[key] = row
-                if set(mapped) != {"a", "b"}:
-                    continue
-                va, vb = mapped["a"].get("matched"), mapped["b"].get("matched")
-                if not (_valid_money(va) and _valid_money(vb)):
-                    continue
-                matches.append({
-                    "player_a": player_a, "player_b": player_b,
-                    "volume_a": float(va), "volume_b": float(vb),
-                    "total_market_volume": float(va) + float(vb),
-                    "currency": "GBP", "market_id": market_id,
-                    "event_id": event["event_id"],
-                    "tournament": str(head.get("tournament") or ""),
-                    "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                })
-
-        return matches[0] if len(matches) == 1 else None
+            return matches[0]
+        except Exception as exc:
+            self._last_error = str(exc)
+            return None
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
     if snapshot is None:
-        detail = reason or "no unique, verified live Betfair Match Odds market"
+        detail = reason or "no unique, fresh Betfair live Match Odds market"
         return f"BETFAIR VOLUME SNAPSHOT: UNAVAILABLE ({detail})"
     a, b = snapshot["player_a"], snapshot["player_b"]
     va, vb = snapshot["volume_a"], snapshot["volume_b"]
