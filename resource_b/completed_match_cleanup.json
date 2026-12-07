@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "edb2ff9162fc87a02e8ad858a25548ce292acdd31253d44b2f283bd7e192212b",
-  "match_count": 45,
+  "master_sha256": "c080bd56693ffeecf59b0f758962bb2624e082adb639d051d1d3974e516fb117",
+  "match_count": 44,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -14,7 +14,6 @@
         "af3d87783f43f40c90cbbcf9d6fff0f946a8f72e84c9af22f56f545d5cc74cee",
         "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
         "c50de71cc9ffa6a73f2a6f5fd167358a93f804565466e99e09d860ac716d776b",
-        "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
         "feefec0cdea968fddf50c26c889c73cf6f835875b81e2c1bc9973edf0a4f6c8c"
       ]
     },
@@ -82,37 +81,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "dc8ee5e5232c44a64177a2643a6c261d5c022d794575fd8bce1dc25ebc2190ce",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Alec Deckers",
-      "competitor_b": "Nikola Slavic",
-      "identity_key": [
-        "alec deckers",
-        "nikola slavic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Alec Deckers",
-          "Nikola Slavic"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
       "tournament_name": "Copenhagen Challenger 2026",
