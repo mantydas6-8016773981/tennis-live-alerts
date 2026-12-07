@@ -43,6 +43,35 @@ def _valid_money(value: Any) -> bool:
     )
 
 
+def _traded_lay_liability(row: dict[str, Any]) -> float | None:
+    """Return matched lay liability from Betfair EX_TRADED price/size points.
+
+    Betfair's traded ladder reports matched stake by price. The lay-side
+    liability is the sum of price * matched stake. This is not laySize or
+    layLadder, which are still-available offers. The current third-party
+    livemap does not document this field; accept only an explicit ladder.
+    """
+    ladder = row.get("tradedVolume")
+    if ladder is None:
+        ladder = row.get("traded")
+    if ladder is None:
+        ladder = row.get("trd")
+    if not isinstance(ladder, list):
+        return None
+    total = 0.0
+    for point in ladder:
+        if isinstance(point, dict):
+            price, size = point.get("price"), point.get("size")
+        elif isinstance(point, (list, tuple)) and len(point) == 2:
+            price, size = point
+        else:
+            return None
+        if not (_valid_money(price) and _valid_money(size)) or float(price) <= 0:
+            return None
+        total += float(price) * float(size)
+    return total
+
+
 class BetfairTennisVolumeMonitor:
     """Continuously refresh the live tennis board for deciding-set alerts."""
 
@@ -221,17 +250,34 @@ class BetfairTennisVolumeMonitor:
                     if set(mapped) != {"a", "b"}:
                         continue
 
-                    volume_a = mapped["a"].get("matched")
-                    volume_b = mapped["b"].get("matched")
-                    if not (_valid_money(volume_a) and _valid_money(volume_b)):
+                    backed_a = mapped["a"].get("matched")
+                    backed_b = mapped["b"].get("matched")
+                    layed_a = _traded_lay_liability(mapped["a"])
+                    layed_b = _traded_lay_liability(mapped["b"])
+                    # The user's cross-runner formula needs true matched-side
+                    # data. Available backSize/laySize must never be substituted.
+                    if not (
+                        _valid_money(backed_a) and _valid_money(backed_b)
+                        and layed_a is not None and layed_b is not None
+                    ):
+                        self._last_error = (
+                            "Betfair feed lacks the EX_TRADED tradedVolume ladder "
+                            "needed to calculate matched lay liability; refusing "
+                            "to substitute available liquidity."
+                        )
                         continue
+                    volume_a = float(backed_a) + float(layed_b)
+                    volume_b = float(backed_b) + float(layed_a)
                     matches.append({
                         "player_a": player_a,
                         "player_b": player_b,
-                        "volume_a": float(volume_a),
-                        "volume_b": float(volume_b),
-                        # Keep the same A + B calculation used by the cricket alerts.
-                        "total_market_volume": float(volume_a) + float(volume_b),
+                        "backed_a": float(backed_a),
+                        "layed_a": float(layed_a),
+                        "backed_b": float(backed_b),
+                        "layed_b": float(layed_b),
+                        "volume_a": volume_a,
+                        "volume_b": volume_b,
+                        "total_market_volume": volume_a + volume_b,
                         "currency": "GBP",
                         "market_id": market_id,
                         "event_id": str(event_id),
@@ -266,9 +312,9 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
         ZoneInfo("Asia/Kolkata")
     ).strftime("%d %b %Y, %I:%M:%S %p IST")
     return (
-        "BETFAIR VOLUME SNAPSHOT (at deciding-set alert)\n"
-        f"{a} Matched: £{va:,.2f}\n"
-        f"{b} Matched: £{vb:,.2f}\n"
-        f"TOTAL MARKET VOLUME (A + B): £{total:,.2f}\n"
-        f"Volume captured: {captured}"
+        "BETFAIR MATCH VOLUME\n"
+        f"Player A Volume ({a}): £{va:,.2f}\n"
+        f"Player B Volume ({b}): £{vb:,.2f}\n"
+        f"TOTAL MATCH VOLUME: £{total:,.2f}\n"
+        f"Updated: {captured}"
     )
