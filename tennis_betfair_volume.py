@@ -225,21 +225,13 @@ class BetfairTennisVolumeMonitor:
                     volume_b = mapped["b"].get("matched")
                     if not (_valid_money(volume_a) and _valid_money(volume_b)):
                         continue
-                    # Betfair's runner matched stake is the matched BACK stake and,
-                    # equally, the matched LAY stake on that same runner.
-                    # Apply the user's cross-runner formula without using available liquidity.
-                    matched_a = float(volume_a)
-                    matched_b = float(volume_b)
-                    player_a_volume = matched_a + matched_b  # BACK A + LAY B
-                    player_b_volume = matched_b + matched_a  # BACK B + LAY A
                     matches.append({
                         "player_a": player_a,
                         "player_b": player_b,
-                        "matched_a": matched_a,
-                        "matched_b": matched_b,
-                        "volume_a": player_a_volume,
-                        "volume_b": player_b_volume,
-                        "total_market_volume": player_a_volume + player_b_volume,
+                        "volume_a": float(volume_a),
+                        "volume_b": float(volume_b),
+                        # Keep the same A + B calculation used by the cricket alerts.
+                        "total_market_volume": float(volume_a) + float(volume_b),
                         "currency": "GBP",
                         "market_id": market_id,
                         "event_id": str(event_id),
@@ -268,7 +260,6 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
         detail = reason or "no unique, fresh Betfair live Match Odds market"
         return f"BETFAIR VOLUME SNAPSHOT: UNAVAILABLE ({detail})"
     a, b = snapshot["player_a"], snapshot["player_b"]
-    matched_a, matched_b = snapshot["matched_a"], snapshot["matched_b"]
     va, vb = snapshot["volume_a"], snapshot["volume_b"]
     total = snapshot["total_market_volume"]
     captured = datetime.fromisoformat(snapshot["captured_at"]).astimezone(
@@ -276,9 +267,8 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
     ).strftime("%d %b %Y, %I:%M:%S %p IST")
     return (
         "BETFAIR VOLUME SNAPSHOT (at deciding-set alert)\n"
-        f"{a} Volume (BACK A + LAY B): £{matched_a:,.2f} + £{matched_b:,.2f} = £{va:,.2f}\n"
-        f"{b} Volume (BACK B + LAY A): £{matched_b:,.2f} + £{matched_a:,.2f} = £{vb:,.2f}\n"
-        f"TOTAL MATCH VOLUME (A + B): £{total:,.2f}\n"
-        "Account-level matched BACK/LAY: NOT CONNECTED\n"
+        f"{a} Matched: £{va:,.2f}\n"
+        f"{b} Matched: £{vb:,.2f}\n"
+        f"TOTAL MARKET VOLUME (A + B): £{total:,.2f}\n"
         f"Volume captured: {captured}"
     )
