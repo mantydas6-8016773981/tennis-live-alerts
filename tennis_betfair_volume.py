@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from match_identity import names_compatible, same_tournament
 
@@ -209,10 +210,8 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
     va, vb = snapshot["volume_a"], snapshot["volume_b"]
     total = snapshot["total_market_volume"]
     captured = datetime.fromisoformat(snapshot["captured_at"]).astimezone(
-        timezone.utc
-    ).astimezone(__import__("zoneinfo").ZoneInfo("Asia/Kolkata")).strftime(
-        "%d %b %Y, %I:%M:%S %p IST"
-    )
+        ZoneInfo("Asia/Kolkata")
+    ).strftime("%d %b %Y, %I:%M:%S %p IST")
     return (
         "BETFAIR VOLUME SNAPSHOT (at deciding-set alert)\n"
         f"{a} Matched: £{va:,.2f}\n"
