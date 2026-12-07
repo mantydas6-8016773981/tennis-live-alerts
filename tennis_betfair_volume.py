@@ -12,6 +12,7 @@ import math
 import urllib.error
 import urllib.parse
 import urllib.request
+import time
 from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -19,6 +20,7 @@ from zoneinfo import ZoneInfo
 from match_identity import names_compatible, same_tournament
 
 LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
+MAX_CACHED_BOARD_AGE_SECONDS = 15.0
 
 def _norm(value: Any) -> str:
     return " ".join(str(value or "").casefold().split())
@@ -55,6 +57,8 @@ class BetfairTennisVolumeMonitor:
         self.timeout_seconds = timeout_seconds
         self._last_error = ""
         self._last_meta: dict[str, Any] = {}
+        self._live_map: dict[str, Any] | None = None
+        self._fetched_at_monotonic = 0.0
 
     @property
     def last_error(self) -> str:
@@ -112,13 +116,33 @@ class BetfairTennisVolumeMonitor:
         self._last_error = ""
         return live_map
 
+    def refresh(self) -> bool:
+        """Continuously refresh the tennis board without opening another WebSocket."""
+        try:
+            live_map = self._fetch_live_tennis_board()
+        except Exception as exc:
+            self._live_map = None
+            self._fetched_at_monotonic = 0.0
+            self._last_error = str(exc)
+            return False
+        self._live_map = live_map
+        self._fetched_at_monotonic = time.monotonic()
+        self._last_error = ""
+        return True
+
     def snapshot_for_match(
         self, player_a: str, player_b: str, tournament: str
     ) -> dict[str, Any] | None:
-        """Return exactly one verified live Match Odds market, or None."""
-        self._last_error = ""
+        """Return exactly one verified market from a recent cached board, or None."""
+        if self._live_map is None:
+            self._last_error = self._last_error or "Betfair tennis board has not been loaded yet"
+            return None
+        cache_age = time.monotonic() - self._fetched_at_monotonic
+        if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
+            self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
+            return None
+        live_map = self._live_map
         try:
-            live_map = self._fetch_live_tennis_board()
             matches: list[dict[str, Any]] = []
             for event_id, event in live_map.items():
                 if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
