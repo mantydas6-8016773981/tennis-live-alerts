@@ -418,7 +418,15 @@ def main():
     else:
         print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
     try:
+        volume_ready_logged = False
         while True:
+            if volume_monitor is not None:
+                if volume_monitor.refresh():
+                    if not volume_ready_logged:
+                        print("BETFAIR_TENNIS_VOLUME_BOARD_READY")
+                        volume_ready_logged = True
+                else:
+                    print("BETFAIR_TENNIS_VOLUME_REFRESH_FAILED", volume_monitor.last_error)
             try:
                 total += scan_once(dry_run=dry_run, volume_monitor=volume_monitor)
             except SkyfairFetchError as exc:
