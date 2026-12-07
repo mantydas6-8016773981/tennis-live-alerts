@@ -7,6 +7,7 @@ No market-level total is split or inferred.
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 import logging
 import math
@@ -232,7 +233,7 @@ class BetfairTennisVolumeMonitor:
                 return None
             if not self._last_frame or now - self._last_frame > self.max_frame_age_seconds:
                 return None
-            events = list(self._book.values())
+            events = copy.deepcopy(list(self._book.values()))
 
         matches = []
         for event in events:
