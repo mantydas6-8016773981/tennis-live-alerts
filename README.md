@@ -58,7 +58,7 @@ A successful workflow run proves only that the code ran. It does not prove that 
 
 ## Betfair tennis volume snapshots
 
-Skyfair247 remains the only deciding-set trigger. When Skyfair247 identifies a qualifying alert, the tennis alert process makes a one-shot Betfair Odds API REST request for the live tennis board. This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it.
+Skyfair247 remains the only deciding-set trigger. The tennis workflow continuously refreshes the Betfair live tennis board through REST at the same five-second polling interval used by Skyfair247. When Skyfair247 identifies a qualifying alert, the alert process reads the latest cached Betfair snapshot (maximum cache age 15 seconds). This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it. REST polling stays within the provider's published request-rate limits on the Pro / Pro + WS plans.
 
 The alert includes:
 - Player A's own cumulative runner-level `matched` amount from the Betfair Match Odds market.
@@ -72,6 +72,6 @@ The integration requires a unique match by both player names and tournament, exa
 
 Add `BETFAIR_ODDS_API_KEY` in repository Settings → Secrets and variables → Actions. This is the same provider key used by the separate cricket Betfair feed, but must be added to this tennis repository's secret store; secret values are not copied between projects automatically.
 
-The volume snapshot is requested only when a deciding-set alert triggers. This avoids continuous tennis polling and does not consume the API key's WebSocket connection. The account must have an active Betfair REST live-data entitlement. Pro + WebSocket also includes REST access.
+The tennis REST board is refreshed continuously during each active Resource A monitoring cycle and the alert uses the latest verified cache. This does not consume the API key's WebSocket connection. The account must have an active Betfair REST live-data entitlement. Pro + WebSocket also includes REST access.
 
 Cricket's Railway service and code are not modified by this tennis integration.
