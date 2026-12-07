@@ -20,8 +20,6 @@ from zoneinfo import ZoneInfo
 from match_identity import names_compatible, same_tournament
 
 LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
-DEFAULT_MAX_AGE_MS = 30_000
-
 
 def _norm(value: Any) -> str:
     return " ".join(str(value or "").casefold().split())
@@ -50,13 +48,11 @@ class BetfairTennisVolumeMonitor:
         self,
         api_key: str,
         *,
-        max_data_age_ms: int = DEFAULT_MAX_AGE_MS,
         timeout_seconds: float = 15.0,
     ):
         if not api_key or not api_key.strip():
             raise ValueError("A Betfair Odds API key is required.")
         self.api_key = api_key.strip()
-        self.max_data_age_ms = max_data_age_ms
         self.timeout_seconds = timeout_seconds
         self._last_error = ""
         self._last_meta: dict[str, Any] = {}
