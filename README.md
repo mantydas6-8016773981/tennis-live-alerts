@@ -58,20 +58,20 @@ A successful workflow run proves only that the code ran. It does not prove that 
 
 ## Betfair tennis volume snapshots
 
-Skyfair247 remains the only deciding-set trigger. A separate Betfair Odds API WebSocket connection subscribes to the tennis live and prematch feeds and keeps a current in-play book in memory. When Skyfair247 identifies a deciding-set alert, the alert process looks up exactly one OPEN Betfair Match Odds market by both player names and tournament.
+Skyfair247 remains the only deciding-set trigger. When Skyfair247 identifies a qualifying alert, the tennis alert process makes a one-shot Betfair Odds API REST request for the live tennis board. This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it.
 
 The alert includes:
-- Player A's own cumulative runner-level `matched` amount.
-- Player B's own cumulative runner-level `matched` amount.
+- Player A's own cumulative runner-level `matched` amount from the Betfair Match Odds market.
+- Player B's own cumulative runner-level `matched` amount from the same market.
 - Total market volume calculated with the cricket formula: Player A matched + Player B matched.
-- The capture timestamp.
+- The local capture timestamp and provider freshness metadata in the internal snapshot.
 
-No market-wide amount is split between players, and available Back/Lay sizes are never substituted for matched volume. If the Betfair market cannot be matched uniquely, is not OPEN, has missing runner values, or the stream is stale/disconnected, the Skyfair247 alert still sends and labels Betfair volume as unavailable. Skyfair247 alert detection and duplicate suppression are not dependent on Betfair.
+The integration requires a unique match by both player names and tournament, exactly two Match Odds runners, numeric non-negative matched amounts, and a provider board not marked stale. A quiet market is still valid when the provider's board freshness flag is healthy; `age_ms` is recorded as time since the last market change, not treated as a board heartbeat. If the Betfair request fails or the match cannot be verified uniquely, the Skyfair247 alert still sends and labels Betfair volume as unavailable. Skyfair247 alert detection and duplicate suppression do not depend on Betfair.
 
 ### Required additional GitHub Actions secret
 
 Add `BETFAIR_ODDS_API_KEY` in repository Settings → Secrets and variables → Actions. This is the same provider key used by the separate cricket Betfair feed, but must be added to this tennis repository's secret store; secret values are not copied between projects automatically.
 
-The workflow installs `requirements.txt` for the WebSocket client. Each chained Resource A run opens its own tennis stream for the duration of that monitoring cycle. This is best-effort continuous coverage across chained GitHub Actions runs, not a permanently connected socket. The account must have both live and prematch WebSocket entitlements and the key must authenticate successfully.
+The volume snapshot is requested only when a deciding-set alert triggers. This avoids continuous tennis polling and does not consume the API key's WebSocket connection. The account must have an active Betfair REST live-data entitlement. Pro + WebSocket also includes REST access.
 
 Cricket's Railway service and code are not modified by this tennis integration.
