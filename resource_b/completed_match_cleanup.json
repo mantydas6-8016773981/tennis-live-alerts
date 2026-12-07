@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "5dd3d7ddea20f56678222f49999c4e16b780c6be1f834dfed8725ff93b9b504b",
-  "match_count": 66,
+  "master_sha256": "9ef6f369a5204b36a9ecf3dd5021d35822d27090897a5a2106e1dae214a4fb88",
+  "match_count": 64,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -17,7 +17,6 @@
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
         "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5",
         "a95a320a03fa07fbad3217d14dd341e8058326065afaf34853629b90a1b3eab2",
-        "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
         "dd6627de3286139a7269a136e1319d58b19804c215d8e3e50e8146f0bd6ef293"
       ]
     },
@@ -28,12 +27,11 @@
         "01b8a0362f71bdcb10293a9f6eb1ad99e635781dca0d2d2f6bd37561bfc2c0cc",
         "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
         "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
-        "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
         "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
         "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
         "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
-        "9b636df399fa24c475ed83c6294fc931962664e4e73aa18d8075a2e40a6072b9",
+        "9bb9930049e1c9deded77f7d77f147622d5c14d3357e46aadebe435a6526bee2",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f"
       ]
     },
@@ -103,37 +101,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "c377d281980493c3412e3378efa3901ec0a1eed597650c935bf25509c61157f8",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Anton Shepp",
-      "competitor_b": "Carl Emil Overbeck",
-      "identity_key": [
-        "anton shepp",
-        "carl emil overbeck"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Anton Shepp",
-          "Carl Emil Overbeck"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -600,37 +567,6 @@
       }
     },
     {
-      "match_id": "11a6988d639ef6d74186251696bdea67aba41ebb475a86d62d1d119f893e474e",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Luis Carlos Alvarez Val",
-      "competitor_b": "Radu David Turcanu",
-      "identity_key": [
-        "luis carlos alvarez val",
-        "radu david turcanu"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Luis Carlos Alvarez Val",
-          "Radu David Turcanu"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -724,23 +660,23 @@
       }
     },
     {
-      "match_id": "9b636df399fa24c475ed83c6294fc931962664e4e73aa18d8075a2e40a6072b9",
+      "match_id": "9bb9930049e1c9deded77f7d77f147622d5c14d3357e46aadebe435a6526bee2",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Stefan Cooper",
-      "competitor_b": "Nicolas Hollender",
+      "competitor_a": "Samuel Heredia",
+      "competitor_b": "Juan Sebastian Osorio",
       "identity_key": [
-        "nicolas hollender",
-        "stefan cooper"
+        "juan sebastian osorio",
+        "samuel heredia"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "competitor_names": [
-          "Stefan Cooper",
-          "Nicolas Hollender"
+          "Samuel Heredia",
+          "Juan Sebastian Osorio"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

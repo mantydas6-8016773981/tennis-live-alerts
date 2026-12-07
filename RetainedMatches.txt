@@ -1,5 +1,4 @@
 === Copenhagen Challenger 2026 ===
-Anton Shepp | Carl Emil Overbeck
 Arthur Cazaux | Mert Alkaya
 Buvaysar Gadamauri | Geoffrey Blancaneaux
 Federico Arnaboldi | Kenta   Miyoshi
@@ -17,11 +16,10 @@ Alex Hernandez | Luciano Emanuel Ambrogi
 Federico Zeballos | Mateus Alves
 Keshav Chopra | Boris Arias
 Lucas Andrade Da Silva | Agustin Eduardo Cuellar
-Luis Carlos Alvarez Val | Radu David Turcanu
 Matteo Covato | Andrey Chepelev
 Nicolas Jarry | Lorenzo Claverie
 Ryan Dickerson | Franco Agamenone
-Stefan Cooper | Nicolas Hollender
+Samuel Heredia | Juan Sebastian Osorio
 Valerio Aboian | Murkel Dellien
 
 === Monastir Challenger 2026 ===
