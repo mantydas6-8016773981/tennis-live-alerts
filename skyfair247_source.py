@@ -188,6 +188,9 @@ def parse_live_rows(rows):
             "SET_3", "DECIDING", "DECIDING_SET", "INPLAY"
         }
         explicit_set_three = bool(status_labels & {"SET_3", "DECIDING", "DECIDING_SET"})
+        explicit_finished = bool(status_labels & {
+            "FINISHED", "SETTLED", "COMPLETED", "ENDED", "FT", "CLOSED"
+        })
         # A non-zero current-game score is live evidence even when Skyfair's
         # isInPlay flag briefly lags behind the displayed scoreboard.
         score_progress = bool(score_match and (
@@ -214,7 +217,7 @@ def parse_live_rows(rows):
             }, ensure_ascii=False, sort_keys=True, default=str))
             continue
 
-        status = ("finished" if terminal_score and not in_play and not live_labels
+        status = ("finished" if explicit_finished or (terminal_score and not in_play and not live_labels)
                   else "deciding_set" if explicit_set_three and sets == (1, 1)
                   else "live" if live_signal
                   else "finished" if terminal_score
