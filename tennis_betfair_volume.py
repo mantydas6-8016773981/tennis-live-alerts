@@ -1,9 +1,9 @@
-"""Fetch a fresh Betfair tennis volume snapshot when Skyfair247 triggers.
+"""Continuously cache Betfair tennis volume data for Skyfair247 trigger snapshots.
 
 This deliberately uses REST rather than a second WebSocket connection:
 the provider permits one concurrent WebSocket per API key, and cricket may
-already own that connection. REST returns the current live runner matched
-amounts without disturbing cricket.
+already own that connection. REST refreshes the live tennis board without
+disturbing cricket; alerts read the latest cache, never an expired snapshot.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def _valid_money(value: Any) -> bool:
 
 
 class BetfairTennisVolumeMonitor:
-    """Fetch one fresh live tennis board snapshot per deciding-set alert."""
+    """Continuously refresh the live tennis board for deciding-set alerts."""
 
     def __init__(
         self,
