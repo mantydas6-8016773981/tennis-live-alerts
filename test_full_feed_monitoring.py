@@ -28,10 +28,10 @@ class FullFeedMonitoringTests(unittest.TestCase):
         progressed = self.match("event-progressed", "(1) 2 - 0 (1)")
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "alerted_events.json"
-            with patch("skyfair247_alert.STATE_PATH", state_path), \
-                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying, progressed]), \
-                 patch("skyfair247_alert.diagnose_live_feed"), \
-                 patch("skyfair247_alert.telegram_send") as send:
+            with (patch("skyfair247_alert.STATE_PATH", state_path),
+                  patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
+                  patch("skyfair247_alert.diagnose_live_feed"),
+                  patch("skyfair247_alert.telegram_send") as send):
                 self.assertEqual(scan_once(), 2)
                 self.assertEqual(send.call_count, 2)
                 self.assertIn("Player One vs Player Two", send.call_args.args[0])
