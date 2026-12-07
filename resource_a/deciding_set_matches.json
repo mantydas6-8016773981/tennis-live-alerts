@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "218df880d47d6ef4f9ddff1848056a145a1fc31ceaa33668268289430ae515f0",
-  "match_count": 49,
+  "master_sha256": "d08153e524d22076aad60b16ff95b65951b367130c2e95121bf97e4e2ab82088",
+  "match_count": 46,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -50,11 +50,8 @@
     {
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
-        "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
         "a97ae02a6fa92e4a4387fe51ff17035da21a79d4a6cb92b6f22974977e8b05c1",
-        "bdefb91e99e431194fbd1557f55f807fb76b12326d2c6443c2b67e0fb47a7cc6",
-        "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
-        "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4"
+        "bdefb91e99e431194fbd1557f55f807fb76b12326d2c6443c2b67e0fb47a7cc6"
       ]
     },
     {
@@ -1274,141 +1271,6 @@
         "player_names": [
           "Zangar Nurlanuly",
           "Jacopo Berrettini"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "14f0982996a1f84b88a4929c0654a3233a6c89d2ce89149d02526e0230b25831",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Karan   Singh",
-      "player2": "Moerani Bouzige",
-      "identity_key": [
-        "karan singh",
-        "moerani bouzige"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Karan   Singh",
-          "Moerani Bouzige"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "d7e24f8c6eec369c9da022a1bfb6675d361f3b9612253f3dee449dd15ec280a4",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Markus Malaszszak",
-      "player2": "Yasutaka Uchiyama",
-      "identity_key": [
-        "markus malaszszak",
-        "yasutaka uchiyama"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Markus Malaszszak",
-          "Yasutaka Uchiyama"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "cf18d4d383c7d254c259377c8bd01c65d35a39f01d9ca6f6a2bdd19e70274c03",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Ognjen Milic",
-      "player2": "Robert Strombachs",
-      "identity_key": [
-        "ognjen milic",
-        "robert strombachs"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ognjen Milic",
-          "Robert Strombachs"
         ],
         "require_unique_match": true
       },
