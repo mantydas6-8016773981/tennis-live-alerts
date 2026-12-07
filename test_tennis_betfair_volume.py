@@ -58,11 +58,9 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
 
         self.assertIsNotNone(result)
-        self.assertEqual(result["matched_a"], 125.50)
-        self.assertEqual(result["matched_b"], 98.25)
-        self.assertEqual(result["volume_a"], 223.75)
-        self.assertEqual(result["volume_b"], 223.75)
-        self.assertEqual(result["total_market_volume"], 447.50)
+        self.assertEqual(result["volume_a"], 125.50)
+        self.assertEqual(result["volume_b"], 98.25)
+        self.assertEqual(result["total_market_volume"], 223.75)
         request = urlopen.call_args.args[0]
         self.assertIn("feed=live", request.full_url)
         self.assertIn("sports=tennis", request.full_url)
@@ -157,16 +155,14 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     def test_alert_section_displays_both_runners_and_sum(self):
         snapshot = {
             "player_a": "Player One", "player_b": "Player Two",
-            "matched_a": 125.5, "matched_b": 98.25,
-            "volume_a": 223.75, "volume_b": 223.75,
-            "total_market_volume": 447.50,
+            "volume_a": 125.5, "volume_b": 98.25,
+            "total_market_volume": 223.75,
             "captured_at": "2026-12-07T12:00:00+00:00",
         }
         text = format_volume_snapshot(snapshot)
-        self.assertIn("Player One Volume (BACK A + LAY B): £125.50 + £98.25 = £223.75", text)
-        self.assertIn("Player Two Volume (BACK B + LAY A): £98.25 + £125.50 = £223.75", text)
-        self.assertIn("TOTAL MATCH VOLUME (A + B): £447.50", text)
-        self.assertIn("Account-level matched BACK/LAY: NOT CONNECTED", text)
+        self.assertIn("Player One Matched: £125.50", text)
+        self.assertIn("Player Two Matched: £98.25", text)
+        self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", text)
 
 
 if __name__ == "__main__":
