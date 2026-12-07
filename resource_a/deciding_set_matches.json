@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "9ef6f369a5204b36a9ecf3dd5021d35822d27090897a5a2106e1dae214a4fb88",
-  "match_count": 64,
+  "master_sha256": "a32f9807a0dd407c969d264cf47f9b80cb3bbd59b7cf5cdd751264d2ae39e3d6",
+  "match_count": 65,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -28,11 +28,12 @@
         "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
         "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
-        "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
         "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
-        "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
+        "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
         "9bb9930049e1c9deded77f7d77f147622d5c14d3357e46aadebe435a6526bee2",
-        "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f"
+        "9c2dad124898d9d04d07d93474299eba785d2fca1eba35e89648c605394c9920",
+        "cd75650a91c4e4a0b64d6072a520355ea9a47a1c35956f7075a94e4147e54a00",
+        "e866c3bef618b658fca77c1143e70291e1758263a964859febed25b7b85f4cb3"
       ]
     },
     {
@@ -552,51 +553,6 @@
       }
     },
     {
-      "match_id": "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Alan Magadan",
-      "player2": "Juan Sebastian Gomez",
-      "identity_key": [
-        "alan magadan",
-        "juan sebastian gomez"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Alan Magadan",
-          "Juan Sebastian Gomez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -687,23 +643,68 @@
       }
     },
     {
-      "match_id": "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
+      "match_id": "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Keshav Chopra",
-      "player2": "Boris Arias",
+      "player1": "Gray Voelzke",
+      "player2": "Nicolas Hollender",
       "identity_key": [
-        "boris arias",
-        "keshav chopra"
+        "gray voelzke",
+        "nicolas hollender"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Keshav Chopra",
-          "Boris Arias"
+          "Gray Voelzke",
+          "Nicolas Hollender"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "e866c3bef618b658fca77c1143e70291e1758263a964859febed25b7b85f4cb3",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Juan Pablo Ficovich",
+      "player2": "Brandon Perez",
+      "identity_key": [
+        "brandon perez",
+        "juan pablo ficovich"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Juan Pablo Ficovich",
+          "Brandon Perez"
         ],
         "require_unique_match": true
       },
@@ -822,51 +823,6 @@
       }
     },
     {
-      "match_id": "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Nicolas Jarry",
-      "player2": "Lorenzo Claverie",
-      "identity_key": [
-        "lorenzo claverie",
-        "nicolas jarry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Nicolas Jarry",
-          "Lorenzo Claverie"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "012dc87ba95f388b2fa00c7c97127f0983c2b3f54b28ab0dbfc725940e4cc26f",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -957,6 +913,51 @@
       }
     },
     {
+      "match_id": "cd75650a91c4e4a0b64d6072a520355ea9a47a1c35956f7075a94e4147e54a00",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Tomas Farjat",
+      "player2": "Adhithya Ganesan",
+      "identity_key": [
+        "adhithya ganesan",
+        "tomas farjat"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Tomas Farjat",
+          "Adhithya Ganesan"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -974,6 +975,51 @@
         "player_names": [
           "Valerio Aboian",
           "Murkel Dellien"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "9c2dad124898d9d04d07d93474299eba785d2fca1eba35e89648c605394c9920",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Victor Bini",
+      "player2": "Stefan Horia Haita",
+      "identity_key": [
+        "stefan horia haita",
+        "victor bini"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Victor Bini",
+          "Stefan Horia Haita"
         ],
         "require_unique_match": true
       },
