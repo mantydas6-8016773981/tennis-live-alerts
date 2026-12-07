@@ -1,0 +1,24 @@
+name: Tennis Betfair Volume Tests
+
+on:
+  push:
+    branches:
+      - "fix/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tennis-volume-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile tennis volume integration
+        run: python -m py_compile tennis_betfair_volume.py test_tennis_betfair_volume.py
+      - name: Run isolated Betfair tennis volume tests
+        run: python -m unittest -v test_tennis_betfair_volume.py
