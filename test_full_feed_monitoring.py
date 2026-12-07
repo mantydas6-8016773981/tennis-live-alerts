@@ -84,9 +84,9 @@ class FullFeedMonitoringTests(unittest.TestCase):
             ):
                 scan_once(volume_monitor=VolumeStub())
                 message = send.call_args.args[0]
-                self.assertIn("Player One Matched: £125.50", message)
-                self.assertIn("Player Two Matched: £98.25", message)
-                self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", message)
+                self.assertIn("Player A Volume (Player One): £125.50", message)
+                self.assertIn("Player B Volume (Player Two): £98.25", message)
+                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
 
 
 if __name__ == "__main__":
