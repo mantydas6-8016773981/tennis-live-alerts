@@ -54,6 +54,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     @patch("urllib.request.urlopen")
     def test_fetches_one_live_tennis_rest_snapshot_and_sums_runner_volumes(self, urlopen):
         urlopen.return_value = response_for({"event-1": event()})
+        self.assertTrue(self.monitor.refresh())
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
 
         self.assertIsNotNone(result)
@@ -71,6 +72,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         urlopen.return_value = response_for({
             "event-1": event(team1="Player Two", team2="Player One", volume_a=98.25, volume_b=125.50)
         })
+        self.assertTrue(self.monitor.refresh())
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
         self.assertIsNotNone(result)
         self.assertEqual(result["volume_a"], 125.50)
@@ -79,6 +81,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     @patch("urllib.request.urlopen")
     def test_rejects_stale_feed(self, urlopen):
         urlopen.return_value = response_for({"event-1": event()}, stale=True)
+        self.assertFalse(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
         self.assertIn("marked stale", self.monitor.last_error)
 
@@ -86,6 +89,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     def test_accepts_quiet_market_when_provider_confirms_board_is_not_stale(self, urlopen):
         # age_ms measures time since the last change, not the board heartbeat.
         urlopen.return_value = response_for({"event-1": event()}, age_ms=90_000)
+        self.assertTrue(self.monitor.refresh())
         result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
         self.assertIsNotNone(result)
         self.assertEqual(result["source_age_ms"], 90_000)
@@ -93,6 +97,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     @patch("urllib.request.urlopen")
     def test_rejects_invalid_negative_change_age(self, urlopen):
         urlopen.return_value = response_for({"event-1": event()}, age_ms=-1)
+        self.assertFalse(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
         self.assertIn("negative age_ms", self.monitor.last_error)
 
@@ -102,6 +107,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "cricket": event(sport="cricket"),
             "other-tournament": event(tournament="WTA Other"),
         })
+        self.assertTrue(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     @patch("urllib.request.urlopen")
@@ -110,6 +116,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         row_event["markets"][0]["marketType"] = "SET_WINNER"
         row_event["markets"][1]["matched"] = None
         urlopen.return_value = response_for({"event-1": row_event})
+        self.assertTrue(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     @patch("urllib.request.urlopen")
@@ -117,6 +124,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         first = event()
         second = event(market_id="1.124")
         urlopen.return_value = response_for({"event-1": first, "event-2": second})
+        self.assertTrue(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
         self.assertIn("multiple Betfair markets", self.monitor.last_error)
 
@@ -124,6 +132,24 @@ class TennisBetfairVolumeTests(unittest.TestCase):
     def test_rejects_negative_or_non_numeric_runner_volume(self, urlopen):
         invalid = event(volume_a=-1)
         urlopen.return_value = response_for({"event-1": invalid})
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+
+    @patch("urllib.request.urlopen")
+    def test_refuses_cached_volume_after_cache_expiry(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()})
+        self.assertTrue(self.monitor.refresh())
+        self.monitor._fetched_at_monotonic -= 20
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("cache is stale", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
+    def test_refresh_failure_clears_previous_cache(self, urlopen):
+        urlopen.return_value = response_for({"event-1": event()})
+        self.assertTrue(self.monitor.refresh())
+        urlopen.side_effect = OSError("network down")
+        self.assertFalse(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     def test_alert_section_displays_both_runners_and_sum(self):
