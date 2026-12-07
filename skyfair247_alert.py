@@ -45,7 +45,7 @@ def log_run_timing(stage, started_at=None):
 
 def load_state():
     if not STATE_PATH.exists():
-        return {"schema_version": 2, "sent_event_ids": [], "final_alerted_event_ids": [], "deciding_set_alerted_event_ids": []}
+        return {"schema_version": 2, "sent_event_ids": [], "final_alerted_event_ids": [], "deciding_set_alerted_event_ids": [], "active_deciding_messages": {}}
     data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     if data.get("schema_version") not in (1, 2):
         raise RuntimeError("Resource A alert state is invalid; refusing duplicate-risk notifications.")
@@ -53,6 +53,9 @@ def load_state():
         if not isinstance(data.get(key, []), list):
             raise RuntimeError(f"Invalid alert state field: {key}")
         data.setdefault(key, [])
+    data.setdefault("active_deciding_messages", {})
+    if not isinstance(data["active_deciding_messages"], dict):
+        raise RuntimeError("Invalid alert state field: active_deciding_messages")
     data["schema_version"] = 2
     return data
 
@@ -87,8 +90,9 @@ def telegram_send(message, retries=3, base_delay=1):
                     "Telegram rejected the alert: "
                     + str(result.get("description", "unknown API error"))
                 )
-            print("TELEGRAM_API_ACCEPTED", result.get("result", {}).get("message_id", "unknown"))
-            return True
+            message_id = result.get("result", {}).get("message_id")
+            print("TELEGRAM_API_ACCEPTED", message_id if message_id is not None else "unknown")
+            return message_id
         except urllib.error.HTTPError as exc:
             try:
                 error_data = json.loads(exc.read().decode("utf-8"))
@@ -112,6 +116,115 @@ def telegram_send(message, retries=3, base_delay=1):
                 f"Telegram connection/response failed ({exc}); delivery outcome is uncertain. "
                 "Marked locally to prevent a duplicate resend."
             ) from exc
+
+def telegram_edit(message_id, message, retries=2):
+    """Edit the existing Telegram alert; never create a second notification."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID GitHub secret.")
+    url = f"https://api.telegram.org/bot{token}/editMessageText"
+    body = json.dumps({
+        "chat_id": chat_id, "message_id": int(message_id), "text": message,
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    for attempt in range(retries + 1):
+        request = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.load(response)
+            if result.get("ok"):
+                print("TELEGRAM_MESSAGE_EDITED", message_id)
+                return True
+            description = str(result.get("description", "unknown Telegram API error"))
+            if "message is not modified" in description.lower():
+                return True
+            raise RuntimeError(f"Telegram message edit rejected: {description}")
+        except urllib.error.HTTPError as exc:
+            try:
+                error_data = json.loads(exc.read().decode("utf-8"))
+                detail = error_data.get("description", f"HTTP {exc.code}")
+                retry_after = error_data.get("parameters", {}).get("retry_after")
+            except Exception:
+                detail, retry_after = f"HTTP {exc.code}", None
+            if exc.code == 429 and attempt < retries:
+                time.sleep(min(max(int(retry_after or 1), 1), 60))
+                continue
+            raise RuntimeError(f"Telegram message edit failed: {detail}") from exc
+    return False
+
+
+def _volume_for_source(source, volume_monitor):
+    if volume_monitor is None:
+        return None, "BETFAIR_ODDS_API_KEY secret is not configured"
+    try:
+        snapshot = volume_monitor.snapshot_for_match(
+            source.player1, source.player2, source.tournament_name
+        )
+        reason = "" if snapshot is not None else (
+            volume_monitor.last_error or "no unique, verified live Match Odds market"
+        )
+        return snapshot, reason
+    except Exception as exc:
+        print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+        return None, f"volume lookup failed: {type(exc).__name__}"
+
+
+def _compose_alert_message(source, volume_monitor, status_label="DECIDING SET STARTED"):
+    snapshot, reason = _volume_for_source(source, volume_monitor)
+    sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
+    score_text = source.raw_score or (
+        ", ".join(source.set_scores) if source.set_scores else "not supplied"
+    )
+    volume_text = format_volume_snapshot(snapshot, reason=reason)
+    return (
+        f"🎾 {status_label}\n"
+        f"{source.player1} vs {source.player2}\n"
+        f"Sets: {sets_text}\nLive score: {score_text}\n"
+        f"Tournament: {source.tournament_name}\n\n"
+        f"{volume_text}"
+    )
+
+
+def _update_active_messages(board, state, volume_monitor, *, now=None):
+    """Edit the original deciding-set message every 120s until explicit finish."""
+    now = time.time() if now is None else float(now)
+    active = state.setdefault("active_deciding_messages", {})
+    by_key = {match.event_key: match for match in board}
+    changed = False
+    for event_key, record in list(active.items()):
+        if not isinstance(record, dict) or not record.get("message_id"):
+            continue
+        source = by_key.get(event_key)
+        if source is not None and source.status == "finished":
+            message = _compose_alert_message(source, volume_monitor, "MATCH FINISHED")
+            try:
+                telegram_edit(record["message_id"], message)
+            except Exception as exc:
+                print("TELEGRAM_FINAL_EDIT_FAILED", event_key, repr(exc))
+                continue
+            del active[event_key]
+            print("TELEGRAM_MATCH_UPDATE_STOPPED", event_key)
+            changed = True
+            continue
+        if now < float(record.get("next_update_epoch", 0)):
+            continue
+        # A missing event is not proof of completion; retain its active state.
+        if source is None:
+            continue
+        message = _compose_alert_message(source, volume_monitor, "DECIDING SET LIVE")
+        try:
+            telegram_edit(record["message_id"], message)
+        except Exception as exc:
+            print("TELEGRAM_PERIODIC_EDIT_FAILED", event_key, repr(exc))
+            continue
+        record["next_update_epoch"] = now + 120
+        record["last_update_epoch"] = now
+        changed = True
+    return changed
+
 
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
@@ -334,10 +447,10 @@ def diagnose_live_feed(board):
 
 
 def scan_once(dry_run=False, volume_monitor=None):
-    # Skyfair247 remains the sole deciding-set trigger. Betfair contributes
-    # only a separately sourced volume snapshot to the same Telegram message.
+    # Skyfair247 remains the sole deciding-set trigger.
     board, state = fetch_live_board(), load_state()
     diagnose_live_feed(board)
+    active_changed = _update_active_messages(board, state, volume_monitor)
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
     eligible = [
         source for source in board
@@ -347,36 +460,12 @@ def scan_once(dry_run=False, volume_monitor=None):
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
     for source in eligible:
-        sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
-        score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
-        volume_snapshot = None
-        volume_reason = ""
-        if volume_monitor is not None:
-            try:
-                volume_snapshot = volume_monitor.snapshot_for_match(
-                    source.player1, source.player2, source.tournament_name
-                )
-                if volume_snapshot is None:
-                    volume_reason = volume_monitor.last_error or (
-                        "no unique, verified OPEN live Match Odds market for this match"
-                    )
-            except Exception as exc:
-                volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
-        else:
-            volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
-
-        volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
-        message = ("🎾 DECIDING SET STARTED\n"
-                   f"{source.player1} vs {source.player2}\n"
-                   f"Sets: {sets_text}\nLive score: {score_text}\n"
-                   f"Tournament: {source.tournament_name}\n\n"
-                   f"{volume_text}")
+        message = _compose_alert_message(source, volume_monitor)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
         try:
-            telegram_send(message)
+            message_id = telegram_send(message)
         except TelegramDeliveryUnknown as exc:
             alerted.add(source.event_key)
             state["deciding_set_alerted_event_ids"] = sorted(alerted)
@@ -389,9 +478,21 @@ def scan_once(dry_run=False, volume_monitor=None):
             continue
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
+        if message_id is not None:
+            state.setdefault("active_deciding_messages", {})[source.event_key] = {
+                "message_id": int(message_id),
+                "player1": source.player1,
+                "player2": source.player2,
+                "tournament": source.tournament_name,
+                "started_at_utc": utc_now(),
+                "last_update_epoch": time.time(),
+                "next_update_epoch": time.time() + 120,
+            }
+            active_changed = True
+        print("TELEGRAM_SENT_DECIDING_SET", source.event_key, "MESSAGE_ID", message_id)
+    if eligible or active_changed:
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        print("TELEGRAM_SENT_DECIDING_SET", source.event_key)
     return len(eligible)
 
 
