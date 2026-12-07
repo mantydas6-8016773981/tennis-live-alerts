@@ -16,7 +16,6 @@ Federico Zeballos | Mateus Alves
 Gray Voelzke | Nicolas Hollender
 Juan Pablo Ficovich | Brandon Perez
 Lucas Andrade Da Silva | Agustin Eduardo Cuellar
-Matteo Covato | Andrey Chepelev
 Ryan Dickerson | Franco Agamenone
 Samuel Heredia | Juan Sebastian Osorio
 Tomas Farjat | Adhithya Ganesan
@@ -53,7 +52,6 @@ Yaroslav Demin | Josip Simundza
 === Rio de Janeiro Challenger 2026 ===
 Carlos Eduardo Lino | Nicolas Kicker
 Federico Agustin Gomez | Thiago Cigarran
-Fermin Tenti | Federico Aguilar Cardoz
 Javier Barranco Cosano | Joaquin Aguilar Cardozo
 Lorenzo Joaquin Rodrigu | Federico Coria
 Nicolas Zanellato | Maxime Janvier

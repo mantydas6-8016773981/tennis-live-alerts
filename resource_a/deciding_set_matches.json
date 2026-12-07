@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a32f9807a0dd407c969d264cf47f9b80cb3bbd59b7cf5cdd751264d2ae39e3d6",
-  "match_count": 65,
+  "master_sha256": "47ac6eb1c14153b923d66ab5e3d9d77cd3f34e4cb96f8ff4a3c57ffa0d3825fc",
+  "match_count": 63,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -25,7 +25,6 @@
       "match_ids": [
         "012dc87ba95f388b2fa00c7c97127f0983c2b3f54b28ab0dbfc725940e4cc26f",
         "01b8a0362f71bdcb10293a9f6eb1ad99e635781dca0d2d2f6bd37561bfc2c0cc",
-        "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
         "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
         "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
@@ -80,7 +79,6 @@
         "aea0bc3596e2c383bfccacaec4a58fc4fda84c017c8f0134c3d594367f5caf15",
         "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
         "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
-        "cc0ad3318e9c15e58158e422868bd6b791b9dd89fe87526913073870333b94bc",
         "d6335976c5c85a634db7cde031744a37e567726eadc5acaba42ed2d17bd89d5c",
         "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730"
       ]
@@ -750,51 +748,6 @@
         "player_names": [
           "Lucas Andrade Da Silva",
           "Agustin Eduardo Cuellar"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "021afe906640f6df478904a5a03d82b98bde316cf5b1b7e65e9ce1f1744d28c2",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Matteo Covato",
-      "player2": "Andrey Chepelev",
-      "identity_key": [
-        "andrey chepelev",
-        "matteo covato"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Matteo Covato",
-          "Andrey Chepelev"
         ],
         "require_unique_match": true
       },
@@ -2145,51 +2098,6 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Thiago Cigarran"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "cc0ad3318e9c15e58158e422868bd6b791b9dd89fe87526913073870333b94bc",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Fermin Tenti",
-      "player2": "Federico Aguilar Cardoz",
-      "identity_key": [
-        "federico aguilar cardoz",
-        "fermin tenti"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Fermin Tenti",
-          "Federico Aguilar Cardoz"
         ],
         "require_unique_match": true
       },

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-07T21:51:59.209148+00:00",
+  "updated_at_utc": "2026-12-07T22:56:10.723426+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -942,6 +942,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Matteo Covato",
+      "player2": "Andrey Chepelev",
+      "identity_key": [
+        "andrey chepelev",
+        "matteo covato"
+      ],
+      "first_quarantined_utc": "2026-12-07T22:56:10.723426+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-07T22:56:10.723426+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Nicolas Jarry",
       "player2": "Lorenzo Claverie",
       "identity_key": [
@@ -1652,6 +1665,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Fermin Tenti",
+      "player2": "Federico Aguilar Cardoz",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "fermin tenti"
+      ],
+      "first_quarantined_utc": "2026-12-07T22:56:10.723426+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-07T22:56:10.723426+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
