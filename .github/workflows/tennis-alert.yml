@@ -34,7 +34,7 @@ jobs:
           run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
           echo "GITHUB_RUN_CREATED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("created_at",""))')" >> "$GITHUB_ENV"
           echo "GITHUB_RUN_STARTED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("run_started_at",""))')" >> "$GITHUB_ENV"
-      - name: Install Betfair WebSocket client
+      - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Test live-feed and Betfair volume rules
         run: |
