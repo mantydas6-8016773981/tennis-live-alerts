@@ -111,26 +111,38 @@ class OddsApiTennisVolumeMonitor:
             events = self._fetch_live_events()
             snapshots: dict[tuple[str, str, str], dict[str, Any]] = {}
             scanned = 0
+            orderbook_errors = 0
+            skipped_events = 0
+            unmatched_markets = 0
             for event in events:
                 event_id = str(event.get("event_id") or "").strip()
                 player_a = str(event.get("home_team") or "").strip()
                 player_b = str(event.get("away_team") or "").strip()
                 tournament = str(event.get("league") or event.get("tournament") or "").strip()
                 if not event_id or not player_a or not player_b or not tournament:
+                    skipped_events += 1
                     continue
-                # Store raw exact event identity. Matching is repeated against the
-                # Skyfair trigger names and tournament in snapshot_for_match().
-                orderbook = self._orderbook_for_event(event_id)
+                # A single unavailable event must not invalidate all other matches.
+                try:
+                    orderbook = self._orderbook_for_event(event_id)
+                except Exception as exc:
+                    orderbook_errors += 1
+                    print("ODDS_API_NET_ORDERBOOK_FETCH_FAILED", event_id, type(exc).__name__, str(exc)[:180])
+                    continue
                 scanned += 1
                 as_of = orderbook.get("as_of_ts_ms")
                 ttl = orderbook.get("ttl_seconds")
                 if not isinstance(as_of, (int, float)) or isinstance(as_of, bool):
+                    unmatched_markets += 1
                     continue
                 age_seconds = max(0.0, (time.time() * 1000 - float(as_of)) / 1000)
-                if age_seconds > min(MAX_CACHE_AGE_SECONDS, float(ttl) if _valid_money(ttl) and ttl > 0 else MAX_CACHE_AGE_SECONDS):
+                ttl_limit = float(ttl) if _valid_money(ttl) and ttl > 0 else MAX_CACHE_AGE_SECONDS
+                if age_seconds > min(MAX_CACHE_AGE_SECONDS, ttl_limit):
+                    unmatched_markets += 1
                     continue
                 items = orderbook.get("items")
                 if not isinstance(items, list):
+                    unmatched_markets += 1
                     continue
                 markets = [
                     item for item in items
@@ -143,10 +155,12 @@ class OddsApiTennisVolumeMonitor:
                     and str(item.get("status") or "").casefold() == "open"
                 ]
                 if len(markets) != 1:
+                    unmatched_markets += 1
                     continue
                 market = markets[0]
                 selections = market.get("selections")
                 if not isinstance(selections, list) or len(selections) != 2:
+                    unmatched_markets += 1
                     continue
                 totals: dict[str, float] = {}
                 valid = True
@@ -161,6 +175,7 @@ class OddsApiTennisVolumeMonitor:
                         break
                     totals[name] = volume
                 if not valid or set(totals) != {_norm(player_a), _norm(player_b)}:
+                    unmatched_markets += 1
                     continue
                 key = (event_id, _norm(player_a), _norm(player_b))
                 snapshots[key] = {
@@ -176,18 +191,21 @@ class OddsApiTennisVolumeMonitor:
                     "provider": "Odds-API.net Betfair exchange traded_volume_by_price",
                     "as_of_ts_ms": as_of,
                 }
+            meta = {"live_event_count": len(events), "orderbooks_scanned": scanned,
+                    "orderbook_error_count": orderbook_errors, "skipped_event_count": skipped_events,
+                    "unmatched_or_stale_count": unmatched_markets, "matched_market_count": len(snapshots)}
             with self._lock:
                 self._snapshots = snapshots
                 self._fetched_at = time.monotonic()
-                self._last_error = ""
-                self._last_meta = {"live_event_count": len(events), "orderbooks_scanned": scanned,
-                                   "matched_market_count": len(snapshots)}
+                self._last_error = "" if snapshots else "No fresh, exact Betfair Match Odds runner-volume markets were parsed."
+                self._last_meta = meta
+            print("ODDS_API_NET_VOLUME_REFRESH", json.dumps(meta, sort_keys=True))
             return True
         except Exception as exc:
             with self._lock:
-                self._snapshots = {}
-                self._fetched_at = 0.0
                 self._last_error = str(exc)
+                self._last_meta = {"refresh_error": type(exc).__name__}
+            print("ODDS_API_NET_VOLUME_REFRESH_FAILED", type(exc).__name__, str(exc)[:180])
             return False
 
     def start(self, *, interval_seconds: float = 110.0) -> None:
