@@ -75,6 +75,35 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
     @patch("urllib.request.urlopen")
+    def test_matches_abbreviated_provider_names_for_xilas_match(self, urlopen):
+        target = event(
+            team1="Io Xilas",
+            team2="J Martin Manzano",
+            tournament="Monastir Challenger 2026",
+            market_id="1.266524897",
+            volume_a=106493.29,
+            volume_b=188252.86,
+        )
+        urlopen.return_value = response(board_payload({"36405285": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match(
+            "Ioannis Xilas", "Juan Cruz Martin Manzan", "Monastir Challenger 2026"
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 106493.29)
+        self.assertEqual(snap["player_b_volume"], 188252.86)
+        self.assertEqual(snap["total_match_volume"], 294746.15)
+
+    @patch("urllib.request.urlopen")
+    def test_abbreviated_name_matching_still_rejects_surname_only_match(self, urlopen):
+        target = event(team1="Unknown Xilas", team2="J Martin Manzano")
+        urlopen.return_value = response(board_payload({"event-1": target}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match(
+            "Ioannis Xilas", "Juan Cruz Martin Manzan", "ATP Test"
+        ))
+
+    @patch("urllib.request.urlopen")
     def test_maps_player_volumes_when_provider_runner_order_is_reversed(self, urlopen):
         urlopen.return_value = response(board_payload({
             "event-1": event(team1="Player Two", team2="Player One", volume_a=98.25, volume_b=125.50)
