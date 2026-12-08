@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "876521a114e9ed1caf3db67e479ebd0aa7b59fb0c48e153e24f1db16e55e2a7f",
-  "match_count": 23,
+  "master_sha256": "0522b3a0bdf7877d968b6722d0ea1691110ae1b84f022f0fa7bf11ba5ead8859",
+  "match_count": 17,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
-        "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717"
       ]
     },
@@ -18,11 +17,8 @@
         "012dc87ba95f388b2fa00c7c97127f0983c2b3f54b28ab0dbfc725940e4cc26f",
         "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
-        "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
         "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
-        "9c2dad124898d9d04d07d93474299eba785d2fca1eba35e89648c605394c9920",
-        "cd75650a91c4e4a0b64d6072a520355ea9a47a1c35956f7075a94e4147e54a00",
-        "e866c3bef618b658fca77c1143e70291e1758263a964859febed25b7b85f4cb3"
+        "9c2dad124898d9d04d07d93474299eba785d2fca1eba35e89648c605394c9920"
       ]
     },
     {
@@ -42,50 +38,12 @@
         "17b383d1366da6038e7bae40afddb1004669d97de020d92d1ba994a66b4f07d3",
         "56486219b945f717c4ab6904c0a9e0e1ed7fca37726fae31d76a9018e9ab1099",
         "5e5cd61087806cb51f384e161ba19608eee09b58f51f5f1cffaa24716aa23c53",
-        "64ea701c377bc8a52253643d28f8e20c4b08b9dc37536e4d2c49ed2bba4a7a01",
         "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
         "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730"
-      ]
-    },
-    {
-      "tournament_name": "Trnava Challenger 2026",
-      "match_ids": [
-        "9209ea9d689cacfe4af3675372a6ea5ab4a072262a38f86506e95cb4c0d84679"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Oskar Brostrøm Poulsen",
-      "competitor_b": "Daniel De Jonge",
-      "identity_key": [
-        "daniel de jonge",
-        "oskar brostrm poulsen"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Oskar Brostrøm Poulsen",
-          "Daniel De Jonge"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -149,37 +107,6 @@
       }
     },
     {
-      "match_id": "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Federico Zeballos",
-      "competitor_b": "Mateus Alves",
-      "identity_key": [
-        "federico zeballos",
-        "mateus alves"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Zeballos",
-          "Mateus Alves"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -211,37 +138,6 @@
       }
     },
     {
-      "match_id": "e866c3bef618b658fca77c1143e70291e1758263a964859febed25b7b85f4cb3",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Juan Pablo Ficovich",
-      "competitor_b": "Brandon Perez",
-      "identity_key": [
-        "brandon perez",
-        "juan pablo ficovich"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Juan Pablo Ficovich",
-          "Brandon Perez"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "012dc87ba95f388b2fa00c7c97127f0983c2b3f54b28ab0dbfc725940e4cc26f",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -259,37 +155,6 @@
         "competitor_names": [
           "Ryan Dickerson",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "cd75650a91c4e4a0b64d6072a520355ea9a47a1c35956f7075a94e4147e54a00",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Tomas Farjat",
-      "competitor_b": "Adhithya Ganesan",
-      "identity_key": [
-        "adhithya ganesan",
-        "tomas farjat"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Tomas Farjat",
-          "Adhithya Ganesan"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -614,37 +479,6 @@
       }
     },
     {
-      "match_id": "64ea701c377bc8a52253643d28f8e20c4b08b9dc37536e4d2c49ed2bba4a7a01",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Joao Victor Couto Loure",
-      "competitor_b": "Eduardo Ribeiro",
-      "identity_key": [
-        "eduardo ribeiro",
-        "joao victor couto loure"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Joao Victor Couto Loure",
-          "Eduardo Ribeiro"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -724,37 +558,6 @@
         "competitor_names": [
           "Vladyslav Orlov",
           "Franco Ribero"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "9209ea9d689cacfe4af3675372a6ea5ab4a072262a38f86506e95cb4c0d84679",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Andrej Martin",
-      "competitor_b": "Aidan Mchugh",
-      "identity_key": [
-        "aidan mchugh",
-        "andrej martin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Andrej Martin",
-          "Aidan Mchugh"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

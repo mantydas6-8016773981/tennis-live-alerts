@@ -1,14 +1,10 @@
 === Copenhagen Challenger 2026 ===
-Oskar Brostrøm Poulsen | Daniel De Jonge
 Yanaki Milev | August Holmgren
 
 === La Paz Challenger 2026 ===
 Alex Hernandez | Luciano Emanuel Ambrogi
-Federico Zeballos | Mateus Alves
 Gray Voelzke | Nicolas Hollender
-Juan Pablo Ficovich | Brandon Perez
 Ryan Dickerson | Franco Agamenone
-Tomas Farjat | Adhithya Ganesan
 Valerio Aboian | Murkel Dellien
 Victor Bini | Stefan Horia Haita
 
@@ -23,10 +19,6 @@ Yannik Kelm | Roberto Carballes Baena
 Alvaro Guillen Meza | Victor Hugo Remondy Pag
 Javier Barranco Cosano | Joaquin Aguilar Cardozo
 Joao Cunha Cunha | Joao Vitor Goncalves Ce
-Joao Victor Couto Loure | Eduardo Ribeiro
 Lorenzo Gagliardo | Tomas Martinez
 Oriol Roca Batalla | Daniel Dutra da Silva
 Vladyslav Orlov | Franco Ribero
-
-=== Trnava Challenger 2026 ===
-Andrej Martin | Aidan Mchugh
