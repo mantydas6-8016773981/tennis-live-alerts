@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "3c299807e5bbab3d6ccdd0ec96b6956d34eab7fb478d1b574e253c835c4234cb",
-  "match_count": 57,
+  "master_sha256": "3b210ead988752e2176d9edbd1c6a175adc2fe9f5b209e507fdfb2dabacebf74",
+  "match_count": 55,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -12,7 +12,6 @@
         "0681850711695d4f996ec01c3a92cb1d407fdd007bb4504bb54caad4681e2004",
         "2d261c754119983a33163540f0af2c2f588e76b76cb416850d13a04858c82e56",
         "3cdf6e57dcd39c79981b6b3f74207762ea7fac238b8e00494ea9a3774883a685",
-        "6769607026c4111398c92f9a372d7320322c0788820fab1bfdc03a2ea7967be7",
         "74d88d56ec2cc3d67202e773aed11339a120eac896fd2516adcab0bc7f4d8b30",
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
         "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5",
@@ -56,8 +55,7 @@
       "match_ids": [
         "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566",
         "9047bd827cc93d3768c72654f11592ae9a44556d868ca8f38478f2ea3cf82538",
-        "98092d056816a0715779688980362ce06c78e3b16785d1e7ee26f0bbd054ef3a",
-        "ad7db82e252e81119ef10f3df0fea4849e93129f9ab40d0bfd7510e3c6ebbc32"
+        "98092d056816a0715779688980362ce06c78e3b16785d1e7ee26f0bbd054ef3a"
       ]
     },
     {
@@ -143,37 +141,6 @@
         "competitor_names": [
           "Buvaysar Gadamauri",
           "Geoffrey Blancaneaux"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "6769607026c4111398c92f9a372d7320322c0788820fab1bfdc03a2ea7967be7",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Federico Arnaboldi",
-      "competitor_b": "Kenta   Miyoshi",
-      "identity_key": [
-        "federico arnaboldi",
-        "kenta miyoshi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Arnaboldi",
-          "Kenta   Miyoshi"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1104,37 +1071,6 @@
         "competitor_names": [
           "Naoya Honda",
           "Koki Matsuda"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "ad7db82e252e81119ef10f3df0fea4849e93129f9ab40d0bfd7510e3c6ebbc32",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "S D Prajwal Dev",
-      "competitor_b": "Jie Cui",
-      "identity_key": [
-        "jie cui",
-        "s d prajwal dev"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "S D Prajwal Dev",
-          "Jie Cui"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

@@ -1,7 +1,6 @@
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Mert Alkaya
 Buvaysar Gadamauri | Geoffrey Blancaneaux
-Federico Arnaboldi | Kenta   Miyoshi
 Iván Marrero Curbelo | Jonas Forejtek
 Jacopo Vasami | Filip Pieczonka
 Michael Geerts | Johannus Monday
@@ -38,7 +37,6 @@ Yannik Kelm | Roberto Carballes Baena
 === Nonthaburi Challenger 2026 ===
 Kasidit Samrej | Luca Castelnuovo
 Naoya Honda | Koki Matsuda
-S D Prajwal Dev | Jie Cui
 Tai Leonard Sach | Casey Hoole
 
 === Rio de Janeiro Challenger 2026 ===
