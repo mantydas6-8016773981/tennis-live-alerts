@@ -221,9 +221,10 @@ class OddsApiTennisVolumeMonitor:
         self._thread.start()
 
     def _refresh_loop(self, interval_seconds: float) -> None:
-        while not self._stop_event.is_set():
+        # refresh() is called synchronously once during startup; wait here so
+        # the worker does not immediately duplicate that initial API request.
+        while not self._stop_event.wait(interval_seconds):
             self.refresh()
-            self._stop_event.wait(interval_seconds)
 
     def stop(self) -> None:
         self._stop_event.set()
