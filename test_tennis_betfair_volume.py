@@ -160,8 +160,8 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "captured_at": "2026-12-07T12:00:00+00:00",
         }
         text = format_volume_snapshot(snapshot)
-        self.assertIn("Player One Matched: £125.50", text)
-        self.assertIn("Player Two Matched: £98.25", text)
+        self.assertIn("Player One Volume: £125.50", text)
+        self.assertIn("Player Two Volume: £98.25", text)
         self.assertIn("TOTAL MARKET VOLUME (A + B): £223.75", text)
 
 
