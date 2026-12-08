@@ -99,24 +99,31 @@ class BetfairTennisVolumeMonitor:
 
     def _fetch_live_tennis_board(self) -> dict[str, Any]:
         query = urllib.parse.urlencode({"feed": "live", "sports": "tennis"})
-        request = urllib.request.Request(
-            f"{LIVEMAP_URL}?{query}",
-            headers={
-                "x-portal-apikey": self.api_key,
-                "Accept": "application/json",
-            },
-            method="GET",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            # Do not include request headers or the API key in diagnostics.
-            raise RuntimeError(f"Betfair REST returned HTTP {exc.code}.") from exc
-        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-            raise RuntimeError(
-                f"Betfair REST request failed: {type(exc).__name__}."
-            ) from exc
+        payload = None
+        last_error = None
+        # The provider documents both header aliases; use the same fallback as
+        # the workflow entitlement probe, without ever logging the secret.
+        for auth_header in ("x-portal-apikey", "x-api-key"):
+            request = urllib.request.Request(
+                f"{LIVEMAP_URL}?{query}",
+                headers={auth_header: self.api_key, "Accept": "application/json"},
+                method="GET",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                last_error = f"Betfair REST returned HTTP {exc.code} using {auth_header}."
+                # Try the alternate documented header only for auth/entitlement failures.
+                if exc.code not in (401, 403):
+                    raise RuntimeError(last_error) from exc
+            except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+                raise RuntimeError(
+                    f"Betfair REST request failed: {type(exc).__name__}."
+                ) from exc
+        if payload is None:
+            raise RuntimeError(last_error or "Betfair REST authentication failed.")
 
         if not isinstance(payload, dict):
             raise RuntimeError("Betfair REST returned an invalid response.")
@@ -138,8 +145,6 @@ class BetfairTennisVolumeMonitor:
             raise RuntimeError("Betfair response did not provide valid age_ms freshness.")
         if age_ms < 0:
             raise RuntimeError("Betfair response reported an invalid negative age_ms.")
-        # age_ms is time since the last market change, not board-snapshot age.
-        # A quiet market can legitimately have a high age_ms while meta.stale is false.
         live_map = payload.get("liveMap")
         if not isinstance(live_map, dict):
             raise RuntimeError("Betfair REST response did not contain a liveMap.")
@@ -165,100 +170,31 @@ class BetfairTennisVolumeMonitor:
     def snapshot_for_match(
         self, player_a: str, player_b: str, tournament: str
     ) -> dict[str, Any] | None:
-        """Return exactly one verified market from a recent cached board, or None."""
+        """Refuse to label aggregate runner totals as directional BACK/LAY volume.
+
+        This provider exposes totalMatched per runner, not matched BACK and
+        matched LAY separately. Available-to-back/lay sizes are resting liquidity,
+        not executed volume, so they cannot be substituted for the requested formula.
+        """
         with self._lock:
-            live_map = self._live_map
-            fetched_at = self._fetched_at_monotonic
-            last_meta = dict(self._last_meta)
-            if live_map is None:
-                self._last_error = self._last_error or "Betfair tennis board has not been loaded yet"
+            if self._live_map is None:
+                self._last_error = self._last_error or "Betfair tennis board has not been loaded"
                 return None
-            cache_age = time.monotonic() - fetched_at
+            cache_age = time.monotonic() - self._fetched_at_monotonic
             if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
                 self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
                 return None
-        try:
-            matches: list[dict[str, Any]] = []
-            for event_id, event in live_map.items():
-                if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
-                    continue
-                event_tournament = event.get("tournament") or ""
-                if not same_tournament(tournament, event_tournament):
-                    continue
-                team1, team2 = event.get("team1"), event.get("team2")
-                direct = names_compatible(player_a, team1) and names_compatible(player_b, team2)
-                reverse = names_compatible(player_a, team2) and names_compatible(player_b, team1)
-                if not (direct or reverse):
-                    continue
-
-                grouped: dict[str, list[dict[str, Any]]] = {}
-                for row in event.get("markets") or []:
-                    if (
-                        isinstance(row, dict)
-                        and row.get("marketType") == "MATCH_ODDS"
-                        and _zero_handicap(row.get("handicap", 0))
-                    ):
-                        grouped.setdefault(str(row.get("marketId")), []).append(row)
-
-                for market_id, rows in grouped.items():
-                    # A tennis Match Odds market must contain exactly these two runners.
-                    if len(rows) != 2:
-                        continue
-                    mapped: dict[str, dict[str, Any]] = {}
-                    for row in rows:
-                        runner_name = str(row.get("runner") or "")
-                        if names_compatible(player_a, runner_name):
-                            runner_key = "a"
-                        elif names_compatible(player_b, runner_name):
-                            runner_key = "b"
-                        else:
-                            mapped = {}
-                            break
-                        if runner_key in mapped:
-                            mapped = {}
-                            break
-                        mapped[runner_key] = row
-                    if set(mapped) != {"a", "b"}:
-                        continue
-
-                    volume_a = mapped["a"].get("matched")
-                    volume_b = mapped["b"].get("matched")
-                    if not (_valid_money(volume_a) and _valid_money(volume_b)):
-                        continue
-                    matches.append({
-                        "player_a": player_a,
-                        "player_b": player_b,
-                        "volume_a": float(volume_a),
-                        "volume_b": float(volume_b),
-                        # Keep the same A + B calculation used by the cricket alerts.
-                        "total_market_volume": float(volume_a) + float(volume_b),
-                        "currency": "GBP",
-                        "market_id": market_id,
-                        "event_id": str(event_id),
-                        "tournament": str(event_tournament),
-                        "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                        "source_received_at": last_meta.get("receivedAt"),
-                        "source_age_ms": last_meta.get("age_ms"),
-                    })
-
-            if len(matches) != 1:
-                reason = (
-                    "no verified live Match Odds market matched this player pair and tournament"
-                    if not matches
-                    else "multiple Betfair markets matched; refusing an ambiguous volume snapshot"
-                )
-                self._last_error = reason
-                return None
-            return matches[0]
-        except Exception as exc:
-            self._last_error = str(exc)
-            return None
+        self._last_error = (
+            "Exact BACK/LAY matched split unavailable: provider supplies only "
+            "aggregate totalMatched per runner, not directional matched BACK and LAY"
+        )
+        return None
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
     if snapshot is None:
-        detail = reason or "no unique, fresh Betfair live Match Odds market"
-        return f"BETFAIR VOLUME SNAPSHOT: UNAVAILABLE ({detail})"
+        detail = reason or "exact directional BACK/LAY matched volume is not supplied by the data source"
+        return f"EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE ({detail})"
     a, b = snapshot["player_a"], snapshot["player_b"]
     va, vb = snapshot["volume_a"], snapshot["volume_b"]
     total = snapshot["total_market_volume"]
