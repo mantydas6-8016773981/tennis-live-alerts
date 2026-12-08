@@ -35,7 +35,17 @@ def _valid_money(value: Any) -> bool:
 
 
 def _sum_traded_prices(selection: dict[str, Any]) -> float | None:
-    """Sum the exchange-published traded size by price for one selection."""
+    """Read one runner's published cumulative matched volume.
+
+    Odds-API.net may return the runner aggregate as totalMatched, or the
+    equivalent traded-volume-by-price ladder. Prefer the aggregate when
+    present; never substitute available BACK/LAY liquidity.
+    """
+    for key in ("totalMatched", "total_matched", "total_matched_volume", "matched_volume"):
+        if key in selection:
+            value = selection.get(key)
+            return float(value) if _valid_money(value) else None
+
     rows = selection.get("traded_volume_by_price")
     if not isinstance(rows, list) or not rows:
         return None
