@@ -69,10 +69,14 @@ jobs:
                   if not isinstance(detail, dict):
                       detail = {}
                   print(f"{label}_HTTP_STATUS={exc.code}")
-                  for field in ("error", "message", "required_capability", "current_tier", "request_id"):
+                  fields_printed = False
+                  for field in ("error", "code", "detail", "message", "required_capability", "current_tier", "request_id"):
                       value = detail.get(field)
                       if value is not None:
                           print(f"{label}_{field.upper()}={str(value)[:220]}")
+                          fields_printed = True
+                  if not fields_printed and raw:
+                      print(f"{label}_SAFE_ERROR_BODY={raw.replace(key, '[REDACTED]')[:240]}")
                   return None
               except Exception as exc:
                   print(f"{label}_ERROR={type(exc).__name__}")
