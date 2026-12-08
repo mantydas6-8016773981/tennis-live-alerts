@@ -200,8 +200,8 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "total_match_volume": 223.75, "currency": "GBP",
             "captured_at": "2026-12-09T00:00:00+00:00",
         })
-        self.assertIn("PLAYER A VOLUME (Player One): £125.50", message)
-        self.assertIn("PLAYER B VOLUME (Player Two): £98.25", message)
+        self.assertIn("Player One\n£125.50", message)
+        self.assertIn("Player Two\n£98.25", message)
         self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
 
     def test_unavailable_message_never_invents_amounts(self):
