@@ -82,7 +82,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
             ):
                 scan_once(volume_monitor=VolumeStub())
                 message = send.call_args.args[0]
-                self.assertIn("EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE", message)
+                self.assertIn("BETFAIR PLAYER VOLUMES: UNAVAILABLE", message)
                 self.assertNotIn("Player One Volume:", message)
                 self.assertNotIn("Player Two Volume:", message)
 
@@ -125,7 +125,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 scan_once(volume_monitor=VolumeStub())
                 edit.assert_called_once()
                 self.assertEqual(edit.call_args.args[0], 777)
-                self.assertIn("EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE", edit.call_args.args[1])
+                self.assertIn("BETFAIR PLAYER VOLUMES: UNAVAILABLE", edit.call_args.args[1])
                 saved = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertGreater(saved["active_alerts"]["event-live-update"]["last_update_epoch"], 1)
 
