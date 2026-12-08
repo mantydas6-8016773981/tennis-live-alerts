@@ -5,7 +5,6 @@ Iván Marrero Curbelo | Jonas Forejtek
 Jacopo Vasami | Filip Pieczonka
 Michael Geerts | Johannus Monday
 Oskar Brostrøm Poulsen | Daniel De Jonge
-Rares Teodor Pieleanu | Paul Inchauspe
 William Rejchtman Vinci | Karl Friberg
 Yanaki Milev | August Holmgren
 
@@ -35,9 +34,7 @@ Sergi Perez Contri | John Echeverria
 Yannik Kelm | Roberto Carballes Baena
 
 === Nonthaburi Challenger 2026 ===
-Kasidit Samrej | Luca Castelnuovo
 Naoya Honda | Koki Matsuda
-Tai Leonard Sach | Casey Hoole
 
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Victor Hugo Remondy Pag
@@ -63,4 +60,3 @@ Lukas Pokorny | Benito Sanchez Martinez
 Michal Krajci | Marek Gengel
 Nino Ehrenschneider | Sebastian Gima
 Oskari Paldanius | Jack Loge
-Tomas Lanik | Peter Makk

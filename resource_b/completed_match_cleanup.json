@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "3b210ead988752e2176d9edbd1c6a175adc2fe9f5b209e507fdfb2dabacebf74",
-  "match_count": 55,
+  "master_sha256": "11717887044104452086be7ec5c7dc96d64fa6d29a74a8cf8044bbd44aecdb6b",
+  "match_count": 51,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -11,7 +11,6 @@
         "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
         "0681850711695d4f996ec01c3a92cb1d407fdd007bb4504bb54caad4681e2004",
         "2d261c754119983a33163540f0af2c2f588e76b76cb416850d13a04858c82e56",
-        "3cdf6e57dcd39c79981b6b3f74207762ea7fac238b8e00494ea9a3774883a685",
         "74d88d56ec2cc3d67202e773aed11339a120eac896fd2516adcab0bc7f4d8b30",
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
         "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5",
@@ -53,9 +52,7 @@
     {
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
-        "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566",
-        "9047bd827cc93d3768c72654f11592ae9a44556d868ca8f38478f2ea3cf82538",
-        "98092d056816a0715779688980362ce06c78e3b16785d1e7ee26f0bbd054ef3a"
+        "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566"
       ]
     },
     {
@@ -79,7 +76,6 @@
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
         "19434fd33df7cf665170cae2b93a1c0abb7963f500670b6fdff918758665465d",
-        "3bd3e029e5cce23a6e37086db52d7fa42fe79b7154c1eeb3968d39df1f0f482e",
         "52adb427ceaa96925fb1c826df11bb01e2dbf0320eb1342b2f10dd25dcf0f270",
         "5cc21fee8b61338521ce0d08a1e725dbb32eefbcab72c65b5c018b07834723d6",
         "7f4bf792c603a653faea778fc9b88b8aadee57febebfd2f17908bcfd890621cb",
@@ -265,37 +261,6 @@
         "competitor_names": [
           "Oskar Brostrøm Poulsen",
           "Daniel De Jonge"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "3cdf6e57dcd39c79981b6b3f74207762ea7fac238b8e00494ea9a3774883a685",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Rares Teodor Pieleanu",
-      "competitor_b": "Paul Inchauspe",
-      "identity_key": [
-        "paul inchauspe",
-        "rares teodor pieleanu"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Rares Teodor Pieleanu",
-          "Paul Inchauspe"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1023,37 +988,6 @@
       }
     },
     {
-      "match_id": "98092d056816a0715779688980362ce06c78e3b16785d1e7ee26f0bbd054ef3a",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Kasidit Samrej",
-      "competitor_b": "Luca Castelnuovo",
-      "identity_key": [
-        "kasidit samrej",
-        "luca castelnuovo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Kasidit Samrej",
-          "Luca Castelnuovo"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566",
       "tournament_name": "Nonthaburi Challenger 2026",
       "tournament_group": "Nonthaburi Challenger 2026",
@@ -1071,37 +1005,6 @@
         "competitor_names": [
           "Naoya Honda",
           "Koki Matsuda"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "9047bd827cc93d3768c72654f11592ae9a44556d868ca8f38478f2ea3cf82538",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Tai Leonard Sach",
-      "competitor_b": "Casey Hoole",
-      "identity_key": [
-        "casey hoole",
-        "tai leonard sach"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Tai Leonard Sach",
-          "Casey Hoole"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1753,37 +1656,6 @@
         "competitor_names": [
           "Oskari Paldanius",
           "Jack Loge"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "3bd3e029e5cce23a6e37086db52d7fa42fe79b7154c1eeb3968d39df1f0f482e",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Tomas Lanik",
-      "competitor_b": "Peter Makk",
-      "identity_key": [
-        "peter makk",
-        "tomas lanik"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Tomas Lanik",
-          "Peter Makk"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
