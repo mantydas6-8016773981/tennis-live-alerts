@@ -59,18 +59,19 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 self.assertEqual(scan_once(), 0)
                 send.assert_called_once()
 
-    def test_deciding_set_alert_does_not_mislabel_aggregate_volume(self):
+    def test_deciding_set_alert_displays_native_runner_matched_volumes(self):
         qualifying = self.match("event-with-volume", "(1) 0 - 0 (1)")
 
         class VolumeStub:
             last_error = ""
 
             def snapshot_for_match(self, player_a, player_b, tournament):
-                self.last_error = (
-                    "provider supplies only aggregate totalMatched per runner, "
-                    "not directional matched BACK and LAY"
-                )
-                return None
+                return {
+                    "player_a": player_a, "player_b": player_b,
+                    "player_a_volume": 125.50, "player_b_volume": 98.25,
+                    "total_match_volume": 223.75, "currency": "GBP",
+                    "captured_at": "2026-12-09T00:00:00+00:00",
+                }
 
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "alerted_events.json"
@@ -82,9 +83,10 @@ class FullFeedMonitoringTests(unittest.TestCase):
             ):
                 scan_once(volume_monitor=VolumeStub())
                 message = send.call_args.args[0]
-                self.assertIn("PLAYER VOLUMES: UNAVAILABLE", message)
-                self.assertNotIn("Player One Volume:", message)
-                self.assertNotIn("Player Two Volume:", message)
+                self.assertIn("PLAYER A VOLUME (Player One): £125.50", message)
+                self.assertIn("PLAYER B VOLUME (Player Two): £98.25", message)
+                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
+                self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", message)
 
 
     def test_existing_alert_is_edited_with_latest_volume_after_two_minutes(self):
@@ -107,11 +109,12 @@ class FullFeedMonitoringTests(unittest.TestCase):
             last_error = ""
 
             def snapshot_for_match(self, player_a, player_b, tournament):
-                self.last_error = (
-                    "provider supplies only aggregate totalMatched per runner, "
-                    "not directional matched BACK and LAY"
-                )
-                return None
+                return {
+                    "player_a": player_a, "player_b": player_b,
+                    "player_a_volume": 135.50, "player_b_volume": 102.25,
+                    "total_match_volume": 237.75, "currency": "GBP",
+                    "captured_at": "2026-12-09T00:02:00+00:00",
+                }
 
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "alerted_events.json"
@@ -125,7 +128,9 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 scan_once(volume_monitor=VolumeStub())
                 edit.assert_called_once()
                 self.assertEqual(edit.call_args.args[0], 777)
-                self.assertIn("PLAYER VOLUMES: UNAVAILABLE", edit.call_args.args[1])
+                self.assertIn("PLAYER A VOLUME (Player One): £135.50", edit.call_args.args[1])
+                self.assertIn("PLAYER B VOLUME (Player Two): £102.25", edit.call_args.args[1])
+                self.assertIn("TOTAL MATCH VOLUME: £237.75", edit.call_args.args[1])
                 saved = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertGreater(saved["active_alerts"]["event-live-update"]["last_update_epoch"], 1)
 
