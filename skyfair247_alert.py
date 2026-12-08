@@ -472,8 +472,12 @@ def scan_once(dry_run=False, volume_monitor=None):
         if source is None or not isinstance(message_id, int):
             continue
         finished = source.status == "finished"
-        last_attempt = float(record.get("last_attempt_epoch") or record.get("last_update_epoch") or now)
-        if now - last_attempt < update_seconds:
+        last_update = float(record.get("last_update_epoch") or now)
+        last_attempt_raw = record.get("last_attempt_epoch")
+        if last_attempt_raw is not None:
+            if now - float(last_attempt_raw) < update_seconds:
+                continue
+        elif not finished and now - last_update < update_seconds:
             continue
         message = latest_message(source, finished=finished)
         if dry_run:
