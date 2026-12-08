@@ -88,17 +88,18 @@
     },
     "skyfair247:event:36413904": {
       "message_id": 83,
-      "last_update_epoch": 1796747952.7252417,
+      "last_update_epoch": 1796748326.3047855,
       "finished": false,
       "delivery_unknown": false,
-      "last_attempt_epoch": 1796748077.5472212,
+      "last_attempt_epoch": 1796748326.3047855,
       "last_status": "live"
     },
     "skyfair247:event:36413899": {
       "message_id": 84,
       "last_update_epoch": 1796748085.1342149,
       "finished": false,
-      "delivery_unknown": false
+      "delivery_unknown": false,
+      "last_attempt_epoch": 1796748333.048876
     }
   }
 }
