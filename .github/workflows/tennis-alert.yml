@@ -105,6 +105,7 @@ jobs:
           # Poll for 220 seconds; the successful run chains the next monitor.
           POLL_SECONDS: "220"
           POLL_INTERVAL_SECONDS: "5"
+          VOLUME_UPDATE_SECONDS: "120"
         run: |
           # Every chain cycle monitors the full window before dispatching its successor.
           python skyfair247_alert.py
