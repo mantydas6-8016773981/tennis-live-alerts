@@ -198,7 +198,7 @@ def main() -> int:
 
     print("ORDERBOOK_ERRORS=" + json.dumps(errors[:10], ensure_ascii=True))
     print("TENNIS_MATCH_ODDS_SAMPLES=" + json.dumps(books_found[:10], ensure_ascii=True))
-    valid = [b for b in books_found if b.get("status") == "open" and b.get("in_play") is True
+    valid = [b for b in books_found if str(b.get("status") or "").casefold() == "open" and b.get("in_play") is True
              and b.get("currency") and len(b.get("runners") or []) == 2
              and all(r.get("matched_volume") is not None for r in b["runners"])]
     if valid:
