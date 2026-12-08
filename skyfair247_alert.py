@@ -45,15 +45,18 @@ def log_run_timing(stage, started_at=None):
 
 def load_state():
     if not STATE_PATH.exists():
-        return {"schema_version": 2, "sent_event_ids": [], "final_alerted_event_ids": [], "deciding_set_alerted_event_ids": []}
+        return {"schema_version": 3, "sent_event_ids": [], "final_alerted_event_ids": [], "deciding_set_alerted_event_ids": [], "active_alerts": {}}
     data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
-    if data.get("schema_version") not in (1, 2):
+    if data.get("schema_version") not in (1, 2, 3):
         raise RuntimeError("Resource A alert state is invalid; refusing duplicate-risk notifications.")
     for key in ("sent_event_ids", "final_alerted_event_ids", "deciding_set_alerted_event_ids"):
         if not isinstance(data.get(key, []), list):
             raise RuntimeError(f"Invalid alert state field: {key}")
         data.setdefault(key, [])
-    data["schema_version"] = 2
+    active_alerts = data.setdefault("active_alerts", {})
+    if not isinstance(active_alerts, dict):
+        raise RuntimeError("Invalid alert state field: active_alerts")
+    data["schema_version"] = 3
     return data
 
 
@@ -87,8 +90,9 @@ def telegram_send(message, retries=3, base_delay=1):
                     "Telegram rejected the alert: "
                     + str(result.get("description", "unknown API error"))
                 )
-            print("TELEGRAM_API_ACCEPTED", result.get("result", {}).get("message_id", "unknown"))
-            return True
+            message_id = result.get("result", {}).get("message_id")
+            print("TELEGRAM_API_ACCEPTED", message_id if message_id is not None else "unknown")
+            return message_id if isinstance(message_id, int) else None
         except urllib.error.HTTPError as exc:
             try:
                 error_data = json.loads(exc.read().decode("utf-8"))
@@ -112,6 +116,45 @@ def telegram_send(message, retries=3, base_delay=1):
                 f"Telegram connection/response failed ({exc}); delivery outcome is uncertain. "
                 "Marked locally to prevent a duplicate resend."
             ) from exc
+
+
+def telegram_edit(message_id, message):
+    """Edit the original deciding-set Telegram message with the latest volume."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id or not isinstance(message_id, int):
+        print("TELEGRAM_EDIT_SKIPPED missing credentials or message id")
+        return False
+    url = f"https://api.telegram.org/bot{token}/editMessageText"
+    body = json.dumps({
+        "chat_id": chat_id,
+        "message_id": message_id,
+        "text": message,
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            result = json.load(response)
+        if not result.get("ok"):
+            print("TELEGRAM_EDIT_REJECTED", str(result.get("description", "unknown"))[:200])
+            return False
+        print("TELEGRAM_MESSAGE_EDITED", message_id)
+        return True
+    except urllib.error.HTTPError as exc:
+        try:
+            data = json.loads(exc.read().decode("utf-8"))
+            detail = data.get("description", f"HTTP {exc.code}")
+        except Exception:
+            detail = f"HTTP {exc.code}"
+        print("TELEGRAM_EDIT_HTTP_ERROR", exc.code, str(detail)[:200])
+        return False
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        print("TELEGRAM_EDIT_CONNECTION_ERROR", type(exc).__name__)
+        return False
+
 
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
@@ -335,10 +378,12 @@ def diagnose_live_feed(board):
 
 def scan_once(dry_run=False, volume_monitor=None):
     # Skyfair247 remains the sole deciding-set trigger. Betfair contributes
-    # only a separately sourced volume snapshot to the same Telegram message.
+    # cumulative runner volumes and refreshes the same Telegram message every 2 min.
     board, state = fetch_live_board(), load_state()
     diagnose_live_feed(board)
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
+    active_alerts = state.setdefault("active_alerts", {})
+    board_by_id = {source.event_key: source for source in board}
     eligible = [
         source for source in board
         if is_deciding_set_started(source) and source.event_key not in alerted
@@ -346,7 +391,8 @@ def scan_once(dry_run=False, volume_monitor=None):
     print("RESOURCE_A_MONITORING_MODE FULL_SKYFAIR247_FEED")
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
-    for source in eligible:
+
+    def latest_message(source, finished=False):
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         volume_snapshot = None
@@ -358,28 +404,35 @@ def scan_once(dry_run=False, volume_monitor=None):
                 )
                 if volume_snapshot is None:
                     volume_reason = volume_monitor.last_error or (
-                        "no unique, verified OPEN live Match Odds market for this match"
+                        "no unique, verified live Match Odds market for this match"
                     )
             except Exception as exc:
                 volume_reason = f"volume lookup failed: {type(exc).__name__}"
                 print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
         else:
             volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
-
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
-        message = ("🎾 DECIDING SET STARTED\n"
-                   f"{source.player1} vs {source.player2}\n"
-                   f"Sets: {sets_text}\nLive score: {score_text}\n"
-                   f"Tournament: {source.tournament_name}\n\n"
-                   f"{volume_text}")
+        heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
+        return (f"{heading}\n"
+                f"{source.player1} vs {source.player2}\n"
+                f"Sets: {sets_text}\nLive score: {score_text}\n"
+                f"Tournament: {source.tournament_name}\n\n{volume_text}")
+
+    # First deciding-set notification: send once and persist its Telegram message id.
+    for source in eligible:
+        message = latest_message(source)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
         try:
-            telegram_send(message)
+            message_id = telegram_send(message)
         except TelegramDeliveryUnknown as exc:
             alerted.add(source.event_key)
             state["deciding_set_alerted_event_ids"] = sorted(alerted)
+            active_alerts[source.event_key] = {
+                "message_id": None, "last_update_epoch": time.time(),
+                "finished": False, "delivery_unknown": True,
+            }
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
             STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             print("TELEGRAM_DELIVERY_UNKNOWN_SUPPRESSED_FROM_RESEND", source.event_key, repr(exc))
@@ -389,9 +442,49 @@ def scan_once(dry_run=False, volume_monitor=None):
             continue
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
+        active_alerts[source.event_key] = {
+            "message_id": message_id if isinstance(message_id, int) else None,
+            "last_update_epoch": time.time(),
+            "finished": False,
+            "delivery_unknown": False,
+        }
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        print("TELEGRAM_SENT_DECIDING_SET", source.event_key)
+        print("TELEGRAM_SENT_DECIDING_SET", source.event_key,
+              "message_id_saved", isinstance(message_id, int))
+
+    # Refresh the same Telegram message every configured interval, then make a
+    # final edit only when Skyfair explicitly marks the match finished.
+    try:
+        update_seconds = max(30, int(os.environ.get("VOLUME_UPDATE_SECONDS", "120")))
+    except ValueError:
+        update_seconds = 120
+    now = time.time()
+    for event_key, record in list(active_alerts.items()):
+        if not isinstance(record, dict) or record.get("finished"):
+            continue
+        message_id = record.get("message_id")
+        source = board_by_id.get(event_key)
+        if source is None or not isinstance(message_id, int):
+            continue
+        finished = source.status == "finished"
+        last_update = float(record.get("last_update_epoch") or now)
+        if not finished and now - last_update < update_seconds:
+            continue
+        message = latest_message(source, finished=finished)
+        if dry_run:
+            print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\n", " | "))
+            continue
+        if telegram_edit(message_id, message):
+            record["last_update_epoch"] = now
+            record["finished"] = finished
+            record["last_status"] = source.status
+            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+            if finished:
+                print("TELEGRAM_FINAL_MATCH_UPDATE_SENT", event_key)
+            else:
+                print("TELEGRAM_VOLUME_UPDATE_SENT", event_key)
     return len(eligible)
 
 
