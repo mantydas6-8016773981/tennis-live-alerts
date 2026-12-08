@@ -4,6 +4,14 @@ name: Skyfair247 Resource A — Deciding-Set Alerts
 # schedule is a recovery watchdog if a chain run fails or is not queued.
 # GitHub Actions queue/startup delays still prevent an exact five-minute SLA.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'skyfair247_source.py'
+      - 'skyfair247_alert.py'
+      - 'tennis_betfair_volume.py'
+      - 'test_*.py'
+      - '.github/workflows/tennis-alert.yml'
   schedule:
     # Recovery watchdog: GitHub may cancel or delay a chained run; retry at least every 5 minutes.
     - cron: '*/5 * * * *'
