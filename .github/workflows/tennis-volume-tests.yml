@@ -61,7 +61,18 @@ jobs:
                   print(f"{label}_HTTP_STATUS=200")
                   return data
               except urllib.error.HTTPError as exc:
+                  raw = exc.read().decode("utf-8", errors="replace")
+                  try:
+                      detail = json.loads(raw) if raw else {}
+                  except json.JSONDecodeError:
+                      detail = {}
+                  if not isinstance(detail, dict):
+                      detail = {}
                   print(f"{label}_HTTP_STATUS={exc.code}")
+                  for field in ("error", "message", "required_capability", "current_tier", "request_id"):
+                      value = detail.get(field)
+                      if value is not None:
+                          print(f"{label}_{field.upper()}={str(value)[:220]}")
                   return None
               except Exception as exc:
                   print(f"{label}_ERROR={type(exc).__name__}")
