@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "2ee52e88ec8956f25474a5ec5309ac155cbdfb83706e348f06871f0c2bc42397",
-  "match_count": 62,
+  "master_sha256": "a8ce5d674e35d35fdfce88e1af0e3857fbe81b0e5a7e955709c2f429a084a208",
+  "match_count": 60,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -76,8 +76,6 @@
         "515f1c891e453a935f2fe074f8ef9ee66422c46bc0f298eb158fe1b47b998632",
         "56486219b945f717c4ab6904c0a9e0e1ed7fca37726fae31d76a9018e9ab1099",
         "aea0bc3596e2c383bfccacaec4a58fc4fda84c017c8f0134c3d594367f5caf15",
-        "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
-        "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
         "d6335976c5c85a634db7cde031744a37e567726eadc5acaba42ed2d17bd89d5c",
         "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730"
       ]
@@ -1990,51 +1988,6 @@
       }
     },
     {
-      "match_id": "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Carlos Eduardo Lino",
-      "player2": "Nicolas Kicker",
-      "identity_key": [
-        "carlos eduardo lino",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Carlos Eduardo Lino",
-          "Nicolas Kicker"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -2232,51 +2185,6 @@
         "player_names": [
           "Oriol Roca Batalla",
           "Daniel Dutra da Silva"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Pedro Boscardin Dias",
-      "player2": "Leonardo Storck Franca",
-      "identity_key": [
-        "leonardo storck franca",
-        "pedro boscardin dias"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Pedro Boscardin Dias",
-          "Leonardo Storck Franca"
         ],
         "require_unique_match": true
       },

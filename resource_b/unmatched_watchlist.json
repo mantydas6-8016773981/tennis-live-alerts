@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-07T23:51:47.172710+00:00",
+  "updated_at_utc": "2026-12-08T00:58:00.516751+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -1644,6 +1644,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Carlos Eduardo Lino",
+      "player2": "Nicolas Kicker",
+      "identity_key": [
+        "carlos eduardo lino",
+        "nicolas kicker"
+      ],
+      "first_quarantined_utc": "2026-12-08T00:58:00.516751+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T00:58:00.516751+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Enrique Bogo",
       "player2": "Julian Cundom",
       "identity_key": [
@@ -1821,6 +1834,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Pedro Boscardin Dias",
+      "player2": "Leonardo Storck Franca",
+      "identity_key": [
+        "leonardo storck franca",
+        "pedro boscardin dias"
+      ],
+      "first_quarantined_utc": "2026-12-08T00:58:00.516751+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T00:58:00.516751+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
