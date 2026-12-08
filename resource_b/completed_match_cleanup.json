@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "47fbf170e2ed5b5b5f515889765bf087ab6035520f870a47b1000c4653238984",
+  "master_sha256": "99a0a880154444de670fc5b76a7127a2e12e830f9cb13e406119b278c6695985",
   "match_count": 37,
   "tournament_groups": [
     {
@@ -27,12 +27,11 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "08fc9e485f27158c2e225028ba849c3e3dda9ec35e91b14dd7c942ff8d37a57f",
-        "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
         "3de2a69b746917aba4c53a38b5510cd5119995d7b0827678f8894378fdbd7dc5",
         "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
-        "bdfa189cefe33c9785eb2fda6fb098c92276ee08cf0e130f21fd66080125a561",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
-        "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9"
+        "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9",
+        "fd535e2a6844471390e3d1fb66302aa598366f0d557ac95eb4e5506ed7ad9399"
       ]
     },
     {
@@ -55,13 +54,14 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
+        "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
         "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
         "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
         "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
         "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
-        "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553"
+        "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
+        "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2"
       ]
     },
     {
@@ -483,14 +483,14 @@
       }
     },
     {
-      "match_id": "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
+      "match_id": "fd535e2a6844471390e3d1fb66302aa598366f0d557ac95eb4e5506ed7ad9399",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
       "competitor_a": "Nicolas Jarry",
-      "competitor_b": "Lorenzo Claverie",
+      "competitor_b": "Felipe De Dios",
       "identity_key": [
-        "lorenzo claverie",
+        "felipe de dios",
         "nicolas jarry"
       ],
       "provider": "skyfair247",
@@ -499,38 +499,7 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Nicolas Jarry",
-          "Lorenzo Claverie"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "bdfa189cefe33c9785eb2fda6fb098c92276ee08cf0e130f21fd66080125a561",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Preston Brown",
-      "competitor_b": "Bruno Fernandez",
-      "identity_key": [
-        "bruno fernandez",
-        "preston brown"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Preston Brown",
-          "Bruno Fernandez"
+          "Felipe De Dios"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -855,23 +824,23 @@
       }
     },
     {
-      "match_id": "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
+      "match_id": "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Lorenzo Gagliardo",
-      "competitor_b": "Tomas Martinez",
+      "competitor_a": "Leonardo Storck Franca",
+      "competitor_b": "Nicolas Zanellato",
       "identity_key": [
-        "lorenzo gagliardo",
-        "tomas martinez"
+        "leonardo storck franca",
+        "nicolas zanellato"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "Rio de Janeiro Challenger 2026",
         "require_tournament_match_when_provided": true,
         "competitor_names": [
-          "Lorenzo Gagliardo",
-          "Tomas Martinez"
+          "Leonardo Storck Franca",
+          "Nicolas Zanellato"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -903,6 +872,37 @@
         "competitor_names": [
           "Lorenzo Joaquin Rodrigu",
           "Eduardo Ribeiro"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "competitor_a": "Oriol Roca Batalla",
+      "competitor_b": "Joao Vitor Goncalves Ce",
+      "identity_key": [
+        "joao vitor goncalves ce",
+        "oriol roca batalla"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Oriol Roca Batalla",
+          "Joao Vitor Goncalves Ce"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

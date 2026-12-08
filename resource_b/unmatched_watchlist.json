@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-08T21:50:13.577221+00:00",
+  "updated_at_utc": "2026-12-08T22:52:05.231752+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -1137,6 +1137,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Nicolas Jarry",
+      "player2": "Lorenzo Claverie",
+      "identity_key": [
+        "lorenzo claverie",
+        "nicolas jarry"
+      ],
+      "first_quarantined_utc": "2026-12-08T22:52:05.231752+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T22:52:05.231752+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Oliver Andre Solis Enci",
       "player2": "Pedro Liborio",
       "identity_key": [
@@ -1145,6 +1158,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T17:28:39.436786+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T17:28:39.436786+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Preston Brown",
+      "player2": "Bruno Fernandez",
+      "identity_key": [
+        "bruno fernandez",
+        "preston brown"
+      ],
+      "first_quarantined_utc": "2026-12-08T22:52:05.231752+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T22:52:05.231752+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -2393,6 +2419,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:12:45.421187+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:12:45.421187+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Lorenzo Gagliardo",
+      "player2": "Tomas Martinez",
+      "identity_key": [
+        "lorenzo gagliardo",
+        "tomas martinez"
+      ],
+      "first_quarantined_utc": "2026-12-08T22:52:05.231752+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T22:52:05.231752+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
