@@ -65,7 +65,8 @@
     "skyfair247:event:36412842",
     "skyfair247:event:36413238",
     "skyfair247:event:36413248",
-    "skyfair247:event:36413340"
+    "skyfair247:event:36413340",
+    "skyfair247:event:36413904"
   ],
   "active_alerts": {
     "skyfair247:event:36412802": {
@@ -83,6 +84,12 @@
       "delivery_unknown": false,
       "last_attempt_epoch": 1796746946.0599444,
       "last_status": "live"
+    },
+    "skyfair247:event:36413904": {
+      "message_id": 83,
+      "last_update_epoch": 1796747341.2734492,
+      "finished": false,
+      "delivery_unknown": false
     }
   }
 }
