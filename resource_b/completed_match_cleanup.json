@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "0af1594fb2425a3b08655cc6b089e3db7bc6c16824f8093980febaee329334aa",
-  "match_count": 63,
+  "master_sha256": "b92f99c1f9f415cc94ce7c0a802a5f66b063b3b735f260828a3b894da38cb3f3",
+  "match_count": 62,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -62,8 +62,7 @@
         "ad7db82e252e81119ef10f3df0fea4849e93129f9ab40d0bfd7510e3c6ebbc32",
         "b9aed973d81ad7e2d1669bce03b63caef21075f604068ef6a9f02b641bb23f69",
         "bb4c6d99b317d4e769c817416d625363ec8d637850743aa8e418a34037104e3d",
-        "c40fddef9986dcee74335bcae771bdbdb31a2de8199013ee9877ae4b5c72c67e",
-        "d98d2bd49d7b5cae12c0eefb1b6b86c68b22e9aa6214644ab127a3108553f711"
+        "c40fddef9986dcee74335bcae771bdbdb31a2de8199013ee9877ae4b5c72c67e"
       ]
     },
     {
@@ -1110,37 +1109,6 @@
         "competitor_names": [
           "Hiroki Moriya",
           "Florent Bax"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "d98d2bd49d7b5cae12c0eefb1b6b86c68b22e9aa6214644ab127a3108553f711",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Jake Delaney",
-      "competitor_b": "Seongchan Hong",
-      "identity_key": [
-        "jake delaney",
-        "seongchan hong"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Jake Delaney",
-          "Seongchan Hong"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
