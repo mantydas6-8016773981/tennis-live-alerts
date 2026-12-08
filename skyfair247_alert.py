@@ -430,7 +430,7 @@ def scan_once(dry_run=False, volume_monitor=None):
         heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
                 f"{source.player1} vs {source.player2}\n"
-                f"Sets: {sets_text}\nLive score: {score_text}\n\n"
+                f"Sets: {sets_text}\nLIVE SCORE (refreshes every 2 min): {score_text}\n\n"
                 f"{volume_text}\n\nTournament: {source.tournament_name}\n"
                 f"Last update: {datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d %b %Y, %I:%M:%S %p IST')}")
 
@@ -503,7 +503,7 @@ def scan_once(dry_run=False, volume_monitor=None):
             if finished:
                 print("TELEGRAM_FINAL_MATCH_UPDATE_SENT", event_key)
             else:
-                print("TELEGRAM_VOLUME_UPDATE_SENT", event_key)
+                print("TELEGRAM_LIVE_SCORE_AND_VOLUME_UPDATE_SENT", event_key, "score", source.raw_score or "not supplied")
         else:
             print("TELEGRAM_MESSAGE_EDIT_RETRY_SCHEDULED", event_key)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
