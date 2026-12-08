@@ -15,16 +15,16 @@ The feed adapter validates player names, tournament identity, score format, and 
 Send one Telegram notification only when all of these conditions are met:
 
 - The match is best-of-three and the set score is exactly 1–1.
-- The third set has started.
-- Skyfair247 confirms the match is live in the third set and the set score is exactly 1–1. The alert fires on the first observed valid third-set score; if the feed skips the 0–0 opening snapshot, it does not wait for a later poll.
+- Skyfair247 confirms the match is live in set three.
+- The current third-set game score is exactly 0–0.
 
-Do not alert for 1–1 between sets without a live third-set score, a completed match, malformed/unknown scores, or any other set score.
+Do not alert for 1–1 between sets, a third set already underway (for example 1–0 or 4–0), a completed match, malformed/unknown scores, or any other set score. If the feed skips the opening 0–0 snapshot, the system deliberately does not send a late alert.
 
 Alert identity is derived from the tournament and both player names. The event is recorded in persistent state after Telegram accepts the alert. If Telegram delivery outcome is ambiguous, the event is consumed rather than automatically resent, preventing duplicate alerts.
 
 ## Continuous monitoring and limitations
 
-Resource A runs a chained GitHub Actions monitoring cycle. Each cycle polls the feed repeatedly for 220 seconds at a 10-second interval, then queues the next cycle. A five-minute scheduled workflow is the recovery watchdog if a chained run fails or is delayed.
+Resource A runs a chained GitHub Actions monitoring cycle. Each cycle polls the feed repeatedly for 220 seconds at a 5-second interval, then queues the next cycle. A five-minute scheduled workflow is the recovery watchdog if a chained run fails or is delayed.
 
 This is continuous best-effort monitoring, not a guaranteed always-on service. GitHub Actions queue/startup delays, workflow dispatch delays, upstream feed update latency, outages, and Telegram delivery can create gaps. It cannot guarantee an exact ten-second or one-minute alert SLA.
 
