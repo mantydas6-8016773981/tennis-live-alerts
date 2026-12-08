@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-08T20:50:00.863230+00:00",
+  "updated_at_utc": "2026-12-08T21:50:13.577221+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -942,6 +942,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Alex Hernandez",
+      "player2": "Luciano Emanuel Ambrogi",
+      "identity_key": [
+        "alex hernandez",
+        "luciano emanuel ambrogi"
+      ],
+      "first_quarantined_utc": "2026-12-08T21:50:13.577221+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T21:50:13.577221+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Anders Matta",
       "player2": "Guillermo Tunas",
       "identity_key": [
@@ -1041,6 +1054,19 @@
       ],
       "first_quarantined_utc": "2026-12-08T17:54:54.193855+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-08T17:54:54.193855+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Keshav Chopra",
+      "player2": "Boris Arias",
+      "identity_key": [
+        "boris arias",
+        "keshav chopra"
+      ],
+      "first_quarantined_utc": "2026-12-08T21:50:13.577221+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T21:50:13.577221+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -2125,6 +2151,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Alvaro Guillen Meza",
+      "player2": "Victor Hugo Remondy Pag",
+      "identity_key": [
+        "alvaro guillen meza",
+        "victor hugo remondy pag"
+      ],
+      "first_quarantined_utc": "2026-12-08T21:50:13.577221+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T21:50:13.577221+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Bruno Malacarne",
       "player2": "Federico Aguilar Cardoz",
       "identity_key": [
@@ -2419,6 +2458,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T22:29:02.850554+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T22:29:02.850554+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Pedro Boscardin Dias",
+      "player2": "Leonardo Storck Franca",
+      "identity_key": [
+        "leonardo storck franca",
+        "pedro boscardin dias"
+      ],
+      "first_quarantined_utc": "2026-12-08T21:50:13.577221+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T21:50:13.577221+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

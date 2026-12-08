@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "4550c8cec4466b84ba52272800e7fd7e53fca05565a6bfbcbd9744b0a0494c56",
-  "match_count": 40,
+  "master_sha256": "47fbf170e2ed5b5b5f515889765bf087ab6035520f870a47b1000c4653238984",
+  "match_count": 37,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -27,11 +27,9 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "08fc9e485f27158c2e225028ba849c3e3dda9ec35e91b14dd7c942ff8d37a57f",
-        "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
         "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
         "3de2a69b746917aba4c53a38b5510cd5119995d7b0827678f8894378fdbd7dc5",
         "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
-        "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
         "bdfa189cefe33c9785eb2fda6fb098c92276ee08cf0e130f21fd66080125a561",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
         "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9"
@@ -60,8 +58,7 @@
         "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
         "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
-        "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
-        "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
+        "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
         "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
         "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
         "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553"
@@ -488,51 +485,6 @@
       }
     },
     {
-      "match_id": "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Alex Hernandez",
-      "player2": "Luciano Emanuel Ambrogi",
-      "identity_key": [
-        "alex hernandez",
-        "luciano emanuel ambrogi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Alex Hernandez",
-          "Luciano Emanuel Ambrogi"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -595,51 +547,6 @@
         "player_names": [
           "Juan Sebastian Osorio",
           "Franco Agamenone"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Keshav Chopra",
-      "player2": "Boris Arias",
-      "identity_key": [
-        "boris arias",
-        "keshav chopra"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Keshav Chopra",
-          "Boris Arias"
         ],
         "require_unique_match": true
       },
@@ -1163,51 +1070,6 @@
       }
     },
     {
-      "match_id": "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Alvaro Guillen Meza",
-      "player2": "Victor Hugo Remondy Pag",
-      "identity_key": [
-        "alvaro guillen meza",
-        "victor hugo remondy pag"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Alvaro Guillen Meza",
-          "Victor Hugo Remondy Pag"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -1433,23 +1295,23 @@
       }
     },
     {
-      "match_id": "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
+      "match_id": "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Pedro Boscardin Dias",
-      "player2": "Leonardo Storck Franca",
+      "player1": "Vladyslav Orlov",
+      "player2": "Javier Barranco Cosano",
       "identity_key": [
-        "leonardo storck franca",
-        "pedro boscardin dias"
+        "javier barranco cosano",
+        "vladyslav orlov"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "Rio de Janeiro Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Pedro Boscardin Dias",
-          "Leonardo Storck Franca"
+          "Vladyslav Orlov",
+          "Javier Barranco Cosano"
         ],
         "require_unique_match": true
       },
