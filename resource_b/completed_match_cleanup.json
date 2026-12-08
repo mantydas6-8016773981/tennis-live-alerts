@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "99a0a880154444de670fc5b76a7127a2e12e830f9cb13e406119b278c6695985",
-  "match_count": 37,
+  "master_sha256": "8a1aadf69ad57d0985c9a9d5dd2c5c5dab35008d158749bde60487f9ced6ce84",
+  "match_count": 34,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -54,11 +54,8 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
         "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
-        "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
-        "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
         "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
         "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
         "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2"
@@ -731,37 +728,6 @@
       }
     },
     {
-      "match_id": "b68942e6d6ea7a7f91c0d15074432fe4bcfeb0f2a0be72172aabb122dd0e1842",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Carlos Eduardo Lino",
-      "competitor_b": "Nicolas Kicker",
-      "identity_key": [
-        "carlos eduardo lino",
-        "nicolas kicker"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Carlos Eduardo Lino",
-          "Nicolas Kicker"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -872,68 +838,6 @@
         "competitor_names": [
           "Lorenzo Joaquin Rodrigu",
           "Eduardo Ribeiro"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Oriol Roca Batalla",
-      "competitor_b": "Joao Vitor Goncalves Ce",
-      "identity_key": [
-        "joao vitor goncalves ce",
-        "oriol roca batalla"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Oriol Roca Batalla",
-          "Joao Vitor Goncalves Ce"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Vladyslav Orlov",
-      "competitor_b": "Javier Barranco Cosano",
-      "identity_key": [
-        "javier barranco cosano",
-        "vladyslav orlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Vladyslav Orlov",
-          "Javier Barranco Cosano"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
