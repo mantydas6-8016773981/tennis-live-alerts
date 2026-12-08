@@ -9,12 +9,10 @@ Daniel De Jonge | Carl Emil Overbeck
 Elmer Moller | Olle Wallin
 Georgii Kravchenko | Oliver Okonkwo
 Leonardo Rossi | Daniel Rincon
-Yanaki Milev | August Holmgren
 
 === La Paz Challenger 2026 ===
 Alan Magadan | Juan Sebastian Gomez
 Alex Hernandez | Luciano Emanuel Ambrogi
-Gray Voelzke | Nicolas Hollender
 Juan Pablo Ficovich | Victor Bini
 Juan Sebastian Osorio | Franco Agamenone
 Keshav Chopra | Boris Arias
@@ -24,9 +22,7 @@ Nicolas Jarry | Lorenzo Claverie
 Preston Brown | Bruno Fernandez
 
 === Monastir Challenger 2026 ===
-Daniel Jade | Florian Broska
 Felix Balshaw | Fausto Tabacco
-Ioannis Xilas | Juan Cruz Martin Manzan
 Robin Bertrand | Tiago Pereira
 Semen Pankin | Sergi Perez Contri
 
@@ -40,6 +36,7 @@ Yasutaka Uchiyama | Florent Bax
 Alvaro Guillen Meza | Victor Hugo Remondy Pag
 Carlos Eduardo Lino | Nicolas Kicker
 Federico Aguilar Cardoz | Santiago Rodriguez Tave
+Federico Agustin Gomez | Thiago Cigarran
 Lorenzo Gagliardo | Tomas Martinez
 Lorenzo Joaquin Rodrigu | Eduardo Ribeiro
 Pedro Boscardin Dias | Leonardo Storck Franca

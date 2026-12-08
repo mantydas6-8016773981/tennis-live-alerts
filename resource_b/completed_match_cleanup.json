@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "9a40dda1d8c235890d7a6a520c8d0d19157bb685af385eba4fad9ea8469d2903",
-  "match_count": 43,
+  "master_sha256": "4550c8cec4466b84ba52272800e7fd7e53fca05565a6bfbcbd9744b0a0494c56",
+  "match_count": 40,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -19,7 +19,6 @@
         "2d61b71c8d9d1d85cc095d8edeaade15a53c00e488ac5a04cbba61be4b00a127",
         "4b00c8da5cfbf6189ab2ade6e879b0708fb5406917a5635969968be90740dad8",
         "73e5f42c59c3db74fdd3dd9cc7f5dd1ddc54286c37d54ff63247832968258235",
-        "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
         "b4c917ae9656fb95b4ffcc92dd065e566da90a2e94dde3d05a6b579a669a2546",
         "f384fd2a1a75a146a324d00e937e04ddb0f66847a95e6fc9c058befe1e7faedd"
       ]
@@ -32,7 +31,6 @@
         "231f19d640883bc702fa56719fea4dfdcf1c5bca75e16f4ee4adc33a1f568dc2",
         "3de2a69b746917aba4c53a38b5510cd5119995d7b0827678f8894378fdbd7dc5",
         "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
-        "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
         "8b3a3db8dae61d49df92e4c19f4cb9ce01889881c2fe7b8d2be57269888a2d73",
         "bdfa189cefe33c9785eb2fda6fb098c92276ee08cf0e130f21fd66080125a561",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
@@ -42,8 +40,6 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "32ad607bea0f0b57327ed3ec8db3d861dee53aab25bd8b07c15ccfe01765a283",
-        "4bc90df471a6c41f04345245f1fc0dab5a6ed0fdd2eb14106b4cb682716754a5",
         "9f6199403606ddbfb955d227b9f1fbdf6a9661aaf933867452cd76cffc1c049c",
         "eb01df298c9413eb7667f82a623d423d9f2e4c5ff9b24ecda13a792343cb8d17",
         "f8f63d21fb4c7e4e75106742952f943e2007132a95900b8941d822b00b06c52b"
@@ -62,6 +58,7 @@
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
         "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
+        "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
         "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
         "afd33df58953b7388355e1728d50cda1c5fd47f0b605e4264983af65a672112d",
@@ -334,37 +331,6 @@
       }
     },
     {
-      "match_id": "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Yanaki Milev",
-      "competitor_b": "August Holmgren",
-      "identity_key": [
-        "august holmgren",
-        "yanaki milev"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Yanaki Milev",
-          "August Holmgren"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
@@ -413,37 +379,6 @@
         "competitor_names": [
           "Alex Hernandez",
           "Luciano Emanuel Ambrogi"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "85036a4654f9901a22cecd118e99bca7c273c6a3b65af77ed048e36dae91e21d",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Gray Voelzke",
-      "competitor_b": "Nicolas Hollender",
-      "identity_key": [
-        "gray voelzke",
-        "nicolas hollender"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Gray Voelzke",
-          "Nicolas Hollender"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -675,37 +610,6 @@
       }
     },
     {
-      "match_id": "32ad607bea0f0b57327ed3ec8db3d861dee53aab25bd8b07c15ccfe01765a283",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "competitor_a": "Daniel Jade",
-      "competitor_b": "Florian Broska",
-      "identity_key": [
-        "daniel jade",
-        "florian broska"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Daniel Jade",
-          "Florian Broska"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "f8f63d21fb4c7e4e75106742952f943e2007132a95900b8941d822b00b06c52b",
       "tournament_name": "Monastir Challenger 2026",
       "tournament_group": "Monastir Challenger 2026",
@@ -723,37 +627,6 @@
         "competitor_names": [
           "Felix Balshaw",
           "Fausto Tabacco"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "4bc90df471a6c41f04345245f1fc0dab5a6ed0fdd2eb14106b4cb682716754a5",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "competitor_a": "Ioannis Xilas",
-      "competitor_b": "Juan Cruz Martin Manzan",
-      "identity_key": [
-        "ioannis xilas",
-        "juan cruz martin manzan"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ioannis Xilas",
-          "Juan Cruz Martin Manzan"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -1033,6 +906,37 @@
         "competitor_names": [
           "Federico Aguilar Cardoz",
           "Santiago Rodriguez Tave"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "competitor_a": "Federico Agustin Gomez",
+      "competitor_b": "Thiago Cigarran",
+      "identity_key": [
+        "federico agustin gomez",
+        "thiago cigarran"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Federico Agustin Gomez",
+          "Thiago Cigarran"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
