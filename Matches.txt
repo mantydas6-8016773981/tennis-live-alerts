@@ -1,8 +1,5 @@
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Mert Alkaya
-Buvaysar Gadamauri | Geoffrey Blancaneaux
-Iván Marrero Curbelo | Jonas Forejtek
-Jacopo Vasami | Filip Pieczonka
 Michael Geerts | Johannus Monday
 Oskar Brostrøm Poulsen | Daniel De Jonge
 William Rejchtman Vinci | Karl Friberg
@@ -33,9 +30,6 @@ Oleksandr Ovcharenko | Fausto Tabacco
 Sergi Perez Contri | John Echeverria
 Yannik Kelm | Roberto Carballes Baena
 
-=== Nonthaburi Challenger 2026 ===
-Naoya Honda | Koki Matsuda
-
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Victor Hugo Remondy Pag
 Federico Aguilar Cardoz | Pedro Sakamoto
@@ -52,8 +46,6 @@ Wilson Leite | Paulo Andre Saraiva Dos
 
 === Trnava Challenger 2026 ===
 Andrej Martin | Aidan Mchugh
-Antoine Ghibaudo | Jelle Sels
-Ivan Ivanov | Iiro Vasa
 John Sperle | Petr Brunclik
 Lorenzo Rottoli | Gabriel Debru
 Lukas Pokorny | Benito Sanchez Martinez

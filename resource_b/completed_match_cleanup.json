@@ -2,20 +2,17 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "11717887044104452086be7ec5c7dc96d64fa6d29a74a8cf8044bbd44aecdb6b",
-  "match_count": 51,
+  "master_sha256": "5af4155d0a872624282e9dc56a4dd040c752b211a33b32b4aab177e94b5bdefd",
+  "match_count": 45,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
-        "0681850711695d4f996ec01c3a92cb1d407fdd007bb4504bb54caad4681e2004",
         "2d261c754119983a33163540f0af2c2f588e76b76cb416850d13a04858c82e56",
         "74d88d56ec2cc3d67202e773aed11339a120eac896fd2516adcab0bc7f4d8b30",
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717",
-        "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5",
-        "a95a320a03fa07fbad3217d14dd341e8058326065afaf34853629b90a1b3eab2",
-        "dd6627de3286139a7269a136e1319d58b19804c215d8e3e50e8146f0bd6ef293"
+        "8c80354fbc6e38fbc28c7d8d1c2e01d79183434cb0f87e9670c2efaedee929f5"
       ]
     },
     {
@@ -50,12 +47,6 @@
       ]
     },
     {
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "match_ids": [
-        "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566"
-      ]
-    },
-    {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
         "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
@@ -78,11 +69,9 @@
         "19434fd33df7cf665170cae2b93a1c0abb7963f500670b6fdff918758665465d",
         "52adb427ceaa96925fb1c826df11bb01e2dbf0320eb1342b2f10dd25dcf0f270",
         "5cc21fee8b61338521ce0d08a1e725dbb32eefbcab72c65b5c018b07834723d6",
-        "7f4bf792c603a653faea778fc9b88b8aadee57febebfd2f17908bcfd890621cb",
         "9209ea9d689cacfe4af3675372a6ea5ab4a072262a38f86506e95cb4c0d84679",
         "a22a16f8b1559c3a200f75f97944eae197bf5f39dc8989aabb2751bdcd6bc3a0",
         "b29e96d51ce9091286fe4cc0a0e80767b29bae73aa575ec7c35a7ea1c383a283",
-        "becadbe0ec5c01f3f457e25c3c1a176fccf9a0bb5eef9dc979c9d1506f074d5d",
         "e8449523796eba70293ae2b08e88d6076cb3d5f0548fb09c35e659491f8d90f4"
       ]
     }
@@ -106,99 +95,6 @@
         "competitor_names": [
           "Arthur Cazaux",
           "Mert Alkaya"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0681850711695d4f996ec01c3a92cb1d407fdd007bb4504bb54caad4681e2004",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Buvaysar Gadamauri",
-      "competitor_b": "Geoffrey Blancaneaux",
-      "identity_key": [
-        "buvaysar gadamauri",
-        "geoffrey blancaneaux"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Buvaysar Gadamauri",
-          "Geoffrey Blancaneaux"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "a95a320a03fa07fbad3217d14dd341e8058326065afaf34853629b90a1b3eab2",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Iván Marrero Curbelo",
-      "competitor_b": "Jonas Forejtek",
-      "identity_key": [
-        "ivan marrero curbelo",
-        "jonas forejtek"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Iván Marrero Curbelo",
-          "Jonas Forejtek"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "dd6627de3286139a7269a136e1319d58b19804c215d8e3e50e8146f0bd6ef293",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Jacopo Vasami",
-      "competitor_b": "Filip Pieczonka",
-      "identity_key": [
-        "filip pieczonka",
-        "jacopo vasami"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Jacopo Vasami",
-          "Filip Pieczonka"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -988,37 +884,6 @@
       }
     },
     {
-      "match_id": "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Naoya Honda",
-      "competitor_b": "Koki Matsuda",
-      "identity_key": [
-        "koki matsuda",
-        "naoya honda"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Naoya Honda",
-          "Koki Matsuda"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -1408,68 +1273,6 @@
         "competitor_names": [
           "Andrej Martin",
           "Aidan Mchugh"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "7f4bf792c603a653faea778fc9b88b8aadee57febebfd2f17908bcfd890621cb",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Antoine Ghibaudo",
-      "competitor_b": "Jelle Sels",
-      "identity_key": [
-        "antoine ghibaudo",
-        "jelle sels"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Antoine Ghibaudo",
-          "Jelle Sels"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "becadbe0ec5c01f3f457e25c3c1a176fccf9a0bb5eef9dc979c9d1506f074d5d",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Ivan Ivanov",
-      "competitor_b": "Iiro Vasa",
-      "identity_key": [
-        "iiro vasa",
-        "ivan ivanov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ivan Ivanov",
-          "Iiro Vasa"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
