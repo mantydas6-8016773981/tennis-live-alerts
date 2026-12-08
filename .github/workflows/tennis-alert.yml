@@ -64,7 +64,14 @@ jobs:
               print("BETFAIR_TENNIS_PROBE_RESULT=BLOCKED_MISSING_API_KEY")
               raise SystemExit(0)
 
-          headers = {"x-portal-apikey": key, "Accept": "application/json"}
+          # Match the provider headers used by tennis_betfair_volume.py.
+          # A bare API-key request can be rejected by the provider browser-signature filter.
+          headers = {
+              "x-portal-apikey": key,
+              "Accept": "application/json",
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Accept-Language": "en-US,en;q=0.9",
+          }
           for label, url in (
               ("ACCOUNT", "https://betfair-odds.com/betfair/v1/me"),
               ("LIVE_TENNIS", "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis"),
