@@ -429,8 +429,8 @@ def scan_once(dry_run=False, volume_monitor=None):
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
-                f"{source.player1} vs {source.player2}\n"
-                f"Sets: {sets_text}\nLIVE SCORE (refreshes every 2 min): {score_text}\n\n"
+                
+                f"Sets: {sets_text}\nLive score: {score_text}\n\n"
                 f"{volume_text}\n\nTournament: {source.tournament_name}\n"
                 f"Last update: {datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d %b %Y, %I:%M:%S %p IST')}")
 
