@@ -153,6 +153,9 @@ def telegram_edit(message_id, message):
             detail = data.get("description", f"HTTP {exc.code}")
         except Exception:
             detail = f"HTTP {exc.code}"
+        if "message is not modified" in str(detail).lower():
+            print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
+            return True
         print("TELEGRAM_EDIT_HTTP_ERROR", exc.code, str(detail)[:200])
         return False
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
@@ -410,6 +413,13 @@ def scan_once(dry_run=False, volume_monitor=None):
                     volume_reason = volume_monitor.last_error or (
                         "no unique, verified live Match Odds market for this match"
                     )
+                    print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
+                else:
+                    print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
+                          source.player1, volume_snapshot["player_a_volume"],
+                          source.player2, volume_snapshot["player_b_volume"],
+                          "TOTAL", volume_snapshot["total_match_volume"],
+                          "CURRENCY", volume_snapshot.get("currency", "GBP"))
             except Exception as exc:
                 volume_reason = f"volume lookup failed: {type(exc).__name__}"
                 print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
@@ -515,8 +525,14 @@ def main():
     api_key = os.environ.get("ODDS_API_KEY", "").strip()
     volume_monitor = None
     if api_key:
-        # Poll the Odds-API.net exchange snapshots independently so provider latency never blocks Skyfair.
+        # Complete one verified snapshot before the first Skyfair alert is composed.
+        # Subsequent refreshes run independently and never block the score poll.
         volume_monitor = BetfairTennisVolumeMonitor(api_key)
+        initial_ok = volume_monitor.refresh()
+        print("ODDS_API_NET_TENNIS_VOLUME_INITIAL_REFRESH", "OK" if initial_ok else "NO_MATCHED_MARKETS",
+              json.dumps(volume_monitor.last_meta, sort_keys=True))
+        if volume_monitor.last_error:
+            print("ODDS_API_NET_TENNIS_VOLUME_INITIAL_ERROR", volume_monitor.last_error[:220])
         volume_monitor.start(interval_seconds=max(110, int(os.environ.get("VOLUME_UPDATE_SECONDS", "120")) - 10))
         print("ODDS_API_NET_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
     else:
