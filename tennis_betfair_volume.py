@@ -1,37 +1,28 @@
-"""Continuously cache Betfair tennis volume data for Skyfair247 trigger snapshots.
+"""Read Betfair exchange runner traded volume via Odds-API.net for Skyfair alerts.
 
-This deliberately uses REST rather than a second WebSocket connection:
-the provider permits one concurrent WebSocket per API key, and cricket may
-already own that connection. REST refreshes the live tennis board without
-disturbing cricket; alerts read the latest cache, never an expired snapshot.
+Skyfair247 remains the only deciding-set trigger. This module supplies volume
+snapshots only; it never derives or estimates volume from prices or liquidity.
 """
 from __future__ import annotations
 
 import json
 import math
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import time
-import threading
 from datetime import datetime, timezone
 from typing import Any
-from zoneinfo import ZoneInfo
 
-from match_identity import names_compatible, same_tournament
+from match_identity import normalize_name, same_tournament
 
-LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
-MAX_CACHED_BOARD_AGE_SECONDS = 15.0
+BASE_URL = "https://api.odds-api.net/v1"
+MAX_CACHE_AGE_SECONDS = 180.0
+
 
 def _norm(value: Any) -> str:
-    return " ".join(str(value or "").casefold().split())
-
-
-def _zero_handicap(value: Any) -> bool:
-    try:
-        return float(value if value is not None else 0) == 0.0
-    except (TypeError, ValueError):
-        return False
+    return normalize_name(str(value or ""))
 
 
 def _valid_money(value: Any) -> bool:
@@ -43,26 +34,34 @@ def _valid_money(value: Any) -> bool:
     )
 
 
-class BetfairTennisVolumeMonitor:
-    """Continuously refresh the live tennis board for deciding-set alerts."""
+def _sum_traded_prices(selection: dict[str, Any]) -> float | None:
+    """Sum the exchange-published traded size by price for one selection."""
+    rows = selection.get("traded_volume_by_price")
+    if not isinstance(rows, list) or not rows:
+        return None
+    amounts = []
+    for row in rows:
+        if not isinstance(row, dict) or not _valid_money(row.get("size")):
+            return None
+        amounts.append(float(row["size"]))
+    return sum(amounts)
 
-    def __init__(
-        self,
-        api_key: str,
-        *,
-        timeout_seconds: float = 15.0,
-    ):
+
+class OddsApiTennisVolumeMonitor:
+    """Refresh exact live tennis events and their Betfair Match Odds order books."""
+
+    def __init__(self, api_key: str, *, timeout_seconds: float = 20.0):
         if not api_key or not api_key.strip():
-            raise ValueError("A Betfair Odds API key is required.")
+            raise ValueError("An Odds-API.net API key is required.")
         self.api_key = api_key.strip()
         self.timeout_seconds = timeout_seconds
         self._lock = threading.RLock()
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
+        self._snapshots: dict[tuple[str, str, str], dict[str, Any]] = {}
+        self._fetched_at = 0.0
         self._last_error = ""
         self._last_meta: dict[str, Any] = {}
-        self._live_map: dict[str, Any] | None = None
-        self._fetched_at_monotonic = 0.0
 
     @property
     def last_error(self) -> str:
@@ -74,197 +73,182 @@ class BetfairTennisVolumeMonitor:
         with self._lock:
             return dict(self._last_meta)
 
-    def start(self, *, interval_seconds: float = 5.0) -> None:
-        """Refresh Betfair independently so REST latency cannot delay Skyfair polling."""
+    def _get_json(self, path: str, params: dict[str, str] | None = None) -> dict[str, Any]:
+        query = "?" + urllib.parse.urlencode(params) if params else ""
+        request = urllib.request.Request(
+            BASE_URL + path + query,
+            headers={"X-API-Key": self.api_key, "Accept": "application/json"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            raise RuntimeError(f"Odds-API.net HTTP {exc.code}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Odds-API.net request failed: {type(exc).__name__}") from exc
+        if not isinstance(payload, dict):
+            raise RuntimeError("Odds-API.net returned a non-object response.")
+        return payload
+
+    def _fetch_live_events(self) -> list[dict[str, Any]]:
+        payload = self._get_json("/events/live", {"sport": "tennis", "limit": "100"})
+        items = payload.get("items")
+        if not isinstance(items, list):
+            raise RuntimeError("Odds-API.net live tennis response did not contain an items list.")
+        return [item for item in items if isinstance(item, dict)]
+
+    def _orderbook_for_event(self, event_id: str) -> dict[str, Any]:
+        return self._get_json(
+            f"/events/{urllib.parse.quote(event_id, safe='')}/exchange/orderbook/snapshot",
+            {"exchanges": "betfair", "depth": "3"},
+        )
+
+    def refresh(self) -> bool:
+        """Fetch live tennis event discovery and exact-match order books."""
+        try:
+            events = self._fetch_live_events()
+            snapshots: dict[tuple[str, str, str], dict[str, Any]] = {}
+            scanned = 0
+            for event in events:
+                event_id = str(event.get("event_id") or "").strip()
+                player_a = str(event.get("home_team") or "").strip()
+                player_b = str(event.get("away_team") or "").strip()
+                tournament = str(event.get("league") or event.get("tournament") or "").strip()
+                if not event_id or not player_a or not player_b or not tournament:
+                    continue
+                # Store raw exact event identity. Matching is repeated against the
+                # Skyfair trigger names and tournament in snapshot_for_match().
+                orderbook = self._orderbook_for_event(event_id)
+                scanned += 1
+                as_of = orderbook.get("as_of_ts_ms")
+                ttl = orderbook.get("ttl_seconds")
+                if not isinstance(as_of, (int, float)) or isinstance(as_of, bool):
+                    continue
+                age_seconds = max(0.0, (time.time() * 1000 - float(as_of)) / 1000)
+                if age_seconds > min(MAX_CACHE_AGE_SECONDS, float(ttl) if _valid_money(ttl) and ttl > 0 else MAX_CACHE_AGE_SECONDS):
+                    continue
+                items = orderbook.get("items")
+                if not isinstance(items, list):
+                    continue
+                markets = [
+                    item for item in items
+                    if isinstance(item, dict)
+                    and str(item.get("exchange") or "").casefold() == "betfair"
+                    and (
+                        str(item.get("market_name") or "").casefold() == "match odds"
+                        or str(item.get("market_key") or "").casefold() in ("moneyline", "match_odds")
+                    )
+                    and str(item.get("status") or "").casefold() == "open"
+                ]
+                if len(markets) != 1:
+                    continue
+                market = markets[0]
+                selections = market.get("selections")
+                if not isinstance(selections, list) or len(selections) != 2:
+                    continue
+                totals: dict[str, float] = {}
+                valid = True
+                for selection in selections:
+                    if not isinstance(selection, dict):
+                        valid = False
+                        break
+                    name = _norm(selection.get("selection_name"))
+                    volume = _sum_traded_prices(selection)
+                    if not name or volume is None or name in totals:
+                        valid = False
+                        break
+                    totals[name] = volume
+                if not valid or set(totals) != {_norm(player_a), _norm(player_b)}:
+                    continue
+                key = (event_id, _norm(player_a), _norm(player_b))
+                snapshots[key] = {
+                    "event_id": event_id,
+                    "player_a": player_a,
+                    "player_b": player_b,
+                    "tournament": tournament,
+                    "player_a_volume": totals[_norm(player_a)],
+                    "player_b_volume": totals[_norm(player_b)],
+                    "total_match_volume": totals[_norm(player_a)] + totals[_norm(player_b)],
+                    "currency": str(market.get("currency") or "GBP"),
+                    "captured_at": str(market.get("observed_at") or datetime.now(timezone.utc).isoformat(timespec="seconds")),
+                    "provider": "Odds-API.net Betfair exchange traded_volume_by_price",
+                    "as_of_ts_ms": as_of,
+                }
+            with self._lock:
+                self._snapshots = snapshots
+                self._fetched_at = time.monotonic()
+                self._last_error = ""
+                self._last_meta = {"live_event_count": len(events), "orderbooks_scanned": scanned,
+                                   "matched_market_count": len(snapshots)}
+            return True
+        except Exception as exc:
+            with self._lock:
+                self._snapshots = {}
+                self._fetched_at = 0.0
+                self._last_error = str(exc)
+            return False
+
+    def start(self, *, interval_seconds: float = 110.0) -> None:
         if self._thread and self._thread.is_alive():
             return
         self._stop_event.clear()
         self._thread = threading.Thread(
             target=self._refresh_loop,
-            args=(max(1.0, float(interval_seconds)),),
-            name="tennis-betfair-rest-refresh",
+            args=(max(30.0, float(interval_seconds)),),
+            name="tennis-odds-api-net-rest-refresh",
             daemon=True,
         )
         self._thread.start()
-
-    def stop(self) -> None:
-        self._stop_event.set()
-        if self._thread and self._thread.is_alive():
-            self._thread.join(timeout=1.0)
 
     def _refresh_loop(self, interval_seconds: float) -> None:
         while not self._stop_event.is_set():
             self.refresh()
             self._stop_event.wait(interval_seconds)
 
-    def _fetch_live_tennis_board(self) -> dict[str, Any]:
-        query = urllib.parse.urlencode({"feed": "live", "sports": "tennis"})
-        payload = None
-        last_error = None
-        # The provider documents both header aliases; use the same fallback as
-        # the workflow entitlement probe, without ever logging the secret.
-        for auth_header in ("x-portal-apikey", "x-api-key"):
-            request = urllib.request.Request(
-                f"{LIVEMAP_URL}?{query}",
-                headers={auth_header: self.api_key, "Accept": "application/json"},
-                method="GET",
-            )
-            try:
-                with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
-                    payload = json.loads(response.read().decode("utf-8"))
-                break
-            except urllib.error.HTTPError as exc:
-                last_error = f"Betfair REST returned HTTP {exc.code} using {auth_header}."
-                # Try the alternate documented header only for auth/entitlement failures.
-                if exc.code not in (401, 403):
-                    raise RuntimeError(last_error) from exc
-            except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-                raise RuntimeError(
-                    f"Betfair REST request failed: {type(exc).__name__}."
-                ) from exc
-        if payload is None:
-            raise RuntimeError(last_error or "Betfair REST authentication failed.")
+    def stop(self) -> None:
+        self._stop_event.set()
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=1.0)
 
-        if not isinstance(payload, dict):
-            raise RuntimeError("Betfair REST returned an invalid response.")
-        meta = payload.get("meta") or {}
-        if not isinstance(meta, dict):
-            raise RuntimeError("Betfair REST response has invalid freshness metadata.")
+    def snapshot_for_match(self, player_a: str, player_b: str, tournament: str) -> dict[str, Any] | None:
         with self._lock:
-            self._last_meta = {
-                "feed": meta.get("feed"),
-                "stale": meta.get("stale"),
-                "age_ms": meta.get("age_ms"),
-                "event_count": meta.get("event_count"),
-                "receivedAt": meta.get("receivedAt"),
-            }
-        if meta.get("stale") is True:
-            raise RuntimeError("Betfair live tennis feed is marked stale.")
-        age_ms = meta.get("age_ms")
-        if not isinstance(age_ms, (int, float)) or isinstance(age_ms, bool):
-            raise RuntimeError("Betfair response did not provide valid age_ms freshness.")
-        if age_ms < 0:
-            raise RuntimeError("Betfair response reported an invalid negative age_ms.")
-        live_map = payload.get("liveMap")
-        if not isinstance(live_map, dict):
-            raise RuntimeError("Betfair REST response did not contain a liveMap.")
-        self._last_error = ""
-        return live_map
-
-    def refresh(self) -> bool:
-        """Continuously refresh the tennis board without opening another WebSocket."""
-        try:
-            live_map = self._fetch_live_tennis_board()
-        except Exception as exc:
-            with self._lock:
-                self._live_map = None
-                self._fetched_at_monotonic = 0.0
-                self._last_error = str(exc)
-            return False
-        with self._lock:
-            self._live_map = live_map
-            self._fetched_at_monotonic = time.monotonic()
-            self._last_error = ""
-        return True
-
-    def snapshot_for_match(
-        self, player_a: str, player_b: str, tournament: str
-    ) -> dict[str, Any] | None:
-        """Return each player's own cumulative Match Odds runner matched total.
-
-        The provider's `matched` field is Betfair's cumulative totalMatched
-        for that runner. It is not a directional BACK/LAY split.
-        """
-        with self._lock:
-            live_map = self._live_map
-            if live_map is None:
-                self._last_error = self._last_error or "Betfair tennis board has not been loaded"
-                return None
-            cache_age = time.monotonic() - self._fetched_at_monotonic
-            if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
-                self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
-                return None
-
+            snapshots = list(self._snapshots.values())
+            fetched_at = self._fetched_at
+            last_error = self._last_error
+        if not snapshots:
+            self._last_error = last_error or "No fresh verified Betfair tennis Match Odds order book was returned."
+            return None
+        age = time.monotonic() - fetched_at
+        if age > MAX_CACHE_AGE_SECONDS:
+            self._last_error = f"Odds-API.net tennis order-book cache is stale ({age:.1f} seconds old)."
+            return None
         wanted = {_norm(player_a), _norm(player_b)}
-        candidates: list[tuple[str, dict[str, Any], list[dict[str, Any]]]] = []
-        for event_id, event in live_map.items():
-            if not isinstance(event, dict):
-                continue
-            if _norm(event.get("sport")) != "tennis":
-                continue
-            if not same_tournament(tournament, str(event.get("tournament") or "")):
-                continue
-            event_players = {_norm(event.get("team1")), _norm(event.get("team2"))}
-            if event_players != wanted:
-                continue
-            markets = event.get("markets")
-            if not isinstance(markets, list):
-                continue
-            match_odds = [
-                row for row in markets
-                if isinstance(row, dict)
-                and (
-                    _norm(row.get("marketType")) == "match_odds"
-                    or _norm(row.get("name")) == "match odds"
-                )
-                and _zero_handicap(row.get("handicap"))
-            ]
-            if match_odds:
-                candidates.append((str(event_id), event, match_odds))
-
-        if len(candidates) != 1:
+        matches = [
+            row for row in snapshots
+            if {_norm(row["player_a"]), _norm(row["player_b"])} == wanted
+            and same_tournament(tournament, row["tournament"])
+        ]
+        if len(matches) != 1:
             self._last_error = (
-                "no unique verified Betfair tennis event/Match Odds market "
-                f"for {player_a} vs {player_b} ({len(candidates)} candidates)"
+                "No unique exact Odds-API.net Betfair Match Odds market for "
+                f"{player_a} vs {player_b} ({len(matches)} candidates)."
             )
             return None
-
-        event_id, event, markets = candidates[0]
-        if len(markets) != 2:
-            self._last_error = (
-                "Betfair Match Odds market did not contain exactly two runners "
-                f"({len(markets)} found)"
-            )
-            return None
-
-        totals: dict[str, float] = {}
-        for row in markets:
-            runner_name = _norm(row.get("runner"))
-            matched = row.get("matched")
-            if runner_name not in wanted or runner_name in totals:
-                self._last_error = "Betfair Match Odds runner names were missing or ambiguous"
-                return None
-            if not _valid_money(matched):
-                self._last_error = f"Betfair matched amount was invalid for runner {row.get('runner')}"
-                return None
-            totals[runner_name] = float(matched)
-
-        if set(totals) != wanted:
-            self._last_error = "Betfair Match Odds runners did not match both players exactly"
-            return None
-
-        player_a_volume = totals[_norm(player_a)]
-        player_b_volume = totals[_norm(player_b)]
         self._last_error = ""
-        return {
-            "event_id": event_id,
-            "player_a": player_a,
-            "player_b": player_b,
-            "player_a_volume": player_a_volume,
-            "player_b_volume": player_b_volume,
-            "total_match_volume": player_a_volume + player_b_volume,
-            "currency": "GBP",
-            "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "provider": "Betfair totalMatched per Match Odds runner",
-        }
+        return dict(matches[0])
+
+
+# Preserve the old import name for the existing alert module and callers.
+BetfairTennisVolumeMonitor = OddsApiTennisVolumeMonitor
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
-    """Format aggregate per-player matched totals; never imply a BACK/LAY split."""
+    """Format only published aggregate traded volumes; never infer missing values."""
     if snapshot is None:
         detail = reason or "no unique, verified live Match Odds market for this match"
-        return f"BETFAIR PLAYER VOLUMES: UNAVAILABLE ({detail})"
-
+        return f"PLAYER VOLUMES: UNAVAILABLE ({detail})"
     player_a = str(snapshot.get("player_a") or "Player A")
     player_b = str(snapshot.get("player_b") or "Player B")
     currency = str(snapshot.get("currency") or "GBP")
@@ -277,5 +261,5 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
         f"PLAYER A VOLUME ({player_a}): {symbol}{amount_a:,.2f}\n"
         f"PLAYER B VOLUME ({player_b}): {symbol}{amount_b:,.2f}\n"
         f"TOTAL MATCH VOLUME: {symbol}{total:,.2f}"
-        + (f"\nBetfair updated: {captured}" if captured else "")
+        + (f"\nOdds-API.net updated: {captured}" if captured else "")
     )
