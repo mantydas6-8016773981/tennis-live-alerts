@@ -170,32 +170,112 @@ class BetfairTennisVolumeMonitor:
     def snapshot_for_match(
         self, player_a: str, player_b: str, tournament: str
     ) -> dict[str, Any] | None:
-        """Refuse to label aggregate runner totals as directional BACK/LAY volume.
+        """Return each player's own cumulative Match Odds runner matched total.
 
-        This provider exposes totalMatched per runner, not matched BACK and
-        matched LAY separately. Available-to-back/lay sizes are resting liquidity,
-        not executed volume, so they cannot be substituted for the requested formula.
+        The provider's `matched` field is Betfair's cumulative totalMatched
+        for that runner. It is not a directional BACK/LAY split.
         """
         with self._lock:
-            if self._live_map is None:
+            live_map = self._live_map
+            if live_map is None:
                 self._last_error = self._last_error or "Betfair tennis board has not been loaded"
                 return None
             cache_age = time.monotonic() - self._fetched_at_monotonic
             if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
                 self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)"
                 return None
-        self._last_error = (
-            "Exact BACK/LAY matched split unavailable: provider supplies only "
-            "aggregate totalMatched per runner, not directional matched BACK and LAY"
-        )
-        return None
+
+        wanted = {_norm(player_a), _norm(player_b)}
+        candidates: list[tuple[str, dict[str, Any], list[dict[str, Any]]]] = []
+        for event_id, event in live_map.items():
+            if not isinstance(event, dict):
+                continue
+            if _norm(event.get("sport")) != "tennis":
+                continue
+            if not same_tournament(tournament, str(event.get("tournament") or "")):
+                continue
+            event_players = {_norm(event.get("team1")), _norm(event.get("team2"))}
+            if event_players != wanted:
+                continue
+            markets = event.get("markets")
+            if not isinstance(markets, list):
+                continue
+            match_odds = [
+                row for row in markets
+                if isinstance(row, dict)
+                and (
+                    _norm(row.get("marketType")) == "match_odds"
+                    or _norm(row.get("name")) == "match odds"
+                )
+                and _zero_handicap(row.get("handicap"))
+            ]
+            if match_odds:
+                candidates.append((str(event_id), event, match_odds))
+
+        if len(candidates) != 1:
+            self._last_error = (
+                "no unique verified Betfair tennis event/Match Odds market "
+                f"for {player_a} vs {player_b} ({len(candidates)} candidates)"
+            )
+            return None
+
+        event_id, event, markets = candidates[0]
+        if len(markets) != 2:
+            self._last_error = (
+                "Betfair Match Odds market did not contain exactly two runners "
+                f"({len(markets)} found)"
+            )
+            return None
+
+        totals: dict[str, float] = {}
+        for row in markets:
+            runner_name = _norm(row.get("runner"))
+            matched = row.get("matched")
+            if runner_name not in wanted or runner_name in totals:
+                self._last_error = "Betfair Match Odds runner names were missing or ambiguous"
+                return None
+            if not _valid_money(matched):
+                self._last_error = f"Betfair matched amount was invalid for runner {row.get('runner')}"
+                return None
+            totals[runner_name] = float(matched)
+
+        if set(totals) != wanted:
+            self._last_error = "Betfair Match Odds runners did not match both players exactly"
+            return None
+
+        player_a_volume = totals[_norm(player_a)]
+        player_b_volume = totals[_norm(player_b)]
+        self._last_error = ""
+        return {
+            "event_id": event_id,
+            "player_a": player_a,
+            "player_b": player_b,
+            "player_a_volume": player_a_volume,
+            "player_b_volume": player_b_volume,
+            "total_match_volume": player_a_volume + player_b_volume,
+            "currency": "GBP",
+            "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "provider": "Betfair totalMatched per Match Odds runner",
+        }
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
-    # The current feed has no directional matched BACK/LAY fields. Never render
-    # runner totalMatched as if it were the user's requested side-specific formula.
-    detail = reason or (
-        "provider supplies only aggregate totalMatched per runner, not "
-        "directional matched BACK and LAY"
+    """Format aggregate per-player matched totals; never imply a BACK/LAY split."""
+    if snapshot is None:
+        detail = reason or "no unique, verified live Match Odds market for this match"
+        return f"BETFAIR PLAYER VOLUMES: UNAVAILABLE ({detail})"
+
+    player_a = str(snapshot.get("player_a") or "Player A")
+    player_b = str(snapshot.get("player_b") or "Player B")
+    currency = str(snapshot.get("currency") or "GBP")
+    symbol = "£" if currency == "GBP" else f"{currency} "
+    amount_a = float(snapshot["player_a_volume"])
+    amount_b = float(snapshot["player_b_volume"])
+    total = float(snapshot["total_match_volume"])
+    captured = str(snapshot.get("captured_at") or "")
+    return (
+        f"PLAYER A VOLUME ({player_a}): {symbol}{amount_a:,.2f}\\n"
+        f"PLAYER B VOLUME ({player_b}): {symbol}{amount_b:,.2f}\\n"
+        f"TOTAL MATCH VOLUME: {symbol}{total:,.2f}"
+        + (f"\\nBetfair updated: {captured}" if captured else "")
     )
-    return f"EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE ({detail})"
