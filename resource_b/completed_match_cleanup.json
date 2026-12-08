@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "b01e356fea5abab310b74c1b371b6b6dd1dfccf8e2ceae540797ea9a6d4ec34f",
-  "match_count": 64,
+  "master_sha256": "0af1594fb2425a3b08655cc6b089e3db7bc6c16824f8093980febaee329334aa",
+  "match_count": 63,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -55,7 +55,6 @@
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
         "1a28fcfa294584cc9dd158fde5eb3ab3d598ea3746b7fdf8d140fa43f827f5e4",
-        "60c48fa05dfdc991161af31392e185db24d66e5eb607bd7a737c54cda1a5d15f",
         "67b47e678162a4677ecb15786405d66b7ac6444e7b92c3b75560dc858bbf0566",
         "86c6d29727ae0002dbe12ae330094577d3d22bf24b9d3d3ee15582e2d17ad152",
         "9047bd827cc93d3768c72654f11592ae9a44556d868ca8f38478f2ea3cf82538",
@@ -1173,37 +1172,6 @@
         "competitor_names": [
           "Kasidit Samrej",
           "Luca Castelnuovo"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "60c48fa05dfdc991161af31392e185db24d66e5eb607bd7a737c54cda1a5d15f",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Matthew Dellavedova",
-      "competitor_b": "Amit Vales",
-      "identity_key": [
-        "amit vales",
-        "matthew dellavedova"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Matthew Dellavedova",
-          "Amit Vales"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
