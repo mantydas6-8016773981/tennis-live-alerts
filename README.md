@@ -16,9 +16,9 @@ Send one Telegram notification only when all of these conditions are met:
 
 - The match is best-of-three and the set score is exactly 1–1.
 - The third set has started.
-- The current third-set game score is exactly 0–0.
+- Skyfair247 confirms the match is live in the third set and the set score is exactly 1–1. The alert fires on the first observed valid third-set score; if the feed skips the 0–0 opening snapshot, it does not wait for a later poll.
 
-Do not alert for 1–1 between sets, a third set already underway (for example 1–0 or 4–0), a completed match, malformed/unknown scores, or any other set score.
+Do not alert for 1–1 between sets without a live third-set score, a completed match, malformed/unknown scores, or any other set score.
 
 Alert identity is derived from the tournament and both player names. The event is recorded in persistent state after Telegram accepts the alert. If Telegram delivery outcome is ambiguous, the event is consumed rather than automatically resent, preventing duplicate alerts.
 
@@ -59,6 +59,8 @@ A successful workflow run proves only that the code ran. It does not prove that 
 ## Betfair tennis volume snapshots
 
 Skyfair247 remains the only deciding-set trigger. The tennis workflow continuously refreshes the Betfair live tennis board through REST at the same five-second polling interval used by Skyfair247. When Skyfair247 identifies a qualifying alert, the alert process reads the latest cached Betfair snapshot (maximum cache age 15 seconds). This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it. REST polling stays within the provider's published request-rate limits on the Pro / Pro + WS plans.
+
+The first deciding-set Telegram alert is sent once. The same Telegram message is then edited with the latest Betfair volumes every 2 minutes while the match remains active, and receives a final edit when Skyfair247 explicitly marks the match finished. Message IDs and update timestamps are persisted on the `runtime-state` branch so chained workflow runs continue editing the original message. If Telegram delivery does not return a message ID, the alert is not duplicated and automated edits for that message are unavailable.
 
 The alert includes:
 - Player A's own cumulative runner-level `matched` amount from the Betfair Match Odds market.
