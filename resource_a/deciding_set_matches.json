@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "ab07790f8e81212c5cce3b1829bfc6f73ea763ad8752e556e6d1ad3ea455fa8e",
-  "match_count": 28,
+  "master_sha256": "876521a114e9ed1caf3db67e479ebd0aa7b59fb0c48e153e24f1db16e55e2a7f",
+  "match_count": 23,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -16,7 +16,6 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "012dc87ba95f388b2fa00c7c97127f0983c2b3f54b28ab0dbfc725940e4cc26f",
-        "01b8a0362f71bdcb10293a9f6eb1ad99e635781dca0d2d2f6bd37561bfc2c0cc",
         "114950a915b173144828902faa79d3f2667c87778575ca46af34af0e333e53f8",
         "19a1445ac47e9fe6476a728acfffedb4f738e903869b131c20f4042fb07d0442",
         "6e25bd4e52742f089eb9e09fbb2b2e021e3551d7cbff9a4517b799a830cfe750",
@@ -29,13 +28,10 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "09a842372803c88a6689af81ff8baf2da0e0aef0eadf27e0af20c3f9572a2b56",
         "32ad607bea0f0b57327ed3ec8db3d861dee53aab25bd8b07c15ccfe01765a283",
         "4bc90df471a6c41f04345245f1fc0dab5a6ed0fdd2eb14106b4cb682716754a5",
         "5bf3413799f91d24894759143796e59ce493d53818a4fdf1b3f5c34010dcc384",
-        "b7e42b337aabc4634132b2e7841dd3f15fdf9b8e35312f0f476ff614c61f6ac2",
         "bb7b9e7002dc4021d9c495b0a6f83f23f82a86cd4079d9348d5c01a2c3b38e1c",
-        "cbe38f857abb399cb98661337dd491f5dd84712ad165dd21d759c0f6f55c9c2f",
         "d0d67ca4070b84b79de33738522291e37076998c78fe3859e548f608d12243d0"
       ]
     },
@@ -48,7 +44,6 @@
         "5e5cd61087806cb51f384e161ba19608eee09b58f51f5f1cffaa24716aa23c53",
         "64ea701c377bc8a52253643d28f8e20c4b08b9dc37536e4d2c49ed2bba4a7a01",
         "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
-        "b13fbdb088bc39f54aea30963db8fc1a640d4034ea6b8a3c308d970d78eba069",
         "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730"
       ]
     },
@@ -303,51 +298,6 @@
         "player_names": [
           "Juan Pablo Ficovich",
           "Brandon Perez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "01b8a0362f71bdcb10293a9f6eb1ad99e635781dca0d2d2f6bd37561bfc2c0cc",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Lucas Andrade Da Silva",
-      "player2": "Agustin Eduardo Cuellar",
-      "identity_key": [
-        "agustin eduardo cuellar",
-        "lucas andrade da silva"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lucas Andrade Da Silva",
-          "Agustin Eduardo Cuellar"
         ],
         "require_unique_match": true
       },
@@ -691,96 +641,6 @@
       }
     },
     {
-      "match_id": "b7e42b337aabc4634132b2e7841dd3f15fdf9b8e35312f0f476ff614c61f6ac2",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Eliakim Coulibaly",
-      "player2": "Duje Ajdukovic",
-      "identity_key": [
-        "duje ajdukovic",
-        "eliakim coulibaly"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Eliakim Coulibaly",
-          "Duje Ajdukovic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "cbe38f857abb399cb98661337dd491f5dd84712ad165dd21d759c0f6f55c9c2f",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Giorgio Tabacco",
-      "player2": "Robin Bertrand",
-      "identity_key": [
-        "giorgio tabacco",
-        "robin bertrand"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Giorgio Tabacco",
-          "Robin Bertrand"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "4bc90df471a6c41f04345245f1fc0dab5a6ed0fdd2eb14106b4cb682716754a5",
       "tournament_name": "Monastir Challenger 2026",
       "tournament_group": "Monastir Challenger 2026",
@@ -798,51 +658,6 @@
         "player_names": [
           "Ioannis Xilas",
           "Juan Cruz Martin Manzan"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "09a842372803c88a6689af81ff8baf2da0e0aef0eadf27e0af20c3f9572a2b56",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Oleksandr Ovcharenko",
-      "player2": "Fausto Tabacco",
-      "identity_key": [
-        "fausto tabacco",
-        "oleksandr ovcharenko"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Oleksandr Ovcharenko",
-          "Fausto Tabacco"
         ],
         "require_unique_match": true
       },
@@ -1068,51 +883,6 @@
         "player_names": [
           "Joao Victor Couto Loure",
           "Eduardo Ribeiro"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "b13fbdb088bc39f54aea30963db8fc1a640d4034ea6b8a3c308d970d78eba069",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Julian Cundom",
-      "player2": "Santiago Rodriguez Tave",
-      "identity_key": [
-        "julian cundom",
-        "santiago rodriguez tave"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Julian Cundom",
-          "Santiago Rodriguez Tave"
         ],
         "require_unique_match": true
       },

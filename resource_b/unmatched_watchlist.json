@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-08T15:56:58.459100+00:00",
+  "updated_at_utc": "2026-12-08T17:01:57.972998+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -1020,6 +1020,19 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
+      "player1": "Lucas Andrade Da Silva",
+      "player2": "Agustin Eduardo Cuellar",
+      "identity_key": [
+        "agustin eduardo cuellar",
+        "lucas andrade da silva"
+      ],
+      "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
       "player1": "Lucas Trigo",
       "player2": "Manuel Mouilleron Salvo",
       "identity_key": [
@@ -1215,6 +1228,19 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "tournament_key": "monastir challenger 2026",
+      "player1": "Eliakim Coulibaly",
+      "player2": "Duje Ajdukovic",
+      "identity_key": [
+        "duje ajdukovic",
+        "eliakim coulibaly"
+      ],
+      "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
       "player1": "Federico Iannaccone",
       "player2": "Alberto Barroso Campos",
       "identity_key": [
@@ -1301,6 +1327,19 @@
       ],
       "first_quarantined_utc": "2026-12-07T12:40:37.391952+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-07T12:40:37.391952+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Giorgio Tabacco",
+      "player2": "Robin Bertrand",
+      "identity_key": [
+        "giorgio tabacco",
+        "robin bertrand"
+      ],
+      "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1418,6 +1457,19 @@
       ],
       "first_quarantined_utc": "2026-12-07T12:40:37.391952+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-07T12:40:37.391952+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Oleksandr Ovcharenko",
+      "player2": "Fausto Tabacco",
+      "identity_key": [
+        "fausto tabacco",
+        "oleksandr ovcharenko"
+      ],
+      "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -2107,6 +2159,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T14:26:27.866335+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T14:26:27.866335+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Julian Cundom",
+      "player2": "Santiago Rodriguez Tave",
+      "identity_key": [
+        "julian cundom",
+        "santiago rodriguez tave"
+      ],
+      "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
