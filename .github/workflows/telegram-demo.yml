@@ -1,0 +1,43 @@
+name: One-time Tennis Telegram Demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-demo.yml'
+permissions:
+  contents: read
+jobs:
+  send-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send clearly labelled demo notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              raise SystemExit("Telegram bot token or chat ID secret is missing.")
+          message = (
+              "🎾 TENNIS VOLUME — DEMO TEST ONLY\n"
+              "This is a test notification, not a live match.\n\n"
+              "Player A volume (Demo Player A): £1,250.75\n"
+              "Player B volume (Demo Player B): £875.25\n"
+              "TOTAL MATCH VOLUME: £2,126.00\n\n"
+              "Live match values will replace these demo figures."
+          )
+          request = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=json.dumps({"chat_id": chat_id, "text": message}).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=20) as response:
+              result = json.loads(response.read().decode())
+          if not result.get("ok"):
+              raise SystemExit("Telegram rejected the demo notification.")
+          print("TELEGRAM_DEMO_ACCEPTED message_id=" + str(result["result"].get("message_id", "unknown")))
+          PY
