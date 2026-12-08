@@ -139,7 +139,11 @@ def telegram_edit(message_id, message):
         with urllib.request.urlopen(request, timeout=20) as response:
             result = json.load(response)
         if not result.get("ok"):
-            print("TELEGRAM_EDIT_REJECTED", str(result.get("description", "unknown"))[:200])
+            detail = str(result.get("description", "unknown"))
+            if "message is not modified" in detail.lower():
+                print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
+                return True
+            print("TELEGRAM_EDIT_REJECTED", detail[:200])
             return False
         print("TELEGRAM_MESSAGE_EDITED", message_id)
         return True
