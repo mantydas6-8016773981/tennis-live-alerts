@@ -1,5 +1,4 @@
 === Copenhagen Challenger 2026 ===
-Arthur Cazaux | Mert Alkaya
 Michael Geerts | Johannus Monday
 Oskar Brostrøm Poulsen | Daniel De Jonge
 William Rejchtman Vinci | Karl Friberg
@@ -21,8 +20,6 @@ Alberto Barroso Campos | Gilles Arnaud Bailly
 Aziz Ouakaa | Rocco Piatti
 Daniel Jade | Florian Broska
 Eliakim Coulibaly | Duje Ajdukovic
-Felix Balshaw | Luca Potenza
-Giles Hussey | Karim Bennani
 Giorgio Tabacco | Robin Bertrand
 Ioannis Xilas | Juan Cruz Martin Manzan
 Lorenzo Carboni | Filip Misolic
@@ -46,9 +43,6 @@ Wilson Leite | Paulo Andre Saraiva Dos
 
 === Trnava Challenger 2026 ===
 Andrej Martin | Aidan Mchugh
-John Sperle | Petr Brunclik
 Lorenzo Rottoli | Gabriel Debru
 Lukas Pokorny | Benito Sanchez Martinez
-Michal Krajci | Marek Gengel
 Nino Ehrenschneider | Sebastian Gima
-Oskari Paldanius | Jack Loge
