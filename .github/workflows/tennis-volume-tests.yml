@@ -4,9 +4,12 @@ on:
   push:
     branches:
       - "fix/**"
+      - "diagnose/**"
     paths:
       - "*.py"
       - ".github/workflows/tennis-volume-tests.yml"
+  workflow_dispatch:
+
   pull_request:
     paths:
       - "*.py"
@@ -30,7 +33,7 @@ jobs:
         run: python -m unittest -v test_tennis_betfair_volume.py test_full_feed_monitoring.py
 
   live-read-only-probe:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -113,5 +116,35 @@ jobs:
           print("BETFAIR_TENNIS_MATCH_ODDS_RUNNER_COUNT=" + str(len(markets)))
           print("BETFAIR_TENNIS_RUNNERS_WITH_MATCHED_VOLUME=" + str(len(matched)))
           print("BETFAIR_TENNIS_FEED_STALE=" + str(meta.get("stale")))
+
+          # Targeted read-only diagnostics for the previously unmatched event.
+          target_hits = []
+          for event_id, event in live_map.items():
+              if not isinstance(event, dict):
+                  continue
+              searchable = json.dumps(event, ensure_ascii=False).casefold()
+              if "xilas" in searchable and ("martin" in searchable or "manzan" in searchable):
+                  target_hits.append((str(event_id), event))
+          print("TARGET_MATCH_CANDIDATE_COUNT=" + str(len(target_hits)))
+          for event_id, event in target_hits[:5]:
+              print("TARGET_EVENT_ID=" + event_id)
+              print("TARGET_EVENT_KEYS=" + json.dumps(sorted(event.keys())))
+              print("TARGET_EVENT_META=" + json.dumps({
+                  key: event.get(key) for key in (
+                      "sport", "tournament", "team1", "team2", "eventName",
+                      "name", "currency", "eventId"
+                  ) if key in event
+              }, ensure_ascii=False, sort_keys=True))
+              rows = event.get("markets") or []
+              print("TARGET_MARKET_ROW_COUNT=" + str(len(rows)))
+              for row in rows[:30]:
+                  if isinstance(row, dict):
+                      print("TARGET_MARKET_ROW=" + json.dumps({
+                          key: row.get(key) for key in (
+                              "marketType", "marketId", "marketName", "handicap",
+                              "runner", "runnerName", "selectionId", "matched",
+                              "totalMatched", "status"
+                          ) if key in row
+                      }, ensure_ascii=False, sort_keys=True))
           print("PROBE_RESULT=PASS_LIVE_FEED_AND_RUNNER_VOLUME_FIELDS" if matched else "PROBE_RESULT=LIVE_FEED_OK_BUT_NO_RUNNER_MATCHED_FIELDS")
           PY

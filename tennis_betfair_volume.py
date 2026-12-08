@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-from match_identity import names_compatible, same_tournament
+from match_identity import names_compatible, normalize_name, same_tournament
 
 LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
 MAX_CACHED_BOARD_AGE_SECONDS = 15.0
@@ -40,6 +40,48 @@ def _valid_money(value: Any) -> bool:
         and math.isfinite(float(value))
         and float(value) >= 0
     )
+
+
+def _provider_name_matches(requested: Any, provider: Any) -> bool:
+    """Match abbreviated provider labels without allowing surname-only matches.
+
+    Some Betfair live-board labels shorten first names to initials/short prefixes
+    and may omit a middle name. Require a compatible first-name prefix plus the
+    provider's complete remaining token sequence to match the requested name's
+    suffix. Surname tokens must be exact or a >=4-character prefix match.
+    """
+    if names_compatible(requested, provider):
+        return True
+
+    wanted = normalize_name(requested).split()
+    source = normalize_name(provider).split()
+    if len(wanted) < 2 or len(source) < 2:
+        return False
+
+    first_ok = (
+        wanted[0].startswith(source[0])
+        if len(source[0]) <= len(wanted[0])
+        else source[0].startswith(wanted[0])
+    )
+    if not first_ok:
+        return False
+
+    wanted_tail = wanted[1:]
+    source_tail = source[1:]
+    if len(source_tail) > len(wanted_tail):
+        return False
+    wanted_suffix = wanted_tail[-len(source_tail):]
+    for requested_token, source_token in zip(wanted_suffix, source_tail):
+        if requested_token == source_token:
+            continue
+        if min(len(requested_token), len(source_token)) < 4:
+            return False
+        if not (
+            requested_token.startswith(source_token)
+            or source_token.startswith(requested_token)
+        ):
+            return False
+    return True
 
 
 class BetfairTennisVolumeMonitor:
@@ -184,8 +226,8 @@ class BetfairTennisVolumeMonitor:
                 continue
 
             team1, team2 = event.get("team1"), event.get("team2")
-            direct = names_compatible(player_a, team1) and names_compatible(player_b, team2)
-            reverse = names_compatible(player_a, team2) and names_compatible(player_b, team1)
+            direct = _provider_name_matches(player_a, team1) and _provider_name_matches(player_b, team2)
+            reverse = _provider_name_matches(player_a, team2) and _provider_name_matches(player_b, team1)
             if not (direct or reverse):
                 continue
 
@@ -206,9 +248,9 @@ class BetfairTennisVolumeMonitor:
                 mapped: dict[str, dict[str, Any]] = {}
                 for row in rows:
                     runner = str(row.get("runner") or "")
-                    if names_compatible(player_a, runner):
+                    if _provider_name_matches(player_a, runner):
                         key = "a"
-                    elif names_compatible(player_b, runner):
+                    elif _provider_name_matches(player_b, runner):
                         key = "b"
                     else:
                         mapped = {}
