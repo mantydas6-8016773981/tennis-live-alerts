@@ -414,18 +414,18 @@ def scan_once(dry_run=False, volume_monitor=None):
                     volume_reason = volume_monitor.last_error or (
                         "no unique, verified live Match Odds market for this match"
                     )
-                    print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
+                    print("BETFAIR_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
                 else:
-                    print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
+                    print("BETFAIR_MATCH_VOLUME_AVAILABLE", source.event_key,
                           source.player1, volume_snapshot["player_a_volume"],
                           source.player2, volume_snapshot["player_b_volume"],
                           "TOTAL", volume_snapshot["total_match_volume"],
                           "CURRENCY", volume_snapshot.get("currency", "GBP"))
             except Exception as exc:
                 volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+                print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
         else:
-            volume_reason = "ODDS_API_KEY secret is not configured"
+            volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
@@ -524,21 +524,21 @@ def main():
     interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")))
     deadline = time.monotonic() + poll_seconds
     total = 0
-    api_key = os.environ.get("ODDS_API_KEY", "").strip()
+    api_key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
     volume_monitor = None
     if api_key:
         # Complete one verified snapshot before the first Skyfair alert is composed.
         # Subsequent refreshes run independently and never block the score poll.
         volume_monitor = BetfairTennisVolumeMonitor(api_key)
         initial_ok = volume_monitor.refresh()
-        print("ODDS_API_NET_TENNIS_VOLUME_INITIAL_REFRESH", "OK" if initial_ok else "NO_MATCHED_MARKETS",
+        print("BETFAIR_TENNIS_VOLUME_INITIAL_REFRESH", "OK" if initial_ok else "NO_MATCHED_MARKETS",
               json.dumps(volume_monitor.last_meta, sort_keys=True))
         if volume_monitor.last_error:
-            print("ODDS_API_NET_TENNIS_VOLUME_INITIAL_ERROR", volume_monitor.last_error[:220])
-        volume_monitor.start(interval_seconds=max(110, int(os.environ.get("VOLUME_UPDATE_SECONDS", "120")) - 10))
-        print("ODDS_API_NET_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
+            print("BETFAIR_TENNIS_VOLUME_INITIAL_ERROR", volume_monitor.last_error[:220])
+        volume_monitor.start(interval_seconds=5)
+        print("BETFAIR_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
     else:
-        print("ODDS_API_NET_TENNIS_VOLUME_DISABLED missing ODDS_API_KEY secret")
+        print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
     try:
         while True:
             try:
