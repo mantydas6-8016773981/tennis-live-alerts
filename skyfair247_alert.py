@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
 from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
@@ -430,7 +431,8 @@ def scan_once(dry_run=False, volume_monitor=None):
         return (f"{heading}\n"
                 f"{source.player1} vs {source.player2}\n"
                 f"Sets: {sets_text}\nLive score: {score_text}\n\n"
-                f"{volume_text}\n\nTournament: {source.tournament_name}")
+                f"{volume_text}\n\nTournament: {source.tournament_name}\n"
+                f"Last update: {datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d %b %Y, %I:%M:%S %p IST')}")
 
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
