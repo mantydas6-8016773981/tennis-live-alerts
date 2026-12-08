@@ -477,7 +477,7 @@ def scan_once(dry_run=False, volume_monitor=None):
             continue
         message = latest_message(source, finished=finished)
         if dry_run:
-            print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\\n", " | "))
+            print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\n", " | "))
             continue
         record["last_attempt_epoch"] = now
         if telegram_edit(message_id, message):
@@ -491,7 +491,7 @@ def scan_once(dry_run=False, volume_monitor=None):
         else:
             print("TELEGRAM_MESSAGE_EDIT_RETRY_SCHEDULED", event_key)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     return len(eligible)
 
 
