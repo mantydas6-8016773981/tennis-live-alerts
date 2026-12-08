@@ -192,19 +192,10 @@ class BetfairTennisVolumeMonitor:
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
-    if snapshot is None:
-        detail = reason or "exact directional BACK/LAY matched volume is not supplied by the data source"
-        return f"EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE ({detail})"
-    a, b = snapshot["player_a"], snapshot["player_b"]
-    va, vb = snapshot["volume_a"], snapshot["volume_b"]
-    total = snapshot["total_market_volume"]
-    captured = datetime.fromisoformat(snapshot["captured_at"]).astimezone(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%d %b %Y, %I:%M:%S %p IST")
-    return (
-        "BETFAIR LIVE VOLUME (latest snapshot)\n"
-        f"{a} Volume: £{va:,.2f}\n"
-        f"{b} Volume: £{vb:,.2f}\n"
-        f"TOTAL MARKET VOLUME (A + B): £{total:,.2f}\n"
-        f"Volume captured: {captured}"
+    # The current feed has no directional matched BACK/LAY fields. Never render
+    # runner totalMatched as if it were the user's requested side-specific formula.
+    detail = reason or (
+        "provider supplies only aggregate totalMatched per runner, not "
+        "directional matched BACK and LAY"
     )
+    return f"EXACT PLAYER BACK/LAY VOLUME: UNAVAILABLE ({detail})"
