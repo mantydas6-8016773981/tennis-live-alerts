@@ -75,6 +75,8 @@ class BetfairTennisVolumeMonitor:
             headers={
                 "x-portal-apikey": self.api_key,
                 "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept-Language": "en-US,en;q=0.9",
             },
             method="GET",
         )
