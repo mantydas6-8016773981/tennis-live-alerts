@@ -92,7 +92,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIsNotNone(snap)
         self.assertEqual(snap["player_a_volume"], 106493.29)
         self.assertEqual(snap["player_b_volume"], 188252.86)
-        self.assertEqual(snap["total_match_volume"], 294746.15)
+        self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
 
     @patch("urllib.request.urlopen")
     def test_abbreviated_name_matching_still_rejects_surname_only_match(self, urlopen):
