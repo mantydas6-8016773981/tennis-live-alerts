@@ -22,21 +22,17 @@ Daniel Jade | Florian Broska
 Eliakim Coulibaly | Duje Ajdukovic
 Giorgio Tabacco | Robin Bertrand
 Ioannis Xilas | Juan Cruz Martin Manzan
-Lorenzo Carboni | Filip Misolic
 Oleksandr Ovcharenko | Fausto Tabacco
-Sergi Perez Contri | John Echeverria
 Yannik Kelm | Roberto Carballes Baena
 
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Victor Hugo Remondy Pag
 Federico Aguilar Cardoz | Pedro Sakamoto
-Federico Agustin Gomez | Thiago Cigarran
 Javier Barranco Cosano | Joaquin Aguilar Cardozo
 Joao Cunha Cunha | Joao Vitor Goncalves Ce
 Joao Victor Couto Loure | Eduardo Ribeiro
 Julian Cundom | Santiago Rodriguez Tave
 Lorenzo Gagliardo | Tomas Martinez
-Nicolas Zanellato | Maxime Janvier
 Oriol Roca Batalla | Daniel Dutra da Silva
 Vladyslav Orlov | Franco Ribero
 Wilson Leite | Paulo Andre Saraiva Dos
@@ -45,4 +41,3 @@ Wilson Leite | Paulo Andre Saraiva Dos
 Andrej Martin | Aidan Mchugh
 Lorenzo Rottoli | Gabriel Debru
 Lukas Pokorny | Benito Sanchez Martinez
-Nino Ehrenschneider | Sebastian Gima
