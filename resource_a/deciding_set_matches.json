@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a8ce5d674e35d35fdfce88e1af0e3857fbe81b0e5a7e955709c2f429a084a208",
-  "match_count": 60,
+  "master_sha256": "b01e356fea5abab310b74c1b371b6b6dd1dfccf8e2ceae540797ea9a6d4ec34f",
+  "match_count": 64,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -70,13 +70,17 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
+        "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
         "17b383d1366da6038e7bae40afddb1004669d97de020d92d1ba994a66b4f07d3",
         "2a3813d1068e648720a04acaa61979999bc4bc339a264968a304209424c1998b",
         "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
-        "515f1c891e453a935f2fe074f8ef9ee66422c46bc0f298eb158fe1b47b998632",
+        "3a6e4bad1e1f4f00de24c9c0f15936b6f15a574003032fcbf9efa610db0c5d1f",
         "56486219b945f717c4ab6904c0a9e0e1ed7fca37726fae31d76a9018e9ab1099",
+        "5e5cd61087806cb51f384e161ba19608eee09b58f51f5f1cffaa24716aa23c53",
+        "64ea701c377bc8a52253643d28f8e20c4b08b9dc37536e4d2c49ed2bba4a7a01",
+        "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
         "aea0bc3596e2c383bfccacaec4a58fc4fda84c017c8f0134c3d594367f5caf15",
-        "d6335976c5c85a634db7cde031744a37e567726eadc5acaba42ed2d17bd89d5c",
+        "b13fbdb088bc39f54aea30963db8fc1a640d4034ea6b8a3c308d970d78eba069",
         "df47c69fc6a0c89672815e4878c5b9b866787bebf76f2376be634173d6403730"
       ]
     },
@@ -1988,6 +1992,96 @@
       }
     },
     {
+      "match_id": "7d4900f64f57f2d0156111483205b8202546ba95647630ede27ed73a574ddd38",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Alvaro Guillen Meza",
+      "player2": "Victor Hugo Remondy Pag",
+      "identity_key": [
+        "alvaro guillen meza",
+        "victor hugo remondy pag"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Alvaro Guillen Meza",
+          "Victor Hugo Remondy Pag"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "3a6e4bad1e1f4f00de24c9c0f15936b6f15a574003032fcbf9efa610db0c5d1f",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Federico Aguilar Cardoz",
+      "player2": "Pedro Sakamoto",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "pedro sakamoto"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Federico Aguilar Cardoz",
+          "Pedro Sakamoto"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
       "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -2078,23 +2172,158 @@
       }
     },
     {
-      "match_id": "515f1c891e453a935f2fe074f8ef9ee66422c46bc0f298eb158fe1b47b998632",
+      "match_id": "5e5cd61087806cb51f384e161ba19608eee09b58f51f5f1cffaa24716aa23c53",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Lorenzo Joaquin Rodrigu",
-      "player2": "Federico Coria",
+      "player1": "Joao Cunha Cunha",
+      "player2": "Joao Vitor Goncalves Ce",
       "identity_key": [
-        "federico coria",
-        "lorenzo joaquin rodrigu"
+        "joao cunha cunha",
+        "joao vitor goncalves ce"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "Rio de Janeiro Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Lorenzo Joaquin Rodrigu",
-          "Federico Coria"
+          "Joao Cunha Cunha",
+          "Joao Vitor Goncalves Ce"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "64ea701c377bc8a52253643d28f8e20c4b08b9dc37536e4d2c49ed2bba4a7a01",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Joao Victor Couto Loure",
+      "player2": "Eduardo Ribeiro",
+      "identity_key": [
+        "eduardo ribeiro",
+        "joao victor couto loure"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Joao Victor Couto Loure",
+          "Eduardo Ribeiro"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "b13fbdb088bc39f54aea30963db8fc1a640d4034ea6b8a3c308d970d78eba069",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Julian Cundom",
+      "player2": "Santiago Rodriguez Tave",
+      "identity_key": [
+        "julian cundom",
+        "santiago rodriguez tave"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Julian Cundom",
+          "Santiago Rodriguez Tave"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "17854c30359da4e186ee57bfac370c8ab7c21e0593b69ca28ea9cf95a593762b",
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_group": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Lorenzo Gagliardo",
+      "player2": "Tomas Martinez",
+      "identity_key": [
+        "lorenzo gagliardo",
+        "tomas martinez"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "Rio de Janeiro Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Lorenzo Gagliardo",
+          "Tomas Martinez"
         ],
         "require_unique_match": true
       },
@@ -2185,51 +2414,6 @@
         "player_names": [
           "Oriol Roca Batalla",
           "Daniel Dutra da Silva"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "d6335976c5c85a634db7cde031744a37e567726eadc5acaba42ed2d17bd89d5c",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Victor Hugo Remondy Pag",
-      "player2": "Julian Cundom",
-      "identity_key": [
-        "julian cundom",
-        "victor hugo remondy pag"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Victor Hugo Remondy Pag",
-          "Julian Cundom"
         ],
         "require_unique_match": true
       },

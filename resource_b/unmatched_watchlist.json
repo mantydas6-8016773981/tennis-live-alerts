@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-08T00:58:00.516751+00:00",
+  "updated_at_utc": "2026-12-08T02:20:09.030273+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -1813,6 +1813,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Lorenzo Joaquin Rodrigu",
+      "player2": "Federico Coria",
+      "identity_key": [
+        "federico coria",
+        "lorenzo joaquin rodrigu"
+      ],
+      "first_quarantined_utc": "2026-12-08T02:20:09.030273+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T02:20:09.030273+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Miguel Damas",
       "player2": "Pedro Sakamoto",
       "identity_key": [
@@ -1873,6 +1886,19 @@
       ],
       "first_quarantined_utc": "2026-12-07T18:26:31.121995+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-07T18:26:31.121995+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Victor Hugo Remondy Pag",
+      "player2": "Julian Cundom",
+      "identity_key": [
+        "julian cundom",
+        "victor hugo remondy pag"
+      ],
+      "first_quarantined_utc": "2026-12-08T02:20:09.030273+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-08T02:20:09.030273+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
