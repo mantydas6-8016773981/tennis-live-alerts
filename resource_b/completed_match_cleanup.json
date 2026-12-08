@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "5448c20bf2e20afed45bdd64d55b68ad26998a26f5af0b1c08ed5a0e561263cb",
-  "match_count": 34,
+  "master_sha256": "bc914421a00946db3ea377265d511cbb4d6cb7b2b4a7183ed00ad4dd925ff292",
+  "match_count": 31,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
-        "2d261c754119983a33163540f0af2c2f588e76b76cb416850d13a04858c82e56",
         "74d88d56ec2cc3d67202e773aed11339a120eac896fd2516adcab0bc7f4d8b30",
         "8b065f93e0b59a8ff976ec1b8a2ac3ad2b68e0c1908a76204021bc0dceb05717"
       ]
@@ -59,44 +58,11 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "52adb427ceaa96925fb1c826df11bb01e2dbf0320eb1342b2f10dd25dcf0f270",
-        "9209ea9d689cacfe4af3675372a6ea5ab4a072262a38f86506e95cb4c0d84679",
         "e8449523796eba70293ae2b08e88d6076cb3d5f0548fb09c35e659491f8d90f4"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "2d261c754119983a33163540f0af2c2f588e76b76cb416850d13a04858c82e56",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Michael Geerts",
-      "competitor_b": "Johannus Monday",
-      "identity_key": [
-        "johannus monday",
-        "michael geerts"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Michael Geerts",
-          "Johannus Monday"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "04411c8c51994d28aad7392f36f5014cc3bd2dd2c66b418f9a9d89c33546d68f",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -1028,37 +994,6 @@
       }
     },
     {
-      "match_id": "9209ea9d689cacfe4af3675372a6ea5ab4a072262a38f86506e95cb4c0d84679",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Andrej Martin",
-      "competitor_b": "Aidan Mchugh",
-      "identity_key": [
-        "aidan mchugh",
-        "andrej martin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Andrej Martin",
-          "Aidan Mchugh"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "e8449523796eba70293ae2b08e88d6076cb3d5f0548fb09c35e659491f8d90f4",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
@@ -1076,37 +1011,6 @@
         "competitor_names": [
           "Lorenzo Rottoli",
           "Gabriel Debru"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "52adb427ceaa96925fb1c826df11bb01e2dbf0320eb1342b2f10dd25dcf0f270",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Lukas Pokorny",
-      "competitor_b": "Benito Sanchez Martinez",
-      "identity_key": [
-        "benito sanchez martinez",
-        "lukas pokorny"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lukas Pokorny",
-          "Benito Sanchez Martinez"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

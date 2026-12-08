@@ -1,5 +1,4 @@
 === Copenhagen Challenger 2026 ===
-Michael Geerts | Johannus Monday
 Oskar Brostrøm Poulsen | Daniel De Jonge
 William Rejchtman Vinci | Karl Friberg
 Yanaki Milev | August Holmgren
@@ -38,6 +37,4 @@ Vladyslav Orlov | Franco Ribero
 Wilson Leite | Paulo Andre Saraiva Dos
 
 === Trnava Challenger 2026 ===
-Andrej Martin | Aidan Mchugh
 Lorenzo Rottoli | Gabriel Debru
-Lukas Pokorny | Benito Sanchez Martinez
