@@ -315,7 +315,7 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
     total = float(snapshot["total_match_volume"])
     captured = str(snapshot.get("captured_at") or "")
     return (
-        f"{player_a}\\n{symbol}{amount_a:,.2f}\n"
-        f"{player_b}\\n{symbol}{amount_b:,.2f}\n"
+        f"{player_a}\n{symbol}{amount_a:,.2f}\n"
+        f"{player_b}\n{symbol}{amount_b:,.2f}\n"
         f"TOTAL MATCH VOLUME: {symbol}{total:,.2f}"
     )
