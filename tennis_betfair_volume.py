@@ -266,7 +266,7 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
         ZoneInfo("Asia/Kolkata")
     ).strftime("%d %b %Y, %I:%M:%S %p IST")
     return (
-        "BETFAIR VOLUME SNAPSHOT (at deciding-set alert)\n"
+        "BETFAIR LIVE VOLUME (latest snapshot)\n"
         f"{a} Matched: £{va:,.2f}\n"
         f"{b} Matched: £{vb:,.2f}\n"
         f"TOTAL MARKET VOLUME (A + B): £{total:,.2f}\n"
