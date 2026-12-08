@@ -381,8 +381,8 @@ def diagnose_live_feed(board):
 
 
 def scan_once(dry_run=False, volume_monitor=None):
-    # Skyfair247 remains the sole deciding-set trigger. Betfair contributes
-    # cumulative runner volumes and refreshes the same Telegram message every 2 min.
+    # Skyfair247 remains the sole deciding-set trigger. Odds-API.net contributes
+    # published Betfair runner traded volumes and refreshes the same Telegram message every 2 min.
     board, state = fetch_live_board(), load_state()
     diagnose_live_feed(board)
     alerted = set(str(value) for value in state["deciding_set_alerted_event_ids"])
@@ -412,9 +412,9 @@ def scan_once(dry_run=False, volume_monitor=None):
                     )
             except Exception as exc:
                 volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+                print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
         else:
-            volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
+            volume_reason = "ODDS_API_KEY secret is not configured"
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
@@ -512,15 +512,15 @@ def main():
     interval = max(5, int(os.environ.get("POLL_INTERVAL_SECONDS", "5")))
     deadline = time.monotonic() + poll_seconds
     total = 0
-    api_key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+    api_key = os.environ.get("ODDS_API_KEY", "").strip()
     volume_monitor = None
     if api_key:
-        # Poll REST in a background thread so Betfair latency never blocks Skyfair.
+        # Poll the Odds-API.net exchange snapshots independently so provider latency never blocks Skyfair.
         volume_monitor = BetfairTennisVolumeMonitor(api_key)
-        volume_monitor.start(interval_seconds=interval)
-        print("BETFAIR_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
+        volume_monitor.start(interval_seconds=max(110, int(os.environ.get("VOLUME_UPDATE_SECONDS", "120")) - 10))
+        print("ODDS_API_NET_TENNIS_VOLUME_MODE BACKGROUND_REST_POLL")
     else:
-        print("BETFAIR_TENNIS_VOLUME_DISABLED missing BETFAIR_ODDS_API_KEY secret")
+        print("ODDS_API_NET_TENNIS_VOLUME_DISABLED missing ODDS_API_KEY secret")
     try:
         while True:
             try:
