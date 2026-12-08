@@ -61,6 +61,19 @@ class TennisOddsApiVolumeTests(unittest.TestCase):
         self.assertEqual(first_request.get_header("X-api-key"), "test-key")
 
     @patch("urllib.request.urlopen")
+    def test_reads_provider_aggregate_total_matched_for_each_runner(self, urlopen):
+        payload = orderbook_payload()
+        selections = payload["items"][0]["selections"]
+        selections[0] = {"selection_name": "Player One", "totalMatched": 1250.75}
+        selections[1] = {"selection_name": "Player Two", "totalMatched": 875.25}
+        urlopen.side_effect = [response(event_payload()), response(payload)]
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertEqual(snap["player_a_volume"], 1250.75)
+        self.assertEqual(snap["player_b_volume"], 875.25)
+        self.assertEqual(snap["total_match_volume"], 2126.0)
+
+    @patch("urllib.request.urlopen")
     def test_rejects_expired_orderbook_snapshot(self, urlopen):
         urlopen.side_effect = [response(event_payload()), response(orderbook_payload(old=True))]
         self.assertTrue(self.monitor.refresh())
