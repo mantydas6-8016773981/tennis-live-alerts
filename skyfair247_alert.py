@@ -419,8 +419,8 @@ def scan_once(dry_run=False, volume_monitor=None):
         heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
                 f"{source.player1} vs {source.player2}\n"
-                f"Sets: {sets_text}\nLive score: {score_text}\n"
-                f"Tournament: {source.tournament_name}\n\n{volume_text}")
+                f"Sets: {sets_text}\nLive score: {score_text}\n\n"
+                f"{volume_text}\n\nTournament: {source.tournament_name}")
 
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
