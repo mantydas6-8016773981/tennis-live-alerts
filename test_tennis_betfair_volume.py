@@ -12,105 +12,168 @@ def response(payload):
     return result
 
 
-def event_payload():
-    return {"items": [{
-        "event_id": "evt-1", "sport": "tennis",
-        "league": "ATP Test", "home_team": "Player One", "away_team": "Player Two"
-    }]}
-
-
-def orderbook_payload(*, old=False):
-    as_of = int((time.time() - (600 if old else 1)) * 1000)
+def event(
+    *,
+    team1="Player One",
+    team2="Player Two",
+    tournament="ATP Test",
+    sport="tennis",
+    market_id="1.123",
+    volume_a=125.50,
+    volume_b=98.25,
+):
     return {
-        "event_id": "evt-1", "as_of_ts_ms": as_of, "ttl_seconds": 30,
-        "items": [{
-            "exchange": "betfair", "market_name": "Match Odds",
-            "market_key": "moneyline", "status": "open", "currency": "GBP",
-            "observed_at": "2026-12-08T12:00:00Z",
-            "selections": [
-                {"selection_name": "Player One", "traded_volume_by_price": [
-                    {"price": 1.5, "size": 125.5}, {"price": 1.6, "size": 10.0}
-                ]},
-                {"selection_name": "Player Two", "traded_volume_by_price": [
-                    {"price": 2.5, "size": 98.25}
-                ]},
-            ]
-        }]
+        "team1": team1,
+        "team2": team2,
+        "sport": sport,
+        "tournament": tournament,
+        "markets": [
+            {
+                "marketId": market_id, "marketType": "MATCH_ODDS",
+                "runner": team1, "runnerId": 1, "handicap": 0,
+                "matched": volume_a,
+                "backSize": 9999, "laySize": 8888,
+            },
+            {
+                "marketId": market_id, "marketType": "MATCH_ODDS",
+                "runner": team2, "runnerId": 2, "handicap": 0,
+                "matched": volume_b,
+                "backSize": 7777, "laySize": 6666,
+            },
+        ],
     }
 
 
-class TennisOddsApiVolumeTests(unittest.TestCase):
+def board_payload(live_map, *, stale=False, age_ms=500, received_at="2026-12-09T00:00:00Z"):
+    return {
+        "meta": {
+            "feed": "live", "stale": stale, "age_ms": age_ms,
+            "event_count": len(live_map), "receivedAt": received_at,
+        },
+        "liveMap": live_map,
+    }
+
+
+class TennisBetfairVolumeTests(unittest.TestCase):
     def setUp(self):
         self.monitor = BetfairTennisVolumeMonitor("test-key")
 
     @patch("urllib.request.urlopen")
-    def test_fetches_exact_live_betfair_match_odds_runner_traded_volume(self, urlopen):
-        urlopen.side_effect = [response(event_payload()), response(orderbook_payload())]
+    def test_reads_each_exact_runner_matched_amount_and_sums_them(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}))
         self.assertTrue(self.monitor.refresh())
         snap = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
-        self.assertEqual(snap["player_a_volume"], 135.5)
+
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 125.50)
         self.assertEqual(snap["player_b_volume"], 98.25)
-        self.assertEqual(snap["total_match_volume"], 233.75)
-        self.assertEqual(snap["currency"], "GBP")
-        self.assertIn("Odds-API.net", snap["provider"])
-        first_request = urlopen.call_args_list[0].args[0]
-        second_request = urlopen.call_args_list[1].args[0]
-        self.assertIn("/events/live?sport=tennis", first_request.full_url)
-        self.assertIn("/exchange/orderbook/snapshot", second_request.full_url)
-        self.assertIn("exchanges=betfair", second_request.full_url)
-        self.assertEqual(first_request.get_header("X-api-key"), "test-key")
+        self.assertEqual(snap["total_match_volume"], 223.75)
+        request = urlopen.call_args.args[0]
+        self.assertIn("feed=live", request.full_url)
+        self.assertIn("sports=tennis", request.full_url)
+        self.assertEqual(request.get_header("X-portal-apikey"), "test-key")
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
     @patch("urllib.request.urlopen")
-    def test_reads_provider_aggregate_total_matched_for_each_runner(self, urlopen):
-        payload = orderbook_payload()
-        selections = payload["items"][0]["selections"]
-        selections[0] = {"selection_name": "Player One", "totalMatched": 1250.75}
-        selections[1] = {"selection_name": "Player Two", "totalMatched": 875.25}
-        urlopen.side_effect = [response(event_payload()), response(payload)]
+    def test_maps_player_volumes_when_provider_runner_order_is_reversed(self, urlopen):
+        urlopen.return_value = response(board_payload({
+            "event-1": event(team1="Player Two", team2="Player One", volume_a=98.25, volume_b=125.50)
+        }))
         self.assertTrue(self.monitor.refresh())
         snap = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
-        self.assertEqual(snap["player_a_volume"], 1250.75)
-        self.assertEqual(snap["player_b_volume"], 875.25)
-        self.assertEqual(snap["total_match_volume"], 2126.0)
+        self.assertEqual(snap["player_a_volume"], 125.50)
+        self.assertEqual(snap["player_b_volume"], 98.25)
 
     @patch("urllib.request.urlopen")
-    def test_rejects_expired_orderbook_snapshot(self, urlopen):
-        urlopen.side_effect = [response(event_payload()), response(orderbook_payload(old=True))]
+    def test_never_substitutes_available_back_or_lay_liquidity(self, urlopen):
+        row_event = event()
+        row_event["markets"][0].pop("matched")
+        urlopen.return_value = response(board_payload({"event-1": row_event}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("runner-level matched amounts were missing", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_provider_board_marked_stale(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}, stale=True))
+        self.assertFalse(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("marked stale", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
+    def test_accepts_quiet_market_when_provider_says_board_is_fresh(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}, age_ms=90_000))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["source_age_ms"], 90_000)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_negative_or_missing_feed_age(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}, age_ms=-1))
+        self.assertFalse(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_other_sports_and_tournaments(self, urlopen):
+        urlopen.return_value = response(board_payload({
+            "other-sport": event(sport="cricket"),
+            "other-tournament": event(tournament="WTA Other"),
+        }))
         self.assertTrue(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     @patch("urllib.request.urlopen")
-    def test_rejects_stale_local_cache(self, urlopen):
-        urlopen.side_effect = [response(event_payload()), response(orderbook_payload())]
+    def test_rejects_non_match_odds_and_nonzero_handicap(self, urlopen):
+        row_event = event()
+        row_event["markets"][0]["marketType"] = "SET_WINNER"
+        row_event["markets"][1]["handicap"] = 1
+        urlopen.return_value = response(board_payload({"event-1": row_event}))
         self.assertTrue(self.monitor.refresh())
-        self.monitor._fetched_at -= 200
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_ambiguous_duplicate_match_odds_markets(self, urlopen):
+        first = event()
+        second = event(market_id="1.124")
+        urlopen.return_value = response(board_payload({"event-1": first, "event-2": second}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("Multiple Betfair Match Odds markets", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_negative_or_non_numeric_runner_matched_amount(self, urlopen):
+        invalid = event(volume_a=-1)
+        urlopen.return_value = response(board_payload({"event-1": invalid}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+    @patch("urllib.request.urlopen")
+    def test_refuses_cached_board_after_expiry(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}))
+        self.assertTrue(self.monitor.refresh())
+        self.monitor._fetched_at_monotonic -= 20
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
         self.assertIn("cache is stale", self.monitor.last_error)
 
     @patch("urllib.request.urlopen")
-    def test_refresh_failure_clears_previous_cache(self, urlopen):
-        urlopen.side_effect = [response(event_payload()), response(orderbook_payload())]
+    def test_refresh_failure_clears_previous_board(self, urlopen):
+        urlopen.return_value = response(board_payload({"event-1": event()}))
         self.assertTrue(self.monitor.refresh())
         urlopen.side_effect = OSError("network down")
         self.assertFalse(self.monitor.refresh())
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
-    @patch("urllib.request.urlopen")
-    def test_does_not_match_wrong_tournament_or_players(self, urlopen):
-        urlopen.side_effect = [response(event_payload()), response(orderbook_payload())]
-        self.assertTrue(self.monitor.refresh())
-        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "WTA Other"))
-
     def test_formats_player_a_player_b_and_total_volumes(self):
         message = format_volume_snapshot({
             "player_a": "Player One", "player_b": "Player Two",
-            "player_a_volume": 135.5, "player_b_volume": 98.25,
-            "total_match_volume": 233.75, "currency": "GBP",
-            "captured_at": "2026-12-08T12:00:00+00:00",
+            "player_a_volume": 125.5, "player_b_volume": 98.25,
+            "total_match_volume": 223.75, "currency": "GBP",
+            "captured_at": "2026-12-09T00:00:00+00:00",
         })
-        self.assertIn("PLAYER A VOLUME (Player One): £135.50", message)
+        self.assertIn("PLAYER A VOLUME (Player One): £125.50", message)
         self.assertIn("PLAYER B VOLUME (Player Two): £98.25", message)
-        self.assertIn("TOTAL MATCH VOLUME: £233.75", message)
+        self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
 
     def test_unavailable_message_never_invents_amounts(self):
         message = format_volume_snapshot(None, reason="no verified live market")

@@ -1,0 +1,117 @@
+name: Tennis Betfair Runner Volume Tests
+
+on:
+  push:
+    branches:
+      - "fix/**"
+    paths:
+      - "*.py"
+      - ".github/workflows/tennis-volume-tests.yml"
+  pull_request:
+    paths:
+      - "*.py"
+      - ".github/workflows/tennis-volume-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile tennis alert and volume modules
+        run: python -m py_compile skyfair247_alert.py tennis_betfair_volume.py test_tennis_betfair_volume.py test_full_feed_monitoring.py
+      - name: Run exact runner-volume and Telegram update tests
+        run: python -m unittest -v test_tennis_betfair_volume.py test_full_feed_monitoring.py
+
+  live-read-only-probe:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check direct Betfair provider account and live tennis feed
+        env:
+          BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+          if not key:
+              print("PROBE_RESULT=BLOCKED_MISSING_BETFAIR_ODDS_API_KEY")
+              raise SystemExit(0)
+
+          headers = {"x-portal-apikey": key, "Accept": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
+          def get(label, url):
+              request = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+                  if not isinstance(data, dict):
+                      print(f"{label}_RESULT=INVALID_RESPONSE")
+                      return None
+                  print(f"{label}_HTTP_STATUS=200")
+                  return data
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read().decode("utf-8", errors="replace")
+                  try:
+                      detail = json.loads(raw) if raw else {}
+                  except json.JSONDecodeError:
+                      detail = {}
+                  if not isinstance(detail, dict):
+                      detail = {}
+                  print(f"{label}_HTTP_STATUS={exc.code}")
+                  fields_printed = False
+                  for field in ("error", "code", "detail", "message", "required_capability", "current_tier", "request_id"):
+                      value = detail.get(field)
+                      if value is not None:
+                          print(f"{label}_{field.upper()}={str(value)[:220]}")
+                          fields_printed = True
+                  if not fields_printed and raw:
+                      print(f"{label}_SAFE_ERROR_BODY={raw.replace(key, '[REDACTED]')[:240]}")
+                  return None
+              except Exception as exc:
+                  print(f"{label}_ERROR={type(exc).__name__}")
+                  return None
+
+          account = get("BETFAIR_ACCOUNT", "https://betfair-odds.com/betfair/v1/me")
+          if account is not None:
+              caps = set(account.get("capabilities") or [])
+              print("BETFAIR_ACCOUNT_ACTIVE=" + str(account.get("active") is True))
+              print("BETFAIR_REST_LIVE_ENTITLED=" + str("rest_live" in caps))
+
+          board = get("BETFAIR_LIVE_TENNIS", "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis")
+          if board is None:
+              print("PROBE_RESULT=LIVE_TENNIS_FEED_UNAVAILABLE")
+              raise SystemExit(0)
+
+          meta = board.get("meta") or {}
+          live_map = board.get("liveMap") or {}
+          markets = [
+              row for event in live_map.values() if isinstance(event, dict)
+              and str(event.get("sport") or "").casefold() == "tennis"
+              for row in (event.get("markets") or [])
+              if isinstance(row, dict)
+              and str(row.get("marketType") or "").upper() == "MATCH_ODDS"
+              and float(row.get("handicap") or 0) == 0
+          ]
+          matched = [
+              row for row in markets
+              if isinstance(row.get("matched"), (int, float))
+              and not isinstance(row.get("matched"), bool)
+              and row.get("matched") >= 0
+          ]
+          print("BETFAIR_TENNIS_EVENT_COUNT=" + str(len(live_map)))
+          print("BETFAIR_TENNIS_MATCH_ODDS_RUNNER_COUNT=" + str(len(markets)))
+          print("BETFAIR_TENNIS_RUNNERS_WITH_MATCHED_VOLUME=" + str(len(matched)))
+          print("BETFAIR_TENNIS_FEED_STALE=" + str(meta.get("stale")))
+          print("PROBE_RESULT=PASS_LIVE_FEED_AND_RUNNER_VOLUME_FIELDS" if matched else "PROBE_RESULT=LIVE_FEED_OK_BUT_NO_RUNNER_MATCHED_FIELDS")
+          PY
