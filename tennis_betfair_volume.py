@@ -202,7 +202,11 @@ class OddsApiTennisVolumeMonitor:
             print("ODDS_API_NET_VOLUME_REFRESH", json.dumps(meta, sort_keys=True))
             return True
         except Exception as exc:
+            # A failed event-list refresh means we cannot know which old events
+            # remain current; discard the entire previous snapshot cache.
             with self._lock:
+                self._snapshots = {}
+                self._fetched_at = 0.0
                 self._last_error = str(exc)
                 self._last_meta = {"refresh_error": type(exc).__name__}
             print("ODDS_API_NET_VOLUME_REFRESH_FAILED", type(exc).__name__, str(exc)[:180])
