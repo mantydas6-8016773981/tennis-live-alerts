@@ -472,23 +472,26 @@ def scan_once(dry_run=False, volume_monitor=None):
         if source is None or not isinstance(message_id, int):
             continue
         finished = source.status == "finished"
-        last_update = float(record.get("last_update_epoch") or now)
-        if not finished and now - last_update < update_seconds:
+        last_attempt = float(record.get("last_attempt_epoch") or record.get("last_update_epoch") or now)
+        if now - last_attempt < update_seconds:
             continue
         message = latest_message(source, finished=finished)
         if dry_run:
-            print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\n", " | "))
+            print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\\n", " | "))
             continue
+        record["last_attempt_epoch"] = now
         if telegram_edit(message_id, message):
             record["last_update_epoch"] = now
             record["finished"] = finished
             record["last_status"] = source.status
-            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             if finished:
                 print("TELEGRAM_FINAL_MATCH_UPDATE_SENT", event_key)
             else:
                 print("TELEGRAM_VOLUME_UPDATE_SENT", event_key)
+        else:
+            print("TELEGRAM_MESSAGE_EDIT_RETRY_SCHEDULED", event_key)
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
     return len(eligible)
 
 
