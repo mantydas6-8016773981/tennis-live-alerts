@@ -69,10 +69,11 @@
   "active_alerts": {
     "skyfair247:event:36412802": {
       "message_id": 81,
-      "last_update_epoch": 1796742647.7310736,
+      "last_update_epoch": 1796742893.261098,
       "finished": false,
       "delivery_unknown": false,
-      "last_attempt_epoch": 1796742771.6185708
+      "last_attempt_epoch": 1796743017.2190917,
+      "last_status": "live"
     }
   }
 }
