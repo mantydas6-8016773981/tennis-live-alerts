@@ -63,37 +63,50 @@ jobs:
               print("::warning::BETFAIR_ODDS_API_KEY is missing; Skyfair247 alerts will continue, but volume snapshots will be unavailable.")
               raise SystemExit(0)
 
-          request = urllib.request.Request(
-              "https://betfair-odds.com/betfair/v1/me",
-              headers={"x-portal-apikey": key, "Accept": "application/json"},
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=15) as response:
-                  account = json.loads(response.read().decode("utf-8"))
-          except urllib.error.HTTPError as exc:
-              # Report only safe diagnostic fields; never print the request headers or API key.
-              raw_body = exc.read().decode("utf-8", errors="replace")
+          account = None
+          last_status = None
+          # The provider documents both headers as valid. Try both because a
+          # gateway/proxy may accept one alias while rejecting the other.
+          for auth_header in ("x-portal-apikey", "x-api-key"):
+              request = urllib.request.Request(
+                  "https://betfair-odds.com/betfair/v1/me",
+                  headers={auth_header: key, "Accept": "application/json"},
+              )
               try:
-                  error_body = json.loads(raw_body) if raw_body else {}
-              except json.JSONDecodeError:
-                  error_body = {}
-              error_code = error_body.get("error") if isinstance(error_body, dict) else None
-              message = error_body.get("message") if isinstance(error_body, dict) else None
-              required = error_body.get("required_capability") if isinstance(error_body, dict) else None
-              current_tier = error_body.get("current_tier") if isinstance(error_body, dict) else None
-              print(f"BETFAIR_HTTP_STATUS {exc.code}")
-              print(f"BETFAIR_ERROR_CODE {error_code or 'not_provided'}")
-              if required:
-                  print(f"BETFAIR_REQUIRED_CAPABILITY {required}")
-              if current_tier:
-                  print(f"BETFAIR_CURRENT_TIER {current_tier}")
-              if message:
-                  print(f"BETFAIR_ERROR_MESSAGE {str(message)[:300]}")
-              print("::warning::Betfair account check returned an HTTP error; see safe status/code fields above.")
-              raise SystemExit(0)
-          except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-              print(f"BETFAIR_CONNECTION_ERROR {type(exc).__name__}")
-              print("::warning::Betfair account check could not reach or decode the provider; volume snapshots may be unavailable.")
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      account = json.loads(response.read().decode("utf-8"))
+                  print(f"BETFAIR_ME_AUTH_HEADER_ACCEPTED {auth_header}")
+                  break
+              except urllib.error.HTTPError as exc:
+                  last_status = exc.code
+                  raw_body = exc.read().decode("utf-8", errors="replace")
+                  try:
+                      error_body = json.loads(raw_body) if raw_body else {}
+                  except json.JSONDecodeError:
+                      error_body = {}
+                  if isinstance(error_body, dict):
+                      print(f"BETFAIR_HTTP_STATUS {exc.code}")
+                      for field, label in (
+                          ("error", "BETFAIR_ERROR_CODE"),
+                          ("required_capability", "BETFAIR_REQUIRED_CAPABILITY"),
+                          ("current_tier", "BETFAIR_CURRENT_TIER"),
+                      ):
+                          value = error_body.get(field)
+                          if value is not None:
+                              print(f"{label} {str(value)[:120]}")
+                      message = error_body.get("message")
+                      if message:
+                          print(f"BETFAIR_ERROR_MESSAGE {str(message)[:300]}")
+                  else:
+                      print(f"BETFAIR_HTTP_STATUS {exc.code}")
+                  if exc.code not in (401, 403):
+                      break
+              except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+                  print(f"BETFAIR_CONNECTION_ERROR {type(exc).__name__}")
+                  break
+
+          if account is None:
+              print("::warning::Betfair /me entitlement check failed with both documented header variants; volume snapshots remain unavailable.")
               raise SystemExit(0)
 
           capabilities = set(account.get("capabilities") or [])
