@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "fix/**"
+      - "diagnose/**"
     paths:
       - "*.py"
       - ".github/workflows/tennis-volume-tests.yml"
