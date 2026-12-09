@@ -316,7 +316,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         })
         self.assertIn("Player One\n£125.50", message)
         self.assertIn("Player Two\n£98.25", message)
-        self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
+        self.assertIn("TOTAL MATCH VOLUME (A+B RUNNER MATCHED): £223.75", message)
 
     def test_unavailable_message_never_invents_amounts(self):
         message = format_volume_snapshot(None, reason="no verified live market")
