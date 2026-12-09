@@ -103,6 +103,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
                     "message_id": 777,
                     "last_update_epoch": 1,
                     "finished": False,
+                    "late_detection": True,
                 }
             },
         }
