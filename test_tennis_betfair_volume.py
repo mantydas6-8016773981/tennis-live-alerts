@@ -287,6 +287,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "runner": "Draw/placeholder", "runnerId": 3,
             "handicap": 0, "sortPriority": 3, "matched": 999999.00,
         })
+        # Regression: an extra third row must not block the two-player market.
         # Runner labels are abbreviated; map the two players using Betfair's
         # participant priorities, and never include the unrelated third row.
         target["markets"][0]["runner"] = "Xilas"
