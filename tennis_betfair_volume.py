@@ -424,6 +424,15 @@ class BetfairTennisVolumeMonitor:
             return None
 
         selected.pop("_volume_available", None)
+        print("BETFAIR_TENNIS_MATCH_VOLUME_MATCHED", json.dumps({
+            "event_id": selected.get("event_id"),
+            "market_id": selected.get("market_id"),
+            "player_a": player_a,
+            "player_b": player_b,
+            "player_a_volume": selected.get("player_a_volume"),
+            "player_b_volume": selected.get("player_b_volume"),
+            "currency": selected.get("currency"),
+        }, ensure_ascii=False, sort_keys=True))
         with self._lock:
             self._last_error = ""
         return selected
