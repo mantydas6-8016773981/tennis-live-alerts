@@ -75,7 +75,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
     @patch("urllib.request.urlopen")
-    def test_matches_abbreviated_provider_names_for_xilas_match(self, urlopen):
+    def test_rejects_unverified_abbreviated_event_names(self, urlopen):
         target = event(
             team1="Io Xilas",
             team2="J Martin Manzano",
@@ -86,19 +86,15 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         )
         urlopen.return_value = response(board_payload({"36405285": target}))
         self.assertTrue(self.monitor.refresh())
-        snap = self.monitor.snapshot_for_match(
+        self.assertIsNone(self.monitor.snapshot_for_match(
             "Ioannis Xilas", "Juan Cruz Martin Manzan", "Monastir Challenger 2026"
-        )
-        self.assertIsNotNone(snap)
-        self.assertEqual(snap["player_a_volume"], 106493.29)
-        self.assertEqual(snap["player_b_volume"], 188252.86)
-        self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
+        ))
 
     @patch("urllib.request.urlopen")
-    def test_maps_short_runner_labels_by_betfair_match_odds_participant_order(self, urlopen):
+    def test_rejects_short_runner_labels_even_when_sort_priority_exists(self, urlopen):
         target = event(
-            team1="Io Xilas",
-            team2="J Martin Manzano",
+            team1="Ioannis Xilas",
+            team2="Juan Cruz Martin Manzan",
             tournament="Trnava 2",
             volume_a=117972.19,
             volume_b=301884.14,
@@ -109,13 +105,9 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         target["markets"][1]["sortPriority"] = 2
         urlopen.return_value = response(board_payload({"event-trnava": target}))
         self.assertTrue(self.monitor.refresh())
-        snap = self.monitor.snapshot_for_match(
+        self.assertIsNone(self.monitor.snapshot_for_match(
             "Ioannis Xilas", "Juan Cruz Martin Manzan", "Trnava Challenger 2026"
-        )
-        self.assertIsNotNone(snap)
-        self.assertEqual(snap["player_a_volume"], 117972.19)
-        self.assertEqual(snap["player_b_volume"], 301884.14)
-        self.assertEqual(snap["total_match_volume"], 419856.33)
+        ))
 
     @patch("urllib.request.urlopen")
     def test_uses_unique_exact_player_pair_when_provider_tournament_label_differs(self, urlopen):
@@ -192,6 +184,24 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIsNone(self.monitor.snapshot_for_match(
             "Ioannis Xilas", "Juan Cruz Martin Manzan", "ATP Test"
         ))
+
+    @patch("urllib.request.urlopen")
+    def test_accepts_explicit_verified_source_aliases(self, urlopen):
+        target = event(
+            team1="Gonzalez Fernandez M.",
+            team2="Player Two",
+            tournament="ATP Test",
+        )
+        target["markets"][0]["runner"] = "Mario Gonzalez Fernandez"
+        target["markets"][1]["runner"] = "Player Two"
+        urlopen.return_value = response(board_payload({"event-alias": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match(
+            "Mario Gonzalez Fernandez", "Player Two", "ATP Test"
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 125.50)
+        self.assertEqual(snap["player_b_volume"], 98.25)
 
     @patch("urllib.request.urlopen")
     def test_maps_player_volumes_when_provider_runner_order_is_reversed(self, urlopen):
@@ -276,9 +286,9 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     @patch("urllib.request.urlopen")
-    def test_uses_two_participant_priorities_when_match_odds_has_extra_runner(self, urlopen):
+    def test_extra_runner_priority_does_not_replace_exact_runner_identity(self, urlopen):
         target = event(
-            team1="Io Xilas", team2="J Martin Manzano",
+            team1="Ioannis Xilas", team2="Juan Cruz Martin Manzan",
             tournament="Rio de Janeiro Challenger",
             volume_a=117972.19, volume_b=301884.14,
         )
@@ -287,23 +297,16 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             "runner": "Draw/placeholder", "runnerId": 3,
             "handicap": 0, "sortPriority": 3, "matched": 999999.00,
         })
-        # Regression: an extra third row must not block the two-player market.
-        # Runner labels are abbreviated; map the two players using Betfair's
-        # participant priorities, and never include the unrelated third row.
         target["markets"][0]["runner"] = "Xilas"
         target["markets"][0]["sortPriority"] = 1
         target["markets"][1]["runner"] = "Manzano"
         target["markets"][1]["sortPriority"] = 2
         urlopen.return_value = response(board_payload({"event-rio": target}))
         self.assertTrue(self.monitor.refresh())
-        snap = self.monitor.snapshot_for_match(
+        self.assertIsNone(self.monitor.snapshot_for_match(
             "Ioannis Xilas", "Juan Cruz Martin Manzan",
             "Rio de Janeiro Challenger 2026",
-        )
-        self.assertIsNotNone(snap)
-        self.assertEqual(snap["player_a_volume"], 117972.19)
-        self.assertEqual(snap["player_b_volume"], 301884.14)
-        self.assertEqual(snap["total_match_volume"], 419856.33)
+        ))
 
     @patch("urllib.request.urlopen")
     def test_rejects_ambiguous_duplicate_match_odds_markets(self, urlopen):
