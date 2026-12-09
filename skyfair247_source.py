@@ -132,7 +132,8 @@ def parse_live_rows(rows):
         tournament = str(row.get("CompetionName") or "").strip()
         exact_pair = pair_key(p1, p2)
         source_event_id = str(row.get("eventId") or "").strip()
-        missing_tournament_is_safe = bool(not tournament and source_event_id and exact_pair and pair_counts.get(exact_pair) == 1)
+        source_is_live = str(row.get("isInPlay") or "").strip().lower() in {"1", "true", "yes"}
+        missing_tournament_is_safe = bool(not tournament and source_event_id and exact_pair and pair_counts.get(exact_pair) == 1 and source_is_live)
         identity_problem = (
             "MISSING_PLAYER_1" if not p1 else
             "MISSING_PLAYER_2" if not p2 else
