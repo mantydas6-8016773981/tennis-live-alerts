@@ -99,7 +99,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         target = event(
             team1="Filippo Moroni",
             team2="Aidan Mchugh",
-            tournament="Trnava Challenger",
+            tournament="Trnava 2",
             market_id="1.900",
             volume_a=117972.19,
             volume_b=301884.14,
@@ -124,7 +124,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         )
         second = event(
             team1="Filippo Moroni", team2="Aidan Mchugh",
-            tournament="Trnava Challenger Qualifying", market_id="1.901",
+            tournament="Trnava 2 Qualifying", market_id="1.901",
         )
         urlopen.return_value = response(board_payload({
             "event-one": first, "event-two": second,
