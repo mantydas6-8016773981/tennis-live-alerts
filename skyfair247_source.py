@@ -364,6 +364,8 @@ def is_deciding_set_started(match):
 
 def is_deciding_set_in_progress(match):
     """True for a live third set after 0-0, used only for labelled recovery."""
+    if is_best_of_five_tournament(match.tournament_name):
+        return False
     if match.sets != (1, 1) or match.status not in {"live", "deciding_set"}:
         return False
     live_score = LIVE_SCORE_RE.fullmatch(str(match.raw_score or ""))
