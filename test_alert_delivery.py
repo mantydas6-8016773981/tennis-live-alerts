@@ -70,5 +70,26 @@ class TelegramDeliveryTests(unittest.TestCase):
                 self.assertTrue(telegram_edit(7, "updated"))
         self.assertEqual(edit.call_count, 2)
 
+    def test_edit_retries_transient_connection_failure(self):
+        success = io.BytesIO(json.dumps({"ok": True, "result": {"message_id": 7}}).encode())
+        with patch("skyfair247_alert.urllib.request.urlopen",
+                   side_effect=[urllib.error.URLError("connection reset"), success]) as edit:
+            with patch("skyfair247_alert.time.sleep"):
+                self.assertTrue(telegram_edit(7, "updated"))
+        self.assertEqual(edit.call_count, 2)
+
+    def test_edit_retries_telegram_server_error(self):
+        server_error = urllib.error.HTTPError(
+            "https://api.telegram.org", 503, "Service Unavailable",
+            {"Content-Type": "application/json"},
+            io.BytesIO(json.dumps({"ok": False, "description": "Service Unavailable"}).encode())
+        )
+        success = io.BytesIO(json.dumps({"ok": True, "result": {"message_id": 7}}).encode())
+        with patch("skyfair247_alert.urllib.request.urlopen",
+                   side_effect=[server_error, success]) as edit:
+            with patch("skyfair247_alert.time.sleep"):
+                self.assertTrue(telegram_edit(7, "updated"))
+        self.assertEqual(edit.call_count, 2)
+
 if __name__ == "__main__":
     unittest.main()
