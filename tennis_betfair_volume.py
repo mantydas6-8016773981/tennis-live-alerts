@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-from match_identity import names_compatible, normalize_name, normalize_tournament, same_tournament
+from match_identity import names_compatible, normalize_name, normalize_tournament
 
 LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
 MAX_CACHED_BOARD_AGE_SECONDS = 15.0
@@ -40,6 +40,23 @@ def _valid_money(value: Any) -> bool:
         and math.isfinite(float(value))
         and float(value) >= 0
     )
+
+
+def _tournament_circuit(value: Any) -> str | None:
+    """Identify only explicit ATP/WTA circuit labels; do not infer from city names."""
+    tokens = set(normalize_tournament(value).split())
+    if "wta" in tokens:
+        return "wta"
+    if "atp" in tokens or "challenger" in tokens:
+        return "atp"
+    return None
+
+
+def _tournament_conflicts(requested: Any, provider: Any) -> bool:
+    """Reject a clear men's/women's tour contradiction; unknown labels remain neutral."""
+    left = _tournament_circuit(requested)
+    right = _tournament_circuit(provider)
+    return left is not None and right is not None and left != right
 
 
 def _provider_name_matches(requested: Any, provider: Any) -> bool:
@@ -222,21 +239,12 @@ class BetfairTennisVolumeMonitor:
             if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
                 continue
             event_tournament = str(event.get("tournament") or "")
-            tournament_match = same_tournament(tournament, event_tournament)
-            requested_tokens = set(normalize_tournament(tournament).split())
-            provider_tokens = set(normalize_tournament(event_tournament).split())
-            # Permit a one-token tournament-label variant (e.g. "Trnava 2")
-            # only when it shares a distinctive token with the requested event.
-            # A player-pair match from an unrelated tournament is never enough.
-            tournament_related = tournament_match or any(
-                len(token) >= 5 for token in requested_tokens & provider_tokens
-            )
-            if not tournament_related:
+            # Tournament labels are not stable across data vendors. Use both
+            # player identities as the primary event key, but reject explicit
+            # ATP/WTA contradictions and later require one unique live market
+            # across the entire tennis board.
+            if _tournament_conflicts(tournament, event_tournament):
                 continue
-
-            # First identify the complete player pair. Tournament labels can
-            # differ slightly between providers; only a unique related-event
-            # candidate can use the fallback below.
             team1, team2 = event.get("team1"), event.get("team2")
             direct = _provider_name_matches(player_a, team1) and _provider_name_matches(player_b, team2)
             reverse = _provider_name_matches(player_a, team2) and _provider_name_matches(player_b, team1)
@@ -297,17 +305,13 @@ class BetfairTennisVolumeMonitor:
                     "provider": "Betfair live Match Odds runner matched",
                     "source_received_at": meta.get("receivedAt"),
                     "source_age_ms": meta.get("age_ms"),
-                    "_tournament_match": tournament_match,
                     "_volume_available": volume_available,
                 })
 
-        # Prefer an explicitly matching tournament. If its label differs,
-        # allow only one player-pair/market candidate across the entire live
-        # tennis board. This fixes provider naming differences without fuzzy
-        # event selection or cross-market guessing.
-        # All candidates have already passed the related-tournament gate.
-        # Count exact and fallback labels together so a second plausible market
-        # cannot be hidden merely because one label is an exact string match.
+        # Player-pair identity is the cross-vendor primary key. Accept a
+        # provider tournament-label mismatch only when that pair resolves to
+        # exactly one live Match Odds market across the full tennis board.
+        # Duplicate events/markets remain ambiguous and are rejected.
         candidates = matches
         if len(candidates) != 1:
             if not candidates and missing_runner_volume:
@@ -326,7 +330,6 @@ class BetfairTennisVolumeMonitor:
                 self._last_error = "Betfair Match Odds was found, but explicit runner-level matched amounts were missing."
             return None
 
-        selected.pop("_tournament_match", None)
         selected.pop("_volume_available", None)
         with self._lock:
             self._last_error = ""
