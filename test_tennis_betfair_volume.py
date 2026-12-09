@@ -95,6 +95,47 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
 
     @patch("urllib.request.urlopen")
+    def test_uses_unique_exact_player_pair_when_provider_tournament_label_differs(self, urlopen):
+        target = event(
+            team1="Filippo Moroni",
+            team2="Aidan Mchugh",
+            tournament="Trnava Challenger",
+            market_id="1.900",
+            volume_a=117972.19,
+            volume_b=301884.14,
+        )
+        urlopen.return_value = response(board_payload({"event-trnava": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match(
+            "Filippo Moroni", "Aidan Mchugh", "Trnava Challenger 2026"
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["market_id"], "1.900")
+        self.assertEqual(snap["player_a_volume"], 117972.19)
+        self.assertEqual(snap["player_b_volume"], 301884.14)
+        self.assertEqual(snap["total_match_volume"], 419856.33)
+        self.assertNotIn("_tournament_match", snap)
+
+    @patch("urllib.request.urlopen")
+    def test_tournament_fallback_still_rejects_duplicate_player_pair_markets(self, urlopen):
+        first = event(
+            team1="Filippo Moroni", team2="Aidan Mchugh",
+            tournament="Trnava Challenger", market_id="1.900",
+        )
+        second = event(
+            team1="Filippo Moroni", team2="Aidan Mchugh",
+            tournament="Trnava Challenger Qualifying", market_id="1.901",
+        )
+        urlopen.return_value = response(board_payload({
+            "event-one": first, "event-two": second,
+        }))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match(
+            "Filippo Moroni", "Aidan Mchugh", "Trnava Challenger 2026"
+        ))
+        self.assertIn("Multiple Betfair Match Odds markets", self.monitor.last_error)
+
+    @patch("urllib.request.urlopen")
     def test_abbreviated_name_matching_still_rejects_surname_only_match(self, urlopen):
         target = event(team1="Unknown Xilas", team2="J Martin Manzano")
         urlopen.return_value = response(board_payload({"event-1": target}))
