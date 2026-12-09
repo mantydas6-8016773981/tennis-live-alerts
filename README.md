@@ -55,6 +55,13 @@ A successful workflow run should show:
 
 A successful workflow run proves only that the code ran. It does not prove that the upstream feed is complete, that a match was eligible, or that an iPhone displayed a notification. Check Telegram receipt on the device when an alert is sent.
 
+## Three-hour deep-audit recovery loop
+
+The Production Regression Guard runs every three hours and compiles production modules before running the alert, identity, cleanup, and watchlist regression tests. When a scheduled audit fails, the separate Deep Audit Failure Recovery workflow automatically retries only the failed jobs once. If the retry also fails, it creates or updates one persistent GitHub issue with the failing job names, run link, commit, and a repair checklist. This avoids silently ignoring recurring failures and prevents an unlimited retry loop.
+
+The recovery workflow is deliberately bounded: it can retry a failed audit, but it does not autonomously rewrite application code or merge speculative patches. A persistent code defect must be corrected on a separate branch/PR, then pass the full regression suite before merge. Provider outages, missing upstream data, and external service failures are reported rather than disguised as code repairs. Strict player/tournament identity, exact Betfair runner attribution, stale-data rejection, and duplicate-alert safeguards must never be weakened to make a test pass.
+
+This loop applies only to the tennis repository. It does not modify the separate cricket monitor.
 
 ## Betfair tennis volume snapshots
 
