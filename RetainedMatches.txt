@@ -1,5 +1,4 @@
 === ATP Next Gen Finals 2026 ===
-Moise Kouame | Pierluigi Basile
 Rei Sakamoto | Jan Kumstat
 
 === Copenhagen Challenger 2026 ===
@@ -13,12 +12,8 @@ Lucas Andrade Da Silva | Matteo Covato
 Luis Carlos Alvarez Val | Adhithya Ganesan
 
 === Rio de Janeiro Challenger 2026 ===
-Federico Aguilar Cardoz | Santiago Rodriguez Tave
 Leonardo Storck Franca | Nicolas Zanellato
 Lorenzo Joaquin Rodrigu | Eduardo Ribeiro
-Wilson Leite | Gonzalo Villanueva
 
 === Trnava Challenger 2026 ===
-Ivan Ivanov | Peter Makk
-Milos Karol | Antoine Ghibaudo
 Petr Brunclik | Michal Krajci

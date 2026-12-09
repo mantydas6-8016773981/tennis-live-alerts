@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "425a128608d8d114b6c870c15973525a5c8c80caec13fa65c90ec5b2ca8c1229",
-  "match_count": 15,
+  "master_sha256": "b38580a8efd0e9094a9e8589624317655dbf017b93c047ca98626d79b8810c18",
+  "match_count": 10,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "8bed738241cf715abe71cdc1d260e36ed5d9c7ed0ebd08246d5103f45c2feed6",
         "e320610707aac57eae5398412d1551601029e84fb402dbc97a248b14a5a8239a"
       ]
     },
@@ -31,8 +30,6 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
-        "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
         "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
         "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2"
       ]
@@ -40,44 +37,11 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "381d66ea8c2050cb8dd56fcb5be9b917afe4d566c1fc994b5c93ffdc29b25c4d",
-        "45fb5ad31ce58006340fb00b0436e921b2b3eb30321c3141d491c33e74d7d99a",
         "a44054b89570e1efb642ba9357e59eba5afe01ac7cdace1c00ec2b07cbde9bd8"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "8bed738241cf715abe71cdc1d260e36ed5d9c7ed0ebd08246d5103f45c2feed6",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Moise Kouame",
-      "competitor_b": "Pierluigi Basile",
-      "identity_key": [
-        "moise kouame",
-        "pierluigi basile"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Moise Kouame",
-          "Pierluigi Basile"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "e320610707aac57eae5398412d1551601029e84fb402dbc97a248b14a5a8239a",
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -296,37 +260,6 @@
       }
     },
     {
-      "match_id": "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Federico Aguilar Cardoz",
-      "competitor_b": "Santiago Rodriguez Tave",
-      "identity_key": [
-        "federico aguilar cardoz",
-        "santiago rodriguez tave"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Aguilar Cardoz",
-          "Santiago Rodriguez Tave"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
@@ -375,99 +308,6 @@
         "competitor_names": [
           "Lorenzo Joaquin Rodrigu",
           "Eduardo Ribeiro"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Wilson Leite",
-      "competitor_b": "Gonzalo Villanueva",
-      "identity_key": [
-        "gonzalo villanueva",
-        "wilson leite"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Wilson Leite",
-          "Gonzalo Villanueva"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "45fb5ad31ce58006340fb00b0436e921b2b3eb30321c3141d491c33e74d7d99a",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Ivan Ivanov",
-      "competitor_b": "Peter Makk",
-      "identity_key": [
-        "ivan ivanov",
-        "peter makk"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ivan Ivanov",
-          "Peter Makk"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "381d66ea8c2050cb8dd56fcb5be9b917afe4d566c1fc994b5c93ffdc29b25c4d",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Milos Karol",
-      "competitor_b": "Antoine Ghibaudo",
-      "identity_key": [
-        "antoine ghibaudo",
-        "milos karol"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Milos Karol",
-          "Antoine Ghibaudo"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

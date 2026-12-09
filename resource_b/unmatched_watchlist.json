@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-09T14:20:48.347453+00:00",
+  "updated_at_utc": "2026-12-09T16:08:04.965588+00:00",
   "unmatched_matches": [
+    {
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Moise Kouame",
+      "player2": "Pierluigi Basile",
+      "identity_key": [
+        "moise kouame",
+        "pierluigi basile"
+      ],
+      "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
     {
       "tournament_name": "Bogota Challenger 2026",
       "tournament_key": "challenger seguros del estado bogota challenger",
@@ -2424,6 +2437,19 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Federico Aguilar Cardoz",
+      "player2": "Santiago Rodriguez Tave",
+      "identity_key": [
+        "federico aguilar cardoz",
+        "santiago rodriguez tave"
+      ],
+      "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
       "player1": "Federico Agustin Gomez",
       "player2": "Thiago Cigarran",
       "identity_key": [
@@ -2796,6 +2822,19 @@
       ],
       "first_quarantined_utc": "2026-12-08T23:53:19.122361+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-08T23:53:19.122361+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Wilson Leite",
+      "player2": "Gonzalo Villanueva",
+      "identity_key": [
+        "gonzalo villanueva",
+        "wilson leite"
+      ],
+      "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -3269,6 +3308,19 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "tournament_key": "trnava challenger",
+      "player1": "Ivan Ivanov",
+      "player2": "Peter Makk",
+      "identity_key": [
+        "ivan ivanov",
+        "peter makk"
+      ],
+      "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
       "player1": "Janos Fekete",
       "player2": "Michal Krajci",
       "identity_key": [
@@ -3485,6 +3537,19 @@
       ],
       "first_quarantined_utc": "2026-12-08T13:49:21.603478+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-08T13:49:21.603478+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Milos Karol",
+      "player2": "Antoine Ghibaudo",
+      "identity_key": [
+        "antoine ghibaudo",
+        "milos karol"
+      ],
+      "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
