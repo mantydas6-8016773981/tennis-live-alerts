@@ -48,7 +48,8 @@ jobs:
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py test_tennis_betfair_volume.py test_full_feed_monitoring.py
           python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py
-      - name: Verify direct Betfair live-data access (API key is never printed)
+      - name: Probe Betfair live-data access (non-blocking for Skyfair alerts)
+        continue-on-error: true
         env:
           BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
         run: |
@@ -60,77 +61,62 @@ jobs:
 
           key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
           if not key:
-              print("::warning::BETFAIR_ODDS_API_KEY is missing; Skyfair alerts continue, but Betfair volumes will be unavailable.")
-              print("BETFAIR_TENNIS_PROBE_RESULT=BLOCKED_MISSING_API_KEY")
-              raise SystemExit(0)
+              print("BETFAIR_TENNIS_PROBE_RESULT=FAILED_MISSING_API_KEY")
+              raise SystemExit(1)
 
-          # Match the provider headers used by tennis_betfair_volume.py.
-          # A bare API-key request can be rejected by the provider browser-signature filter.
           headers = {
               "x-portal-apikey": key,
               "Accept": "application/json",
               "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
               "Accept-Language": "en-US,en;q=0.9",
           }
-          for label, url in (
-              ("ACCOUNT", "https://betfair-odds.com/betfair/v1/me"),
-              ("LIVE_TENNIS", "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis"),
-          ):
+
+          def get_json(label, url):
               request = urllib.request.Request(url, headers=headers, method="GET")
               try:
                   with urllib.request.urlopen(request, timeout=20) as response:
                       payload = json.loads(response.read().decode("utf-8"))
-                  if not isinstance(payload, dict):
-                      print(f"BETFAIR_{label}_RESULT=INVALID_RESPONSE")
-                      continue
-                  if label == "ACCOUNT":
-                      capabilities = set(payload.get("capabilities") or [])
-                      print("BETFAIR_ACCOUNT_ACTIVE", payload.get("active") is True)
-                      print("BETFAIR_REST_LIVE_ENTITLED", "rest_live" in capabilities)
-                      print("BETFAIR_ACCOUNT_CHECK=PASS" if payload.get("active") is True and "rest_live" in capabilities else "BETFAIR_ACCOUNT_CHECK=NOT_CONFIRMED")
-                  else:
-                      meta = payload.get("meta") or {}
-                      live_map = payload.get("liveMap") or {}
-                      markets = [
-                          row for event in live_map.values() if isinstance(event, dict)
-                          and str(event.get("sport") or "").casefold() == "tennis"
-                          for row in (event.get("markets") or [])
-                          if isinstance(row, dict)
-                          and str(row.get("marketType") or "").upper() == "MATCH_ODDS"
-                          and str(row.get("handicap", 0)) in ("0", "0.0", "None")
-                      ]
-                      runner_volumes = sum(
-                          1 for row in markets
-                          if isinstance(row.get("matched"), (int, float))
-                          and not isinstance(row.get("matched"), bool)
-                          and row.get("matched") >= 0
-                      )
-                      print("BETFAIR_TENNIS_LIVE_EVENT_COUNT", len(live_map))
-                      print("BETFAIR_TENNIS_MATCH_ODDS_RUNNER_COUNT", len(markets))
-                      print("BETFAIR_TENNIS_RUNNERS_WITH_MATCHED_VOLUME", runner_volumes)
-                      print("BETFAIR_TENNIS_FEED_STALE", meta.get("stale"))
-                      print("BETFAIR_TENNIS_LIVE_FEED_CHECK=PASS" if isinstance(live_map, dict) and meta.get("stale") is not True else "BETFAIR_TENNIS_LIVE_FEED_CHECK=NOT_CONFIRMED")
               except urllib.error.HTTPError as exc:
-                  raw = exc.read().decode("utf-8", errors="replace")
-                  try:
-                      detail = json.loads(raw) if raw else {}
-                  except json.JSONDecodeError:
-                      detail = {}
-                  if not isinstance(detail, dict):
-                      detail = {}
-                  print(f"BETFAIR_{label}_HTTP_STATUS", exc.code)
-                  fields_printed = False
-                  for field in ("error", "code", "detail", "message", "required_capability", "current_tier", "request_id"):
-                      value = detail.get(field)
-                      if value is not None:
-                          print(f"BETFAIR_{label}_{field.upper()}", str(value)[:220])
-                          fields_printed = True
-                  if not fields_printed and raw:
-                      print(f"BETFAIR_{label}_SAFE_ERROR_BODY", raw.replace(key, "[REDACTED]")[:240])
-                  print(f"BETFAIR_{label}_CHECK=FAILED")
-              except Exception as exc:
-                  print(f"BETFAIR_{label}_ERROR", type(exc).__name__)
-                  print(f"BETFAIR_{label}_CHECK=FAILED")
+                  print(f"BETFAIR_{label}_HTTP_STATUS={exc.code}")
+                  raise RuntimeError(f"{label} endpoint rejected the request") from exc
+              if not isinstance(payload, dict):
+                  raise RuntimeError(f"{label} endpoint returned a non-object response")
+              return payload
+
+          try:
+              account = get_json("ACCOUNT", "https://betfair-odds.com/betfair/v1/me")
+              capabilities = set(account.get("capabilities") or [])
+              account_ok = account.get("active") is True and "rest_live" in capabilities
+              print("BETFAIR_ACCOUNT_ACTIVE", account.get("active") is True)
+              print("BETFAIR_REST_LIVE_ENTITLED", "rest_live" in capabilities)
+              if not account_ok:
+                  raise RuntimeError("Account is inactive or lacks rest_live capability")
+
+              feed = get_json(
+                  "LIVE_TENNIS",
+                  "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis",
+              )
+              meta = feed.get("meta") or {}
+              live_map = feed.get("liveMap")
+              age_ms = meta.get("age_ms")
+              feed_ok = (
+                  isinstance(live_map, dict)
+                  and meta.get("stale") is False
+                  and isinstance(age_ms, (int, float))
+                  and not isinstance(age_ms, bool)
+                  and age_ms >= 0
+              )
+              print("BETFAIR_TENNIS_LIVE_EVENT_COUNT", len(live_map) if isinstance(live_map, dict) else "INVALID")
+              print("BETFAIR_TENNIS_FEED_STALE", meta.get("stale"))
+              print("BETFAIR_TENNIS_FEED_AGE_MS", age_ms)
+              if not feed_ok:
+                  raise RuntimeError("Live tennis feed is missing, stale, or has no valid freshness metadata")
+
+              print("BETFAIR_TENNIS_PROBE_RESULT=PASS")
+          except Exception as exc:
+              print("BETFAIR_TENNIS_PROBE_RESULT=FAILED")
+              print("BETFAIR_TENNIS_PROBE_ERROR", type(exc).__name__, str(exc)[:220])
+              raise SystemExit(1)
           PY
       - name: Send deciding-set Telegram alerts
         env:
