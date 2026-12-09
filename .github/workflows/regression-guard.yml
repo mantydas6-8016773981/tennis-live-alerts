@@ -5,8 +5,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Full regression audit and maintenance checks every three hours; Resource A keeps its separate hourly recovery watchdog.
+    # Full regression audit every three hours; a separate workflow retries one failed scheduled audit and escalates persistent failures.
     - cron: "17 */3 * * *"
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
