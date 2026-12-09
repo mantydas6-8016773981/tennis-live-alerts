@@ -5,6 +5,9 @@ on:
       - Skyfair247 Resource A — Deciding-Set Alerts
     types:
       - completed
+  schedule:
+    # Independent hourly liveness audit; the monitor itself also has a five-minute fallback.
+    - cron: "23 * * * *"
 permissions:
   actions: write
   contents: read
@@ -13,22 +16,44 @@ concurrency:
   cancel-in-progress: false
 jobs:
   recover:
-    if: ${{ github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure' }}
+    if: ${{ github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Restart Resource A if no monitor is already running
+      - name: Check Resource A liveness and restart only when it is genuinely idle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          EVENT_BRANCH: ${{ github.event.workflow_run.head_branch }}
           FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          active_ids="$(gh api "repos/$REPO/actions/runs?branch=$BRANCH&per_page=30" --jq '[.workflow_runs[] | select(.name == "Skyfair247 Resource A — Deciding-Set Alerts" and .status == "in_progress") | .id] | .[]' || true)"
+          BRANCH="${EVENT_BRANCH:-$DEFAULT_BRANCH}"
+          if [ -z "$BRANCH" ]; then BRANCH=main; fi
+          runs="$(gh api "repos/$REPO/actions/runs?branch=$BRANCH&per_page=50")"
+          active_ids="$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.name == "Skyfair247 Resource A — Deciding-Set Alerts" and (.status == "queued" or .status == "in_progress")) | .id] | .[]' || true)"
           if [ -n "$active_ids" ]; then
-            echo "RESOURCE_A_RECOVERY_SKIPPED_ACTIVE_RUN $active_ids"
+            echo "RESOURCE_A_RECOVERY_SKIPPED_ACTIVE_OR_QUEUED_RUN $active_ids"
             exit 0
           fi
-          echo "RESOURCE_A_RECOVERY_RESTARTING_AFTER_RUN $FAILED_RUN_ID"
+
+          latest_updated="$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.name == "Skyfair247 Resource A — Deciding-Set Alerts")] | sort_by(.updated_at) | last | .updated_at // empty')"
+          if [ -n "$latest_updated" ]; then
+            latest_epoch="$(date -u -d "$latest_updated" +%s)"
+            now_epoch="$(date -u +%s)"
+            age_seconds=$((now_epoch - latest_epoch))
+            echo "RESOURCE_A_LAST_RUN_AGE_SECONDS=$age_seconds"
+            # Avoid duplicate dispatches during normal GitHub queue/startup delays.
+            if [ "$age_seconds" -lt 900 ]; then
+              echo "RESOURCE_A_RECOVERY_SKIPPED_RECENT_RUN"
+              exit 0
+            fi
+          else
+            echo "RESOURCE_A_NO_PRIOR_RUN_FOUND"
+          fi
+
+          echo "RESOURCE_A_RECOVERY_DISPATCHING branch=$BRANCH event=$EVENT_NAME failed_run=${FAILED_RUN_ID:-none}"
           gh workflow run tennis-alert.yml --repo "$REPO" --ref "$BRANCH"
           echo "RESOURCE_A_RECOVERY_DISPATCH_REQUESTED"
