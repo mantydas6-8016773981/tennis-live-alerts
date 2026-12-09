@@ -117,6 +117,32 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertNotIn("_tournament_match", snap)
 
     @patch("urllib.request.urlopen")
+    def test_unique_player_pair_survives_completely_different_provider_tournament_label(self, urlopen):
+        target = event(
+            team1="Filippo Moroni", team2="Aidan Mchugh",
+            tournament="M25 Trnava", market_id="1.910",
+        )
+        urlopen.return_value = response(board_payload({"event-trnava": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match(
+            "Filippo Moroni", "Aidan Mchugh", "Trnava Challenger 2026"
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["market_id"], "1.910")
+        self.assertEqual(snap["total_match_volume"], 223.75)
+
+    @patch("urllib.request.urlopen")
+    def test_rejects_explicit_atp_wta_tournament_circuit_conflict(self, urlopen):
+        target = event(
+            team1="Player One", team2="Player Two", tournament="WTA Other",
+        )
+        urlopen.return_value = response(board_payload({"event-wta": target}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match(
+            "Player One", "Player Two", "ATP Test"
+        ))
+
+    @patch("urllib.request.urlopen")
     def test_tournament_fallback_still_rejects_duplicate_player_pair_markets(self, urlopen):
         first = event(
             team1="Filippo Moroni", team2="Aidan Mchugh",
