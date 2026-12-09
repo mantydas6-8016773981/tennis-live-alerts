@@ -229,6 +229,30 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
 
     @patch("urllib.request.urlopen")
+    def test_accepts_canonical_match_odds_name_when_market_type_is_omitted(self, urlopen):
+        row_event = event()
+        for row in row_event["markets"]:
+            row.pop("marketType")
+            row["name"] = "Match Odds"
+        urlopen.return_value = response(board_payload({"event-unnamed-type": row_event}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 125.50)
+        self.assertEqual(snap["player_b_volume"], 98.25)
+        self.assertEqual(snap["total_match_volume"], 223.75)
+
+    @patch("urllib.request.urlopen")
+    def test_explicit_non_match_odds_type_is_not_overridden_by_display_name(self, urlopen):
+        row_event = event()
+        for row in row_event["markets"]:
+            row["marketType"] = "SET_WINNER"
+            row["name"] = "Match Odds"
+        urlopen.return_value = response(board_payload({"event-wrong-type": row_event}))
+        self.assertTrue(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+
+    @patch("urllib.request.urlopen")
     def test_rejects_ambiguous_duplicate_match_odds_markets(self, urlopen):
         first = event()
         second = event(market_id="1.124")
