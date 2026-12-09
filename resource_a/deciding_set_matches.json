@@ -2,27 +2,14 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "b38580a8efd0e9094a9e8589624317655dbf017b93c047ca98626d79b8810c18",
-  "match_count": 10,
+  "master_sha256": "512ff88252b779ee8d63254d1bb1d4735731c18d419004a5b67e395293d746ff",
+  "match_count": 5,
   "tournament_groups": [
-    {
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "match_ids": [
-        "e320610707aac57eae5398412d1551601029e84fb402dbc97a248b14a5a8239a"
-      ]
-    },
-    {
-      "tournament_name": "Copenhagen Challenger 2026",
-      "match_ids": [
-        "2d61b71c8d9d1d85cc095d8edeaade15a53c00e488ac5a04cbba61be4b00a127"
-      ]
-    },
     {
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "08fc9e485f27158c2e225028ba849c3e3dda9ec35e91b14dd7c942ff8d37a57f",
         "3de2a69b746917aba4c53a38b5510cd5119995d7b0827678f8894378fdbd7dc5",
-        "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
         "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9"
       ]
@@ -30,108 +17,11 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
         "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2"
-      ]
-    },
-    {
-      "tournament_name": "Trnava Challenger 2026",
-      "match_ids": [
-        "a44054b89570e1efb642ba9357e59eba5afe01ac7cdace1c00ec2b07cbde9bd8"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "e320610707aac57eae5398412d1551601029e84fb402dbc97a248b14a5a8239a",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "player1": "Rei Sakamoto",
-      "player2": "Jan Kumstat",
-      "identity_key": [
-        "jan kumstat",
-        "rei sakamoto"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Rei Sakamoto",
-          "Jan Kumstat"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2d61b71c8d9d1d85cc095d8edeaade15a53c00e488ac5a04cbba61be4b00a127",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Elmer Moller",
-      "player2": "Olle Wallin",
-      "identity_key": [
-        "elmer moller",
-        "olle wallin"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Elmer Moller",
-          "Olle Wallin"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
     {
       "match_id": "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
       "tournament_name": "La Paz Challenger 2026",
@@ -150,51 +40,6 @@
         "player_names": [
           "Alan Magadan",
           "Juan Sebastian Gomez"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Juan Pablo Ficovich",
-      "player2": "Victor Bini",
-      "identity_key": [
-        "juan pablo ficovich",
-        "victor bini"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Juan Pablo Ficovich",
-          "Victor Bini"
         ],
         "require_unique_match": true
       },
@@ -375,96 +220,6 @@
         "player_names": [
           "Leonardo Storck Franca",
           "Nicolas Zanellato"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Lorenzo Joaquin Rodrigu",
-      "player2": "Eduardo Ribeiro",
-      "identity_key": [
-        "eduardo ribeiro",
-        "lorenzo joaquin rodrigu"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lorenzo Joaquin Rodrigu",
-          "Eduardo Ribeiro"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "a44054b89570e1efb642ba9357e59eba5afe01ac7cdace1c00ec2b07cbde9bd8",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Petr Brunclik",
-      "player2": "Michal Krajci",
-      "identity_key": [
-        "michal krajci",
-        "petr brunclik"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Petr Brunclik",
-          "Michal Krajci"
         ],
         "require_unique_match": true
       },
