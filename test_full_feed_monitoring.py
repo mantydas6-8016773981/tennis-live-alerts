@@ -87,7 +87,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 message = send.call_args.args[0]
                 self.assertIn("Player One\n£125.50", message)
                 self.assertIn("Player Two\n£98.25", message)
-                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
+                self.assertIn("TOTAL MATCH VOLUME (A+B RUNNER MATCHED): £223.75", message)
                 self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", message)
 
 
@@ -133,7 +133,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 self.assertEqual(edit.call_args.args[0], 777)
                 self.assertIn("Player One\n£135.50", edit.call_args.args[1])
                 self.assertIn("Player Two\n£102.25", edit.call_args.args[1])
-                self.assertIn("TOTAL MATCH VOLUME: £237.75", edit.call_args.args[1])
+                self.assertIn("TOTAL MATCH VOLUME (A+B RUNNER MATCHED): £237.75", edit.call_args.args[1])
                 saved = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertGreater(saved["active_alerts"]["event-live-update"]["last_update_epoch"], 1)
 
