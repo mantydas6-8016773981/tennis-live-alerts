@@ -297,3 +297,15 @@ class SkyfairSnapshotTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_missing_tournament_accepts_unique_pair_with_explicit_live_status(self):
+        row = {"runnerName1":"Jacopo Berrettini","runnerName2":"Pavel Lagutin",
+               "eventId":"lagutin-live-status","isInPlay":0,"eventStatus":"IN_PLAY",
+               "score":"(1) 0 - 1 (1)"}
+        output = io.StringIO()
+        with patch("sys.stdout", output):
+            matches = parse_live_rows([row])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].source_event_id, "lagutin-live-status")
+        self.assertIn("EXACT_UNIQUE_PLAYER_PAIR_EVENT_ID_AND_LIVE_STATUS", output.getvalue())
