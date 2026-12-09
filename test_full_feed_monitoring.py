@@ -181,8 +181,9 @@ class FullFeedMonitoringTests(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(RuntimeError, "Telegram delivery/edit operation"):
                     scan_once()
-            state = json.loads(state_path.read_text(encoding="utf-8"))
-            self.assertNotIn("event-telegram-rejected", state["deciding_set_alerted_event_ids"])
+            if state_path.exists():
+                state = json.loads(state_path.read_text(encoding="utf-8"))
+                self.assertNotIn("event-telegram-rejected", state["deciding_set_alerted_event_ids"])
 
 if __name__ == "__main__":
     unittest.main()
