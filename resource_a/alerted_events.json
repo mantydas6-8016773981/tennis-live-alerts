@@ -206,12 +206,13 @@
     },
     "skyfair247:event:36411930": {
       "message_id": 98,
-      "last_update_epoch": 1796846062.108889,
-      "finished": false,
+      "last_update_epoch": 1796846139.8223894,
+      "finished": true,
       "delivery_unknown": false,
       "late_detection": false,
-      "last_attempt_epoch": 1796846062.108889,
-      "last_status": "live"
+      "last_attempt_epoch": 1796846139.8223894,
+      "last_status": "live",
+      "invalid_format": true
     }
   }
-}
+}\n
