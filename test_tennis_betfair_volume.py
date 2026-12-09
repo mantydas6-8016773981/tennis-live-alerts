@@ -95,6 +95,29 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
 
     @patch("urllib.request.urlopen")
+    def test_maps_short_runner_labels_by_betfair_match_odds_participant_order(self, urlopen):
+        target = event(
+            team1="Io Xilas",
+            team2="J Martin Manzano",
+            tournament="Trnava 2",
+            volume_a=117972.19,
+            volume_b=301884.14,
+        )
+        target["markets"][0]["runner"] = "Xilas"
+        target["markets"][0]["sortPriority"] = 1
+        target["markets"][1]["runner"] = "Manzano"
+        target["markets"][1]["sortPriority"] = 2
+        urlopen.return_value = response(board_payload({"event-trnava": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match(
+            "Ioannis Xilas", "Juan Cruz Martin Manzan", "Trnava Challenger 2026"
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 117972.19)
+        self.assertEqual(snap["player_b_volume"], 301884.14)
+        self.assertEqual(snap["total_match_volume"], 419856.33)
+
+    @patch("urllib.request.urlopen")
     def test_uses_unique_exact_player_pair_when_provider_tournament_label_differs(self, urlopen):
         target = event(
             team1="Filippo Moroni",
