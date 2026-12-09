@@ -35,5 +35,5 @@ Ivan Ivanov | Peter Makk
 Lui Maxted | Tomas Talajka
 Max Wiskandt | Vadym Ursu
 Milos Karol | Antoine Ghibaudo
-Nikolai Barsukov | Calvin Hemery
+Nikolai Barsukov | Dominik Recek
 Petr Brunclik | Michal Krajci

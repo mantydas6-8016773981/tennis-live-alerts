@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "3c8fa28619ff579a293f669d844d7bf71bb0c09be95953ba151126c42f749799",
+  "master_sha256": "42d9d8257a5d01aa084232ce0fea5c6476462e93d77323d9d6c796da6b4e4974",
   "match_count": 28,
   "tournament_groups": [
     {
@@ -60,7 +60,7 @@
         "9bb03ae522e716c914a40c53b60e9faa974e5e8adb6419f748656930b1a88acc",
         "a44054b89570e1efb642ba9357e59eba5afe01ac7cdace1c00ec2b07cbde9bd8",
         "a9e02be1726a113c122c9b71a80da88dc1eb4858155d7f0b496b8668b6cc7cfb",
-        "dd4766c4504764e1064786781dfea4975a22430c0b88cccfde6dba87645a1ddc"
+        "d19a3396ffdd3c3ebea2bd5a34086a434f6671e3dfffb6a35ab038bdb001b319"
       ]
     }
   ],
@@ -872,14 +872,14 @@
       }
     },
     {
-      "match_id": "dd4766c4504764e1064786781dfea4975a22430c0b88cccfde6dba87645a1ddc",
+      "match_id": "d19a3396ffdd3c3ebea2bd5a34086a434f6671e3dfffb6a35ab038bdb001b319",
       "tournament_name": "Trnava Challenger 2026",
       "tournament_group": "Trnava Challenger 2026",
       "tournament_key": "trnava challenger",
       "competitor_a": "Nikolai Barsukov",
-      "competitor_b": "Calvin Hemery",
+      "competitor_b": "Dominik Recek",
       "identity_key": [
-        "calvin hemery",
+        "dominik recek",
         "nikolai barsukov"
       ],
       "provider": "skyfair247",
@@ -888,7 +888,7 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Nikolai Barsukov",
-          "Calvin Hemery"
+          "Dominik Recek"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
