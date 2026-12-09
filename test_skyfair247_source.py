@@ -4,7 +4,7 @@ import io
 import urllib.error
 from unittest.mock import patch
 from pathlib import Path
-from skyfair247_source import fetch_board, fetch_live_board, SkyfairFetchError, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_confirmed_finished
+from skyfair247_source import fetch_board, fetch_live_board, SkyfairFetchError, parse_skyfair_lines, parse_live_rows, is_deciding_set_started, is_deciding_set_in_progress, is_confirmed_finished
 
 class SkyfairSnapshotTests(unittest.TestCase):
     def test_stable_key_does_not_depend_on_row_order(self):
@@ -44,6 +44,24 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertFalse(is_deciding_set_started(third_set_underway))
         self.assertFalse(is_deciding_set_started(completed))
         self.assertTrue(is_confirmed_finished(completed))
+
+    def test_best_of_five_next_gen_finals_never_triggers_bo3_deciding_alert(self):
+        between = parse_skyfair_lines([
+            "Federico Cina | Darwin Blanch | live | 1-1 | 4-2,2-4,0-0 | ATP Next Gen Finals 2026"
+        ])[0]
+        progressed = parse_skyfair_lines([
+            "Federico Cina | Darwin Blanch | live | 1-1 | 4-2,2-4,2-1 | ATP Next Gen Finals 2026"
+        ])[0]
+        self.assertFalse(is_deciding_set_started(between))
+        self.assertFalse(is_deciding_set_in_progress(between))
+        self.assertFalse(is_deciding_set_started(progressed))
+        self.assertFalse(is_deciding_set_in_progress(progressed))
+
+    def test_best_of_three_tournament_still_triggers_normally(self):
+        match = parse_skyfair_lines([
+            "A Player | B Player | live | 1-1 | 6-4,3-6,0-0 | ATP Test"
+        ])[0]
+        self.assertTrue(is_deciding_set_started(match))
 
     def test_finished_is_explicit(self):
         live = parse_skyfair_lines(["A Player | B Player | live | 1-1 | 6-4,3-6,2-1 | ATP Test"])[0]
