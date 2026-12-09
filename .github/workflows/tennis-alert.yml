@@ -1,7 +1,7 @@
 name: Skyfair247 Resource A — Deciding-Set Alerts
 # Resource A: continuous best-effort deciding-set monitoring.
-# A successful run dispatches its successor with workflow_dispatch; the hourly
-# schedule is a recovery watchdog if a chain run fails or is not queued.
+# A successful run dispatches its successor with workflow_dispatch; the five-minute
+# schedule is an independent recovery watchdog if a chain run fails or is not queued.
 # GitHub Actions queue/startup delays still prevent an exact five-minute SLA.
 on:
   push:
@@ -13,8 +13,8 @@ on:
       - 'test_*.py'
       - '.github/workflows/tennis-alert.yml'
   schedule:
-    # Recovery watchdog only; normal coverage is maintained by the successful-run dispatch chain.
-    - cron: '*/15 * * * *'
+    # Independent five-minute recovery check if the chained monitor stops dispatching successors.
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
