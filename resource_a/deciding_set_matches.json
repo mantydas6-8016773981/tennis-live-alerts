@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "15f20f630699f3747c6b8456484cb3ffb023943fccdc1b65e0e4fdc051d4aec3",
-  "match_count": 32,
+  "master_sha256": "a6490f730fea10fdca60aa035c84f125fd2de24bbd9ba5accdb1d63695f95217",
+  "match_count": 31,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -45,7 +45,6 @@
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
         "6a5e6ad2329bf51b1dc58bd5da744c9a590f49302d9beee370a010c8b6c6718b",
-        "afb3496c75e6532ae1228eccd6b2bbc6ea495a5f520c99f4e15dabde2ac0d1fb",
         "f66b4a3aa78e8633e85514501a90b693e0c563c80df7cab86a664a33dbac4e7f",
         "ffc87436f5c6bf7981e47dbaa49dc48036dab3b428fb6588b8e17e24648e2239"
       ]
@@ -767,51 +766,6 @@
         "player_names": [
           "Semen Pankin",
           "Sergi Perez Contri"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "afb3496c75e6532ae1228eccd6b2bbc6ea495a5f520c99f4e15dabde2ac0d1fb",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Matthew Dellavedova",
-      "player2": "Pierre Delage",
-      "identity_key": [
-        "matthew dellavedova",
-        "pierre delage"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Matthew Dellavedova",
-          "Pierre Delage"
         ],
         "require_unique_match": true
       },
