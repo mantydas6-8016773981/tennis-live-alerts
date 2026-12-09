@@ -133,35 +133,43 @@ def telegram_edit(message_id, message):
         "text": message,
         "disable_web_page_preview": True,
     }).encode("utf-8")
-    request = urllib.request.Request(
-        url, data=body, headers={"Content-Type": "application/json"}, method="POST"
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            result = json.load(response)
-        if not result.get("ok"):
-            detail = str(result.get("description", "unknown"))
-            if "message is not modified" in detail.lower():
+    for attempt in range(4):
+        request = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.load(response)
+            if not result.get("ok"):
+                detail = str(result.get("description", "unknown"))
+                if "message is not modified" in detail.lower():
+                    print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
+                    return True
+                print("TELEGRAM_EDIT_REJECTED", detail[:200])
+                return False
+            print("TELEGRAM_MESSAGE_EDITED", message_id)
+            return True
+        except urllib.error.HTTPError as exc:
+            try:
+                data = json.loads(exc.read().decode("utf-8"))
+                detail = data.get("description", f"HTTP {exc.code}")
+                retry_after = (data.get("parameters") or {}).get("retry_after")
+            except Exception:
+                detail, retry_after = f"HTTP {exc.code}", None
+            if "message is not modified" in str(detail).lower():
                 print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
                 return True
-            print("TELEGRAM_EDIT_REJECTED", detail[:200])
+            if exc.code == 429 and attempt < 3:
+                delay = min(max(int(retry_after or (2 ** attempt)), 1), 60)
+                print("TELEGRAM_EDIT_RATE_LIMIT_RETRY", attempt + 1, "after", delay)
+                time.sleep(delay)
+                continue
+            print("TELEGRAM_EDIT_HTTP_ERROR", exc.code, str(detail)[:200])
             return False
-        print("TELEGRAM_MESSAGE_EDITED", message_id)
-        return True
-    except urllib.error.HTTPError as exc:
-        try:
-            data = json.loads(exc.read().decode("utf-8"))
-            detail = data.get("description", f"HTTP {exc.code}")
-        except Exception:
-            detail = f"HTTP {exc.code}"
-        if "message is not modified" in str(detail).lower():
-            print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
-            return True
-        print("TELEGRAM_EDIT_HTTP_ERROR", exc.code, str(detail)[:200])
-        return False
-    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-        print("TELEGRAM_EDIT_CONNECTION_ERROR", type(exc).__name__)
-        return False
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            print("TELEGRAM_EDIT_CONNECTION_ERROR", type(exc).__name__)
+            return False
+    return False
 
 
 def find_watchlist_match(source, watchlist):
@@ -372,6 +380,7 @@ def diagnose_live_feed(board):
     })
     for source in board:
         eligible = is_deciding_set_started(source)
+        late_recovery = is_deciding_set_in_progress(source) and not eligible
         _diagnostic_record({
             "event": "LIVE_FEED_MATCH",
             "event_id": source.source_event_id,
@@ -381,6 +390,7 @@ def diagnose_live_feed(board):
             "sets": source.sets,
             "raw_score": source.raw_score,
             "deciding_set_start": eligible,
+            "late_recovery_eligible": late_recovery,
         })
 
 
@@ -403,7 +413,9 @@ def scan_once(dry_run=False, volume_monitor=None):
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
 
-    def latest_message(source, finished=False):
+    delivery_failures = []
+
+    def latest_message(source, finished=False, late_detection=False):
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         volume_snapshot = None
@@ -432,7 +444,7 @@ def scan_once(dry_run=False, volume_monitor=None):
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         if finished:
             heading = "🎾 DECIDING SET COMPLETED"
-        elif source.event_key in late_recovery_keys:
+        elif late_detection:
             heading = "🎾 DECIDING SET IN PROGRESS (LATE DETECTION)"
         else:
             heading = "🎾 DECIDING SET STARTED"
@@ -444,7 +456,8 @@ def scan_once(dry_run=False, volume_monitor=None):
 
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
-        message = latest_message(source)
+        is_late_detection = source.event_key in late_recovery_keys
+        message = latest_message(source, late_detection=is_late_detection)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
@@ -456,13 +469,16 @@ def scan_once(dry_run=False, volume_monitor=None):
             active_alerts[source.event_key] = {
                 "message_id": None, "last_update_epoch": time.time(),
                 "finished": False, "delivery_unknown": True,
+                "late_detection": is_late_detection,
             }
             STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
             STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             print("TELEGRAM_DELIVERY_UNKNOWN_SUPPRESSED_FROM_RESEND", source.event_key, repr(exc))
+            delivery_failures.append(f"{source.event_key}: delivery outcome uncertain ({type(exc).__name__})")
             continue
         except Exception as exc:
             print("TELEGRAM_SEND_REJECTED", source.event_key, repr(exc))
+            delivery_failures.append(f"{source.event_key}: Telegram rejected send ({type(exc).__name__}: {exc})")
             continue
         alerted.add(source.event_key)
         state["deciding_set_alerted_event_ids"] = sorted(alerted)
@@ -471,6 +487,7 @@ def scan_once(dry_run=False, volume_monitor=None):
             "last_update_epoch": time.time(),
             "finished": False,
             "delivery_unknown": False,
+            "late_detection": is_late_detection,
         }
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
@@ -499,7 +516,10 @@ def scan_once(dry_run=False, volume_monitor=None):
                 continue
         elif not finished and now - last_update < update_seconds:
             continue
-        message = latest_message(source, finished=finished)
+        message = latest_message(
+            source, finished=finished,
+            late_detection=bool(record.get("late_detection", False)),
+        )
         if dry_run:
             print("DRY_RUN_TELEGRAM_MESSAGE_EDIT", event_key, message.replace("\n", " | "))
             continue
@@ -514,8 +534,15 @@ def scan_once(dry_run=False, volume_monitor=None):
                 print("TELEGRAM_LIVE_SCORE_AND_VOLUME_UPDATE_SENT", event_key, "score", source.raw_score or "not supplied")
         else:
             print("TELEGRAM_MESSAGE_EDIT_RETRY_SCHEDULED", event_key)
+            delivery_failures.append(f"{event_key}: Telegram message edit failed")
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    if delivery_failures:
+        print("TELEGRAM_DELIVERY_FAILURE_SUMMARY", json.dumps(delivery_failures, ensure_ascii=False))
+        raise RuntimeError(
+            f"{len(delivery_failures)} Telegram delivery/edit operation(s) failed or had uncertain outcomes; "
+            "see TELEGRAM_DELIVERY_FAILURE_SUMMARY above."
+        )
     return sum(1 for source in eligible if is_deciding_set_started(source))
 
 
