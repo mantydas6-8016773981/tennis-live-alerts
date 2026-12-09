@@ -1,5 +1,5 @@
 === ATP Next Gen Finals 2026 ===
-Federico Cina | Darwin Blanch
+Martin Landaluce | Joel Schwaerzler
 
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Iván Marrero Curbelo
@@ -10,6 +10,7 @@ Rares Teodor Pieleanu | Kenta   Miyoshi
 
 === La Paz Challenger 2026 ===
 Juan Pablo Ficovich | Lucas Andrade Da Silva
+Juan Sebastian Gomez | Felipe De Dios
 Keshav Chopra | Luciano Emanuel Ambrogi
 Nicolas Hollender | Mateus Alves
 Valerio Aboian | Bruno Fernandez
@@ -29,7 +30,6 @@ Yaroslav Demin | Max Purcell
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Nicolas Kicker
 Federico Agustin Gomez | Lorenzo Gagliardo
-Leonardo Storck Franca | Nicolas Zanellato
 Oriol Roca Batalla | Joao Vitor Goncalves Ce
 Santiago Rodriguez Tave | Gonzalo Villanueva
 Vladyslav Orlov | Javier Barranco Cosano

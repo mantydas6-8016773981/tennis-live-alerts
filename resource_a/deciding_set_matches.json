@@ -2,13 +2,13 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "5f00c2c72742c3f21c08fb24288d5dd8dc1ced56ee227dad3a16095b393da176",
+  "master_sha256": "50f41c791e9d61497235c282a9c1f465a61419232ae738ddfab83064cda6483e",
   "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1"
+        "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395"
       ]
     },
     {
@@ -27,7 +27,8 @@
         "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
         "1f27bbcadff23dcd295f5bd70bb5d78bbda1b9fd15dd6df876af9f897346f008",
         "5dbc3c5314bf5f8b2ba6dc7ed5664eade0ec08a4025e18ff0862983587e56f0d",
-        "6e5577b88aff25512af78167f9d0b1f1c63a7d5ac7e1d29f74dbebafafd00956"
+        "6e5577b88aff25512af78167f9d0b1f1c63a7d5ac7e1d29f74dbebafafd00956",
+        "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7"
       ]
     },
     {
@@ -55,8 +56,7 @@
         "072f50b8d398c3c07affeb054a80bd87b4cf0fdd70f1fb9fe7163b06c4fde66f",
         "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
         "690f1d4c0631aea60b38e6cb73effa73411ec4a02e266257c8d2126939637cb5",
-        "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
-        "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2"
+        "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd"
       ]
     },
     {
@@ -71,23 +71,23 @@
   ],
   "matches": [
     {
-      "match_id": "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1",
+      "match_id": "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395",
       "tournament_name": "ATP Next Gen Finals 2026",
       "tournament_group": "ATP Next Gen Finals 2026",
       "tournament_key": "atp next gen finals 2026",
-      "player1": "Federico Cina",
-      "player2": "Darwin Blanch",
+      "player1": "Martin Landaluce",
+      "player2": "Joel Schwaerzler",
       "identity_key": [
-        "darwin blanch",
-        "federico cina"
+        "joel schwaerzler",
+        "martin landaluce"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "ATP Next Gen Finals 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Federico Cina",
-          "Darwin Blanch"
+          "Martin Landaluce",
+          "Joel Schwaerzler"
         ],
         "require_unique_match": true
       },
@@ -358,6 +358,51 @@
         "player_names": [
           "Juan Pablo Ficovich",
           "Lucas Andrade Da Silva"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Juan Sebastian Gomez",
+      "player2": "Felipe De Dios",
+      "identity_key": [
+        "felipe de dios",
+        "juan sebastian gomez"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Juan Sebastian Gomez",
+          "Felipe De Dios"
         ],
         "require_unique_match": true
       },
@@ -943,51 +988,6 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Lorenzo Gagliardo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "c4e59a18a46e2ba8f13377fb284905969dfdac0e4ff77fe1c89284f9571872b2",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Leonardo Storck Franca",
-      "player2": "Nicolas Zanellato",
-      "identity_key": [
-        "leonardo storck franca",
-        "nicolas zanellato"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Leonardo Storck Franca",
-          "Nicolas Zanellato"
         ],
         "require_unique_match": true
       },

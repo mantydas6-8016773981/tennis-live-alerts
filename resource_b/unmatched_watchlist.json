@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-09T19:54:09.199360+00:00",
+  "updated_at_utc": "2026-12-09T21:01:02.408487+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "tournament_key": "atp next gen finals 2026",
-      "player1": "Martin Landaluce",
-      "player2": "Joel Schwaerzler",
+      "player1": "Federico Cina",
+      "player2": "Darwin Blanch",
       "identity_key": [
-        "joel schwaerzler",
-        "martin landaluce"
+        "darwin blanch",
+        "federico cina"
       ],
-      "first_quarantined_utc": "2026-12-09T19:54:09.199360+00:00",
-      "last_seen_in_retained_watchlist_utc": "2026-12-09T19:54:09.199360+00:00",
+      "first_quarantined_utc": "2026-12-09T21:01:02.408487+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T21:01:02.408487+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -2718,6 +2718,19 @@
       ],
       "first_quarantined_utc": "2026-12-08T17:01:57.972998+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-08T17:01:57.972998+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Rio de Janeiro Challenger 2026",
+      "tournament_key": "rio de janeiro challenger 2026",
+      "player1": "Leonardo Storck Franca",
+      "player2": "Nicolas Zanellato",
+      "identity_key": [
+        "leonardo storck franca",
+        "nicolas zanellato"
+      ],
+      "first_quarantined_utc": "2026-12-09T21:01:02.408487+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T21:01:02.408487+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
