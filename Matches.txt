@@ -1,10 +1,5 @@
 === ATP Next Gen Finals 2026 ===
-Darwin Blanch | Joel Schwaerzler
-Federico Cina | Joel Schwaerzler
 Jan Kumstat | Moise Kouame
-Jan Kumstat | Pierluigi Basile
-Martin Landaluce | Darwin Blanch
-Martin Landaluce | Federico Cina
 Rei Sakamoto | Moise Kouame
 Rei Sakamoto | Pierluigi Basile
 
@@ -16,7 +11,6 @@ Johannus Monday | August Holmgren
 Rares Teodor Pieleanu | Kenta   Miyoshi
 
 === La Paz Challenger 2026 ===
-Juan Pablo Ficovich | Lucas Andrade Da Silva
 Juan Sebastian Gomez | Felipe De Dios
 Keshav Chopra | Luciano Emanuel Ambrogi
 Nicolas Hollender | Mateus Alves
@@ -37,7 +31,6 @@ Yaroslav Demin | Max Purcell
 Alvaro Guillen Meza | Nicolas Kicker
 Federico Agustin Gomez | Lorenzo Gagliardo
 Oriol Roca Batalla | Joao Vitor Goncalves Ce
-Santiago Rodriguez Tave | Gonzalo Villanueva
 Vladyslav Orlov | Javier Barranco Cosano
 
 === Trnava Challenger 2026 ===
