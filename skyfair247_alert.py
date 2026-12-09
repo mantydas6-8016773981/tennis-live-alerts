@@ -159,14 +159,23 @@ def telegram_edit(message_id, message):
             if "message is not modified" in str(detail).lower():
                 print("TELEGRAM_MESSAGE_UNCHANGED", message_id)
                 return True
-            if exc.code == 429 and attempt < 3:
-                delay = min(max(int(retry_after or (2 ** attempt)), 1), 60)
-                print("TELEGRAM_EDIT_RATE_LIMIT_RETRY", attempt + 1, "after", delay)
+            retryable = exc.code == 429 or exc.code in (408, 425) or exc.code >= 500
+            if retryable and attempt < 3:
+                try:
+                    delay = min(max(int(retry_after or (2 ** attempt)), 1), 20) if exc.code == 429 else min(2 ** attempt, 8)
+                except (TypeError, ValueError):
+                    delay = min(2 ** attempt, 8)
+                print("TELEGRAM_EDIT_HTTP_RETRY", exc.code, attempt + 1, "after", delay)
                 time.sleep(delay)
                 continue
             print("TELEGRAM_EDIT_HTTP_ERROR", exc.code, str(detail)[:200])
             return False
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            if attempt < 3:
+                delay = min(2 ** attempt, 8)
+                print("TELEGRAM_EDIT_CONNECTION_RETRY", type(exc).__name__, attempt + 1, "after", delay)
+                time.sleep(delay)
+                continue
             print("TELEGRAM_EDIT_CONNECTION_ERROR", type(exc).__name__)
             return False
     return False
