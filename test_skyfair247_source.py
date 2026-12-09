@@ -295,6 +295,16 @@ class SkyfairSnapshotTests(unittest.TestCase):
             with self.assertRaises(SkyfairFetchError):
                 fetch_live_board(retries=0)
 
+
+    def test_missing_tournament_duplicate_pair_remains_rejected_even_with_live_status_labels(self):
+        rows = [
+            {"runnerName1":"Player One","runnerName2":"Player Two","eventId":"x1",
+             "isInPlay":0,"eventStatus":"LIVE","score":"(1) 0 - 1 (1)"},
+            {"runnerName1":"Player Two","runnerName2":"Player One","eventId":"x2",
+             "isInPlay":0,"eventStatus":"LIVE","score":"(1) 0 - 2 (1)"},
+        ]
+        self.assertEqual(parse_live_rows(rows), [])
+
 if __name__ == "__main__":
     unittest.main()
 
