@@ -329,6 +329,17 @@ def _score_has_progress(score):
     match = SET_PAIR_RE.fullmatch(str(score or "").strip())
     return bool(match and (int(match.group(1)) > 0 or int(match.group(2)) > 0))
 
+def is_best_of_five_tournament(tournament_name):
+    """Return True for known best-of-five events that must never trigger BO3 alerts.
+
+    The Skyfair row schema does not publish match format. The 2026 Next Gen ATP
+    Finals is explicitly best-of-five, so its third set is not a deciding set.
+    Keep this conservative tournament-format gate separate from score parsing.
+    """
+    normalized = normalize_tournament(str(tournament_name or ""))
+    return "next gen" in normalized and "finals" in normalized
+
+
 def is_deciding_set_started(match):
     """Alert only on the first live snapshot at the opening of set three.
 
@@ -336,6 +347,8 @@ def is_deciding_set_started(match):
     must be exactly 0-0; later scores such as 1-0 or 4-0 are deliberately
     rejected so a missed opening snapshot cannot create a late alert.
     """
+    if is_best_of_five_tournament(match.tournament_name):
+        return False
     if match.sets != (1, 1) or match.status not in {"live", "deciding_set"}:
         return False
 
