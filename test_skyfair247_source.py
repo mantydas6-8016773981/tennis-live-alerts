@@ -255,7 +255,7 @@ class SkyfairSnapshotTests(unittest.TestCase):
             matches = parse_live_rows([row])
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].tournament_name, "")
-        self.assertIn("EXACT_UNIQUE_PLAYER_PAIR_AND_EVENT_ID", output.getvalue())
+        self.assertIn("EXACT_UNIQUE_PLAYER_PAIR_EVENT_ID_AND_LIVE_STATUS", output.getvalue())
 
     def test_missing_tournament_duplicate_player_pair_remains_rejected(self):
         rows = [
