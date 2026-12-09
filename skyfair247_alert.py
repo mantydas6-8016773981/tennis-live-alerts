@@ -516,7 +516,7 @@ def scan_once(dry_run=False, volume_monitor=None):
             print("TELEGRAM_MESSAGE_EDIT_RETRY_SCHEDULED", event_key)
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    return len(eligible)
+    return sum(1 for source in eligible if is_deciding_set_started(source))
 
 
 def main():
