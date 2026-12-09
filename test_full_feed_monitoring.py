@@ -35,15 +35,17 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 patch("skyfair247_alert.telegram_send") as send,
             ):
                 self.assertEqual(scan_once(), 1)
-                self.assertEqual(send.call_count, 1)
-                self.assertIn("Sets: 1-1\nLive score:", send.call_args.args[0])
-                self.assertIn("Tournament: ATP Test", send.call_args.args[0])
+                self.assertEqual(send.call_count, 2)
+                messages = [call.args[0] for call in send.call_args_list]
+                self.assertIn("🎾 DECIDING SET STARTED", messages[0])
+                self.assertIn("🎾 DECIDING SET IN PROGRESS (LATE DETECTION)", messages[1])
+                self.assertIn("Sets: 1-1\nLive score:", messages[0])
+                self.assertIn("Tournament: ATP Test", messages[1])
                 state = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertEqual(
                     set(state["deciding_set_alerted_event_ids"]),
-                    {"event-qualifies"},
+                    {"event-qualifies", "event-progressed"},
                 )
-                self.assertNotIn("event-progressed", state["deciding_set_alerted_event_ids"])
 
     def test_same_feed_event_is_not_sent_twice(self):
         qualifying = self.match("event-once-only", "(1) 0 - 0 (1)")
