@@ -287,6 +287,46 @@ class BetfairTennisVolumeMonitor:
                         mapped = {}
                         break
                     mapped[key] = row
+
+                # Betfair's Match Odds sortPriority is structural: 1 = event
+                # participant A and 2 = participant B (a third draw runner is
+                # not expected for tennis). Some feeds abbreviate runner labels
+                # more aggressively than the event head. If the event pair has
+                # already matched uniquely, use this documented ordering only
+                # when the market contains exactly those two distinct runners.
+                if set(mapped) != {"a", "b"}:
+                    priorities: dict[int, dict[str, Any]] = {}
+                    valid_priorities = True
+                    for row in rows:
+                        priority = row.get("sortPriority")
+                        if (
+                            isinstance(priority, bool)
+                            or not isinstance(priority, (int, float))
+                            or int(priority) != priority
+                            or int(priority) not in (1, 2)
+                            or int(priority) in priorities
+                        ):
+                            valid_priorities = False
+                            break
+                        priorities[int(priority)] = row
+                    if not valid_priorities or set(priorities) != {1, 2}:
+                        continue
+
+                    # Confirm any recognisable runner label agrees with the
+                    # event's participant order before relying on sortPriority.
+                    expected_a_priority = 1 if direct else 2
+                    expected_b_priority = 2 if direct else 1
+                    row_a = priorities[expected_a_priority]
+                    row_b = priorities[expected_b_priority]
+                    runner_a = str(row_a.get("runner") or "")
+                    runner_b = str(row_b.get("runner") or "")
+                    if (
+                        (_provider_name_matches(player_b, runner_a))
+                        or (_provider_name_matches(player_a, runner_b))
+                    ):
+                        continue
+                    mapped = {"a": row_a, "b": row_b}
+
                 if set(mapped) != {"a", "b"}:
                     continue
 
