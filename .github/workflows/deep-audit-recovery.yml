@@ -1,0 +1,81 @@
+name: Deep Audit Failure Recovery
+on:
+  workflow_run:
+    workflows:
+      - Production Regression Guard
+    types:
+      - completed
+permissions:
+  actions: write
+  contents: read
+  issues: write
+concurrency:
+  group: deep-audit-recovery-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  recover-or-escalate:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retry the failed audit jobs once
+        if: ${{ github.event.workflow_run.run_attempt == 1 }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          echo "DEEP_AUDIT_RETRY_REQUESTED run_id=$RUN_ID attempt=1"
+          gh run rerun "$RUN_ID" --failed --repo "$REPO"
+          echo "DEEP_AUDIT_RETRY_ACCEPTED run_id=$RUN_ID"
+
+      - name: Escalate a persistent failure with diagnostics
+        if: ${{ github.event.workflow_run.run_attempt >= 2 }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100")"
+          failed_jobs="$(printf '%s' "$jobs" | jq -r '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled") | "- " + .name + " — " + (.conclusion // "unknown")] | join("\n")')"
+          if [ -z "$failed_jobs" ]; then
+            failed_jobs="- Failure reported by GitHub Actions; no failed job details were returned."
+          fi
+          body="$(cat <<EOF
+          The scheduled three-hour production regression audit failed again after its one automatic retry.
+
+          - Workflow run: $RUN_URL
+          - Run ID: $RUN_ID
+          - Attempt: $RUN_ATTEMPT
+          - Commit: $HEAD_SHA
+
+          Failed jobs:
+          $failed_jobs
+
+          **Automated actions already taken**
+          - The failed audit jobs were retried once.
+          - This issue was opened/updated because the failure persisted.
+
+          **Required repair procedure**
+          1. Inspect the linked run and failing test output.
+          2. Identify the root cause; distinguish code defects from provider, network, GitHub runner, or Telegram outages.
+          3. Prepare any code correction on a separate branch/PR.
+          4. Run the full regression suite, including strict player/runner identity and Betfair volume checks.
+          5. Merge only after required checks pass.
+
+          This workflow does not make speculative source-code edits or auto-merge patches. It must not weaken exact player-name/tournament matching, stale-data rejection, duplicate suppression, or the rule that unverified Betfair volume is unavailable.
+          EOF
+          )"
+          existing_issue="$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq '.[] | select(.title == "[Deep Audit] Persistent regression failure") | .number' | head -n 1)"
+          if [ -n "$existing_issue" ]; then
+            gh api --method POST "repos/$REPO/issues/$existing_issue/comments" -f body="$body" >/dev/null
+            echo "DEEP_AUDIT_FAILURE_ISSUE_UPDATED number=$existing_issue"
+          else
+            issue="$(gh api --method POST "repos/$REPO/issues" -f title="[Deep Audit] Persistent regression failure" -f body="$body")"
+            echo "DEEP_AUDIT_FAILURE_ISSUE_CREATED url=$(printf '%s' "$issue" | jq -r '.html_url')"
+          fi
