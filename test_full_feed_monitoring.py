@@ -169,5 +169,20 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 self.assertTrue(saved["active_alerts"]["event-finished-update"]["finished"])
 
 
+    def test_telegram_send_rejection_fails_the_monitor_cycle(self):
+        qualifying = self.match("event-telegram-rejected", "(1) 0 - 0 (1)")
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_send", side_effect=RuntimeError("chat not found")),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "Telegram delivery/edit operation"):
+                    scan_once()
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertNotIn("event-telegram-rejected", state["deciding_set_alerted_event_ids"])
+
 if __name__ == "__main__":
     unittest.main()
