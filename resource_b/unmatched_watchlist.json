@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-09T12:29:30.483342+00:00",
+  "updated_at_utc": "2026-12-09T14:20:48.347453+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -339,6 +339,32 @@
       ],
       "first_quarantined_utc": "2026-12-08T12:30:10.635675+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-08T12:30:10.635675+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Buvaysar Gadamauri",
+      "player2": "William Rejchtman Vinci",
+      "identity_key": [
+        "buvaysar gadamauri",
+        "william rejchtman vinci"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Copenhagen Challenger 2026",
+      "tournament_key": "copenhagen challenger 2026",
+      "player1": "Daniel De Jonge",
+      "player2": "Carl Emil Overbeck",
+      "identity_key": [
+        "carl emil overbeck",
+        "daniel de jonge"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -1489,6 +1515,19 @@
       "tournament_name": "Monastir Challenger 2026",
       "tournament_key": "monastir challenger 2026",
       "player1": "Felix Balshaw",
+      "player2": "Fausto Tabacco",
+      "identity_key": [
+        "fausto tabacco",
+        "felix balshaw"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Felix Balshaw",
       "player2": "Luca Potenza",
       "identity_key": [
         "felix balshaw",
@@ -1717,6 +1756,19 @@
       ],
       "first_quarantined_utc": "2026-12-07T18:26:31.121995+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-07T18:26:31.121995+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Monastir Challenger 2026",
+      "tournament_key": "monastir challenger 2026",
+      "player1": "Robin Bertrand",
+      "player2": "Tiago Pereira",
+      "identity_key": [
+        "robin bertrand",
+        "tiago pereira"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -3061,6 +3113,19 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "tournament_key": "trnava challenger",
+      "player1": "Daniel Siniakov",
+      "player2": "Oskari Paldanius",
+      "identity_key": [
+        "daniel siniakov",
+        "oskari paldanius"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
       "player1": "Dominik Recek",
       "player2": "Kalin Ivanovski",
       "identity_key": [
@@ -3322,6 +3387,19 @@
       "tournament_name": "Trnava Challenger 2026",
       "tournament_key": "trnava challenger",
       "player1": "Lui Maxted",
+      "player2": "Tomas Talajka",
+      "identity_key": [
+        "lui maxted",
+        "tomas talajka"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Lui Maxted",
       "player2": "Vadym Ursu",
       "identity_key": [
         "lui maxted",
@@ -3355,6 +3433,19 @@
       ],
       "first_quarantined_utc": "2026-12-06T13:34:26.656426+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-06T13:34:26.656426+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Max Wiskandt",
+      "player2": "Vadym Ursu",
+      "identity_key": [
+        "max wiskandt",
+        "vadym ursu"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
@@ -3433,6 +3524,19 @@
       ],
       "first_quarantined_utc": "2026-12-09T10:58:42.217855+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-09T10:58:42.217855+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Nikolai Barsukov",
+      "player2": "Dominik Recek",
+      "identity_key": [
+        "dominik recek",
+        "nikolai barsukov"
+      ],
+      "first_quarantined_utc": "2026-12-09T14:20:48.347453+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T14:20:48.347453+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

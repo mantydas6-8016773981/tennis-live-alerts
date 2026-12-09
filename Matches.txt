@@ -3,8 +3,6 @@ Moise Kouame | Pierluigi Basile
 Rei Sakamoto | Jan Kumstat
 
 === Copenhagen Challenger 2026 ===
-Buvaysar Gadamauri | William Rejchtman Vinci
-Daniel De Jonge | Carl Emil Overbeck
 Elmer Moller | Olle Wallin
 
 === La Paz Challenger 2026 ===
@@ -14,10 +12,6 @@ Juan Sebastian Osorio | Franco Agamenone
 Lucas Andrade Da Silva | Matteo Covato
 Luis Carlos Alvarez Val | Adhithya Ganesan
 
-=== Monastir Challenger 2026 ===
-Felix Balshaw | Fausto Tabacco
-Robin Bertrand | Tiago Pereira
-
 === Rio de Janeiro Challenger 2026 ===
 Federico Aguilar Cardoz | Santiago Rodriguez Tave
 Leonardo Storck Franca | Nicolas Zanellato
@@ -25,10 +19,6 @@ Lorenzo Joaquin Rodrigu | Eduardo Ribeiro
 Wilson Leite | Gonzalo Villanueva
 
 === Trnava Challenger 2026 ===
-Daniel Siniakov | Oskari Paldanius
 Ivan Ivanov | Peter Makk
-Lui Maxted | Tomas Talajka
-Max Wiskandt | Vadym Ursu
 Milos Karol | Antoine Ghibaudo
-Nikolai Barsukov | Dominik Recek
 Petr Brunclik | Michal Krajci
