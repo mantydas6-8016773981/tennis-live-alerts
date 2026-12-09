@@ -222,9 +222,11 @@ class BetfairTennisVolumeMonitor:
             if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
                 continue
             event_tournament = str(event.get("tournament") or "")
-            if not same_tournament(tournament, event_tournament):
-                continue
+            tournament_match = same_tournament(tournament, event_tournament)
 
+            # First identify the complete player pair. Tournament labels can
+            # differ between Skyfair and Betfair; a unique exact pair is a
+            # safe fallback, but never use it when multiple markets fit.
             team1, team2 = event.get("team1"), event.get("team2")
             direct = _provider_name_matches(player_a, team1) and _provider_name_matches(player_b, team2)
             reverse = _provider_name_matches(player_a, team2) and _provider_name_matches(player_b, team1)
@@ -264,17 +266,19 @@ class BetfairTennisVolumeMonitor:
 
                 matched_a = mapped["a"].get("matched")
                 matched_b = mapped["b"].get("matched")
-                if not (_valid_money(matched_a) and _valid_money(matched_b)):
+                volume_available = _valid_money(matched_a) and _valid_money(matched_b)
+                if not volume_available:
                     missing_runner_volume = True
-                    continue
+                    amount_a = amount_b = None
+                else:
+                    amount_a, amount_b = float(matched_a), float(matched_b)
 
-                amount_a, amount_b = float(matched_a), float(matched_b)
                 matches.append({
                     "player_a": player_a,
                     "player_b": player_b,
                     "player_a_volume": amount_a,
                     "player_b_volume": amount_b,
-                    "total_match_volume": amount_a + amount_b,
+                    "total_match_volume": amount_a + amount_b if volume_available else None,
                     "currency": str(event.get("currency") or "GBP").upper(),
                     "market_id": market_id,
                     "event_id": str(event_id),
@@ -283,22 +287,38 @@ class BetfairTennisVolumeMonitor:
                     "provider": "Betfair live Match Odds runner matched",
                     "source_received_at": meta.get("receivedAt"),
                     "source_age_ms": meta.get("age_ms"),
+                    "_tournament_match": tournament_match,
+                    "_volume_available": volume_available,
                 })
 
-        if len(matches) != 1:
-            if not matches and missing_runner_volume:
+        # Prefer an explicitly matching tournament. If its label differs,
+        # allow only one player-pair/market candidate across the entire live
+        # tennis board. This fixes provider naming differences without fuzzy
+        # event selection or cross-market guessing.
+        tournament_matches = [item for item in matches if item["_tournament_match"]]
+        candidates = tournament_matches if tournament_matches else matches
+        if len(candidates) != 1:
+            if not candidates and missing_runner_volume:
                 reason = "Betfair Match Odds was found, but explicit runner-level matched amounts were missing."
-            elif not matches:
-                reason = "No exact live Betfair Match Odds market matched both players and the tournament."
+            elif not candidates:
+                reason = "No exact live Betfair Match Odds market matched both players."
             else:
                 reason = "Multiple Betfair Match Odds markets matched; refusing an ambiguous volume snapshot."
             with self._lock:
                 self._last_error = reason
             return None
 
+        selected = candidates[0]
+        if not selected["_volume_available"]:
+            with self._lock:
+                self._last_error = "Betfair Match Odds was found, but explicit runner-level matched amounts were missing."
+            return None
+
+        selected.pop("_tournament_match", None)
+        selected.pop("_volume_available", None)
         with self._lock:
             self._last_error = ""
-        return matches[0]
+        return selected
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
