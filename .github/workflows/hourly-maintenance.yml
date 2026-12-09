@@ -1,0 +1,59 @@
+name: Tennis Hourly Maintenance
+on:
+  schedule:
+    # Hourly focused health and consistency checks, separate from the 3-hour deep audit.
+    - cron: "43 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tennis-hourly-maintenance
+  cancel-in-progress: false
+jobs:
+  hourly-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out production branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile critical monitoring and identity modules
+        run: |
+          python -m py_compile \
+            skyfair247_source.py \
+            skyfair247_alert.py \
+            tennis_betfair_volume.py \
+            match_identity.py \
+            match_processing.py \
+            refresh_watchlist.py \
+            resource_b/cleanup_completed_matches.py
+      - name: Run focused hourly safety tests
+        run: |
+          python -m unittest -v \
+            test_skyfair247_source.py \
+            test_match_identity.py \
+            test_resource_a_matching.py \
+            test_alert_delivery.py \
+            test_tennis_betfair_volume.py
+      - name: Report latest Resource A execution health
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          runs="$(gh api "repos/$REPO/actions/workflows/tennis-alert.yml/runs?per_page=10")"
+          printf '%s' "$runs" | jq -r '
+            [.workflow_runs[] | {id, status, conclusion, run_attempt, created_at, updated_at, html_url}]
+            | .[]
+            | "RESOURCE_A_RUN id=\(.id) status=\(.status) conclusion=\(.conclusion // "pending") attempt=\(.run_attempt) updated=\(.updated_at) url=\(.html_url)"
+          '
+          active="$(printf '%s' "$runs" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          echo "RESOURCE_A_ACTIVE_OR_QUEUED_RUNS=$active"
