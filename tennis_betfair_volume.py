@@ -60,45 +60,15 @@ def _tournament_conflicts(requested: Any, provider: Any) -> bool:
 
 
 def _provider_name_matches(requested: Any, provider: Any) -> bool:
-    """Match abbreviated provider labels without allowing surname-only matches.
+    """Require exact canonical identity or an explicit source alias.
 
-    Some Betfair live-board labels shorten first names to initials/short prefixes
-    and may omit a middle name. Require a compatible first-name prefix plus the
-    provider's complete remaining token sequence to match the requested name's
-    suffix. Surname tokens must be exact or a >=4-character prefix match.
+    Abbreviations, initials, prefixes, and surname-only labels are not identity
+    proof. If a provider shortens a runner name without a verified alias, volume
+    attribution must remain unavailable rather than being guessed.
     """
-    if names_compatible(requested, provider):
-        return True
-
-    wanted = normalize_name(requested).split()
-    source = normalize_name(provider).split()
-    if len(wanted) < 2 or len(source) < 2:
-        return False
-
-    first_ok = (
-        wanted[0].startswith(source[0])
-        if len(source[0]) <= len(wanted[0])
-        else source[0].startswith(wanted[0])
-    )
-    if not first_ok:
-        return False
-
-    wanted_tail = wanted[1:]
-    source_tail = source[1:]
-    if len(source_tail) > len(wanted_tail):
-        return False
-    wanted_suffix = wanted_tail[-len(source_tail):]
-    for requested_token, source_token in zip(wanted_suffix, source_tail):
-        if requested_token == source_token:
-            continue
-        if min(len(requested_token), len(source_token)) < 4:
-            return False
-        if not (
-            requested_token.startswith(source_token)
-            or source_token.startswith(requested_token)
-        ):
-            return False
-    return True
+    wanted = normalize_name(requested)
+    source = normalize_name(provider)
+    return bool(wanted and source and wanted == source)
 
 
 class BetfairTennisVolumeMonitor:
@@ -310,30 +280,10 @@ class BetfairTennisVolumeMonitor:
                         break
                     mapped[key] = row
 
-                # Betfair's Match Odds sortPriority is structural: 1 = event
-                # participant A and 2 = participant B (a third draw runner is
-                # not expected for tennis). Some feeds abbreviate runner labels
-                # more aggressively than the event head. If the event pair has
-                # already matched uniquely, use this documented ordering only
-                # when the market contains exactly those two distinct runners.
-                if set(mapped) != {"a", "b"}:
-                    # Confirm any recognisable runner label agrees with the
-                    # event's participant order before relying on sortPriority.
-                    if set(priorities) != {1, 2}:
-                        continue
-                    expected_a_priority = 1 if direct else 2
-                    expected_b_priority = 2 if direct else 1
-                    row_a = priorities[expected_a_priority]
-                    row_b = priorities[expected_b_priority]
-                    runner_a = str(row_a.get("runner") or "")
-                    runner_b = str(row_b.get("runner") or "")
-                    if (
-                        (_provider_name_matches(player_b, runner_a))
-                        or (_provider_name_matches(player_a, runner_b))
-                    ):
-                        continue
-                    mapped = {"a": row_a, "b": row_b}
-
+                # sortPriority may isolate the two participant rows from an
+                # unrelated structural row, but it is not identity proof.
+                # Both runner labels must independently match the requested
+                # players by exact canonical name or explicit source alias.
                 if set(mapped) != {"a", "b"}:
                     continue
 
