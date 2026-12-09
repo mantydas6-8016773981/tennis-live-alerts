@@ -248,6 +248,22 @@ class SkyfairSnapshotTests(unittest.TestCase):
         self.assertEqual(records[1]["outcome"], "IDENTITY_ACCEPTED")
         self.assertEqual(len(matches), 1)
 
+    def test_missing_tournament_accepted_only_for_unique_live_pair_with_event_id(self):
+        row = {"runnerName1":"Jacopo Berrettini","runnerName2":"Pavel Lagutin", "eventId":"lagutin-live","isInPlay":1,"score":"(1) 0 - 1 (1)"}
+        output = io.StringIO()
+        with patch("sys.stdout", output):
+            matches = parse_live_rows([row])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].tournament_name, "")
+        self.assertIn("EXACT_UNIQUE_PLAYER_PAIR_AND_EVENT_ID", output.getvalue())
+
+    def test_missing_tournament_duplicate_player_pair_remains_rejected(self):
+        rows = [
+            {"runnerName1":"Player One","runnerName2":"Player Two","eventId":"e1","isInPlay":1,"score":"(1) 0 - 1 (1)"},
+            {"runnerName1":"Player Two","runnerName2":"Player One","eventId":"e2","isInPlay":1,"score":"(1) 0 - 2 (1)"},
+        ]
+        self.assertEqual(parse_live_rows(rows), [])
+
     def test_raw_row_diagnostics_include_score_related_payload_fields(self):
         row = {"runnerName1":"A Player","runnerName2":"B Player","CompetionName":"ATP Test",
                "eventId":"diag-1","isInPlay":True,"score":"",
