@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "904668c3f40c140f30b026a4c8f9c4f65979f93d97500735636295446b238fea",
-  "match_count": 29,
+  "master_sha256": "5f00c2c72742c3f21c08fb24288d5dd8dc1ced56ee227dad3a16095b393da176",
+  "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1",
-        "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395"
+        "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1"
       ]
     },
     {
@@ -89,51 +88,6 @@
         "player_names": [
           "Federico Cina",
           "Darwin Blanch"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "player1": "Martin Landaluce",
-      "player2": "Joel Schwaerzler",
-      "identity_key": [
-        "joel schwaerzler",
-        "martin landaluce"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Martin Landaluce",
-          "Joel Schwaerzler"
         ],
         "require_unique_match": true
       },

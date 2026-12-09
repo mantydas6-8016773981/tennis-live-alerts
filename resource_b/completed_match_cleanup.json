@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "904668c3f40c140f30b026a4c8f9c4f65979f93d97500735636295446b238fea",
-  "match_count": 29,
+  "master_sha256": "5f00c2c72742c3f21c08fb24288d5dd8dc1ced56ee227dad3a16095b393da176",
+  "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1",
-        "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395"
+        "15a007d809c1b502b0a47fd510bf5566aeff65f06677d2c1f9c2618e9d78c8e1"
       ]
     },
     {
@@ -89,37 +88,6 @@
         "competitor_names": [
           "Federico Cina",
           "Darwin Blanch"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Martin Landaluce",
-      "competitor_b": "Joel Schwaerzler",
-      "identity_key": [
-        "joel schwaerzler",
-        "martin landaluce"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Martin Landaluce",
-          "Joel Schwaerzler"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
