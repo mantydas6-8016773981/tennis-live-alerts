@@ -5,7 +5,7 @@ import unittest
 import urllib.error
 from unittest.mock import patch
 
-from skyfair247_alert import TelegramDeliveryUnknown, telegram_send
+from skyfair247_alert import TelegramDeliveryUnknown, telegram_send, telegram_edit
 
 
 class TelegramDeliveryTests(unittest.TestCase):
@@ -53,6 +53,22 @@ class TelegramDeliveryTests(unittest.TestCase):
                 telegram_send("test alert", retries=3)
         self.assertEqual(send.call_count, 1)
 
+
+    def test_edit_retries_explicit_telegram_rate_limit(self):
+        rate_limited = urllib.error.HTTPError(
+            "https://api.telegram.org", 429, "Too Many Requests",
+            {"Content-Type": "application/json"},
+            io.BytesIO(json.dumps({
+                "ok": False, "description": "Too Many Requests",
+                "parameters": {"retry_after": 1}
+            }).encode())
+        )
+        success = io.BytesIO(json.dumps({"ok": True, "result": {"message_id": 7}}).encode())
+        with patch("skyfair247_alert.urllib.request.urlopen",
+                   side_effect=[rate_limited, success]) as edit:
+            with patch("skyfair247_alert.time.sleep"):
+                self.assertTrue(telegram_edit(7, "updated"))
+        self.assertEqual(edit.call_count, 2)
 
 if __name__ == "__main__":
     unittest.main()
