@@ -305,8 +305,10 @@ class BetfairTennisVolumeMonitor:
         # allow only one player-pair/market candidate across the entire live
         # tennis board. This fixes provider naming differences without fuzzy
         # event selection or cross-market guessing.
-        tournament_matches = [item for item in matches if item["_tournament_match"]]
-        candidates = tournament_matches if tournament_matches else matches
+        # All candidates have already passed the related-tournament gate.
+        # Count exact and fallback labels together so a second plausible market
+        # cannot be hidden merely because one label is an exact string match.
+        candidates = matches
         if len(candidates) != 1:
             if not candidates and missing_runner_volume:
                 reason = "Betfair Match Odds was found, but explicit runner-level matched amounts were missing."
