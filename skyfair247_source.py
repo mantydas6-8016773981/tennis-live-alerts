@@ -133,7 +133,23 @@ def parse_live_rows(rows):
         exact_pair = pair_key(p1, p2)
         source_event_id = str(row.get("eventId") or "").strip()
         source_is_live = str(row.get("isInPlay") or "").strip().lower() in {"1", "true", "yes"}
-        missing_tournament_is_safe = bool(not tournament and source_event_id and exact_pair and pair_counts.get(exact_pair) == 1 and source_is_live)
+        explicit_status_values = (
+            row.get("status"), row.get("matchStatus"), row.get("eventStatus"),
+            row.get("marketStatus"), row.get("state")
+        )
+        explicit_status_labels = {
+            str(value or "").strip().upper().replace("-", "_").replace(" ", "_")
+            for value in explicit_status_values if str(value or "").strip()
+        }
+        confirmed_live_status = bool(explicit_status_labels & {
+            "LIVE", "IN_PLAY", "INPLAY", "SET_1", "SET_2", "SET_3",
+            "DECIDING", "DECIDING_SET"
+        })
+        missing_tournament_live = source_is_live or confirmed_live_status
+        missing_tournament_is_safe = bool(
+            not tournament and source_event_id and exact_pair
+            and pair_counts.get(exact_pair) == 1 and missing_tournament_live
+        )
         identity_problem = (
             "MISSING_PLAYER_1" if not p1 else
             "MISSING_PLAYER_2" if not p2 else
@@ -170,7 +186,7 @@ def parse_live_rows(rows):
             "raw_keys": sorted(str(key) for key in row.keys()),
             "outcome": "SKIPPED_IDENTITY" if identity_problem else "IDENTITY_ACCEPTED",
             "reason": identity_problem,
-            "identity_fallback": "EXACT_UNIQUE_PLAYER_PAIR_AND_EVENT_ID" if missing_tournament_is_safe else None,
+            "identity_fallback": "EXACT_UNIQUE_PLAYER_PAIR_EVENT_ID_AND_LIVE_STATUS" if missing_tournament_is_safe else None,
         }
         print("SKYFAIR_RAW_ROW_DIAG", json.dumps(diag, ensure_ascii=False, sort_keys=True, default=str))
         if identity_problem:
