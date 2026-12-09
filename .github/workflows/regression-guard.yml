@@ -5,7 +5,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 * * * *"
+    # Full regression audit every six hours; Resource A keeps its separate hourly recovery watchdog.
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
 concurrency:
