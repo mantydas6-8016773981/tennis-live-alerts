@@ -253,11 +253,19 @@ class BetfairTennisVolumeMonitor:
 
             grouped: dict[str, list[dict[str, Any]]] = {}
             for row in event.get("markets") or []:
-                if (
-                    isinstance(row, dict)
-                    and str(row.get("marketType") or "").upper() == "MATCH_ODDS"
-                    and _zero_handicap(row.get("handicap", 0))
-                ):
+                if isinstance(row, dict):
+                    market_type = str(row.get("marketType") or "").strip().upper()
+                    market_name = _norm(row.get("name"))
+                    # Some provider rows omit marketType while retaining the
+                    # canonical display name. Accept that fallback only when
+                    # the structured type is absent; never override a different
+                    # explicit marketType such as SET_WINNER or CORRECT_SCORE.
+                    is_match_odds = (
+                        market_type == "MATCH_ODDS"
+                        or (not market_type and market_name == "match odds")
+                    )
+                    if not is_match_odds or not _zero_handicap(row.get("handicap", 0)):
+                        continue
                     market_id = str(row.get("marketId") or "").strip()
                     if market_id:
                         grouped.setdefault(market_id, []).append(row)
