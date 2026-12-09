@@ -114,6 +114,12 @@ def parse_live_rows(rows):
     if not isinstance(rows, list):
         raise ValueError("Skyfair live tennis payload must be a list.")
     matches, seen = [], set()
+    pair_counts = {}
+    for candidate in rows:
+        if isinstance(candidate, dict):
+            candidate_pair = pair_key(str(candidate.get("runnerName1") or "").strip(), str(candidate.get("runnerName2") or "").strip())
+            if candidate_pair:
+                pair_counts[candidate_pair] = pair_counts.get(candidate_pair, 0) + 1
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             print("SKYFAIR_RAW_ROW_DIAG", json.dumps({
@@ -124,11 +130,14 @@ def parse_live_rows(rows):
         p1 = str(row.get("runnerName1") or "").strip()
         p2 = str(row.get("runnerName2") or "").strip()
         tournament = str(row.get("CompetionName") or "").strip()
+        exact_pair = pair_key(p1, p2)
+        source_event_id = str(row.get("eventId") or "").strip()
+        missing_tournament_is_safe = bool(not tournament and source_event_id and exact_pair and pair_counts.get(exact_pair) == 1)
         identity_problem = (
             "MISSING_PLAYER_1" if not p1 else
             "MISSING_PLAYER_2" if not p2 else
-            "MISSING_TOURNAMENT" if not tournament else
-            "INVALID_PLAYER_PAIR" if pair_key(p1, p2) is None else None
+            "INVALID_PLAYER_PAIR" if exact_pair is None else
+            "MISSING_TOURNAMENT" if not tournament and not missing_tournament_is_safe else None
         )
         market_flag_names = (
             "hasSportsBookMarkets", "hasBookMakerMarkets", "hasFancyBetMarkets",
@@ -160,6 +169,7 @@ def parse_live_rows(rows):
             "raw_keys": sorted(str(key) for key in row.keys()),
             "outcome": "SKIPPED_IDENTITY" if identity_problem else "IDENTITY_ACCEPTED",
             "reason": identity_problem,
+            "identity_fallback": "EXACT_UNIQUE_PLAYER_PAIR_AND_EVENT_ID" if missing_tournament_is_safe else None,
         }
         print("SKYFAIR_RAW_ROW_DIAG", json.dumps(diag, ensure_ascii=False, sort_keys=True, default=str))
         if identity_problem:
@@ -219,7 +229,6 @@ def parse_live_rows(rows):
                   else "live" if live_signal
                   else "finished" if terminal_score
                   else "active")
-        source_event_id = str(row.get("eventId") or "").strip()
         # Prefer the provider's event ID for alert identity. Player/tournament
         # labels can be reformatted during a live event; using those labels as
         # the primary key could otherwise cause a second Telegram alert.
@@ -322,6 +331,16 @@ def is_deciding_set_started(match):
         return bool(score and int(score.group(1)) == 0 and int(score.group(2)) == 0)
 
     return False
+
+def is_deciding_set_in_progress(match):
+    """True for a live third set after 0-0, used only for labelled recovery."""
+    if match.sets != (1, 1) or match.status not in {"live", "deciding_set"}:
+        return False
+    live_score = LIVE_SCORE_RE.fullmatch(str(match.raw_score or ""))
+    if live_score:
+        return _score_has_progress(f"{live_score.group(2)}-{live_score.group(3)}")
+    return len(match.set_scores) >= 3 and _score_has_progress(match.set_scores[2])
+
 
 def is_confirmed_finished(match):
     return match.status == "finished"
