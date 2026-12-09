@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
-from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_deciding_set_in_progress)
+from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_deciding_set_in_progress, is_best_of_five_tournament)
 from tennis_betfair_volume import BetfairTennisVolumeMonitor, format_volume_snapshot
 
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -515,7 +515,36 @@ def scan_once(dry_run=False, volume_monitor=None):
             continue
         message_id = record.get("message_id")
         source = board_by_id.get(event_key)
-        if source is None or not isinstance(message_id, int):
+        if source is None:
+            continue
+        if is_best_of_five_tournament(source.tournament_name):
+            correction = (
+                "⛔ ALERT CORRECTION — NOT A BO3 DECIDING SET\\n"
+                "This tournament uses best-of-five sets. The third set is not the deciding set.\\n"
+                "BO3 deciding-set tracking has been stopped.\\n\\n"
+                f"Tournament: {source.tournament_name}"
+            )
+            if dry_run:
+                print("DRY_RUN_INVALID_FORMAT_ALERT_SUPPRESSED", event_key, correction.replace("\\n", " | "))
+                continue
+            if isinstance(message_id, int):
+                record["last_attempt_epoch"] = now
+                if telegram_edit(message_id, correction):
+                    record["finished"] = True
+                    record["invalid_format"] = True
+                    record["last_update_epoch"] = now
+                    print("TELEGRAM_INVALID_FORMAT_ALERT_CORRECTED_AND_STOPPED", event_key)
+                else:
+                    print("TELEGRAM_INVALID_FORMAT_ALERT_CORRECTION_RETRY", event_key)
+                    delivery_failures.append(f"{event_key}: could not correct existing best-of-five alert")
+            else:
+                record["finished"] = True
+                record["invalid_format"] = True
+                print("INVALID_FORMAT_ALERT_TRACKING_STOPPED_NO_MESSAGE_ID", event_key)
+            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+            continue
+        if not isinstance(message_id, int):
             continue
         finished = source.status == "finished"
         last_update = float(record.get("last_update_epoch") or now)
