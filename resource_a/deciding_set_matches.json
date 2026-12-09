@@ -2,13 +2,20 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "50f41c791e9d61497235c282a9c1f465a61419232ae738ddfab83064cda6483e",
-  "match_count": 28,
+  "master_sha256": "9b2d33d38378b4d614fd6f0bd1eac93a53fd2e712dd4125481c49f536aec924f",
+  "match_count": 34,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395"
+        "03eac57d71ea50ab58445e9e708416e2b580fea736cdb7520ef12935463d1f30",
+        "0e128fb64d1af0146995658dd753816686c3fd084c7980c6a80d63243911a28a",
+        "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
+        "439c662e1bf39b3fc9841e1f4794a24640cd8c76e8950d5170cf163cad54db9e",
+        "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
+        "7412b492445b7f18a1a072723c476db1876e9e14950b8274447e62e03c068289",
+        "9fb6eff33b8ff9848cf76e5082b600cdf71f876f41d38d1e413ee8a8b46b1756",
+        "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3"
       ]
     },
     {
@@ -25,7 +32,6 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
-        "1f27bbcadff23dcd295f5bd70bb5d78bbda1b9fd15dd6df876af9f897346f008",
         "5dbc3c5314bf5f8b2ba6dc7ed5664eade0ec08a4025e18ff0862983587e56f0d",
         "6e5577b88aff25512af78167f9d0b1f1c63a7d5ac7e1d29f74dbebafafd00956",
         "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7"
@@ -71,14 +77,194 @@
   ],
   "matches": [
     {
-      "match_id": "be135e13dc0a9d7b6894c36be3c07150392bee3db53631cd4aa99ed05a26b395",
+      "match_id": "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Darwin Blanch",
+      "player2": "Joel Schwaerzler",
+      "identity_key": [
+        "darwin blanch",
+        "joel schwaerzler"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Darwin Blanch",
+          "Joel Schwaerzler"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "7412b492445b7f18a1a072723c476db1876e9e14950b8274447e62e03c068289",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Federico Cina",
+      "player2": "Joel Schwaerzler",
+      "identity_key": [
+        "federico cina",
+        "joel schwaerzler"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Federico Cina",
+          "Joel Schwaerzler"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "9fb6eff33b8ff9848cf76e5082b600cdf71f876f41d38d1e413ee8a8b46b1756",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Jan Kumstat",
+      "player2": "Moise Kouame",
+      "identity_key": [
+        "jan kumstat",
+        "moise kouame"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Jan Kumstat",
+          "Moise Kouame"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "439c662e1bf39b3fc9841e1f4794a24640cd8c76e8950d5170cf163cad54db9e",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Jan Kumstat",
+      "player2": "Pierluigi Basile",
+      "identity_key": [
+        "jan kumstat",
+        "pierluigi basile"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Jan Kumstat",
+          "Pierluigi Basile"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "0e128fb64d1af0146995658dd753816686c3fd084c7980c6a80d63243911a28a",
       "tournament_name": "ATP Next Gen Finals 2026",
       "tournament_group": "ATP Next Gen Finals 2026",
       "tournament_key": "atp next gen finals 2026",
       "player1": "Martin Landaluce",
-      "player2": "Joel Schwaerzler",
+      "player2": "Darwin Blanch",
       "identity_key": [
-        "joel schwaerzler",
+        "darwin blanch",
         "martin landaluce"
       ],
       "provider": "skyfair247",
@@ -87,7 +273,142 @@
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Martin Landaluce",
-          "Joel Schwaerzler"
+          "Darwin Blanch"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Martin Landaluce",
+      "player2": "Federico Cina",
+      "identity_key": [
+        "federico cina",
+        "martin landaluce"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Martin Landaluce",
+          "Federico Cina"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Rei Sakamoto",
+      "player2": "Moise Kouame",
+      "identity_key": [
+        "moise kouame",
+        "rei sakamoto"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Rei Sakamoto",
+          "Moise Kouame"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
+    {
+      "match_id": "03eac57d71ea50ab58445e9e708416e2b580fea736cdb7520ef12935463d1f30",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Rei Sakamoto",
+      "player2": "Pierluigi Basile",
+      "identity_key": [
+        "pierluigi basile",
+        "rei sakamoto"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Rei Sakamoto",
+          "Pierluigi Basile"
         ],
         "require_unique_match": true
       },
@@ -493,51 +814,6 @@
         "player_names": [
           "Nicolas Hollender",
           "Mateus Alves"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "1f27bbcadff23dcd295f5bd70bb5d78bbda1b9fd15dd6df876af9f897346f008",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Valerio Aboian",
-      "player2": "Bruno Fernandez",
-      "identity_key": [
-        "bruno fernandez",
-        "valerio aboian"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Valerio Aboian",
-          "Bruno Fernandez"
         ],
         "require_unique_match": true
       },

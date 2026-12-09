@@ -1,5 +1,12 @@
 === ATP Next Gen Finals 2026 ===
-Martin Landaluce | Joel Schwaerzler
+Darwin Blanch | Joel Schwaerzler
+Federico Cina | Joel Schwaerzler
+Jan Kumstat | Moise Kouame
+Jan Kumstat | Pierluigi Basile
+Martin Landaluce | Darwin Blanch
+Martin Landaluce | Federico Cina
+Rei Sakamoto | Moise Kouame
+Rei Sakamoto | Pierluigi Basile
 
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Iván Marrero Curbelo
@@ -13,7 +20,6 @@ Juan Pablo Ficovich | Lucas Andrade Da Silva
 Juan Sebastian Gomez | Felipe De Dios
 Keshav Chopra | Luciano Emanuel Ambrogi
 Nicolas Hollender | Mateus Alves
-Valerio Aboian | Bruno Fernandez
 
 === Monastir Challenger 2026 ===
 Duje Ajdukovic | Aziz Ouakaa
