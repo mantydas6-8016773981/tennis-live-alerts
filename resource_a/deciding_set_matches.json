@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "8a1aadf69ad57d0985c9a9d5dd2c5c5dab35008d158749bde60487f9ced6ce84",
-  "match_count": 34,
+  "master_sha256": "e24dab70cdeb6e8015fb435bf46aaaac7b9d414255a656ac074b8240a575bdc6",
+  "match_count": 33,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -30,8 +30,7 @@
         "3de2a69b746917aba4c53a38b5510cd5119995d7b0827678f8894378fdbd7dc5",
         "64f56a420b142b7756820c66ad3048bdb7a4c0e0deab2df1b097ee5aea76563e",
         "e5df8afb9e4983d718948862c74de7df876d73706274b48e75a0e6a99a78e86f",
-        "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9",
-        "fd535e2a6844471390e3d1fb66302aa598366f0d557ac95eb4e5506ed7ad9399"
+        "fbd29b2bd441db6b4158edebd8d72d808155cb6501f510071a6ab323e8e62cd9"
       ]
     },
     {
@@ -634,51 +633,6 @@
         "player_names": [
           "Luis Carlos Alvarez Val",
           "Adhithya Ganesan"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "fd535e2a6844471390e3d1fb66302aa598366f0d557ac95eb4e5506ed7ad9399",
-      "tournament_name": "La Paz Challenger 2026",
-      "tournament_group": "La Paz Challenger 2026",
-      "tournament_key": "la paz challenger 2026",
-      "player1": "Nicolas Jarry",
-      "player2": "Felipe De Dios",
-      "identity_key": [
-        "felipe de dios",
-        "nicolas jarry"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "La Paz Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Nicolas Jarry",
-          "Felipe De Dios"
         ],
         "require_unique_match": true
       },

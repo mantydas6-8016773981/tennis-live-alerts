@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-08T23:53:19.122361+00:00",
+  "updated_at_utc": "2026-12-09T01:06:12.558181+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "Bogota Challenger 2026",
@@ -1132,6 +1132,19 @@
       ],
       "first_quarantined_utc": "2026-12-07T22:56:10.723426+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-07T22:56:10.723426+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "player1": "Nicolas Jarry",
+      "player2": "Felipe De Dios",
+      "identity_key": [
+        "felipe de dios",
+        "nicolas jarry"
+      ],
+      "first_quarantined_utc": "2026-12-09T01:06:12.558181+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-09T01:06:12.558181+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
