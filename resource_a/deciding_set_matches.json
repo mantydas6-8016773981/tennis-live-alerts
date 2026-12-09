@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "e24dab70cdeb6e8015fb435bf46aaaac7b9d414255a656ac074b8240a575bdc6",
-  "match_count": 33,
+  "master_sha256": "15f20f630699f3747c6b8456484cb3ffb023943fccdc1b65e0e4fdc051d4aec3",
+  "match_count": 32,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -53,7 +53,6 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
         "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
         "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
@@ -993,51 +992,6 @@
         "player_names": [
           "Federico Aguilar Cardoz",
           "Santiago Rodriguez Tave"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Federico Agustin Gomez",
-      "player2": "Thiago Cigarran",
-      "identity_key": [
-        "federico agustin gomez",
-        "thiago cigarran"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Federico Agustin Gomez",
-          "Thiago Cigarran"
         ],
         "require_unique_match": true
       },

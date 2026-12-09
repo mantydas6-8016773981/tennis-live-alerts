@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "e24dab70cdeb6e8015fb435bf46aaaac7b9d414255a656ac074b8240a575bdc6",
-  "match_count": 33,
+  "master_sha256": "15f20f630699f3747c6b8456484cb3ffb023943fccdc1b65e0e4fdc051d4aec3",
+  "match_count": 32,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -53,7 +53,6 @@
     {
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
-        "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
         "311daa27f73e8d3f08f204402633f30c0cda540a161bce8b4af25393bee068fd",
         "bbdc7863df6311acaeebcea67ab194a18fc8605e00edd03abbf7566f4f1a795f",
         "c04401343811dc2a9060d9becc949cb89971cd58b75182818558f74a4ffb5553",
@@ -713,37 +712,6 @@
         "competitor_names": [
           "Federico Aguilar Cardoz",
           "Santiago Rodriguez Tave"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "2f09293e6efda6fac9ad425db17514a820ddffa99d13b4425ff81b53e40914b9",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Federico Agustin Gomez",
-      "competitor_b": "Thiago Cigarran",
-      "identity_key": [
-        "federico agustin gomez",
-        "thiago cigarran"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Agustin Gomez",
-          "Thiago Cigarran"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
