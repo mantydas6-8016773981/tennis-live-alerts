@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-from match_identity import names_compatible, normalize_name, same_tournament
+from match_identity import names_compatible, normalize_name, normalize_tournament, same_tournament
 
 LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
 MAX_CACHED_BOARD_AGE_SECONDS = 15.0
@@ -223,10 +223,20 @@ class BetfairTennisVolumeMonitor:
                 continue
             event_tournament = str(event.get("tournament") or "")
             tournament_match = same_tournament(tournament, event_tournament)
+            requested_tokens = set(normalize_tournament(tournament).split())
+            provider_tokens = set(normalize_tournament(event_tournament).split())
+            # Permit a one-token tournament-label variant (e.g. "Trnava 2")
+            # only when it shares a distinctive token with the requested event.
+            # A player-pair match from an unrelated tournament is never enough.
+            tournament_related = tournament_match or any(
+                len(token) >= 5 for token in requested_tokens & provider_tokens
+            )
+            if not tournament_related:
+                continue
 
             # First identify the complete player pair. Tournament labels can
-            # differ between Skyfair and Betfair; a unique exact pair is a
-            # safe fallback, but never use it when multiple markets fit.
+            # differ slightly between providers; only a unique related-event
+            # candidate can use the fallback below.
             team1, team2 = event.get("team1"), event.get("team2")
             direct = _provider_name_matches(player_a, team1) and _provider_name_matches(player_b, team2)
             reverse = _provider_name_matches(player_a, team2) and _provider_name_matches(player_b, team1)
