@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
-from skyfair247_source import SkyfairFetchError, fetch_live_board, is_deciding_set_started
+from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_deciding_set_in_progress)
 from tennis_betfair_volume import BetfairTennisVolumeMonitor, format_volume_snapshot
 
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -394,8 +394,11 @@ def scan_once(dry_run=False, volume_monitor=None):
     board_by_id = {source.event_key: source for source in board}
     eligible = [
         source for source in board
-        if is_deciding_set_started(source) and source.event_key not in alerted
+        if (is_deciding_set_started(source) or is_deciding_set_in_progress(source))
+        and source.event_key not in alerted
     ]
+    late_recovery_keys = {source.event_key for source in eligible if not is_deciding_set_started(source)}
+    print("RESOURCE_A_LATE_DECIDING_SET_RECOVERY_PENDING", len(late_recovery_keys))
     print("RESOURCE_A_MONITORING_MODE FULL_SKYFAIR247_FEED")
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
@@ -427,7 +430,12 @@ def scan_once(dry_run=False, volume_monitor=None):
         else:
             volume_reason = "BETFAIR_ODDS_API_KEY secret is not configured"
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
-        heading = "🎾 DECIDING SET COMPLETED" if finished else "🎾 DECIDING SET STARTED"
+        if finished:
+            heading = "🎾 DECIDING SET COMPLETED"
+        elif source.event_key in late_recovery_keys:
+            heading = "🎾 DECIDING SET IN PROGRESS (LATE DETECTION)"
+        else:
+            heading = "🎾 DECIDING SET STARTED"
         return (f"{heading}\n"
                 
                 f"Sets: {sets_text}\nLive score: {score_text}\n\n"
