@@ -271,10 +271,32 @@ class BetfairTennisVolumeMonitor:
                         grouped.setdefault(market_id, []).append(row)
 
             for market_id, rows in grouped.items():
-                if len(rows) != 2:
-                    continue
-                mapped: dict[str, dict[str, Any]] = {}
+                # A tennis Match Odds book normally has two participant rows.
+                # Some provider snapshots can retain an additional structural
+                # row (for example a draw/placeholder). Betfair sortPriority is
+                # the authoritative participant order: 1 = event team1, 2 =
+                # event team2. Select exactly one of each and ignore unrelated
+                # priorities; never add a third runner to either player's total.
+                participant_rows = rows
+                priorities: dict[int, dict[str, Any]] = {}
                 for row in rows:
+                    priority = row.get("sortPriority")
+                    if (
+                        isinstance(priority, bool)
+                        or not isinstance(priority, (int, float))
+                        or int(priority) != priority
+                        or int(priority) not in (1, 2)
+                        or int(priority) in priorities
+                    ):
+                        continue
+                    priorities[int(priority)] = row
+                if set(priorities) == {1, 2}:
+                    participant_rows = [priorities[1], priorities[2]]
+                elif len(rows) != 2:
+                    continue
+
+                mapped: dict[str, dict[str, Any]] = {}
+                for row in participant_rows:
                     runner = str(row.get("runner") or "")
                     if _provider_name_matches(player_a, runner):
                         key = "a"
@@ -295,25 +317,10 @@ class BetfairTennisVolumeMonitor:
                 # already matched uniquely, use this documented ordering only
                 # when the market contains exactly those two distinct runners.
                 if set(mapped) != {"a", "b"}:
-                    priorities: dict[int, dict[str, Any]] = {}
-                    valid_priorities = True
-                    for row in rows:
-                        priority = row.get("sortPriority")
-                        if (
-                            isinstance(priority, bool)
-                            or not isinstance(priority, (int, float))
-                            or int(priority) != priority
-                            or int(priority) not in (1, 2)
-                            or int(priority) in priorities
-                        ):
-                            valid_priorities = False
-                            break
-                        priorities[int(priority)] = row
-                    if not valid_priorities or set(priorities) != {1, 2}:
-                        continue
-
                     # Confirm any recognisable runner label agrees with the
                     # event's participant order before relying on sortPriority.
+                    if set(priorities) != {1, 2}:
+                        continue
                     expected_a_priority = 1 if direct else 2
                     expected_b_priority = 2 if direct else 1
                     row_a = priorities[expected_a_priority]
@@ -368,6 +375,44 @@ class BetfairTennisVolumeMonitor:
                 reason = "No exact live Betfair Match Odds market matched both players."
             else:
                 reason = "Multiple Betfair Match Odds markets matched; refusing an ambiguous volume snapshot."
+            # Safe, compact diagnostics: enough to identify a provider schema or
+            # participant-mapping mismatch without logging prices, credentials,
+            # or the complete live board.
+            diagnostics = []
+            for event_id, event in live_map.items():
+                if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
+                    continue
+                t1, t2 = event.get("team1"), event.get("team2")
+                direct_pair = _provider_name_matches(player_a, t1) and _provider_name_matches(player_b, t2)
+                reverse_pair = _provider_name_matches(player_a, t2) and _provider_name_matches(player_b, t1)
+                if not (direct_pair or reverse_pair):
+                    continue
+                market_rows = []
+                for row in event.get("markets") or []:
+                    if not isinstance(row, dict):
+                        continue
+                    if str(row.get("marketType") or "").strip().upper() == "MATCH_ODDS" or _norm(row.get("name")) == "match odds":
+                        market_rows.append({
+                            "market_id": row.get("marketId"),
+                            "market_type": row.get("marketType"),
+                            "runner": row.get("runner"),
+                            "sort_priority": row.get("sortPriority"),
+                            "handicap": row.get("handicap"),
+                            "matched_present": "matched" in row,
+                        })
+                diagnostics.append({
+                    "event_id": str(event_id),
+                    "team1": t1, "team2": t2,
+                    "tournament": event.get("tournament"),
+                    "pair_order": "direct" if direct_pair else "reverse",
+                    "match_odds_rows": market_rows[:8],
+                })
+            print("BETFAIR_TENNIS_MATCH_DIAGNOSTIC", json.dumps({
+                "requested_players": [player_a, player_b],
+                "requested_tournament": tournament,
+                "candidate_events": diagnostics[:5],
+                "reason": reason,
+            }, ensure_ascii=False, sort_keys=True, default=str))
             with self._lock:
                 self._last_error = reason
             return None
