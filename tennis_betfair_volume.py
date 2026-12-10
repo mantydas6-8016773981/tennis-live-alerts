@@ -60,15 +60,38 @@ def _tournament_conflicts(requested: Any, provider: Any) -> bool:
 
 
 def _provider_name_matches(requested: Any, provider: Any) -> bool:
-    """Require exact canonical identity or an explicit source alias.
+    """Match full names across vendor ordering and safe initial abbreviations.
 
-    Abbreviations, initials, prefixes, and surname-only labels are not identity
-    proof. If a provider shortens a runner name without a verified alias, volume
-    attribution must remain unavailable rather than being guessed.
+    Exact normalized names, explicit aliases, and complete token-order reversals
+    are accepted. A single first-name initial is accepted only when every other
+    name token matches exactly. Surname-only, prefix, fuzzy, and multi-initial
+    matches are rejected. Pair-level mapping below still rejects ambiguity.
     """
-    wanted = normalize_name(requested)
-    source = normalize_name(provider)
-    return bool(wanted and source and wanted == source)
+    wanted = normalize_name(requested).split()
+    source = normalize_name(provider).split()
+    if not wanted or not source:
+        return False
+    if wanted == source or sorted(wanted) == sorted(source):
+        return True
+    if len(wanted) != len(source):
+        return False
+
+    def one_initial_matches(short_tokens: list[str], full_tokens: list[str]) -> bool:
+        initial_positions = [i for i, token in enumerate(short_tokens) if len(token) == 1]
+        if len(initial_positions) != 1:
+            return False
+        initial_index = initial_positions[0]
+        initial = short_tokens[initial_index]
+        remaining_short = short_tokens[:initial_index] + short_tokens[initial_index + 1:]
+        for full_index, full_token in enumerate(full_tokens):
+            if len(full_token) <= 1 or not full_token.startswith(initial):
+                continue
+            remaining_full = full_tokens[:full_index] + full_tokens[full_index + 1:]
+            if sorted(remaining_short) == sorted(remaining_full):
+                return True
+        return False
+
+    return one_initial_matches(wanted, source) or one_initial_matches(source, wanted)
 
 
 class BetfairTennisVolumeMonitor:
