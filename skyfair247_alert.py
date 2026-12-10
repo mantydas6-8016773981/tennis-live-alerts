@@ -476,7 +476,8 @@ def scan_once(dry_run=False, volume_monitor=None):
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
         is_late_detection = source.event_key in late_recovery_keys
-        // Deliver the Skyfair trigger immediately; volume lookup must never delay the deciding-set alert.\n        message = latest_message(source, late_detection=is_late_detection, include_volume=False)
+        # Deliver the Skyfair trigger immediately; volume lookup must never delay the deciding-set alert.
+        message = latest_message(source, late_detection=is_late_detection, include_volume=False)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
