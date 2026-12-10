@@ -87,6 +87,15 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
         }))
         self.assertIsNone(_selection_traded_volume({"available_to_back":[{"price":1.5,"size":999}]}))
 
+    def test_runner_volume_rejects_boolean_or_negative_sizes(self):
+        from odds_api_tennis_volume import _selection_traded_volume
+        self.assertIsNone(_selection_traded_volume({
+            "traded_volume_by_price":[{"price":1.5,"size":True}]
+        }))
+        self.assertIsNone(_selection_traded_volume({
+            "traded_volume_by_price":[{"price":1.5,"size":-1}]
+        }))
+
     def test_stale_market_is_rejected(self):
         event = {"event_id":"e1","home_team":"Player One","away_team":"Player Two","league":"ATP"}
         snapshot = {"as_of_ts_ms":1,"items":[{
