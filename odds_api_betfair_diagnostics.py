@@ -20,6 +20,32 @@ def _items(payload: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _pair_matches(item: dict[str, Any], player_a: str, player_b: str) -> bool:
+    # Odds-API.net's documented /exchange/betfair/events schema exposes tennis
+    # participants in a two-name "runners" array, not home_team/away_team.
+    runners = item.get("runners")
+    if isinstance(runners, list):
+        runner_names = []
+        for runner in runners:
+            if isinstance(runner, str):
+                runner_names.append(runner)
+            elif isinstance(runner, dict):
+                runner_names.append(
+                    runner.get("runner_name") or runner.get("selection_name")
+                    or runner.get("name")
+                )
+        runner_names = [name for name in runner_names if isinstance(name, str)]
+        if len(runner_names) == 2:
+            return (
+                _provider_name_matches(player_a, runner_names[0])
+                and _provider_name_matches(player_b, runner_names[1])
+            ) or (
+                _provider_name_matches(player_a, runner_names[1])
+                and _provider_name_matches(player_b, runner_names[0])
+            )
+        return False
+
+    # Retain strict compatibility with event-shaped responses that expose
+    # explicit home/away fields. Do not parse event_name heuristically.
     home = (item.get("home_team") or item.get("home") or item.get("player1")
             or item.get("team1") or item.get("runner1"))
     away = (item.get("away_team") or item.get("away") or item.get("player2")
