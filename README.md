@@ -63,24 +63,21 @@ The recovery workflow is deliberately bounded: it can retry a failed audit, but 
 
 This loop applies only to the tennis repository. It does not modify the separate cricket monitor.
 
-## Betfair tennis volume snapshots
+## Odds-API.net tennis volume snapshots
 
-Skyfair247 remains the only deciding-set trigger. The tennis workflow continuously refreshes the Betfair live tennis board through REST at the same five-second polling interval used by Skyfair247. When Skyfair247 identifies a qualifying alert, the alert process reads the latest cached Betfair snapshot (maximum cache age 15 seconds). This deliberately avoids opening a second WebSocket connection with the same API key: the provider allows only one concurrent WebSocket connection per key, and the separate cricket service may already use it. REST polling stays within the provider's published request-rate limits on the Pro / Pro + WS plans.
+Skyfair247 remains the only deciding-set trigger. Odds-API.net is used only as the volume data source. The first Telegram deciding-set alert is sent immediately after the strict Skyfair247 trigger is confirmed; the volume provider is queried only after Telegram accepts that alert, so slow discovery or a provider entitlement error cannot delay the trigger notification.
 
-The first deciding-set Telegram alert is sent once. The same Telegram message is then edited with the latest Betfair volumes every 2 minutes while the match remains active, and receives a final edit when Skyfair247 explicitly marks the match finished. Message IDs and update timestamps are persisted on the `runtime-state` branch so chained workflow runs continue editing the original message. If Telegram delivery does not return a message ID, the alert is not duplicated and automated edits for that message are unavailable.
+For an exact, fresh, in-play Betfair Match Odds market, the workflow sums the provider-published `traded_volume_by_price` sizes for each named runner:
+- Player A volume: aggregate traded volume published for Player A's runner.
+- Player B volume: aggregate traded volume published for Player B's runner.
+- Total match volume: Player A volume + Player B volume.
 
-The alert includes:
-- Player A's own cumulative runner-level `matched` amount from the Betfair Match Odds market.
-- Player B's own cumulative runner-level `matched` amount from the same market.
-- Total market volume calculated with the cricket formula: Player A matched + Player B matched.
-- The local capture timestamp and provider freshness metadata in the internal snapshot.
+This is aggregate runner traded volume. It is not a directional BACK/LAY calculation. Available BACK/LAY liquidity, market-level totals, guessed runner mappings, and stale snapshots are never substituted. The market must resolve uniquely to the exact two players; otherwise the Telegram message displays `PLAYER VOLUMES: UNAVAILABLE`. The same Telegram message is refreshed every 2 minutes. Provider snapshots older than 120 seconds are rejected.
 
-The integration requires a unique match by both player names and tournament, exactly two Match Odds runners, numeric non-negative matched amounts, and a provider board not marked stale. A quiet market is still valid when the provider's board freshness flag is healthy; `age_ms` is recorded as time since the last market change, not treated as a board heartbeat. If the Betfair request fails or the match cannot be verified uniquely, the Skyfair247 alert still sends and labels Betfair volume as unavailable. Skyfair247 alert detection and duplicate suppression do not depend on Betfair.
+The provider account must have live Betfair exchange snapshot entitlement. Successful `/me` authentication alone does not prove that the account can access live snapshots; an HTTP 403 from the snapshot endpoint is reported as unavailable and cannot be repaired by changing alert logic.
 
-### Required additional GitHub Actions secret
+### Required GitHub Actions secret
 
-Add `BETFAIR_ODDS_API_KEY` in repository Settings → Secrets and variables → Actions. This is the same provider key used by the separate cricket Betfair feed, but must be added to this tennis repository's secret store; secret values are not copied between projects automatically.
+- `ODDS_API_KEY` — the Odds-API.net API key in this tennis repository's GitHub Actions secrets.
 
-The tennis REST board is refreshed continuously during each active Resource A monitoring cycle and the alert uses the latest verified cache. This does not consume the API key's WebSocket connection. The account must have an active Betfair REST live-data entitlement. Pro + WebSocket also includes REST access.
-
-Cricket's Railway service and code are not modified by this tennis integration.
+The tennis integration is isolated to this repository. Cricket's Railway service and code are not modified.
