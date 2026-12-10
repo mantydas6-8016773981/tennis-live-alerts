@@ -91,7 +91,7 @@ jobs:
               print("BETFAIR_ACCOUNT_ACTIVE=" + str(account.get("active") is True))
               print("BETFAIR_REST_LIVE_ENTITLED=" + str("rest_live" in caps))
 
-          board = get("BETFAIR_LIVE_TENNIS", "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis")
+          board = get("BETFAIR_LIVE_TENNIS", "https://betfair-odds.com/betfair/live/v1/livemap?feed=live&sports=tennis")
           if board is None:
               print("PROBE_RESULT=LIVE_TENNIS_FEED_UNAVAILABLE")
               raise SystemExit(0)
@@ -117,13 +117,13 @@ jobs:
           print("BETFAIR_TENNIS_RUNNERS_WITH_MATCHED_VOLUME=" + str(len(matched)))
           print("BETFAIR_TENNIS_FEED_STALE=" + str(meta.get("stale")))
 
-          # Targeted read-only diagnostics for the previously unmatched event.
+          # Targeted read-only diagnostics for the Nonthaburi Challenger event.
           target_hits = []
           for event_id, event in live_map.items():
               if not isinstance(event, dict):
                   continue
               searchable = json.dumps(event, ensure_ascii=False).casefold()
-              if "xilas" in searchable and ("martin" in searchable or "manzan" in searchable):
+              if "naoya" in searchable and "jie cui" in searchable:
                   target_hits.append((str(event_id), event))
           print("TARGET_MATCH_CANDIDATE_COUNT=" + str(len(target_hits)))
           for event_id, event in target_hits[:5]:
