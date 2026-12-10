@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - name: Compile all Python modules
         run: |
-          python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py odds_api_tennis_volume.py match_identity.py match_processing.py resource_b/cleanup_completed_matches.py
+          python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py odds_api_tennis_volume.py odds_api_betfair_diagnostics.py match_identity.py match_processing.py resource_b/cleanup_completed_matches.py
       - name: Run full offline regression suite
         run: |
-          python -m unittest -v test_skyfair247_source test_match_identity test_match_processing test_resource_a_matching test_resource_b_current_cleanup test_alert_delivery test_refresh_watchlist test_full_feed_monitoring test_tennis_betfair_volume test_odds_api_tennis_volume
+          python -m unittest -v test_skyfair247_source test_match_identity test_match_processing test_resource_a_matching test_resource_b_current_cleanup test_alert_delivery test_refresh_watchlist test_full_feed_monitoring test_tennis_betfair_volume test_odds_api_tennis_volume test_odds_api_betfair_diagnostics
