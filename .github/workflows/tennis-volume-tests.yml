@@ -69,7 +69,9 @@ jobs:
           if not live_events:
               print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_LIVE_TENNIS_EVENTS")
               raise SystemExit(1)
+          import time, datetime
           checked = 0
+          entitlement_pass = False
           for event in live_events[:5]:
               event_id = str(event["event_id"])
               query = urllib.parse.urlencode({"exchanges":"betfair", "market_keys":"moneyline", "depth":1, "refresh":"true"})
@@ -90,10 +92,39 @@ jobs:
               checked += 1
               books = [b for b in snapshot.get("items", []) if isinstance(b, dict) and b.get("exchange") == "betfair"]
               if books:
-                  print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
-                  print("ODDS_API_NET_LIVE_TENNIS_EVENT_ID=" + event_id)
-                  print("ODDS_API_NET_BETFAIR_BOOKS_RETURNED=" + str(len(books)))
-                  raise SystemExit(0)
+                  entitlement_pass = True
+              for book in books:
+                  if book.get("in_play") is not True:
+                      continue
+                  market_name = str(book.get("market_name") or "").strip().casefold()
+                  market_key = str(book.get("market_key") or "").strip().casefold()
+                  if market_name and market_name != "match odds":
+                      continue
+                  if not market_name and market_key not in {"moneyline", "match_odds"}:
+                      continue
+                  stamp = snapshot.get("as_of_ts_ms") or book.get("observed_at")
+                  try:
+                      if isinstance(stamp, (int, float)):
+                          age = time.time() - (float(stamp) / 1000 if float(stamp) > 10_000_000_000 else float(stamp))
+                      else:
+                          age = time.time() - datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+                  except Exception:
+                      continue
+                  if age < -30 or age > 120:
+                      continue
+                  selections = [s for s in book.get("selections", []) if isinstance(s, dict)]
+                  if len(selections) >= 2 and all(isinstance(s.get("traded_volume_by_price"), list) for s in selections):
+                      print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
+                      print("ODDS_API_NET_LIVE_RUNNER_VOLUME_FIELDS=PASS")
+                      print("ODDS_API_NET_LIVE_TENNIS_EVENT_ID=" + event_id)
+                      print("ODDS_API_NET_FRESH_MATCH_ODDS_BOOKS=1")
+                      print("ODDS_API_NET_RUNNERS_WITH_TRADED_VOLUME=" + str(len(selections)))
+                      raise SystemExit(0)
+          if entitlement_pass:
+              print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
+              print("ODDS_API_NET_LIVE_RUNNER_VOLUME_FIELDS=NOT_VERIFIED")
+              print("ODDS_API_NET_LIVE_BOOKS_CHECKED=" + str(checked))
+              raise SystemExit(1)
           print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_BETFAIR_BOOK")
           print("ODDS_API_NET_SNAPSHOT_RESPONSES=" + str(checked))
           raise SystemExit(1)
