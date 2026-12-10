@@ -431,33 +431,36 @@ def scan_once(dry_run=False, volume_monitor=None):
 
     delivery_failures = []
 
-    def latest_message(source, finished=False, late_detection=False):
+    def latest_message(source, finished=False, late_detection=False, include_volume=True):
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         volume_snapshot = None
         volume_reason = ""
-        if volume_monitor is not None:
-            try:
-                volume_snapshot = volume_monitor.snapshot_for_match(
-                    source.player1, source.player2, source.tournament_name
-                )
-                if volume_snapshot is None:
-                    volume_reason = volume_monitor.last_error or (
-                        "no unique, verified live Match Odds market for this match"
-                    )
-                    print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
-                else:
-                    print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
-                          source.player1, volume_snapshot["player_a_volume"],
-                          source.player2, volume_snapshot["player_b_volume"],
-                          "TOTAL", volume_snapshot["total_match_volume"],
-                          "CURRENCY", volume_snapshot.get("currency", "GBP"))
-            except Exception as exc:
-                volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+        if not include_volume:
+            volume_text = "PLAYER VOLUMES: CHECKING LIVE SNAPSHOT"
         else:
-            volume_reason = "ODDS_API_KEY secret is not configured"
-        volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
+            if volume_monitor is not None:
+                try:
+                    volume_snapshot = volume_monitor.snapshot_for_match(
+                        source.player1, source.player2, source.tournament_name
+                    )
+                    if volume_snapshot is None:
+                        volume_reason = volume_monitor.last_error or (
+                            "no unique, fresh live Match Odds runner-volume market"
+                        )
+                        print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
+                    else:
+                        print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
+                              source.player1, volume_snapshot["player_a_volume"],
+                              source.player2, volume_snapshot["player_b_volume"],
+                              "TOTAL", volume_snapshot["total_match_volume"],
+                              "CURRENCY", volume_snapshot.get("currency", "GBP"))
+                except Exception as exc:
+                    volume_reason = f"volume lookup failed: {type(exc).__name__}"
+                    print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+            else:
+                volume_reason = "ODDS_API_KEY secret is not configured"
+            volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         if finished:
             heading = "🎾 DECIDING SET COMPLETED"
         elif late_detection:
@@ -473,7 +476,7 @@ def scan_once(dry_run=False, volume_monitor=None):
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
         is_late_detection = source.event_key in late_recovery_keys
-        message = latest_message(source, late_detection=is_late_detection)
+        // Deliver the Skyfair trigger immediately; volume lookup must never delay the deciding-set alert.\n        message = latest_message(source, late_detection=is_late_detection, include_volume=False)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
@@ -509,6 +512,18 @@ def scan_once(dry_run=False, volume_monitor=None):
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         print("TELEGRAM_SENT_DECIDING_SET", source.event_key,
               "message_id_saved", isinstance(message_id, int))
+        # Fetch the first volume snapshot only after Telegram accepted the alert.
+        # This keeps slow provider discovery/403 responses from delaying the trigger.
+        if isinstance(message_id, int):
+            volume_message = latest_message(source, late_detection=is_late_detection, include_volume=True)
+            if telegram_edit(message_id, volume_message):
+                active_alerts[source.event_key]["last_update_epoch"] = time.time()
+                active_alerts[source.event_key]["last_attempt_epoch"] = active_alerts[source.event_key]["last_update_epoch"]
+                STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+                print("TELEGRAM_INITIAL_VOLUME_SNAPSHOT_EDITED", source.event_key)
+            else:
+                print("TELEGRAM_INITIAL_VOLUME_SNAPSHOT_EDIT_FAILED", source.event_key)
+                delivery_failures.append(f"{source.event_key}: initial volume snapshot edit failed")
 
     # Refresh the same Telegram message every configured interval, then make a
     # final edit only when Skyfair explicitly marks the match finished.
