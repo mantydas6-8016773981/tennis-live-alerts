@@ -75,7 +75,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
     @patch("urllib.request.urlopen")
-    def test_rejects_unverified_abbreviated_event_names(self, urlopen):
+    def test_accepts_explicitly_verified_abbreviated_event_and_runner_names(self, urlopen):
         target = event(
             team1="Io Xilas",
             team2="J Martin Manzano",
@@ -84,11 +84,17 @@ class TennisBetfairVolumeTests(unittest.TestCase):
             volume_a=106493.29,
             volume_b=188252.86,
         )
+        target["markets"][0]["runner"] = "Io Xilas"
+        target["markets"][1]["runner"] = "J Martin Manzano"
         urlopen.return_value = response(board_payload({"36405285": target}))
         self.assertTrue(self.monitor.refresh())
-        self.assertIsNone(self.monitor.snapshot_for_match(
+        snap = self.monitor.snapshot_for_match(
             "Ioannis Xilas", "Juan Cruz Martin Manzan", "Monastir Challenger 2026"
-        ))
+        )
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 106493.29)
+        self.assertEqual(snap["player_b_volume"], 188252.86)
+        self.assertEqual(snap["total_match_volume"], 294746.15)
 
     @patch("urllib.request.urlopen")
     def test_rejects_short_runner_labels_even_when_sort_priority_exists(self, urlopen):
