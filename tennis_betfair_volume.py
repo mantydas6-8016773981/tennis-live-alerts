@@ -169,6 +169,63 @@ class BetfairTennisVolumeMonitor:
             raise RuntimeError("Betfair live-data response did not contain a liveMap.")
         return live_map
 
+
+    def _fetch_fallback_live_board(self, url: str) -> dict[str, Any]:
+        """Read a second Betfair live-board view only when the filtered board misses a match."""
+        request = urllib.request.Request(
+            url,
+            headers={
+                "x-portal-apikey": self.api_key,
+                "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, dict):
+                return {}
+            meta = payload.get("meta") or {}
+            age_ms = meta.get("age_ms") if isinstance(meta, dict) else None
+            if (
+                meta.get("stale") is True
+                or not isinstance(age_ms, (int, float))
+                or isinstance(age_ms, bool)
+                or age_ms < 0
+            ):
+                return {}
+            board = payload.get("liveMap")
+            return board if isinstance(board, dict) else {}
+        except Exception as exc:
+            print("BETFAIR_TENNIS_FALLBACK_FAILED", type(exc).__name__)
+            return {}
+
+    def _has_exact_match_odds_pair(
+        self, live_map: dict[str, Any], player_a: str, player_b: str
+    ) -> bool:
+        for event in live_map.values():
+            if not isinstance(event, dict) or _norm(event.get("sport")) != "tennis":
+                continue
+            team1, team2 = event.get("team1"), event.get("team2")
+            if not (
+                (_provider_name_matches(player_a, team1) and _provider_name_matches(player_b, team2))
+                or (_provider_name_matches(player_a, team2) and _provider_name_matches(player_b, team1))
+            ):
+                continue
+            for row in event.get("markets") or []:
+                if not isinstance(row, dict):
+                    continue
+                market_type = str(row.get("marketType") or "").strip().upper()
+                market_name = _norm(row.get("name"))
+                if (
+                    (market_type == "MATCH_ODDS" or (not market_type and market_name == "match odds"))
+                    and _zero_handicap(row.get("handicap", 0))
+                ):
+                    return True
+        return False
+
     def refresh(self) -> bool:
         """Refresh and atomically replace the board; discard stale data on failure."""
         try:
@@ -225,6 +282,24 @@ class BetfairTennisVolumeMonitor:
             if cache_age > MAX_CACHED_BOARD_AGE_SECONDS:
                 self._last_error = f"Betfair tennis board cache is stale ({cache_age:.1f} seconds old)."
                 return None
+
+
+        # The filtered board can omit an event when the provider's sport tag or
+        # board partition is inconsistent. Retry Betfair itself through its
+        # unfiltered standard and dedicated live endpoints before declaring a miss.
+        live_map = dict(live_map)
+        if not self._has_exact_match_odds_pair(live_map, player_a, player_b):
+            fallback_urls = (
+                "https://betfair-odds.com/betfair/v1/livemap?feed=live",
+                "https://betfair-odds.com/betfair/live/v1/livemap?feed=live",
+            )
+            for fallback_url in fallback_urls:
+                extra = self._fetch_fallback_live_board(fallback_url)
+                for event_id, event in extra.items():
+                    live_map.setdefault(str(event_id), event)
+                if self._has_exact_match_odds_pair(live_map, player_a, player_b):
+                    print("BETFAIR_TENNIS_FALLBACK_MATCH_FOUND", fallback_url.split("/")[4])
+                    break
 
         matches: list[dict[str, Any]] = []
         missing_runner_volume = False
