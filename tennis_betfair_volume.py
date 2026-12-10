@@ -18,7 +18,7 @@ from typing import Any
 
 from match_identity import names_compatible, normalize_name, normalize_tournament
 
-LIVEMAP_URL = "https://betfair-odds.com/betfair/live/v1/livemap"
+LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
 MAX_CACHED_BOARD_AGE_SECONDS = 15.0
 
 
