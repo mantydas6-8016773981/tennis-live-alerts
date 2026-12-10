@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "7b5ea1b8f4749b4184ddbfcf406859f66245a394fe9407950c5d9366358d098d",
-  "match_count": 27,
+  "master_sha256": "fc7c5bb4bed19f7ba7396059869984e2b8942dfbf8dec155d2ed6ecc2ed0f758",
+  "match_count": 26,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -44,7 +44,6 @@
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
         "6d43d8ef26e8a4e2a38ad2af3c6c7c5ed3ee2f75f0fc5f1d497983b078d4e805",
-        "79b0d94f431cfa9f95e1ca896c58ed5e64621b677c86b9b211f6c1846c9622f8",
         "cafe79b3795d468d5fe3c95071c43a1d0de266f80dbfb804c50212e37a06e0de",
         "e71aff71faae93c0e3236643ddb82abf0090c38d8c2af76e79db801be0c11422"
       ]
@@ -521,37 +520,6 @@
         "competitor_names": [
           "Karim Bennani",
           "Lorenzo Carboni"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "79b0d94f431cfa9f95e1ca896c58ed5e64621b677c86b9b211f6c1846c9622f8",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Filip Peliwo",
-      "competitor_b": "Marat Sharipov",
-      "identity_key": [
-        "filip peliwo",
-        "marat sharipov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Filip Peliwo",
-          "Marat Sharipov"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
