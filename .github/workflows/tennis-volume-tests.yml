@@ -34,27 +34,28 @@ jobs:
         run: python -m unittest -v test_odds_api_tennis_volume.py test_full_feed_monitoring.py
 
   odds-api-auth-probe:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check Odds-API.net key authentication only
+      - name: Verify Odds-API.net authentication and live Betfair exchange entitlement
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import json, os, urllib.parse, urllib.request, urllib.error
+          base = "https://api.odds-api.net/v1"
           key = os.environ.get("ODDS_API_KEY", "").strip()
           if not key:
               print("ODDS_API_NET_PROBE=BLOCKED_MISSING_KEY")
-              raise SystemExit(0)
-          request = urllib.request.Request(
-              "https://api.odds-api.net/v1/me",
-              headers={"X-API-Key": key, "Accept": "application/json"},
-          )
-          try:
+              raise SystemExit(1)
+          headers = {"X-API-Key": key, "Accept": "application/json"}
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
               with urllib.request.urlopen(request, timeout=20) as response:
-                  account = json.loads(response.read().decode("utf-8"))
+                  return json.loads(response.read().decode("utf-8"))
+          try:
+              account = get(base + "/me")
           except urllib.error.HTTPError as exc:
               print("ODDS_API_NET_AUTH_HTTP_STATUS=" + str(exc.code))
               raise SystemExit(1)
@@ -63,5 +64,37 @@ jobs:
               raise SystemExit(1)
           print("ODDS_API_NET_AUTHENTICATED=true")
           print("ODDS_API_NET_MEMBERSHIP_TIER=" + str(account.get("membership_tier") or "not supplied"))
-          print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_BY_ME_ENDPOINT")
+          events = get(base + "/events?" + urllib.parse.urlencode({"sport":"tennis", "event_states":"in_play", "limit":100}))
+          live_events = [e for e in events.get("items", []) if isinstance(e, dict) and e.get("event_id")]
+          if not live_events:
+              print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_LIVE_TENNIS_EVENTS")
+              raise SystemExit(1)
+          checked = 0
+          for event in live_events[:5]:
+              event_id = str(event["event_id"])
+              query = urllib.parse.urlencode({"exchanges":"betfair", "market_keys":"moneyline", "depth":1, "refresh":"true"})
+              url = base + "/events/" + urllib.parse.quote(event_id, safe="") + "/exchange/orderbook/snapshot?" + query
+              try:
+                  snapshot = get(url)
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 403:
+                      try:
+                          detail = json.loads(exc.read().decode("utf-8"))
+                      except Exception:
+                          detail = {}
+                      print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=BLOCKED_HTTP_403")
+                      print("ODDS_API_NET_403_CODE=" + str(detail.get("code") or detail.get("detail") or "access_denied"))
+                      raise SystemExit(1)
+                  print("ODDS_API_NET_SNAPSHOT_HTTP_STATUS=" + str(exc.code))
+                  continue
+              checked += 1
+              books = [b for b in snapshot.get("items", []) if isinstance(b, dict) and b.get("exchange") == "betfair"]
+              if books:
+                  print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
+                  print("ODDS_API_NET_LIVE_TENNIS_EVENT_ID=" + event_id)
+                  print("ODDS_API_NET_BETFAIR_BOOKS_RETURNED=" + str(len(books)))
+                  raise SystemExit(0)
+          print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_BETFAIR_BOOK")
+          print("ODDS_API_NET_SNAPSHOT_RESPONSES=" + str(checked))
+          raise SystemExit(1)
           PY
