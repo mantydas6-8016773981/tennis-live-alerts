@@ -305,6 +305,22 @@ class OddsApiTennisVolumeMonitor:
             if attempt == SNAPSHOT_RETRIES:
                 print("ODDS_API_NET_TRANSIENT_BOOK_RETRIES_EXHAUSTED", player_a, player_b,
                       "attempts", SNAPSHOT_RETRIES, reason)
+                # One bounded provider-side diagnosis after the normal snapshot
+                # retries. This never supplies volume or relaxes identity/freshness
+                # checks; it only distinguishes catalogue coverage from book failure.
+                try:
+                    from odds_api_betfair_diagnostics import diagnose_live_market
+                    events = self._discover_events(player_a, player_b, tournament)
+                    if len(events) == 1 and events[0].get("event_id"):
+                        diagnose_live_market(
+                            self, str(events[0]["event_id"]), player_a, player_b, tournament
+                        )
+                    else:
+                        print("ODDS_API_NET_BETFAIR_DIAGNOSTIC_SKIPPED",
+                              "event_resolution_not_unique", len(events))
+                except Exception as diagnostic_error:
+                    print("ODDS_API_NET_BETFAIR_DIAGNOSTIC_FAILED",
+                          type(diagnostic_error).__name__, str(diagnostic_error)[:160])
                 return None
             print("ODDS_API_NET_TRANSIENT_BOOK_RETRY", player_a, player_b,
                   "attempt", attempt + 1, "after_seconds", SNAPSHOT_RETRY_DELAY_SECONDS)
