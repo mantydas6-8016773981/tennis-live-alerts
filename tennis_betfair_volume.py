@@ -170,8 +170,8 @@ class BetfairTennisVolumeMonitor:
         return live_map
 
 
-    def _fetch_fallback_live_board(self, url: str) -> dict[str, Any]:
-        """Read a second Betfair live-board view only when the filtered board misses a match."""
+    def _fetch_fallback_live_board(self, url: str) -> dict[str, Any] | None:
+        """Read another Betfair live-board endpoint; None means request/schema failure."""
         request = urllib.request.Request(
             url,
             headers={
@@ -186,21 +186,33 @@ class BetfairTennisVolumeMonitor:
             with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if not isinstance(payload, dict):
-                return {}
+                return None
             meta = payload.get("meta") or {}
-            age_ms = meta.get("age_ms") if isinstance(meta, dict) else None
+            if not isinstance(meta, dict):
+                return None
+            age_ms = meta.get("age_ms")
             if (
                 meta.get("stale") is True
                 or not isinstance(age_ms, (int, float))
                 or isinstance(age_ms, bool)
                 or age_ms < 0
             ):
-                return {}
+                return None
             board = payload.get("liveMap")
-            return board if isinstance(board, dict) else {}
+            if not isinstance(board, dict):
+                return None
+            with self._lock:
+                self._last_meta = {
+                    "feed": meta.get("feed"), "stale": meta.get("stale"),
+                    "age_ms": age_ms, "event_count": meta.get("event_count"),
+                    "receivedAt": meta.get("receivedAt"),
+                    "endpoint": urllib.parse.urlparse(url).path,
+                }
+            return board
         except Exception as exc:
-            print("BETFAIR_TENNIS_FALLBACK_FAILED", type(exc).__name__)
-            return {}
+            status = getattr(exc, "code", None)
+            print("BETFAIR_TENNIS_FALLBACK_FAILED", status or type(exc).__name__)
+            return None
 
     def _has_exact_match_odds_pair(
         self, live_map: dict[str, Any], player_a: str, player_b: str
@@ -230,13 +242,31 @@ class BetfairTennisVolumeMonitor:
         """Refresh and atomically replace the board; discard stale data on failure."""
         try:
             live_map = self._fetch_live_tennis_board()
-        except Exception as exc:
-            with self._lock:
-                self._live_map = None
-                self._fetched_at_monotonic = 0.0
-                self._last_error = str(exc)
-            print("BETFAIR_TENNIS_VOLUME_REFRESH_FAILED", type(exc).__name__, str(exc)[:180])
-            return False
+        except Exception as primary_exc:
+            # A 403/404 on the sport-filtered URL must not disable the whole
+            # Betfair volume adapter. Retry Betfair's two documented live-board
+            # views before marking the source unavailable.
+            live_map = None
+            fallback_urls = (
+                "https://betfair-odds.com/betfair/v1/livemap?feed=live",
+                "https://betfair-odds.com/betfair/live/v1/livemap?feed=live",
+            )
+            for fallback_url in fallback_urls:
+                fallback_map = self._fetch_fallback_live_board(fallback_url)
+                if fallback_map is not None:
+                    live_map = fallback_map
+                    print("BETFAIR_TENNIS_PRIMARY_ENDPOINT_FALLBACK_OK",
+                          urllib.parse.urlparse(fallback_url).path,
+                          "events", len(fallback_map))
+                    break
+            if live_map is None:
+                with self._lock:
+                    self._live_map = None
+                    self._fetched_at_monotonic = 0.0
+                    self._last_error = str(primary_exc)
+                print("BETFAIR_TENNIS_VOLUME_REFRESH_FAILED",
+                      type(primary_exc).__name__, str(primary_exc)[:180])
+                return False
 
         with self._lock:
             self._live_map = live_map
@@ -294,7 +324,7 @@ class BetfairTennisVolumeMonitor:
                 "https://betfair-odds.com/betfair/live/v1/livemap?feed=live",
             )
             for fallback_url in fallback_urls:
-                extra = self._fetch_fallback_live_board(fallback_url)
+                extra = self._fetch_fallback_live_board(fallback_url) or {}
                 for event_id, event in extra.items():
                     live_map.setdefault(str(event_id), event)
                 if self._has_exact_match_odds_pair(live_map, player_a, player_b):
