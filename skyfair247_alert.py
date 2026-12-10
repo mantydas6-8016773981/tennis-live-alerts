@@ -606,8 +606,8 @@ def main():
     api_key = os.environ.get("ODDS_API_KEY", "").strip()
     volume_monitor = None
     if api_key:
-        # Complete one verified snapshot before the first Skyfair alert is composed.
-        # Subsequent refreshes run independently and never block the score poll.
+        # Authenticate the Odds-API.net key here; each alert performs its own fresh
+        # in-play runner-volume snapshot without blocking Skyfair score polling.
         volume_monitor = OddsApiTennisVolumeMonitor(api_key)
         initial_ok = volume_monitor.probe()
         print("ODDS_API_NET_TENNIS_INITIAL_PROBE", "OK" if initial_ok else "FAILED",
