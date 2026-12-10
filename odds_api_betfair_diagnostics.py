@@ -20,6 +20,19 @@ def _items(payload: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _pair_matches(item: dict[str, Any], player_a: str, player_b: str) -> bool:
+    # /exchange/betfair/events uses a two-name `runners` array, not
+    # home_team/away_team. Keep the pair exact and reject extra/duplicate runners.
+    runners = item.get("runners")
+    if isinstance(runners, list):
+        names = [runner for runner in runners if isinstance(runner, str) and runner.strip()]
+        if len(names) == 2:
+            direct = (_provider_name_matches(player_a, names[0])
+                      and _provider_name_matches(player_b, names[1]))
+            reverse = (_provider_name_matches(player_a, names[1])
+                       and _provider_name_matches(player_b, names[0]))
+            if direct or reverse:
+                return True
+
     home = (item.get("home_team") or item.get("home") or item.get("player1")
             or item.get("team1") or item.get("runner1"))
     away = (item.get("away_team") or item.get("away") or item.get("player2")
@@ -73,8 +86,9 @@ def diagnose_live_market(
         live_event = accepted[0]
         native_id = str(live_event.get("betfair_event_id") or live_event.get("event_id") or "")
         report["betfair_event_id_present"] = bool(native_id)
-        report["catalogue_stale"] = live_event.get("stale")
-        report["catalogue_source_age_seconds"] = live_event.get("source_age_seconds")
+        # Freshness metadata belongs to the top-level catalogue response.
+        report["catalogue_stale"] = live.get("stale")
+        report["catalogue_source_age_seconds"] = live.get("source_age_seconds")
         report["match_odds_market_id_present"] = bool(live_event.get("match_odds_market_id"))
 
         # The Odds-API event catalogue endpoint is intentionally used here:
