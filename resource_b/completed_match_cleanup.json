@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "5f5886dd9c0a324e3c04f1ec1d75b3a5686259c33ecd415aa99240db5f158c73",
-  "match_count": 8,
+  "master_sha256": "96b7f91f8e28265d3c3d13bc8a1a832e30ed66837ddb9566b81e601bbafdee30",
+  "match_count": 7,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
-        "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
-        "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba"
+        "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e"
       ]
     },
     {
@@ -30,37 +29,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Arthur Cazaux",
-      "competitor_b": "Iván Marrero Curbelo",
-      "identity_key": [
-        "arthur cazaux",
-        "ivan marrero curbelo"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Arthur Cazaux",
-          "Iván Marrero Curbelo"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
       "tournament_name": "Copenhagen Challenger 2026",
