@@ -18,7 +18,7 @@ from typing import Any
 
 from match_identity import names_compatible, normalize_name, normalize_tournament
 
-LIVEMAP_URL = "https://betfair-odds.com/betfair/v1/livemap"
+LIVEMAP_URL = "https://betfair-odds.com/betfair/live/v1/livemap"
 MAX_CACHED_BOARD_AGE_SECONDS = 15.0
 
 
@@ -95,7 +95,7 @@ def _provider_name_matches(requested: Any, provider: Any) -> bool:
 
 
 class BetfairTennisVolumeMonitor:
-    """Continuously refresh Betfair's live tennis board over REST."""
+    """Continuously refresh Betfair's dedicated low-latency in-play tennis board over REST."""
 
     def __init__(self, api_key: str, *, timeout_seconds: float = 15.0):
         if not api_key or not api_key.strip():
