@@ -4,7 +4,7 @@ import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
+from match_identity import pair_key, pairs_compatible, pairs_exact, same_tournament, same_tournament_exact, names_compatible, normalize_name, normalize_tournament
 from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_best_of_five_tournament)
 from odds_api_tennis_volume import OddsApiTennisVolumeMonitor, format_volume_snapshot
 
@@ -190,8 +190,8 @@ def telegram_edit(message_id, message):
 def find_watchlist_match(source, watchlist):
     pair = pair_key(source.player1, source.player2)
     candidates = [item for item in watchlist
-                  if pairs_compatible(item["player1"], item["player2"], source.player1, source.player2)
-                  and same_tournament(item.get("tournament_name", ""), source.tournament_name)]
+                  if pairs_exact(item["player1"], item["player2"], source.player1, source.player2)
+                  and same_tournament_exact(item.get("tournament_name", ""), source.tournament_name)]
     return candidates[0] if len(candidates) == 1 else None
 
 
@@ -256,7 +256,7 @@ def same_tournament_single_player_collisions(item, board):
     wanted = (item["player1"], item["player2"])
     found = []
     for source in board:
-        if not same_tournament(item.get("tournament_name", ""), source.tournament_name):
+        if not same_tournament_exact(item.get("tournament_name", ""), source.tournament_name):
             continue
         direct = (names_compatible(wanted[0], source.player1),
                   names_compatible(wanted[1], source.player2))
@@ -314,8 +314,8 @@ def diagnose_watchlist(watchlist, board):
         candidate_details = []
         for source in candidates:
             raw = source.raw_payload or {}
-            name_ok = pairs_compatible(p1, p2, source.player1, source.player2)
-            tournament_ok = same_tournament(tournament, source.tournament_name)
+            name_ok = pairs_exact(p1, p2, source.player1, source.player2)
+            tournament_ok = same_tournament_exact(tournament, source.tournament_name)
             status_ok, status_reason = _raw_status_filter(raw, source.status)
             fail_reasons = []
             if not name_ok:
@@ -360,8 +360,8 @@ def diagnose_watchlist(watchlist, board):
         else:
             outcome = "FAIL_GATES_REJECTED"
         exact_pair_present = any(
-            same_tournament(tournament, source.tournament_name)
-            and pairs_compatible(p1, p2, source.player1, source.player2)
+            same_tournament_exact(tournament, source.tournament_name)
+            and pairs_exact(p1, p2, source.player1, source.player2)
             for source in board
         )
         if not exact_pair_present:
