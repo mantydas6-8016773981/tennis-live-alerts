@@ -79,14 +79,19 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 patch("skyfair247_alert.STATE_PATH", state_path),
                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
                 patch("skyfair247_alert.diagnose_live_feed"),
-                patch("skyfair247_alert.telegram_send") as send,
+                patch("skyfair247_alert.telegram_send", return_value=777) as send,
+                patch("skyfair247_alert.telegram_edit", return_value=True) as edit,
             ):
                 scan_once(volume_monitor=VolumeStub())
-                message = send.call_args.args[0]
-                self.assertIn("Player One\n£125.50", message)
-                self.assertIn("Player Two\n£98.25", message)
-                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
-                self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", message)
+                initial_message = send.call_args.args[0]
+                self.assertIn("PLAYER VOLUMES: CHECKING LIVE SNAPSHOT", initial_message)
+                edit.assert_called_once()
+                self.assertEqual(edit.call_args.args[0], 777)
+                volume_message = edit.call_args.args[1]
+                self.assertIn("Player One\n£125.50", volume_message)
+                self.assertIn("Player Two\n£98.25", volume_message)
+                self.assertIn("TOTAL MATCH VOLUME: £223.75", volume_message)
+                self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", volume_message)
 
 
     def test_existing_alert_is_edited_with_latest_volume_after_two_minutes(self):
