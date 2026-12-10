@@ -44,6 +44,46 @@ class OddsApiBetfairDiagnosticsTests(unittest.TestCase):
                          "/events/event-1/exchange/markets")
         self.assertEqual(get.call_args_list[1].kwargs["market_types"], "MATCH_ODDS")
 
+    def test_documented_betfair_catalogue_runner_array_matches_exact_pair(self):
+        live = {
+            "items": [{
+                "betfair_event_id": "native-2",
+                "event_name": "Player One v Player Two",
+                "runners": ["Player One", "Player Two"],
+                "competition_name": "ATP Challenger",
+                "match_odds_market_id": "opaque-2",
+            }],
+            "stale": False,
+            "source_age_seconds": 7,
+        }
+        markets = {"markets": [{
+            "market_type": "MATCH_ODDS",
+            "market_id": "opaque-2",
+        }]}
+        with patch.object(self.monitor, "_get", side_effect=[live, markets]):
+            result = diagnose_live_market(
+                self.monitor, "event-2", "Player One", "Player Two", "ATP Challenger"
+            )
+        self.assertEqual(
+            result["diagnosis"],
+            "match_odds_catalogued_but_snapshot_book_unavailable",
+        )
+        self.assertFalse(result["catalogue_stale"])
+        self.assertEqual(result["catalogue_source_age_seconds"], 7)
+
+    def test_runner_array_rejects_extra_runner(self):
+        live = {"items": [{
+            "runners": ["Player One", "Player Two", "Draw"],
+            "competition_name": "ATP Challenger",
+        }]}
+        with patch.object(self.monitor, "_get", return_value=live):
+            result = diagnose_live_market(
+                self.monitor, "event-3", "Player One", "Player Two", "ATP Challenger"
+            )
+        self.assertEqual(
+            result["diagnosis"], "not_listed_in_betfair_in_play_catalogue"
+        )
+
     def test_tournament_conflict_does_not_accept_pair(self):
         live = {"items": [{
             "betfair_event_id": "native-1",
