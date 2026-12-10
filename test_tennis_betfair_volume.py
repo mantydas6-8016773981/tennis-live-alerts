@@ -74,6 +74,38 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertEqual(request.get_header("X-portal-apikey"), "test-key")
         self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
+
+    @patch("urllib.request.urlopen")
+    def test_falls_back_to_unfiltered_betfair_live_board_when_filtered_board_misses_match(self, urlopen):
+        target = event(team1="Naoya Honda", team2="Jie Cui", tournament="Nonthaburi Challenger")
+        urlopen.side_effect = [
+            response(board_payload({})),
+            response(board_payload({"36415439": target})),
+        ]
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Naoya Honda", "Jie Cui", "Nonthaburi Challenger")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["event_id"], "36415439")
+        self.assertEqual(snap["total_match_volume"], 223.75)
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertIn("feed=live", urlopen.call_args_list[1].args[0].full_url)
+        self.assertNotIn("sports=", urlopen.call_args_list[1].args[0].full_url)
+
+    @patch("urllib.request.urlopen")
+    def test_falls_back_to_betfair_dedicated_live_board_after_unfiltered_miss(self, urlopen):
+        target = event(team1="Naoya Honda", team2="Jie Cui", tournament="Nonthaburi Challenger")
+        urlopen.side_effect = [
+            response(board_payload({})),
+            response(board_payload({})),
+            response(board_payload({"36415439": target})),
+        ]
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Naoya Honda", "Jie Cui", "Nonthaburi Challenger")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["event_id"], "36415439")
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertIn("/betfair/live/v1/livemap?feed=live", urlopen.call_args_list[2].args[0].full_url)
+
     @patch("urllib.request.urlopen")
     def test_accepts_explicitly_verified_abbreviated_event_and_runner_names(self, urlopen):
         target = event(
