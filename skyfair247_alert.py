@@ -492,7 +492,8 @@ def scan_once(dry_run=False, volume_monitor=None):
                     "FINAL RECORDED PLAYER VOLUMES (last successful in-play snapshot)\\n"
                     + format_volume_snapshot(volume_snapshot)
                 )
-            volume_text = volume_text if finished and volume_snapshot is not None and volume_reason else format_volume_snapshot(volume_snapshot, reason=volume_reason) if not (finished and isinstance(record.get("last_volume_snapshot"), dict) and volume_reason) else volume_text
+            if not (finished and isinstance(record.get("last_volume_snapshot"), dict) and volume_reason):
+                volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         if finished:
             heading = "🎾 DECIDING SET COMPLETED"
         elif late_detection:
