@@ -10,6 +10,7 @@ on:
       - 'skyfair247_source.py'
       - 'skyfair247_alert.py'
       - 'tennis_betfair_volume.py'
+      - 'source_name_aliases.json'
       - 'test_*.py'
       - '.github/workflows/tennis-alert.yml'
   schedule:
