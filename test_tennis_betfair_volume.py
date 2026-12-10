@@ -97,6 +97,40 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
 
     @patch("urllib.request.urlopen")
+    def test_recognizes_reversed_full_names_from_betfair(self, urlopen):
+        target = event(
+            team1="Peliwo Filip",
+            team2="Sharipov Marat",
+            volume_a=321.10,
+            volume_b=654.20,
+        )
+        target["markets"][0]["runner"] = "Peliwo Filip"
+        target["markets"][1]["runner"] = "Sharipov Marat"
+        urlopen.return_value = response(board_payload({"event-reversed": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Filip Peliwo", "Marat Sharipov", "ATP Test")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 321.10)
+        self.assertEqual(snap["player_b_volume"], 654.20)
+
+    @patch("urllib.request.urlopen")
+    def test_recognizes_first_initial_and_surname_in_either_order(self, urlopen):
+        target = event(
+            team1="F. Peliwo",
+            team2="Sharipov M.",
+            volume_a=111.25,
+            volume_b=222.50,
+        )
+        target["markets"][0]["runner"] = "Peliwo F"
+        target["markets"][1]["runner"] = "M Sharipov"
+        urlopen.return_value = response(board_payload({"event-initials": target}))
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Filip Peliwo", "Marat Sharipov", "ATP Test")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["player_a_volume"], 111.25)
+        self.assertEqual(snap["player_b_volume"], 222.50)
+
+    @patch("urllib.request.urlopen")
     def test_rejects_short_runner_labels_even_when_sort_priority_exists(self, urlopen):
         target = event(
             team1="Ioannis Xilas",
