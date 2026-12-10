@@ -9,6 +9,7 @@ on:
     paths:
       - "*.py"
       - ".github/workflows/tennis-volume-tests.yml"
+      - ".github/workflows/hourly-maintenance.yml"
   workflow_dispatch:
 
   pull_request:
