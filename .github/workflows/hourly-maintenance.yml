@@ -45,7 +45,8 @@ jobs:
             test_resource_a_matching.py \
             test_alert_delivery.py \
             test_tennis_betfair_volume.py \
-            test_odds_api_tennis_volume.py
+            test_odds_api_tennis_volume.py \
+            test_full_feed_monitoring.py
       - name: Probe Odds-API.net key authentication (not live entitlement)
         id: odds_api_probe
         continue-on-error: true
