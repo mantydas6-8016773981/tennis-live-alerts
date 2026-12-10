@@ -1,6 +1,7 @@
 import json
 import time
 import unittest
+import urllib.error
 from unittest.mock import MagicMock, patch
 
 from tennis_betfair_volume import BetfairTennisVolumeMonitor, format_volume_snapshot
@@ -74,6 +75,33 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertEqual(request.get_header("X-portal-apikey"), "test-key")
         self.assertEqual(urlopen.call_args.kwargs["timeout"], 15.0)
 
+
+    @patch("urllib.request.urlopen")
+    def test_recovers_when_filtered_tennis_endpoint_returns_403(self, urlopen):
+        target = event(team1="Naoya Honda", team2="Jie Cui", tournament="Nonthaburi Challenger")
+        urlopen.side_effect = [
+            urllib.error.HTTPError("https://provider.invalid/filtered", 403, "Forbidden", {}, None),
+            response(board_payload({"36415439": target})),
+        ]
+        self.assertTrue(self.monitor.refresh())
+        snap = self.monitor.snapshot_for_match("Naoya Honda", "Jie Cui", "Nonthaburi Challenger")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["event_id"], "36415439")
+        self.assertEqual(snap["total_match_volume"], 223.75)
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertNotIn("sports=", urlopen.call_args_list[1].args[0].full_url)
+
+    @patch("urllib.request.urlopen")
+    def test_reports_unavailable_if_all_betfair_live_board_endpoints_are_denied(self, urlopen):
+        urlopen.side_effect = [
+            urllib.error.HTTPError("https://provider.invalid/filtered", 403, "Forbidden", {}, None),
+            urllib.error.HTTPError("https://provider.invalid/unfiltered", 403, "Forbidden", {}, None),
+            urllib.error.HTTPError("https://provider.invalid/dedicated", 403, "Forbidden", {}, None),
+        ]
+        self.assertFalse(self.monitor.refresh())
+        self.assertIsNone(self.monitor.snapshot_for_match("Player One", "Player Two", "ATP Test"))
+        self.assertIn("HTTP 403", self.monitor.last_error)
+        self.assertEqual(urlopen.call_count, 3)
 
     @patch("urllib.request.urlopen")
     def test_falls_back_to_unfiltered_betfair_live_board_when_filtered_board_misses_match(self, urlopen):
