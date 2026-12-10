@@ -135,6 +135,37 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 saved = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertGreater(saved["active_alerts"]["event-live-update"]["last_update_epoch"], 1)
 
+    def test_missing_source_is_preserved_and_marked_not_assumed_finished(self):
+        state = {
+            "schema_version": 3,
+            "sent_event_ids": [],
+            "final_alerted_event_ids": [],
+            "deciding_set_alerted_event_ids": ["event-temporarily-absent"],
+            "active_alerts": {
+                "event-temporarily-absent": {
+                    "message_id": 779,
+                    "last_update_epoch": 100,
+                    "finished": False,
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_edit") as edit,
+            ):
+                self.assertEqual(scan_once(), 0)
+                edit.assert_not_called()
+                saved = json.loads(state_path.read_text(encoding="utf-8"))
+                record = saved["active_alerts"]["event-temporarily-absent"]
+                self.assertFalse(record["finished"])
+                self.assertEqual(record["source_missing_observations"], 1)
+                self.assertIn("source_missing_since_epoch", record)
+
     def test_finished_match_gets_final_edit_even_before_two_minutes(self):
         finished = self.match("event-finished-update", "(2) 0 - 0 (1)", sets=(2, 1))
         finished.status = "finished"
