@@ -2,14 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a12b9729a98b1ba869e1073fa931066e33e9af2be40f512c717789117958d166",
-  "match_count": 24,
+  "master_sha256": "a24da9ca1a7b46bbb69981e4b67443997050e3f013933f96425e7c00126578b0",
+  "match_count": 22,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
         "03eac57d71ea50ab58445e9e708416e2b580fea736cdb7520ef12935463d1f30",
-        "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
         "9fb6eff33b8ff9848cf76e5082b600cdf71f876f41d38d1e413ee8a8b46b1756"
       ]
     },
@@ -38,12 +37,6 @@
         "0ecdbd49cb6372ae74e48dd403da56d941e2dd1731f90ef22a692256799dfaf4",
         "c4bf974b798d64b94fee5ea79fb0c1e7f945cc9888d0ecacb91b4fe108a23f1c",
         "e388bf5aeb4354b920510cebc150a550ff41205c92d114a4be414f79a590ab5a"
-      ]
-    },
-    {
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "match_ids": [
-        "cafe79b3795d468d5fe3c95071c43a1d0de266f80dbfb804c50212e37a06e0de"
       ]
     },
     {
@@ -83,37 +76,6 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Jan Kumstat",
-          "Moise Kouame"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Rei Sakamoto",
-      "competitor_b": "Moise Kouame",
-      "identity_key": [
-        "moise kouame",
-        "rei sakamoto"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Rei Sakamoto",
           "Moise Kouame"
         ],
         "require_unique_match": true,
@@ -518,37 +480,6 @@
         "competitor_names": [
           "Karim Bennani",
           "Lorenzo Carboni"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "cafe79b3795d468d5fe3c95071c43a1d0de266f80dbfb804c50212e37a06e0de",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "competitor_a": "Naoya Honda",
-      "competitor_b": "Jie Cui",
-      "identity_key": [
-        "jie cui",
-        "naoya honda"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Naoya Honda",
-          "Jie Cui"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

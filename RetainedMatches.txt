@@ -1,6 +1,5 @@
 === ATP Next Gen Finals 2026 ===
 Jan Kumstat | Moise Kouame
-Rei Sakamoto | Moise Kouame
 Rei Sakamoto | Pierluigi Basile
 
 === Copenhagen Challenger 2026 ===
@@ -20,9 +19,6 @@ Duje Ajdukovic | Aziz Ouakaa
 Gilles Arnaud Bailly | Florian Broska
 Juan Cruz Martin Manzan | Roberto Carballes Baena
 Karim Bennani | Lorenzo Carboni
-
-=== Nonthaburi Challenger 2026 ===
-Naoya Honda | Jie Cui
 
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Nicolas Kicker
