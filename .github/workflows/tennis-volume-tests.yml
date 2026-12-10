@@ -113,7 +113,7 @@ jobs:
                   if age < -30 or age > 120:
                       continue
                   selections = [s for s in book.get("selections", []) if isinstance(s, dict)]
-                  if len(selections) >= 2 and all(isinstance(s.get("traded_volume_by_price"), list) for s in selections):
+                  if len(selections) >= 2 and all(isinstance(s.get("traded_volume_by_price"), list) and all(isinstance(level, dict) and isinstance(level.get("size"), (int, float)) and not isinstance(level.get("size"), bool) and level["size"] >= 0 for level in s["traded_volume_by_price"]) for s in selections):
                       print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
                       print("ODDS_API_NET_LIVE_RUNNER_VOLUME_FIELDS=PASS")
                       print("ODDS_API_NET_LIVE_TENNIS_EVENT_ID=" + event_id)
