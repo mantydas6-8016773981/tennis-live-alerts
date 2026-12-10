@@ -530,6 +530,8 @@ def scan_once(dry_run=False, volume_monitor=None):
             print("RESOURCE_A_ACTIVE_ALERT_SOURCE_MISSING", event_key,
                   "observations", record["source_missing_observations"],
                   "missing_seconds", int(max(0, now - float(first_missing))))
+            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
             continue
         if "source_missing_since_epoch" in record:
             record.pop("source_missing_since_epoch", None)
