@@ -96,6 +96,39 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
             "traded_volume_by_price":[{"price":1.5,"size":-1}]
         }))
 
+
+    def test_transient_missing_live_book_is_retried_until_provider_recovers(self):
+        valid = {
+            "player_a": "Player One", "player_b": "Player Two",
+            "player_a_volume": 10.0, "player_b_volume": 20.0,
+            "total_match_volume": 30.0, "currency": "GBP",
+        }
+        outcomes = [None, None, valid]
+        errors = [
+            "No fresh, in-play Betfair Match Odds book matched both players.",
+            "No fresh, in-play Betfair Match Odds book matched both players.",
+            "",
+        ]
+        def fake_attempt(*args):
+            self.monitor._last_error = errors.pop(0)
+            return outcomes.pop(0)
+        with patch.object(self.monitor, "_snapshot_for_match_once", side_effect=fake_attempt), \
+             patch("odds_api_tennis_volume.time.sleep") as sleeper:
+            result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP")
+        self.assertEqual(result, valid)
+        self.assertEqual(sleeper.call_count, 2)
+        sleeper.assert_called_with(5)
+
+    def test_non_transient_volume_failures_are_not_retried(self):
+        self.monitor._last_error = "Multiple exact events matched; refusing ambiguous volume."
+        with patch.object(self.monitor, "_snapshot_for_match_once", return_value=None) as attempt, \
+             patch("odds_api_tennis_volume.time.sleep") as sleeper:
+            result = self.monitor.snapshot_for_match("Player One", "Player Two", "ATP")
+        self.assertIsNone(result)
+        attempt.assert_called_once()
+        sleeper.assert_not_called()
+
+
     def test_stale_market_is_rejected(self):
         event = {"event_id":"e1","home_team":"Player One","away_team":"Player Two","league":"ATP"}
         snapshot = {"as_of_ts_ms":1,"items":[{
