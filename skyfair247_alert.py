@@ -47,7 +47,13 @@ def log_run_timing(stage, started_at=None):
 def load_state():
     if not STATE_PATH.exists():
         return {"schema_version": 3, "sent_event_ids": [], "final_alerted_event_ids": [], "deciding_set_alerted_event_ids": [], "active_alerts": {}}
-    data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    raw_state = STATE_PATH.read_text(encoding="utf-8")
+    # A prior state-branch write appended the two literal characters backslash+n
+    # instead of a real newline. Strip only that exact terminal artifact.
+    if raw_state.endswith("\\n"):
+        raw_state = raw_state[:-2]
+        print("RESOURCE_A_STATE_ESCAPED_NEWLINE_REPAIRED")
+    data = json.loads(raw_state)
     if data.get("schema_version") not in (1, 2, 3):
         raise RuntimeError("Resource A alert state is invalid; refusing duplicate-risk notifications.")
     for key in ("sent_event_ids", "final_alerted_event_ids", "deciding_set_alerted_event_ids"):
