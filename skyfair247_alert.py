@@ -489,7 +489,7 @@ def scan_once(dry_run=False, volume_monitor=None):
                 # the last verified player names/volumes with UNAVAILABLE.
                 volume_snapshot = record["last_volume_snapshot"]
                 volume_text = (
-                    "FINAL RECORDED PLAYER VOLUMES (last successful in-play snapshot)\\n"
+                    "FINAL RECORDED PLAYER VOLUMES (last successful in-play snapshot)\n"
                     + format_volume_snapshot(volume_snapshot)
                 )
             if not (finished and isinstance(record.get("last_volume_snapshot"), dict) and volume_reason):
