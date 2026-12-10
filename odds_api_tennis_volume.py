@@ -21,6 +21,8 @@ from tennis_betfair_volume import _provider_name_matches, _tournament_conflicts,
 BASE_URL = "https://api.odds-api.net/v1"
 MAX_FRESHNESS_SECONDS = 120
 EVENT_CACHE_SECONDS = 60
+SNAPSHOT_RETRIES = 4
+SNAPSHOT_RETRY_DELAY_SECONDS = 5
 
 
 def _norm(value: Any) -> str:
@@ -173,7 +175,7 @@ class OddsApiTennisVolumeMonitor:
             self._event_cache[cache_key] = (time.monotonic(), matches)
         return matches
 
-    def snapshot_for_match(self, player_a: str, player_b: str, tournament: str) -> dict[str, Any] | None:
+    def _snapshot_for_match_once(self, player_a: str, player_b: str, tournament: str) -> dict[str, Any] | None:
         try:
             events = self._discover_events(player_a, player_b, tournament)
             if len(events) != 1:
@@ -280,6 +282,34 @@ class OddsApiTennisVolumeMonitor:
                 self._last_error = str(exc)
             print("ODDS_API_NET_LOOKUP_FAILED", type(exc).__name__, str(exc)[:220])
             return None
+
+
+
+    def snapshot_for_match(self, player_a: str, player_b: str, tournament: str) -> dict[str, Any] | None:
+        """Retry transient missing live books before declaring the volume unavailable.
+
+        Only the transient 'no fresh in-play book' condition is retried. Authentication,
+        entitlement, ambiguous-event, identity, and incomplete-runner-volume failures
+        remain fail-closed and are not disguised by retries.
+        """
+        for attempt in range(1, SNAPSHOT_RETRIES + 1):
+            result = self._snapshot_for_match_once(player_a, player_b, tournament)
+            if result is not None:
+                if attempt > 1:
+                    print("ODDS_API_NET_TRANSIENT_BOOK_RECOVERED", player_a, player_b,
+                          "attempt", attempt)
+                return result
+            reason = self.last_error
+            if "No fresh, in-play Betfair Match Odds book matched both players." not in reason:
+                return None
+            if attempt == SNAPSHOT_RETRIES:
+                print("ODDS_API_NET_TRANSIENT_BOOK_RETRIES_EXHAUSTED", player_a, player_b,
+                      "attempts", SNAPSHOT_RETRIES, reason)
+                return None
+            print("ODDS_API_NET_TRANSIENT_BOOK_RETRY", player_a, player_b,
+                  "attempt", attempt + 1, "after_seconds", SNAPSHOT_RETRY_DELAY_SECONDS)
+            time.sleep(SNAPSHOT_RETRY_DELAY_SECONDS)
+        return None
 
 
 def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
