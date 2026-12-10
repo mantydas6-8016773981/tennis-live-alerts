@@ -23,8 +23,8 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
             "exchange":"betfair","market_name":"Match Odds","exchange_market_id":"m1",
             "status":"open","in_play":True,"currency":"GBP","observed_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
             "selections":[
-                {"selection_name":"Player One","traded_volume":120.5},
-                {"selection_name":"Player Two","traded_volume":80.25}
+                {"selection_name":"Player One","traded_volume_by_price":[{"price":1.5,"size":100.0},{"price":1.6,"size":20.5}]},
+                {"selection_name":"Player Two","traded_volume_by_price":[{"price":2.5,"size":50.0},{"price":2.6,"size":30.25}]}
             ]
         }]}
         with patch.object(self.monitor, "_discover_events", return_value=[event]), patch.object(self.monitor, "_get", return_value=snapshot) as mocked_get:
@@ -58,7 +58,7 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
             "exchange":"betfair","market_name":"Match Odds","status":"open","in_play":True,
             "observed_at":now,"total_matched":5000,
             "selections":[
-                {"selection_name":"Player One","traded_volume":120},
+                {"selection_name":"Player One","traded_volume_by_price":[{"price":1.5,"size":120}]},
                 {"selection_name":"Player Two"}
             ]
         }]}
@@ -75,11 +75,23 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_args.kwargs["sport"], "tennis")
         self.assertEqual(mocked_get.call_args.kwargs["event_states"], "in_play")
 
+
+    def test_runner_volume_requires_valid_traded_price_sizes(self):
+        from odds_api_tennis_volume import _selection_traded_volume
+        self.assertEqual(_selection_traded_volume({
+            "traded_volume_by_price":[{"price":1.5,"size":10},{"price":1.6,"size":12.5}]
+        }),22.5)
+        self.assertEqual(_selection_traded_volume({"traded_volume_by_price":[]}),0.0)
+        self.assertIsNone(_selection_traded_volume({
+            "traded_volume_by_price":[{"price":1.5,"size":10},{"price":1.6}]
+        }))
+        self.assertIsNone(_selection_traded_volume({"available_to_back":[{"price":1.5,"size":999}]}))
+
     def test_stale_market_is_rejected(self):
         event = {"event_id":"e1","home_team":"Player One","away_team":"Player Two","league":"ATP"}
         snapshot = {"as_of_ts_ms":1,"items":[{
             "exchange":"betfair","market_name":"Match Odds","status":"open","in_play":True,
-            "selections":[{"selection_name":"Player One","traded_volume":1},{"selection_name":"Player Two","traded_volume":2}]
+            "selections":[{"selection_name":"Player One","traded_volume_by_price":[{"price":1.5,"size":1}]},{"selection_name":"Player Two","traded_volume_by_price":[{"price":2.0,"size":2}]}]
         }]}
         with patch.object(self.monitor, "_discover_events", return_value=[event]), patch.object(self.monitor, "_get", return_value=snapshot):
             self.assertIsNone(self.monitor.snapshot_for_match("Player One","Player Two","ATP"))
