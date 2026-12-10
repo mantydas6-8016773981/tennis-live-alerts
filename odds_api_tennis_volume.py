@@ -41,6 +41,25 @@ def _timestamp_age_seconds(value: Any) -> float | None:
     return time.time() - stamp
 
 
+def _selection_traded_volume(selection: dict[str, Any]) -> float | None:
+    """Sum Betfair runner traded sizes across price points.
+
+    Odds-API.net documents per-runner matched volume as
+    traded_volume_by_price: [{price, size}, ...]. The sum of the sizes is
+    that runner's cumulative traded amount. Never use available ladders or
+    the market-level total_matched as a substitute.
+    """
+    levels = selection.get("traded_volume_by_price")
+    if not isinstance(levels, list):
+        return None
+    total = 0.0
+    for level in levels:
+        if not isinstance(level, dict) or not _valid_money(level.get("size")):
+            return None
+        total += float(level["size"])
+    return total
+
+
 def _fresh(snapshot: dict[str, Any], market: dict[str, Any]) -> bool:
     for source in (market, snapshot):
         age = source.get("source_age_seconds")
@@ -212,12 +231,11 @@ class OddsApiTennisVolumeMonitor:
                     mapped[key] = selection
                 if set(mapped) != {"a", "b"}:
                     continue
-                raw_a = mapped["a"].get("traded_volume")
-                raw_b = mapped["b"].get("traded_volume")
-                if not (_valid_money(raw_a) and _valid_money(raw_b)):
+                amount_a = _selection_traded_volume(mapped["a"])
+                amount_b = _selection_traded_volume(mapped["b"])
+                if amount_a is None or amount_b is None:
                     missing_runner_volume = True
                     continue
-                amount_a, amount_b = float(raw_a), float(raw_b)
                 candidates.append({
                     "player_a": player_a, "player_b": player_b,
                     "player_a_volume": amount_a, "player_b_volume": amount_b,
