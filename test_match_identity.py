@@ -185,5 +185,14 @@ class MatchIdentityTests(unittest.TestCase):
         self.assertFalse(same_tournament("ITF M25 Antalya", ""))
 
 
+class ExactIdentityTests(unittest.TestCase):
+    def test_exact_identity_requires_full_canonical_names(self):
+        from match_identity import pairs_exact, same_tournament_exact
+        self.assertTrue(pairs_exact("Player One", "Player Two", "Player Two", "Player One"))
+        self.assertFalse(pairs_exact("P. One", "Player Two", "Player One", "Player Two"))
+        self.assertTrue(same_tournament_exact("Angers", "Open In Arte Angers Loire"))
+        self.assertFalse(same_tournament_exact("M25 Antalya", "ITF M25 Antalya"))
+
+
 if __name__ == "__main__":
     unittest.main()
