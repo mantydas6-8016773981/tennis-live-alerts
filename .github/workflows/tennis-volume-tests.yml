@@ -5,6 +5,7 @@ on:
     branches:
       - "fix/**"
       - "diagnose/**"
+      - "repair/**"
     paths:
       - "*.py"
       - ".github/workflows/tennis-volume-tests.yml"
