@@ -20,7 +20,7 @@ from tennis_betfair_volume import _provider_name_matches, _tournament_conflicts,
 
 BASE_URL = "https://api.odds-api.net/v1"
 MAX_FRESHNESS_SECONDS = 180
-EVENT_CACHE_SECONDS = 600
+EVENT_CACHE_SECONDS = 60
 
 
 def _norm(value: Any) -> str:
@@ -126,8 +126,8 @@ class OddsApiTennisVolumeMonitor:
         # Bounded discovery window; do not scan unrelated sports or old events.
         for _ in range(5):
             payload = self._get(
-                "/events", sport="tennis", start_from=now - 86400,
-                start_to=now + 86400, limit=1000, cursor=cursor,
+                "/events", sport="tennis", event_states="in_play",
+                limit=1000, cursor=cursor,
             )
             items = payload.get("items") or []
             if not isinstance(items, list):
@@ -150,7 +150,8 @@ class OddsApiTennisVolumeMonitor:
                 break
 
         # More than one exact event is ambiguous; caller will reject it.
-        self._event_cache[cache_key] = (time.monotonic(), matches)
+        if matches:
+            self._event_cache[cache_key] = (time.monotonic(), matches)
         return matches
 
     def snapshot_for_match(self, player_a: str, player_b: str, tournament: str) -> dict[str, Any] | None:
@@ -173,7 +174,7 @@ class OddsApiTennisVolumeMonitor:
                 raise RuntimeError("Matched Odds-API.net event has no canonical event_id.")
             snapshot = self._get(
                 f"/events/{urllib.parse.quote(event_id, safe='')}/exchange/orderbook/snapshot",
-                exchanges="betfair", depth=1,
+                exchanges="betfair", depth=1, refresh=True,
             )
             books = snapshot.get("items") or []
             candidates = []
@@ -212,11 +213,7 @@ class OddsApiTennisVolumeMonitor:
                 if set(mapped) != {"a", "b"}:
                     continue
                 raw_a = mapped["a"].get("traded_volume")
-                if raw_a is None:
-                    raw_a = mapped["a"].get("total_matched")
                 raw_b = mapped["b"].get("traded_volume")
-                if raw_b is None:
-                    raw_b = mapped["b"].get("total_matched")
                 if not (_valid_money(raw_a) and _valid_money(raw_b)):
                     missing_runner_volume = True
                     continue
