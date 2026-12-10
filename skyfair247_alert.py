@@ -469,7 +469,30 @@ def scan_once(dry_run=False, volume_monitor=None):
                     print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
             else:
                 volume_reason = "ODDS_API_KEY secret is not configured"
-            volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
+            record = active_alerts.get(source.event_key, {})
+            if volume_snapshot is not None:
+                # Persist the last complete, provider-published runner totals before
+                # the exchange closes the market. They remain the final record.
+                record["last_volume_snapshot"] = {
+                    "player_a": volume_snapshot.get("player_a") or source.player1,
+                    "player_b": volume_snapshot.get("player_b") or source.player2,
+                    "player_a_volume": float(volume_snapshot["player_a_volume"]),
+                    "player_b_volume": float(volume_snapshot["player_b_volume"]),
+                    "total_match_volume": float(volume_snapshot["total_match_volume"]),
+                    "currency": str(volume_snapshot.get("currency") or "GBP").upper(),
+                    "captured_at": volume_snapshot.get("captured_at", ""),
+                    "provider": volume_snapshot.get("provider", "Odds-API.net"),
+                }
+                active_alerts[source.event_key] = record
+            elif finished and isinstance(record.get("last_volume_snapshot"), dict):
+                # A closed market may no longer return a fresh book. Do not replace
+                # the last verified player names/volumes with UNAVAILABLE.
+                volume_snapshot = record["last_volume_snapshot"]
+                volume_text = (
+                    "FINAL RECORDED PLAYER VOLUMES (last successful in-play snapshot)\\n"
+                    + format_volume_snapshot(volume_snapshot)
+                )
+            volume_text = volume_text if finished and volume_snapshot is not None and volume_reason else format_volume_snapshot(volume_snapshot, reason=volume_reason) if not (finished and isinstance(record.get("last_volume_snapshot"), dict) and volume_reason) else volume_text
         if finished:
             heading = "🎾 DECIDING SET COMPLETED"
         elif late_detection:
