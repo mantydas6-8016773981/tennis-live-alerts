@@ -32,6 +32,7 @@ jobs:
             skyfair247_source.py \
             skyfair247_alert.py \
             tennis_betfair_volume.py \
+            odds_api_tennis_volume.py \
             match_identity.py \
             match_processing.py \
             refresh_watchlist.py \
@@ -43,89 +44,37 @@ jobs:
             test_match_identity.py \
             test_resource_a_matching.py \
             test_alert_delivery.py \
-            test_tennis_betfair_volume.py
-      - name: Probe Betfair account and recoverable live-board endpoints
-        id: betfair_probe
+            test_tennis_betfair_volume.py \
+            test_odds_api_tennis_volume.py
+      - name: Probe Odds-API.net key authentication (not live entitlement)
+        id: odds_api_probe
         continue-on-error: true
         env:
-          BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           python - <<'PY'
-          import json, os, time, urllib.error, urllib.request
-          key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("ODDS_API_KEY", "").strip()
           if not key:
-              raise SystemExit("BETFAIR_PROBE=FAILED_MISSING_KEY")
-          headers = {
-              "x-portal-apikey": key, "Accept": "application/json",
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-              "Accept-Language": "en-US,en;q=0.9",
-          }
-          def get(url):
-              req = urllib.request.Request(url, headers=headers, method="GET")
-              with urllib.request.urlopen(req, timeout=20) as response:
-                  return json.loads(response.read().decode("utf-8"))
-          account = get("https://betfair-odds.com/betfair/v1/me")
-          caps = set(account.get("capabilities") or [])
-          if account.get("active") is not True or "rest_live" not in caps:
-              raise SystemExit("BETFAIR_PROBE=FAILED_ACCOUNT_OR_ENTITLEMENT")
-          endpoints = [
-              "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis",
-              "https://betfair-odds.com/betfair/v1/livemap?feed=live",
-              "https://betfair-odds.com/betfair/live/v1/livemap?feed=live",
-          ]
-          errors = []
-          for url in endpoints:
-              for attempt in (1, 2):
-                  try:
-                      payload = get(url)
-                      meta = payload.get("meta") or {}
-                      board = payload.get("liveMap")
-                      age = meta.get("age_ms")
-                      if (isinstance(board, dict) and meta.get("stale") is not True
-                          and isinstance(age, (int, float)) and not isinstance(age, bool) and age >= 0):
-                          print("BETFAIR_PROBE=PASS")
-                          print("BETFAIR_WORKING_ENDPOINT=" + url.split("?")[0])
-                          print("BETFAIR_LIVE_EVENTS=" + str(len(board)))
-                          print("BETFAIR_FEED_AGE_MS=" + str(age))
-                          raise SystemExit(0)
-                      errors.append(url + " invalid_or_stale_payload")
-                      break
-                  except urllib.error.HTTPError as exc:
-                      errors.append(url + " HTTP_" + str(exc.code))
-                      if exc.code not in (408, 425, 429, 500, 502, 503, 504):
-                          break
-                      time.sleep(2 * attempt)
-                  except Exception as exc:
-                      errors.append(url + " " + type(exc).__name__)
-                      time.sleep(2 * attempt)
-          print("BETFAIR_PROBE=FAILED_ALL_ENDPOINTS")
-          for item in errors:
-              print("BETFAIR_ENDPOINT_FAILURE=" + item)
-          raise SystemExit(1)
+              print("ODDS_API_NET_AUTH=BLOCKED_MISSING_KEY")
+              raise SystemExit(1)
+          request = urllib.request.Request(
+              "https://api.odds-api.net/v1/me",
+              headers={"X-API-Key": key, "Accept": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  account = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              print("ODDS_API_NET_AUTH_HTTP_STATUS=" + str(exc.code))
+              raise SystemExit(1)
+          if not isinstance(account, dict):
+              print("ODDS_API_NET_AUTH=INVALID_RESPONSE")
+              raise SystemExit(1)
+          print("ODDS_API_NET_AUTHENTICATED=true")
+          print("ODDS_API_NET_MEMBERSHIP_TIER=" + str(account.get("membership_tier") or "not supplied"))
+          print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_BY_ME_ENDPOINT")
           PY
-      - name: Escalate persistent Betfair outage without fabricating volumes
-        if: steps.betfair_probe.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          body="$(cat <<'EOF'
-          The hourly maintenance probe could not establish a fresh Betfair live tennis board after retrying the filtered endpoint and both fallback endpoints.
-
-          The Skyfair deciding-set trigger remains independent. Betfair volumes must stay explicitly UNAVAILABLE until a fresh, unique, exact-player Match Odds market is available. Do not substitute another provider, guess a market, or fabricate numbers.
-
-          The hourly workflow log contains HTTP status / endpoint diagnostics. This is escalated because an external 403 or entitlement denial cannot be repaired safely by changing application code.
-          EOF
-          )"
-          issue="$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq '.[] | select(.title == "[Betfair] Tennis live-volume feed unavailable") | .number' | head -n 1)"
-          if [ -n "$issue" ]; then
-            gh api --method POST "repos/$REPO/issues/$issue/comments" -f body="$body" >/dev/null
-            echo "BETFAIR_OUTAGE_ISSUE_UPDATED=$issue"
-          else
-            gh api --method POST "repos/$REPO/issues" -f title="[Betfair] Tennis live-volume feed unavailable" -f body="$body" >/dev/null
-            echo "BETFAIR_OUTAGE_ISSUE_CREATED"
-          fi
       - name: Report latest Resource A execution health
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
