@@ -29,6 +29,7 @@ jobs:
             skyfair247_alert.py \
             tennis_betfair_volume.py \
             odds_api_tennis_volume.py \
+            odds_api_betfair_diagnostics.py \
             match_identity.py \
             match_processing.py \
             refresh_watchlist.py \
@@ -43,7 +44,8 @@ jobs:
             test_resource_a_matching.py \
             test_alert_delivery.py \
             test_tennis_betfair_volume.py \
-            test_odds_api_tennis_volume.py \\
+            test_odds_api_tennis_volume.py \
+            test_odds_api_betfair_diagnostics.py \
             test_odds_api_betfair_diagnostics.py \
             test_resource_b_current_cleanup.py \
             test_refresh_watchlist.py \
