@@ -638,13 +638,10 @@ def main():
     if api_key:
         # Authenticate the Odds-API.net key here; each alert performs its own fresh
         # in-play runner-volume snapshot without blocking Skyfair score polling.
+        # Do not probe the volume provider before Skyfair polling starts.
+        # The first volume request happens only after Telegram accepts a trigger alert.
         volume_monitor = OddsApiTennisVolumeMonitor(api_key)
-        initial_ok = volume_monitor.probe()
-        print("ODDS_API_NET_TENNIS_INITIAL_PROBE", "OK" if initial_ok else "FAILED",
-              json.dumps(volume_monitor.last_meta, sort_keys=True))
-        if volume_monitor.last_error:
-            print("ODDS_API_NET_TENNIS_INITIAL_ERROR", volume_monitor.last_error[:220])
-        print("ODDS_API_NET_TENNIS_VOLUME_MODE ON_DEMAND_SNAPSHOT_EVERY_120_SECONDS")
+        print("ODDS_API_NET_TENNIS_VOLUME_MODE POST_ALERT_SNAPSHOT_EVERY_120_SECONDS")
     else:
         print("ODDS_API_NET_TENNIS_VOLUME_DISABLED missing ODDS_API_KEY secret")
     try:
