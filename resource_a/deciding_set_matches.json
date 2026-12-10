@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "a24da9ca1a7b46bbb69981e4b67443997050e3f013933f96425e7c00126578b0",
-  "match_count": 22,
+  "master_sha256": "1ad0ffabb2afb0ddf1bd767b6716081633bd445564140bdab515ef72ed468f19",
+  "match_count": 20,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -33,10 +33,8 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "074ebcf07ccaa9e07e2175b9db8241f41caf61dacd702ee960189abc55772ac9",
         "0ecdbd49cb6372ae74e48dd403da56d941e2dd1731f90ef22a692256799dfaf4",
-        "c4bf974b798d64b94fee5ea79fb0c1e7f945cc9888d0ecacb91b4fe108a23f1c",
-        "e388bf5aeb4354b920510cebc150a550ff41205c92d114a4be414f79a590ab5a"
+        "c4bf974b798d64b94fee5ea79fb0c1e7f945cc9888d0ecacb91b4fe108a23f1c"
       ]
     },
     {
@@ -572,96 +570,6 @@
         "player_names": [
           "Gilles Arnaud Bailly",
           "Florian Broska"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "074ebcf07ccaa9e07e2175b9db8241f41caf61dacd702ee960189abc55772ac9",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Juan Cruz Martin Manzan",
-      "player2": "Roberto Carballes Baena",
-      "identity_key": [
-        "juan cruz martin manzan",
-        "roberto carballes baena"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Juan Cruz Martin Manzan",
-          "Roberto Carballes Baena"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "e388bf5aeb4354b920510cebc150a550ff41205c92d114a4be414f79a590ab5a",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Karim Bennani",
-      "player2": "Lorenzo Carboni",
-      "identity_key": [
-        "karim bennani",
-        "lorenzo carboni"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Karim Bennani",
-          "Lorenzo Carboni"
         ],
         "require_unique_match": true
       },
