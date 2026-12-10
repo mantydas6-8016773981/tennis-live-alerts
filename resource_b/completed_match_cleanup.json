@@ -2,17 +2,14 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "4de329a2db40f1fa4735a2d755abec485ece6d6991e9682af62df276f706d629",
-  "match_count": 28,
+  "master_sha256": "0b9ae9b026188a63639ddcd1eb8f0f686abe0cffd7020bbbca5638e359bf5a36",
+  "match_count": 25,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "0e128fb64d1af0146995658dd753816686c3fd084c7980c6a80d63243911a28a",
-        "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
         "439c662e1bf39b3fc9841e1f4794a24640cd8c76e8950d5170cf163cad54db9e",
-        "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
-        "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3"
+        "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807"
       ]
     },
     {
@@ -55,8 +52,8 @@
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
         "072f50b8d398c3c07affeb054a80bd87b4cf0fdd70f1fb9fe7163b06c4fde66f",
-        "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
-        "969aa3ba533144e0261f159ef7cbb2392aae1cff3d7ff7c6f4b6eaea49780831"
+        "969aa3ba533144e0261f159ef7cbb2392aae1cff3d7ff7c6f4b6eaea49780831",
+        "a13fdcca3a9667106ad614cca7b56e2a1ab9d68533be3f4c73aa768af3343ef8"
       ]
     },
     {
@@ -70,37 +67,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Darwin Blanch",
-      "competitor_b": "Joel Schwaerzler",
-      "identity_key": [
-        "darwin blanch",
-        "joel schwaerzler"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Darwin Blanch",
-          "Joel Schwaerzler"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "439c662e1bf39b3fc9841e1f4794a24640cd8c76e8950d5170cf163cad54db9e",
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -119,68 +85,6 @@
         "competitor_names": [
           "Jan Kumstat",
           "Pierluigi Basile"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "0e128fb64d1af0146995658dd753816686c3fd084c7980c6a80d63243911a28a",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Martin Landaluce",
-      "competitor_b": "Darwin Blanch",
-      "identity_key": [
-        "darwin blanch",
-        "martin landaluce"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Martin Landaluce",
-          "Darwin Blanch"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Martin Landaluce",
-      "competitor_b": "Federico Cina",
-      "identity_key": [
-        "federico cina",
-        "martin landaluce"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Martin Landaluce",
-          "Federico Cina"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -753,14 +657,14 @@
       }
     },
     {
-      "match_id": "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
+      "match_id": "a13fdcca3a9667106ad614cca7b56e2a1ab9d68533be3f4c73aa768af3343ef8",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
       "competitor_a": "Oriol Roca Batalla",
-      "competitor_b": "Joao Vitor Goncalves Ce",
+      "competitor_b": "Alvaro Guillen Meza",
       "identity_key": [
-        "joao vitor goncalves ce",
+        "alvaro guillen meza",
         "oriol roca batalla"
       ],
       "provider": "skyfair247",
@@ -769,7 +673,7 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Oriol Roca Batalla",
-          "Joao Vitor Goncalves Ce"
+          "Alvaro Guillen Meza"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

@@ -1,8 +1,5 @@
 === ATP Next Gen Finals 2026 ===
-Darwin Blanch | Joel Schwaerzler
 Jan Kumstat | Pierluigi Basile
-Martin Landaluce | Darwin Blanch
-Martin Landaluce | Federico Cina
 Rei Sakamoto | Moise Kouame
 
 === Copenhagen Challenger 2026 ===
@@ -31,7 +28,7 @@ Maximus Jones | Yasutaka Uchiyama
 
 === Rio de Janeiro Challenger 2026 ===
 Federico Agustin Gomez | Javier Barranco Cosano
-Oriol Roca Batalla | Joao Vitor Goncalves Ce
+Oriol Roca Batalla | Alvaro Guillen Meza
 Santiago Rodriguez Tave | Gonzalo Villanueva
 
 === Trnava Challenger 2026 ===
