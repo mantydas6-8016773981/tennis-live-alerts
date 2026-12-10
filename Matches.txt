@@ -1,12 +1,42 @@
+=== ATP Next Gen Finals 2026 ===
+Darwin Blanch | Joel Schwaerzler
+Federico Cina | Joel Schwaerzler
+Jan Kumstat | Pierluigi Basile
+Martin Landaluce | Darwin Blanch
+Martin Landaluce | Federico Cina
+Rei Sakamoto | Moise Kouame
+
 === Copenhagen Challenger 2026 ===
+Buvaysar Gadamauri | Daniel De Jonge
 Elmer Moller | Filip Pieczonka
+Georgii Kravchenko | Daniel Rincon
+Kenta   Miyoshi | Johannus Monday
 
 === La Paz Challenger 2026 ===
+Juan Pablo Ficovich | Lucas Andrade Da Silva
 Juan Sebastian Gomez | Felipe De Dios
-Keshav Chopra | Luciano Emanuel Ambrogi
-Nicolas Hollender | Mateus Alves
+Luis Carlos Alvarez Val | Franco Agamenone
+
+=== Monastir Challenger 2026 ===
+Aziz Ouakaa | Roberto Carballes Baena
+Felix Balshaw | Tiago Pereira
+Karim Bennani | Gilles Arnaud Bailly
+Sergi Perez Contri | Pavel Lagutin
+
+=== Nonthaburi Challenger 2026 ===
+Casey Hoole | Jie Cui
+Matthew Dellavedova | Ognjen Milic
+Max Purcell | Filip Peliwo
+Maximus Jones | Yasutaka Uchiyama
 
 === Rio de Janeiro Challenger 2026 ===
-Alvaro Guillen Meza | Nicolas Kicker
-Federico Agustin Gomez | Lorenzo Gagliardo
+Federico Agustin Gomez | Javier Barranco Cosano
+Leonardo Storck Franca | Lorenzo Joaquin Rodrigu
 Oriol Roca Batalla | Joao Vitor Goncalves Ce
+Santiago Rodriguez Tave | Gonzalo Villanueva
+
+=== Trnava Challenger 2026 ===
+Ivan Ivanov | Petr Brunclik
+Lui Maxted | Lukas Pokorny
+Max Wiskandt | Aidan Mchugh
+Milos Karol | Oskari Paldanius
