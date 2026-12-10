@@ -1,11 +1,6 @@
-=== ATP Next Gen Finals 2026 ===
-Jan Kumstat | Moise Kouame
-Rei Sakamoto | Pierluigi Basile
-
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Iván Marrero Curbelo
 Elmer Moller | Filip Pieczonka
-Johannus Monday | August Holmgren
 
 === La Paz Challenger 2026 ===
 Juan Sebastian Gomez | Felipe De Dios
@@ -16,8 +11,3 @@ Nicolas Hollender | Mateus Alves
 Alvaro Guillen Meza | Nicolas Kicker
 Federico Agustin Gomez | Lorenzo Gagliardo
 Oriol Roca Batalla | Joao Vitor Goncalves Ce
-Vladyslav Orlov | Javier Barranco Cosano
-
-=== Trnava Challenger 2026 ===
-Lukas Pokorny | Dominik Recek
-Max Wiskandt | Nino Ehrenschneider

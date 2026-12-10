@@ -2,22 +2,14 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "d313e10dd515fbe63e988b5e4e4aaee2933338749626a160f4e7079564867770",
-  "match_count": 14,
+  "master_sha256": "5f5886dd9c0a324e3c04f1ec1d75b3a5686259c33ecd415aa99240db5f158c73",
+  "match_count": 8,
   "tournament_groups": [
-    {
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "match_ids": [
-        "03eac57d71ea50ab58445e9e708416e2b580fea736cdb7520ef12935463d1f30",
-        "9fb6eff33b8ff9848cf76e5082b600cdf71f876f41d38d1e413ee8a8b46b1756"
-      ]
-    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
-        "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba",
-        "729e991e9137a41cc709058ec7038d336a18dc552f5f8b68f3356dd1772c9494"
+        "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba"
       ]
     },
     {
@@ -33,81 +25,11 @@
       "match_ids": [
         "02633240b292747c2f41c827ff6288220d592272aad280e35ef8465ee2fd6aa0",
         "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
-        "690f1d4c0631aea60b38e6cb73effa73411ec4a02e266257c8d2126939637cb5",
-        "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd"
-      ]
-    },
-    {
-      "tournament_name": "Trnava Challenger 2026",
-      "match_ids": [
-        "cdbccda0996ba0a253a4c0e7b1898aab7d217e74a9e31fc6b7ac4ff4bc130563",
-        "f24f1cba78b54a0070e42203e244d0415ec4d7dfeb12c9d8f54ce5d6d61f2f78"
+        "690f1d4c0631aea60b38e6cb73effa73411ec4a02e266257c8d2126939637cb5"
       ]
     }
   ],
   "matches": [
-    {
-      "match_id": "9fb6eff33b8ff9848cf76e5082b600cdf71f876f41d38d1e413ee8a8b46b1756",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Jan Kumstat",
-      "competitor_b": "Moise Kouame",
-      "identity_key": [
-        "jan kumstat",
-        "moise kouame"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Jan Kumstat",
-          "Moise Kouame"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "03eac57d71ea50ab58445e9e708416e2b580fea736cdb7520ef12935463d1f30",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Rei Sakamoto",
-      "competitor_b": "Pierluigi Basile",
-      "identity_key": [
-        "pierluigi basile",
-        "rei sakamoto"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Rei Sakamoto",
-          "Pierluigi Basile"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -157,37 +79,6 @@
         "competitor_names": [
           "Elmer Moller",
           "Filip Pieczonka"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "729e991e9137a41cc709058ec7038d336a18dc552f5f8b68f3356dd1772c9494",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Johannus Monday",
-      "competitor_b": "August Holmgren",
-      "identity_key": [
-        "august holmgren",
-        "johannus monday"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Johannus Monday",
-          "August Holmgren"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -374,99 +265,6 @@
         "competitor_names": [
           "Oriol Roca Batalla",
           "Joao Vitor Goncalves Ce"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "7635f843dfacff20a388351798d6e651c97af57281f409684e14455f859af9bd",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Vladyslav Orlov",
-      "competitor_b": "Javier Barranco Cosano",
-      "identity_key": [
-        "javier barranco cosano",
-        "vladyslav orlov"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Vladyslav Orlov",
-          "Javier Barranco Cosano"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "cdbccda0996ba0a253a4c0e7b1898aab7d217e74a9e31fc6b7ac4ff4bc130563",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Lukas Pokorny",
-      "competitor_b": "Dominik Recek",
-      "identity_key": [
-        "dominik recek",
-        "lukas pokorny"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Lukas Pokorny",
-          "Dominik Recek"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f24f1cba78b54a0070e42203e244d0415ec4d7dfeb12c9d8f54ce5d6d61f2f78",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Max Wiskandt",
-      "competitor_b": "Nino Ehrenschneider",
-      "identity_key": [
-        "max wiskandt",
-        "nino ehrenschneider"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Max Wiskandt",
-          "Nino Ehrenschneider"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
