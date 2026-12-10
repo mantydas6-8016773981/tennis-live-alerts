@@ -444,16 +444,16 @@ def scan_once(dry_run=False, volume_monitor=None):
                     volume_reason = volume_monitor.last_error or (
                         "no unique, verified live Match Odds market for this match"
                     )
-                    print("BETFAIR_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
+                    print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
                 else:
-                    print("BETFAIR_MATCH_VOLUME_AVAILABLE", source.event_key,
+                    print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
                           source.player1, volume_snapshot["player_a_volume"],
                           source.player2, volume_snapshot["player_b_volume"],
                           "TOTAL", volume_snapshot["total_match_volume"],
                           "CURRENCY", volume_snapshot.get("currency", "GBP"))
             except Exception as exc:
                 volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("BETFAIR_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+                print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
         else:
             volume_reason = "ODDS_API_KEY secret is not configured"
         volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
