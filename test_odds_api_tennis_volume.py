@@ -24,11 +24,12 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
             "status":"open","in_play":True,"currency":"GBP","observed_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
             "selections":[
                 {"selection_name":"Player One","traded_volume":120.5},
-                {"selection_name":"Player Two","total_matched":80.25}
+                {"selection_name":"Player Two","traded_volume":80.25}
             ]
         }]}
-        with patch.object(self.monitor, "_discover_events", return_value=[event]), patch.object(self.monitor, "_get", return_value=snapshot):
+        with patch.object(self.monitor, "_discover_events", return_value=[event]), patch.object(self.monitor, "_get", return_value=snapshot) as mocked_get:
             result = self.monitor.snapshot_for_match("Player One","Player Two","ATP Challenger")
+        self.assertTrue(mocked_get.call_args.kwargs["refresh"])
         self.assertEqual(result["player_a_volume"],120.5)
         self.assertEqual(result["player_b_volume"],80.25)
         self.assertEqual(result["total_match_volume"],200.75)
@@ -48,6 +49,31 @@ class OddsApiTennisVolumeTests(unittest.TestCase):
             result = self.monitor.snapshot_for_match("Player One","Player Two","ATP")
         self.assertIsNone(result)
         self.assertIn("runner-level traded totals",self.monitor.last_error)
+
+
+    def test_market_total_is_not_substituted_for_missing_runner_total(self):
+        now = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+        event = {"event_id":"e1","home_team":"Player One","away_team":"Player Two","league":"ATP"}
+        snapshot = {"as_of_ts_ms":int(__import__("time").time()*1000),"items":[{
+            "exchange":"betfair","market_name":"Match Odds","status":"open","in_play":True,
+            "observed_at":now,"total_matched":5000,
+            "selections":[
+                {"selection_name":"Player One","traded_volume":120},
+                {"selection_name":"Player Two"}
+            ]
+        }]}
+        with patch.object(self.monitor, "_discover_events", return_value=[event]), patch.object(self.monitor, "_get", return_value=snapshot):
+            result = self.monitor.snapshot_for_match("Player One","Player Two","ATP")
+        self.assertIsNone(result)
+        self.assertIn("runner-level traded totals", self.monitor.last_error)
+
+    def test_event_discovery_requests_only_in_play_tennis_and_does_not_cache_misses(self):
+        with patch.object(self.monitor, "_get", return_value={"items": [], "next_cursor": None}) as mocked_get:
+            self.monitor._discover_events("Player One", "Player Two", "ATP")
+            self.monitor._discover_events("Player One", "Player Two", "ATP")
+        self.assertEqual(mocked_get.call_count, 2)
+        self.assertEqual(mocked_get.call_args.kwargs["sport"], "tennis")
+        self.assertEqual(mocked_get.call_args.kwargs["event_states"], "in_play")
 
     def test_stale_market_is_rejected(self):
         event = {"event_id":"e1","home_team":"Player One","away_team":"Player Two","league":"ATP"}
