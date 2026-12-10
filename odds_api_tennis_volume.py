@@ -19,7 +19,7 @@ from typing import Any
 from tennis_betfair_volume import _provider_name_matches, _tournament_conflicts, _valid_money
 
 BASE_URL = "https://api.odds-api.net/v1"
-MAX_FRESHNESS_SECONDS = 180
+MAX_FRESHNESS_SECONDS = 120
 EVENT_CACHE_SECONDS = 60
 
 

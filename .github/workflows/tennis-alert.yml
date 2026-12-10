@@ -51,34 +51,6 @@ jobs:
         run: |
           python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py odds_api_tennis_volume.py test_tennis_betfair_volume.py test_odds_api_tennis_volume.py test_full_feed_monitoring.py
           python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py test_odds_api_tennis_volume.py
-      - name: Probe Odds-API.net account access (non-blocking for Skyfair alerts)
-        continue-on-error: true
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          python - <<'PY'
-          import json, os, urllib.request, urllib.error
-          key = os.environ.get("ODDS_API_KEY", "").strip()
-          if not key:
-              print("ODDS_API_NET_PROBE_RESULT=FAILED_MISSING_ODDS_API_KEY")
-              raise SystemExit(1)
-          request = urllib.request.Request(
-              "https://api.odds-api.net/v1/me",
-              headers={"X-API-Key": key, "Accept": "application/json"},
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  account = json.loads(response.read().decode("utf-8"))
-          except urllib.error.HTTPError as exc:
-              print("ODDS_API_NET_ACCOUNT_HTTP_STATUS", exc.code)
-              raise SystemExit(1)
-          if not isinstance(account, dict):
-              print("ODDS_API_NET_PROBE_RESULT=FAILED_INVALID_RESPONSE")
-              raise SystemExit(1)
-          print("ODDS_API_NET_AUTHENTICATED=true")
-          print("ODDS_API_NET_MEMBERSHIP_TIER", account.get("membership_tier", "not supplied"))
-          print("ODDS_API_NET_PROBE_RESULT=PASS")
-          PY
       - name: Send deciding-set Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

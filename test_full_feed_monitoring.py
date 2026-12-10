@@ -23,7 +23,7 @@ class FullFeedMonitoringTests(unittest.TestCase):
             raw_payload={},
         )
 
-    def test_scan_alerts_qualifying_feed_event_without_any_watchlist(self):
+    def test_scan_alerts_only_at_exact_deciding_set_opening(self):
         qualifying = self.match("event-qualifies", "(1) 0 - 0 (1)")
         progressed = self.match("event-progressed", "(1) 2 - 0 (1)")
         with tempfile.TemporaryDirectory() as folder:
@@ -35,16 +35,14 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 patch("skyfair247_alert.telegram_send") as send,
             ):
                 self.assertEqual(scan_once(), 1)
-                self.assertEqual(send.call_count, 2)
+                self.assertEqual(send.call_count, 1)
                 messages = [call.args[0] for call in send.call_args_list]
                 self.assertIn("🎾 DECIDING SET STARTED", messages[0])
-                self.assertIn("🎾 DECIDING SET IN PROGRESS (LATE DETECTION)", messages[1])
                 self.assertIn("Sets: 1-1\nLive score:", messages[0])
-                self.assertIn("Tournament: ATP Test", messages[1])
                 state = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertEqual(
                     set(state["deciding_set_alerted_event_ids"]),
-                    {"event-qualifies", "event-progressed"},
+                    {"event-qualifies"},
                 )
 
     def test_same_feed_event_is_not_sent_twice(self):
@@ -81,14 +79,19 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 patch("skyfair247_alert.STATE_PATH", state_path),
                 patch("skyfair247_alert.fetch_live_board", return_value=[qualifying]),
                 patch("skyfair247_alert.diagnose_live_feed"),
-                patch("skyfair247_alert.telegram_send") as send,
+                patch("skyfair247_alert.telegram_send", return_value=777) as send,
+                patch("skyfair247_alert.telegram_edit", return_value=True) as edit,
             ):
                 scan_once(volume_monitor=VolumeStub())
-                message = send.call_args.args[0]
-                self.assertIn("Player One\n£125.50", message)
-                self.assertIn("Player Two\n£98.25", message)
-                self.assertIn("TOTAL MATCH VOLUME: £223.75", message)
-                self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", message)
+                initial_message = send.call_args.args[0]
+                self.assertIn("PLAYER VOLUMES: CHECKING LIVE SNAPSHOT", initial_message)
+                edit.assert_called_once()
+                self.assertEqual(edit.call_args.args[0], 777)
+                volume_message = edit.call_args.args[1]
+                self.assertIn("Player One\n£125.50", volume_message)
+                self.assertIn("Player Two\n£98.25", volume_message)
+                self.assertIn("TOTAL MATCH VOLUME: £223.75", volume_message)
+                self.assertNotIn("PLAYER VOLUMES: UNAVAILABLE", volume_message)
 
 
     def test_existing_alert_is_edited_with_latest_volume_after_two_minutes(self):
@@ -136,6 +139,37 @@ class FullFeedMonitoringTests(unittest.TestCase):
                 self.assertIn("TOTAL MATCH VOLUME: £237.75", edit.call_args.args[1])
                 saved = json.loads(state_path.read_text(encoding="utf-8"))
                 self.assertGreater(saved["active_alerts"]["event-live-update"]["last_update_epoch"], 1)
+
+    def test_missing_source_is_preserved_and_marked_not_assumed_finished(self):
+        state = {
+            "schema_version": 3,
+            "sent_event_ids": [],
+            "final_alerted_event_ids": [],
+            "deciding_set_alerted_event_ids": ["event-temporarily-absent"],
+            "active_alerts": {
+                "event-temporarily-absent": {
+                    "message_id": 779,
+                    "last_update_epoch": 100,
+                    "finished": False,
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "alerted_events.json"
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            with (
+                patch("skyfair247_alert.STATE_PATH", state_path),
+                patch("skyfair247_alert.fetch_live_board", return_value=[]),
+                patch("skyfair247_alert.diagnose_live_feed"),
+                patch("skyfair247_alert.telegram_edit") as edit,
+            ):
+                self.assertEqual(scan_once(), 0)
+                edit.assert_not_called()
+                saved = json.loads(state_path.read_text(encoding="utf-8"))
+                record = saved["active_alerts"]["event-temporarily-absent"]
+                self.assertFalse(record["finished"])
+                self.assertEqual(record["source_missing_observations"], 1)
+                self.assertIn("source_missing_since_epoch", record)
 
     def test_finished_match_gets_final_edit_even_before_two_minutes(self):
         finished = self.match("event-finished-update", "(2) 0 - 0 (1)", sets=(2, 1))

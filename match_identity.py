@@ -68,6 +68,18 @@ def same_tournament(wanted, source):
     )
 
 
+def same_tournament_exact(wanted, source):
+    """Match only identical canonical tournament names or explicit aliases."""
+    left, right = normalize_tournament(wanted), normalize_tournament(source)
+    return bool(left and right and left == right)
+
+
+def pairs_exact(p1, p2, q1, q2):
+    """Order-independent exact canonical player-pair match; no initials or truncation."""
+    wanted, candidate = pair_key(p1, p2), pair_key(q1, q2)
+    return wanted is not None and candidate is not None and wanted == candidate
+
+
 def pair_key(p1, p2):
     """Order-independent key made from both complete normalized player names."""
     names = sorted((normalize_name(p1), normalize_name(p2)))

@@ -4,8 +4,8 @@ import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
-from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_deciding_set_in_progress, is_best_of_five_tournament)
+from match_identity import pair_key, pairs_compatible, pairs_exact, same_tournament, same_tournament_exact, names_compatible, normalize_name, normalize_tournament
+from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_best_of_five_tournament)
 from odds_api_tennis_volume import OddsApiTennisVolumeMonitor, format_volume_snapshot
 
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -188,10 +188,19 @@ def telegram_edit(message_id, message):
 
 
 def find_watchlist_match(source, watchlist):
+    # A one-letter first-name initial is not enough to bind a live source row
+    # to a watchlist event, even if a general-purpose alias exists elsewhere.
+    # Keep aliases available for non-trigger workflows, but fail closed here.
+    source_names = (str(source.player1 or ""), str(source.player2 or ""))
+    if any(
+        len(token.strip().rstrip(".,")) == 1
+        for name in source_names for token in name.split()
+    ):
+        return None
     pair = pair_key(source.player1, source.player2)
     candidates = [item for item in watchlist
-                  if pairs_compatible(item["player1"], item["player2"], source.player1, source.player2)
-                  and same_tournament(item.get("tournament_name", ""), source.tournament_name)]
+                  if pairs_exact(item["player1"], item["player2"], source.player1, source.player2)
+                  and same_tournament_exact(item.get("tournament_name", ""), source.tournament_name)]
     return candidates[0] if len(candidates) == 1 else None
 
 
@@ -256,7 +265,7 @@ def same_tournament_single_player_collisions(item, board):
     wanted = (item["player1"], item["player2"])
     found = []
     for source in board:
-        if not same_tournament(item.get("tournament_name", ""), source.tournament_name):
+        if not same_tournament_exact(item.get("tournament_name", ""), source.tournament_name):
             continue
         direct = (names_compatible(wanted[0], source.player1),
                   names_compatible(wanted[1], source.player2))
@@ -314,8 +323,8 @@ def diagnose_watchlist(watchlist, board):
         candidate_details = []
         for source in candidates:
             raw = source.raw_payload or {}
-            name_ok = pairs_compatible(p1, p2, source.player1, source.player2)
-            tournament_ok = same_tournament(tournament, source.tournament_name)
+            name_ok = pairs_exact(p1, p2, source.player1, source.player2)
+            tournament_ok = same_tournament_exact(tournament, source.tournament_name)
             status_ok, status_reason = _raw_status_filter(raw, source.status)
             fail_reasons = []
             if not name_ok:
@@ -360,8 +369,8 @@ def diagnose_watchlist(watchlist, board):
         else:
             outcome = "FAIL_GATES_REJECTED"
         exact_pair_present = any(
-            same_tournament(tournament, source.tournament_name)
-            and pairs_compatible(p1, p2, source.player1, source.player2)
+            same_tournament_exact(tournament, source.tournament_name)
+            and pairs_exact(p1, p2, source.player1, source.player2)
             for source in board
         )
         if not exact_pair_present:
@@ -395,7 +404,7 @@ def diagnose_live_feed(board):
     })
     for source in board:
         eligible = is_deciding_set_started(source)
-        late_recovery = is_deciding_set_in_progress(source) and not eligible
+        late_recovery = False
         _diagnostic_record({
             "event": "LIVE_FEED_MATCH",
             "event_id": source.source_event_id,
@@ -405,7 +414,7 @@ def diagnose_live_feed(board):
             "sets": source.sets,
             "raw_score": source.raw_score,
             "deciding_set_start": eligible,
-            "late_recovery_eligible": late_recovery,
+            "late_recovery_eligible": False,
         })
 
 
@@ -419,44 +428,48 @@ def scan_once(dry_run=False, volume_monitor=None):
     board_by_id = {source.event_key: source for source in board}
     eligible = [
         source for source in board
-        if (is_deciding_set_started(source) or is_deciding_set_in_progress(source))
+        if is_deciding_set_started(source)
         and source.event_key not in alerted
     ]
-    late_recovery_keys = {source.event_key for source in eligible if not is_deciding_set_started(source)}
-    print("RESOURCE_A_LATE_DECIDING_SET_RECOVERY_PENDING", len(late_recovery_keys))
+    late_recovery_keys = set()
+    print("RESOURCE_A_LATE_DECIDING_SET_RECOVERY_PENDING", 0)
+    print("RESOURCE_A_STRICT_TRIGGER_RULE THIRD_SET_SCORE_MUST_BE_0_0")
     print("RESOURCE_A_MONITORING_MODE FULL_SKYFAIR247_FEED")
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
 
     delivery_failures = []
 
-    def latest_message(source, finished=False, late_detection=False):
+    def latest_message(source, finished=False, late_detection=False, include_volume=True):
         sets_text = f"{source.sets[0]}-{source.sets[1]}" if source.sets else "not supplied"
         score_text = source.raw_score or (", ".join(source.set_scores) if source.set_scores else "not supplied")
         volume_snapshot = None
         volume_reason = ""
-        if volume_monitor is not None:
-            try:
-                volume_snapshot = volume_monitor.snapshot_for_match(
-                    source.player1, source.player2, source.tournament_name
-                )
-                if volume_snapshot is None:
-                    volume_reason = volume_monitor.last_error or (
-                        "no unique, verified live Match Odds market for this match"
-                    )
-                    print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
-                else:
-                    print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
-                          source.player1, volume_snapshot["player_a_volume"],
-                          source.player2, volume_snapshot["player_b_volume"],
-                          "TOTAL", volume_snapshot["total_match_volume"],
-                          "CURRENCY", volume_snapshot.get("currency", "GBP"))
-            except Exception as exc:
-                volume_reason = f"volume lookup failed: {type(exc).__name__}"
-                print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+        if not include_volume:
+            volume_text = "PLAYER VOLUMES: CHECKING LIVE SNAPSHOT"
         else:
-            volume_reason = "ODDS_API_KEY secret is not configured"
-        volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
+            if volume_monitor is not None:
+                try:
+                    volume_snapshot = volume_monitor.snapshot_for_match(
+                        source.player1, source.player2, source.tournament_name
+                    )
+                    if volume_snapshot is None:
+                        volume_reason = volume_monitor.last_error or (
+                            "no unique, fresh live Match Odds runner-volume market"
+                        )
+                        print("ODDS_API_NET_MATCH_VOLUME_UNAVAILABLE", source.event_key, volume_reason[:220])
+                    else:
+                        print("ODDS_API_NET_MATCH_VOLUME_AVAILABLE", source.event_key,
+                              source.player1, volume_snapshot["player_a_volume"],
+                              source.player2, volume_snapshot["player_b_volume"],
+                              "TOTAL", volume_snapshot["total_match_volume"],
+                              "CURRENCY", volume_snapshot.get("currency", "GBP"))
+                except Exception as exc:
+                    volume_reason = f"volume lookup failed: {type(exc).__name__}"
+                    print("ODDS_API_NET_TENNIS_VOLUME_LOOKUP_FAILED", source.event_key, repr(exc))
+            else:
+                volume_reason = "ODDS_API_KEY secret is not configured"
+            volume_text = format_volume_snapshot(volume_snapshot, reason=volume_reason)
         if finished:
             heading = "🎾 DECIDING SET COMPLETED"
         elif late_detection:
@@ -472,7 +485,8 @@ def scan_once(dry_run=False, volume_monitor=None):
     # First deciding-set notification: send once and persist its Telegram message id.
     for source in eligible:
         is_late_detection = source.event_key in late_recovery_keys
-        message = latest_message(source, late_detection=is_late_detection)
+        # Deliver the Skyfair trigger immediately; volume lookup must never delay the deciding-set alert.
+        message = latest_message(source, late_detection=is_late_detection, include_volume=False)
         if dry_run:
             print("DRY_RUN_DECIDING_SET_ALERT", message.replace("\n", " | "))
             continue
@@ -508,6 +522,18 @@ def scan_once(dry_run=False, volume_monitor=None):
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         print("TELEGRAM_SENT_DECIDING_SET", source.event_key,
               "message_id_saved", isinstance(message_id, int))
+        # Fetch the first volume snapshot only after Telegram accepted the alert.
+        # This keeps slow provider discovery/403 responses from delaying the trigger.
+        if isinstance(message_id, int):
+            volume_message = latest_message(source, late_detection=is_late_detection, include_volume=True)
+            if telegram_edit(message_id, volume_message):
+                active_alerts[source.event_key]["last_update_epoch"] = time.time()
+                active_alerts[source.event_key]["last_attempt_epoch"] = active_alerts[source.event_key]["last_update_epoch"]
+                STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+                print("TELEGRAM_INITIAL_VOLUME_SNAPSHOT_EDITED", source.event_key)
+            else:
+                print("TELEGRAM_INITIAL_VOLUME_SNAPSHOT_EDIT_FAILED", source.event_key)
+                delivery_failures.append(f"{source.event_key}: initial volume snapshot edit failed")
 
     # Refresh the same Telegram message every configured interval, then make a
     # final edit only when Skyfair explicitly marks the match finished.
@@ -522,7 +548,20 @@ def scan_once(dry_run=False, volume_monitor=None):
         message_id = record.get("message_id")
         source = board_by_id.get(event_key)
         if source is None:
+            # Absence from one Skyfair snapshot is not proof of completion.
+            # Preserve the active record and expose its age for later reconciliation.
+            first_missing = record.setdefault("source_missing_since_epoch", now)
+            record["source_missing_observations"] = int(record.get("source_missing_observations", 0)) + 1
+            print("RESOURCE_A_ACTIVE_ALERT_SOURCE_MISSING", event_key,
+                  "observations", record["source_missing_observations"],
+                  "missing_seconds", int(max(0, now - float(first_missing))))
+            STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             continue
+        if "source_missing_since_epoch" in record:
+            record.pop("source_missing_since_epoch", None)
+            record.pop("source_missing_observations", None)
+            print("RESOURCE_A_ACTIVE_ALERT_SOURCE_RETURNED", event_key)
         if is_best_of_five_tournament(source.tournament_name):
             correction = (
                 "⛔ ALERT CORRECTION — NOT A BO3 DECIDING SET\\n"
@@ -608,13 +647,10 @@ def main():
     if api_key:
         # Authenticate the Odds-API.net key here; each alert performs its own fresh
         # in-play runner-volume snapshot without blocking Skyfair score polling.
+        # Do not probe the volume provider before Skyfair polling starts.
+        # The first volume request happens only after Telegram accepts a trigger alert.
         volume_monitor = OddsApiTennisVolumeMonitor(api_key)
-        initial_ok = volume_monitor.probe()
-        print("ODDS_API_NET_TENNIS_INITIAL_PROBE", "OK" if initial_ok else "FAILED",
-              json.dumps(volume_monitor.last_meta, sort_keys=True))
-        if volume_monitor.last_error:
-            print("ODDS_API_NET_TENNIS_INITIAL_ERROR", volume_monitor.last_error[:220])
-        print("ODDS_API_NET_TENNIS_VOLUME_MODE ON_DEMAND_SNAPSHOT_EVERY_120_SECONDS")
+        print("ODDS_API_NET_TENNIS_VOLUME_MODE POST_ALERT_SNAPSHOT_EVERY_120_SECONDS")
     else:
         print("ODDS_API_NET_TENNIS_VOLUME_DISABLED missing ODDS_API_KEY secret")
     try:
