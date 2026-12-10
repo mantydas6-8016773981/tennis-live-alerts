@@ -5,18 +5,12 @@ Rei Sakamoto | Pierluigi Basile
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Iván Marrero Curbelo
 Elmer Moller | Filip Pieczonka
-Georgii Kravchenko | Alec Deckers
 Johannus Monday | August Holmgren
-Rares Teodor Pieleanu | Kenta   Miyoshi
 
 === La Paz Challenger 2026 ===
 Juan Sebastian Gomez | Felipe De Dios
 Keshav Chopra | Luciano Emanuel Ambrogi
 Nicolas Hollender | Mateus Alves
-
-=== Monastir Challenger 2026 ===
-Duje Ajdukovic | Aziz Ouakaa
-Gilles Arnaud Bailly | Florian Broska
 
 === Rio de Janeiro Challenger 2026 ===
 Alvaro Guillen Meza | Nicolas Kicker
@@ -25,7 +19,5 @@ Oriol Roca Batalla | Joao Vitor Goncalves Ce
 Vladyslav Orlov | Javier Barranco Cosano
 
 === Trnava Challenger 2026 ===
-Aidan Mchugh | Lorenzo Rottoli
-Lui Maxted | Martin Borisiouk
 Lukas Pokorny | Dominik Recek
 Max Wiskandt | Nino Ehrenschneider

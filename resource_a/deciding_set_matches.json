@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "1ad0ffabb2afb0ddf1bd767b6716081633bd445564140bdab515ef72ed468f19",
-  "match_count": 20,
+  "master_sha256": "d313e10dd515fbe63e988b5e4e4aaee2933338749626a160f4e7079564867770",
+  "match_count": 14,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -16,10 +16,8 @@
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
-        "4a06d77dd309d264e935bc4f89c6a354ad6530d7fbf75b9caaef014146aa18b0",
         "5bd41331a55783ba6478ff3c02170c972375815a010cb73aa640dd9f46e03cba",
-        "729e991e9137a41cc709058ec7038d336a18dc552f5f8b68f3356dd1772c9494",
-        "b20c24818aeb2ddecc880dcd11e89a84ef8705fae27e8619758a3f606d3c8dc9"
+        "729e991e9137a41cc709058ec7038d336a18dc552f5f8b68f3356dd1772c9494"
       ]
     },
     {
@@ -28,13 +26,6 @@
         "5dbc3c5314bf5f8b2ba6dc7ed5664eade0ec08a4025e18ff0862983587e56f0d",
         "6e5577b88aff25512af78167f9d0b1f1c63a7d5ac7e1d29f74dbebafafd00956",
         "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7"
-      ]
-    },
-    {
-      "tournament_name": "Monastir Challenger 2026",
-      "match_ids": [
-        "0ecdbd49cb6372ae74e48dd403da56d941e2dd1731f90ef22a692256799dfaf4",
-        "c4bf974b798d64b94fee5ea79fb0c1e7f945cc9888d0ecacb91b4fe108a23f1c"
       ]
     },
     {
@@ -49,8 +40,6 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "2cea8a3ec8bc38e3621c593e62da790d5d9694692dee6b2b13d2e80a31eb3185",
-        "63a244ccca40bbb88aebe81f666045a43d1742a4bbf67de50e8d31e51b1f2c06",
         "cdbccda0996ba0a253a4c0e7b1898aab7d217e74a9e31fc6b7ac4ff4bc130563",
         "f24f1cba78b54a0070e42203e244d0415ec4d7dfeb12c9d8f54ce5d6d61f2f78"
       ]
@@ -238,51 +227,6 @@
       }
     },
     {
-      "match_id": "4a06d77dd309d264e935bc4f89c6a354ad6530d7fbf75b9caaef014146aa18b0",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Georgii Kravchenko",
-      "player2": "Alec Deckers",
-      "identity_key": [
-        "alec deckers",
-        "georgii kravchenko"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Georgii Kravchenko",
-          "Alec Deckers"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "729e991e9137a41cc709058ec7038d336a18dc552f5f8b68f3356dd1772c9494",
       "tournament_name": "Copenhagen Challenger 2026",
       "tournament_group": "Copenhagen Challenger 2026",
@@ -300,51 +244,6 @@
         "player_names": [
           "Johannus Monday",
           "August Holmgren"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "b20c24818aeb2ddecc880dcd11e89a84ef8705fae27e8619758a3f606d3c8dc9",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Rares Teodor Pieleanu",
-      "player2": "Kenta   Miyoshi",
-      "identity_key": [
-        "kenta miyoshi",
-        "rares teodor pieleanu"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Rares Teodor Pieleanu",
-          "Kenta   Miyoshi"
         ],
         "require_unique_match": true
       },
@@ -480,96 +379,6 @@
         "player_names": [
           "Nicolas Hollender",
           "Mateus Alves"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "c4bf974b798d64b94fee5ea79fb0c1e7f945cc9888d0ecacb91b4fe108a23f1c",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Duje Ajdukovic",
-      "player2": "Aziz Ouakaa",
-      "identity_key": [
-        "aziz ouakaa",
-        "duje ajdukovic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Duje Ajdukovic",
-          "Aziz Ouakaa"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "0ecdbd49cb6372ae74e48dd403da56d941e2dd1731f90ef22a692256799dfaf4",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Gilles Arnaud Bailly",
-      "player2": "Florian Broska",
-      "identity_key": [
-        "florian broska",
-        "gilles arnaud bailly"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Gilles Arnaud Bailly",
-          "Florian Broska"
         ],
         "require_unique_match": true
       },
@@ -750,96 +559,6 @@
         "player_names": [
           "Vladyslav Orlov",
           "Javier Barranco Cosano"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2cea8a3ec8bc38e3621c593e62da790d5d9694692dee6b2b13d2e80a31eb3185",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Aidan Mchugh",
-      "player2": "Lorenzo Rottoli",
-      "identity_key": [
-        "aidan mchugh",
-        "lorenzo rottoli"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Aidan Mchugh",
-          "Lorenzo Rottoli"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "63a244ccca40bbb88aebe81f666045a43d1742a4bbf67de50e8d31e51b1f2c06",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Lui Maxted",
-      "player2": "Martin Borisiouk",
-      "identity_key": [
-        "lui maxted",
-        "martin borisiouk"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Lui Maxted",
-          "Martin Borisiouk"
         ],
         "require_unique_match": true
       },
