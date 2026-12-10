@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "6b546675eadc690ebf1a97269b7515969b039babbc021bbdf6f66822d25e2b86",
+  "master_sha256": "4de329a2db40f1fa4735a2d755abec485ece6d6991e9682af62df276f706d629",
   "match_count": 28,
   "tournament_groups": [
     {
@@ -12,7 +12,6 @@
         "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
         "439c662e1bf39b3fc9841e1f4794a24640cd8c76e8950d5170cf163cad54db9e",
         "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
-        "7412b492445b7f18a1a072723c476db1876e9e14950b8274447e62e03c068289",
         "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3"
       ]
     },
@@ -30,6 +29,7 @@
       "match_ids": [
         "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
         "2d9ed40ccc719caa9199c7dd2ecd99c72b09afe4fa4bec7598419ca7bfe35e35",
+        "4bcf8ccd6c316c28e59176920292c18ee42798ef5a092b1f5b24b140a08eaded",
         "6ef0d33223d99fbd31222e8890dc8c022e2637ffeabc5b2eea111cc70b66f0a8"
       ]
     },
@@ -87,37 +87,6 @@
         "require_tournament_match_when_provided": true,
         "competitor_names": [
           "Darwin Blanch",
-          "Joel Schwaerzler"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "7412b492445b7f18a1a072723c476db1876e9e14950b8274447e62e03c068289",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Federico Cina",
-      "competitor_b": "Joel Schwaerzler",
-      "identity_key": [
-        "federico cina",
-        "joel schwaerzler"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Federico Cina",
           "Joel Schwaerzler"
         ],
         "require_unique_match": true,
@@ -367,6 +336,37 @@
         "competitor_names": [
           "Kenta   Miyoshi",
           "Johannus Monday"
+        ],
+        "require_unique_match": true,
+        "verify_full_names_on_results_board": true
+      },
+      "removal_rule": {
+        "explicit_winner_record_required": true,
+        "winner_must_match_player_pair": true,
+        "source": "resource_a_final_results",
+        "source_publishes_tournament_name": true,
+        "source_publishes_final_score": true,
+        "ambiguous_or_missing_matches_must_be_kept": true
+      }
+    },
+    {
+      "match_id": "4bcf8ccd6c316c28e59176920292c18ee42798ef5a092b1f5b24b140a08eaded",
+      "tournament_name": "La Paz Challenger 2026",
+      "tournament_group": "La Paz Challenger 2026",
+      "tournament_key": "la paz challenger 2026",
+      "competitor_a": "Felipe De Dios",
+      "competitor_b": "Luciano Emanuel Ambrogi",
+      "identity_key": [
+        "felipe de dios",
+        "luciano emanuel ambrogi"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "La Paz Challenger 2026",
+        "require_tournament_match_when_provided": true,
+        "competitor_names": [
+          "Felipe De Dios",
+          "Luciano Emanuel Ambrogi"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

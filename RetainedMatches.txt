@@ -1,6 +1,5 @@
 === ATP Next Gen Finals 2026 ===
 Darwin Blanch | Joel Schwaerzler
-Federico Cina | Joel Schwaerzler
 Jan Kumstat | Pierluigi Basile
 Martin Landaluce | Darwin Blanch
 Martin Landaluce | Federico Cina
@@ -13,6 +12,7 @@ Georgii Kravchenko | Daniel Rincon
 Kenta   Miyoshi | Johannus Monday
 
 === La Paz Challenger 2026 ===
+Felipe De Dios | Luciano Emanuel Ambrogi
 Juan Pablo Ficovich | Lucas Andrade Da Silva
 Luis Carlos Alvarez Val | Franco Agamenone
 Valerio Aboian | Mateus Alves
