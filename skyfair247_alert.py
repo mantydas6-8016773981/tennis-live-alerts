@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match_identity import pair_key, pairs_compatible, same_tournament, names_compatible, normalize_name, normalize_tournament
-from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_deciding_set_in_progress, is_best_of_five_tournament)
+from skyfair247_source import (SkyfairFetchError, fetch_live_board, is_deciding_set_started, is_best_of_five_tournament)
 from odds_api_tennis_volume import OddsApiTennisVolumeMonitor, format_volume_snapshot
 
 STATE_PATH = Path("resource_a/alerted_events.json")
@@ -395,7 +395,7 @@ def diagnose_live_feed(board):
     })
     for source in board:
         eligible = is_deciding_set_started(source)
-        late_recovery = is_deciding_set_in_progress(source) and not eligible
+        late_recovery = False
         _diagnostic_record({
             "event": "LIVE_FEED_MATCH",
             "event_id": source.source_event_id,
@@ -405,7 +405,7 @@ def diagnose_live_feed(board):
             "sets": source.sets,
             "raw_score": source.raw_score,
             "deciding_set_start": eligible,
-            "late_recovery_eligible": late_recovery,
+            "late_recovery_eligible": False,
         })
 
 
@@ -419,11 +419,12 @@ def scan_once(dry_run=False, volume_monitor=None):
     board_by_id = {source.event_key: source for source in board}
     eligible = [
         source for source in board
-        if (is_deciding_set_started(source) or is_deciding_set_in_progress(source))
+        if is_deciding_set_started(source)
         and source.event_key not in alerted
     ]
-    late_recovery_keys = {source.event_key for source in eligible if not is_deciding_set_started(source)}
-    print("RESOURCE_A_LATE_DECIDING_SET_RECOVERY_PENDING", len(late_recovery_keys))
+    late_recovery_keys = set()
+    print("RESOURCE_A_LATE_DECIDING_SET_RECOVERY_PENDING", 0)
+    print("RESOURCE_A_STRICT_TRIGGER_RULE THIRD_SET_SCORE_MUST_BE_0_0")
     print("RESOURCE_A_MONITORING_MODE FULL_SKYFAIR247_FEED")
     print("RESOURCE_A_LIVE_FEED_MATCHES", len(board))
     print("RESOURCE_A_DECIDING_SET_ALERTS_PENDING", len(eligible))
@@ -522,7 +523,18 @@ def scan_once(dry_run=False, volume_monitor=None):
         message_id = record.get("message_id")
         source = board_by_id.get(event_key)
         if source is None:
+            # Absence from one Skyfair snapshot is not proof of completion.
+            # Preserve the active record and expose its age for later reconciliation.
+            first_missing = record.setdefault("source_missing_since_epoch", now)
+            record["source_missing_observations"] = int(record.get("source_missing_observations", 0)) + 1
+            print("RESOURCE_A_ACTIVE_ALERT_SOURCE_MISSING", event_key,
+                  "observations", record["source_missing_observations"],
+                  "missing_seconds", int(max(0, now - float(first_missing))))
             continue
+        if "source_missing_since_epoch" in record:
+            record.pop("source_missing_since_epoch", None)
+            record.pop("source_missing_observations", None)
+            print("RESOURCE_A_ACTIVE_ALERT_SOURCE_RETURNED", event_key)
         if is_best_of_five_tournament(source.tournament_name):
             correction = (
                 "⛔ ALERT CORRECTION — NOT A BO3 DECIDING SET\\n"
