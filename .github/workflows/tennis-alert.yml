@@ -10,6 +10,8 @@ on:
       - 'skyfair247_source.py'
       - 'skyfair247_alert.py'
       - 'tennis_betfair_volume.py'
+      - 'odds_api_tennis_volume.py'
+      - 'test_odds_api_tennis_volume.py'
       - 'source_name_aliases.json'
       - 'test_*.py'
       - '.github/workflows/tennis-alert.yml'
@@ -45,85 +47,43 @@ jobs:
           echo "GITHUB_RUN_STARTED_AT=$(echo "$run_json" | python -c 'import json,sys; print(json.load(sys.stdin).get("run_started_at",""))')" >> "$GITHUB_ENV"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
-      - name: Test Skyfair live-feed and Betfair runner-volume rules
+      - name: Test Skyfair live-feed and Odds-API.net runner-volume rules
         run: |
-          python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py test_tennis_betfair_volume.py test_full_feed_monitoring.py
-          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py
-      - name: Probe Betfair live-data access (non-blocking for Skyfair alerts)
+          python -m py_compile skyfair247_source.py skyfair247_alert.py tennis_betfair_volume.py odds_api_tennis_volume.py test_tennis_betfair_volume.py test_odds_api_tennis_volume.py test_full_feed_monitoring.py
+          python -m unittest -v test_skyfair247_source.py test_match_identity.py test_resource_a_matching.py test_alert_delivery.py test_refresh_watchlist.py test_full_feed_monitoring.py test_tennis_betfair_volume.py test_odds_api_tennis_volume.py
+      - name: Probe Odds-API.net account access (non-blocking for Skyfair alerts)
         continue-on-error: true
         env:
-          BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           python - <<'PY'
-          import json
-          import os
-          import urllib.error
-          import urllib.request
-
-          key = os.environ.get("BETFAIR_ODDS_API_KEY", "").strip()
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("ODDS_API_KEY", "").strip()
           if not key:
-              print("BETFAIR_TENNIS_PROBE_RESULT=FAILED_MISSING_API_KEY")
+              print("ODDS_API_NET_PROBE_RESULT=FAILED_MISSING_ODDS_API_KEY")
               raise SystemExit(1)
-
-          headers = {
-              "x-portal-apikey": key,
-              "Accept": "application/json",
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-              "Accept-Language": "en-US,en;q=0.9",
-          }
-
-          def get_json(label, url):
-              request = urllib.request.Request(url, headers=headers, method="GET")
-              try:
-                  with urllib.request.urlopen(request, timeout=20) as response:
-                      payload = json.loads(response.read().decode("utf-8"))
-              except urllib.error.HTTPError as exc:
-                  print(f"BETFAIR_{label}_HTTP_STATUS={exc.code}")
-                  raise RuntimeError(f"{label} endpoint rejected the request") from exc
-              if not isinstance(payload, dict):
-                  raise RuntimeError(f"{label} endpoint returned a non-object response")
-              return payload
-
+          request = urllib.request.Request(
+              "https://api.odds-api.net/v1/me",
+              headers={"X-API-Key": key, "Accept": "application/json"},
+          )
           try:
-              account = get_json("ACCOUNT", "https://betfair-odds.com/betfair/v1/me")
-              capabilities = set(account.get("capabilities") or [])
-              account_ok = account.get("active") is True and "rest_live" in capabilities
-              print("BETFAIR_ACCOUNT_ACTIVE", account.get("active") is True)
-              print("BETFAIR_REST_LIVE_ENTITLED", "rest_live" in capabilities)
-              if not account_ok:
-                  raise RuntimeError("Account is inactive or lacks rest_live capability")
-
-              feed = get_json(
-                  "LIVE_TENNIS",
-                  "https://betfair-odds.com/betfair/v1/livemap?feed=live&sports=tennis",
-              )
-              meta = feed.get("meta") or {}
-              live_map = feed.get("liveMap")
-              age_ms = meta.get("age_ms")
-              feed_ok = (
-                  isinstance(live_map, dict)
-                  and meta.get("stale") is False
-                  and isinstance(age_ms, (int, float))
-                  and not isinstance(age_ms, bool)
-                  and age_ms >= 0
-              )
-              print("BETFAIR_TENNIS_LIVE_EVENT_COUNT", len(live_map) if isinstance(live_map, dict) else "INVALID")
-              print("BETFAIR_TENNIS_FEED_STALE", meta.get("stale"))
-              print("BETFAIR_TENNIS_FEED_AGE_MS", age_ms)
-              if not feed_ok:
-                  raise RuntimeError("Live tennis feed is missing, stale, or has no valid freshness metadata")
-
-              print("BETFAIR_TENNIS_PROBE_RESULT=PASS")
-          except Exception as exc:
-              print("BETFAIR_TENNIS_PROBE_RESULT=FAILED")
-              print("BETFAIR_TENNIS_PROBE_ERROR", type(exc).__name__, str(exc)[:220])
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  account = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              print("ODDS_API_NET_ACCOUNT_HTTP_STATUS", exc.code)
               raise SystemExit(1)
+          if not isinstance(account, dict):
+              print("ODDS_API_NET_PROBE_RESULT=FAILED_INVALID_RESPONSE")
+              raise SystemExit(1)
+          print("ODDS_API_NET_AUTHENTICATED=true")
+          print("ODDS_API_NET_MEMBERSHIP_TIER", account.get("membership_tier", "not supplied"))
+          print("ODDS_API_NET_PROBE_RESULT=PASS")
           PY
       - name: Send deciding-set Telegram alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          BETFAIR_ODDS_API_KEY: ${{ secrets.BETFAIR_ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           # Poll for 220 seconds; the successful run chains the next monitor.
           POLL_SECONDS: "220"
           POLL_INTERVAL_SECONDS: "5"
