@@ -47,25 +47,26 @@ jobs:
             test_tennis_betfair_volume.py \
             test_odds_api_tennis_volume.py \
             test_full_feed_monitoring.py
-      - name: Probe Odds-API.net key authentication (not live entitlement)
+      - name: Probe Odds-API.net live Betfair access and runner-volume fields
         id: odds_api_probe
         continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import datetime, json, os, time, urllib.error, urllib.parse, urllib.request
+          base = "https://api.odds-api.net/v1"
           key = os.environ.get("ODDS_API_KEY", "").strip()
           if not key:
-              print("ODDS_API_NET_AUTH=BLOCKED_MISSING_KEY")
+              print("ODDS_API_NET_PROBE=BLOCKED_MISSING_KEY")
               raise SystemExit(1)
-          request = urllib.request.Request(
-              "https://api.odds-api.net/v1/me",
-              headers={"X-API-Key": key, "Accept": "application/json"},
-          )
-          try:
+          headers = {"X-API-Key": key, "Accept": "application/json"}
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
               with urllib.request.urlopen(request, timeout=20) as response:
-                  account = json.loads(response.read().decode("utf-8"))
+                  return json.loads(response.read().decode("utf-8"))
+          try:
+              account = get(base + "/me")
           except urllib.error.HTTPError as exc:
               print("ODDS_API_NET_AUTH_HTTP_STATUS=" + str(exc.code))
               raise SystemExit(1)
@@ -73,8 +74,69 @@ jobs:
               print("ODDS_API_NET_AUTH=INVALID_RESPONSE")
               raise SystemExit(1)
           print("ODDS_API_NET_AUTHENTICATED=true")
-          print("ODDS_API_NET_MEMBERSHIP_TIER=" + str(account.get("membership_tier") or "not supplied"))
-          print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_BY_ME_ENDPOINT")
+          events = get(base + "/events?" + urllib.parse.urlencode({"sport":"tennis", "event_states":"in_play", "limit":100}))
+          live_events = [e for e in events.get("items", []) if isinstance(e, dict) and e.get("event_id")]
+          if not live_events:
+              print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_LIVE_TENNIS_EVENTS")
+              raise SystemExit(1)
+          checked = 0
+          entitlement_pass = False
+          for event in live_events[:5]:
+              event_id = str(event["event_id"])
+              query = urllib.parse.urlencode({"exchanges":"betfair", "market_keys":"moneyline", "depth":1, "refresh":"true"})
+              url = base + "/events/" + urllib.parse.quote(event_id, safe="") + "/exchange/orderbook/snapshot?" + query
+              try:
+                  snapshot = get(url)
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 403:
+                      print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=BLOCKED_HTTP_403")
+                      raise SystemExit(1)
+                  print("ODDS_API_NET_SNAPSHOT_HTTP_STATUS=" + str(exc.code))
+                  continue
+              checked += 1
+              books = [b for b in snapshot.get("items", []) if isinstance(b, dict) and b.get("exchange") == "betfair"]
+              entitlement_pass = entitlement_pass or bool(books)
+              for book in books:
+                  if book.get("in_play") is not True:
+                      continue
+                  market_name = str(book.get("market_name") or "").strip().casefold()
+                  market_key = str(book.get("market_key") or "").strip().casefold()
+                  if market_name and market_name != "match odds":
+                      continue
+                  if not market_name and market_key not in {"moneyline", "match_odds"}:
+                      continue
+                  stamp = snapshot.get("as_of_ts_ms") or book.get("observed_at")
+                  try:
+                      if isinstance(stamp, (int, float)):
+                          age = time.time() - (float(stamp) / 1000 if float(stamp) > 10_000_000_000 else float(stamp))
+                      else:
+                          age = time.time() - datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+                  except Exception:
+                      continue
+                  if age < -30 or age > 120:
+                      continue
+                  selections = [s for s in book.get("selections", []) if isinstance(s, dict)]
+                  valid = len(selections) >= 2 and all(
+                      isinstance(s.get("traded_volume_by_price"), list) and all(
+                          isinstance(level, dict) and isinstance(level.get("size"), (int, float))
+                          and not isinstance(level.get("size"), bool) and level["size"] >= 0
+                          for level in s["traded_volume_by_price"]
+                      ) for s in selections
+                  )
+                  if valid:
+                      print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
+                      print("ODDS_API_NET_LIVE_RUNNER_VOLUME_FIELDS=PASS")
+                      print("ODDS_API_NET_FRESH_MATCH_ODDS_BOOKS=1")
+                      print("ODDS_API_NET_RUNNERS_WITH_VALID_TRADED_VOLUME=" + str(len(selections)))
+                      raise SystemExit(0)
+          if entitlement_pass:
+              print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=PASS")
+              print("ODDS_API_NET_LIVE_RUNNER_VOLUME_FIELDS=NOT_VERIFIED")
+              print("ODDS_API_NET_LIVE_BOOKS_CHECKED=" + str(checked))
+              raise SystemExit(1)
+          print("ODDS_API_NET_LIVE_EXCHANGE_ENTITLEMENT=NOT_VERIFIED_NO_BETFAIR_BOOK")
+          print("ODDS_API_NET_SNAPSHOT_RESPONSES=" + str(checked))
+          raise SystemExit(1)
           PY
       - name: Report latest Resource A execution health
         env:
