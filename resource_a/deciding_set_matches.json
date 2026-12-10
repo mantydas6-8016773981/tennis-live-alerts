@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "6e4d5f3cc8c28bcb2d9206a89f3b50ff5e78e796117d1fd924a72d6d47b03078",
-  "match_count": 29,
+  "master_sha256": "6b546675eadc690ebf1a97269b7515969b039babbc021bbdf6f66822d25e2b86",
+  "match_count": 28,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -19,7 +19,7 @@
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
-        "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
+        "061131aa1ab2b7ac5b5975b408d29e8d7a06b35ab3d853ad824de7fd80b1f328",
         "57418205c472cf160929c5fcee7595e85288e34cbf2f4856288de3c52882298e",
         "92176cc189c87cf572ef5bdafbe4c436a773f490a65276d667677b113c7a7732",
         "acedab3dc17f9e90cb3cd074ffbda9b84da739cd444d02958345acaf98cc2257"
@@ -29,8 +29,8 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
-        "6ef0d33223d99fbd31222e8890dc8c022e2637ffeabc5b2eea111cc70b66f0a8",
-        "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7"
+        "2d9ed40ccc719caa9199c7dd2ecd99c72b09afe4fa4bec7598419ca7bfe35e35",
+        "6ef0d33223d99fbd31222e8890dc8c022e2637ffeabc5b2eea111cc70b66f0a8"
       ]
     },
     {
@@ -56,8 +56,7 @@
       "match_ids": [
         "072f50b8d398c3c07affeb054a80bd87b4cf0fdd70f1fb9fe7163b06c4fde66f",
         "162cad7f99c5aba90442512a0945ec8d5076f3c812e8537ffce3b13f6a33a01e",
-        "969aa3ba533144e0261f159ef7cbb2392aae1cff3d7ff7c6f4b6eaea49780831",
-        "cf5e7c75ac2a8c166b5065d00f5c77232696722f0782237c1609039430fec75f"
+        "969aa3ba533144e0261f159ef7cbb2392aae1cff3d7ff7c6f4b6eaea49780831"
       ]
     },
     {
@@ -387,15 +386,15 @@
       }
     },
     {
-      "match_id": "288de6b98e1c8d7b8271a5d22c683056b63fb48c8394c75d316517bdd474867e",
+      "match_id": "061131aa1ab2b7ac5b5975b408d29e8d7a06b35ab3d853ad824de7fd80b1f328",
       "tournament_name": "Copenhagen Challenger 2026",
       "tournament_group": "Copenhagen Challenger 2026",
       "tournament_key": "copenhagen challenger 2026",
       "player1": "Elmer Moller",
-      "player2": "Filip Pieczonka",
+      "player2": "Arthur Cazaux",
       "identity_key": [
-        "elmer moller",
-        "filip pieczonka"
+        "arthur cazaux",
+        "elmer moller"
       ],
       "provider": "skyfair247",
       "lookup": {
@@ -403,7 +402,7 @@
         "require_tournament_match_when_provided": true,
         "player_names": [
           "Elmer Moller",
-          "Filip Pieczonka"
+          "Arthur Cazaux"
         ],
         "require_unique_match": true
       },
@@ -567,23 +566,23 @@
       }
     },
     {
-      "match_id": "7d18f8083abb92fbd557c70d93baa428864eca299d8c1a24c6651f1a98b87ec7",
+      "match_id": "6ef0d33223d99fbd31222e8890dc8c022e2637ffeabc5b2eea111cc70b66f0a8",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Juan Sebastian Gomez",
-      "player2": "Felipe De Dios",
+      "player1": "Luis Carlos Alvarez Val",
+      "player2": "Franco Agamenone",
       "identity_key": [
-        "felipe de dios",
-        "juan sebastian gomez"
+        "franco agamenone",
+        "luis carlos alvarez val"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Juan Sebastian Gomez",
-          "Felipe De Dios"
+          "Luis Carlos Alvarez Val",
+          "Franco Agamenone"
         ],
         "require_unique_match": true
       },
@@ -612,23 +611,23 @@
       }
     },
     {
-      "match_id": "6ef0d33223d99fbd31222e8890dc8c022e2637ffeabc5b2eea111cc70b66f0a8",
+      "match_id": "2d9ed40ccc719caa9199c7dd2ecd99c72b09afe4fa4bec7598419ca7bfe35e35",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Luis Carlos Alvarez Val",
-      "player2": "Franco Agamenone",
+      "player1": "Valerio Aboian",
+      "player2": "Mateus Alves",
       "identity_key": [
-        "franco agamenone",
-        "luis carlos alvarez val"
+        "mateus alves",
+        "valerio aboian"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Luis Carlos Alvarez Val",
-          "Franco Agamenone"
+          "Valerio Aboian",
+          "Mateus Alves"
         ],
         "require_unique_match": true
       },
@@ -1034,51 +1033,6 @@
         "player_names": [
           "Federico Agustin Gomez",
           "Javier Barranco Cosano"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "cf5e7c75ac2a8c166b5065d00f5c77232696722f0782237c1609039430fec75f",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Leonardo Storck Franca",
-      "player2": "Lorenzo Joaquin Rodrigu",
-      "identity_key": [
-        "leonardo storck franca",
-        "lorenzo joaquin rodrigu"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Leonardo Storck Franca",
-          "Lorenzo Joaquin Rodrigu"
         ],
         "require_unique_match": true
       },
