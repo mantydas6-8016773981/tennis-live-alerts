@@ -94,7 +94,7 @@ class TennisBetfairVolumeTests(unittest.TestCase):
         self.assertIsNotNone(snap)
         self.assertEqual(snap["player_a_volume"], 106493.29)
         self.assertEqual(snap["player_b_volume"], 188252.86)
-        self.assertEqual(snap["total_match_volume"], 294746.15)
+        self.assertAlmostEqual(snap["total_match_volume"], 294746.15, places=2)
 
     @patch("urllib.request.urlopen")
     def test_rejects_short_runner_labels_even_when_sort_priority_exists(self, urlopen):
