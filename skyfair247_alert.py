@@ -188,6 +188,15 @@ def telegram_edit(message_id, message):
 
 
 def find_watchlist_match(source, watchlist):
+    # A one-letter first-name initial is not enough to bind a live source row
+    # to a watchlist event, even if a general-purpose alias exists elsewhere.
+    # Keep aliases available for non-trigger workflows, but fail closed here.
+    source_names = (str(source.player1 or ""), str(source.player2 or ""))
+    if any(
+        len(token.strip().rstrip(".,")) == 1
+        for name in source_names for token in name.split()
+    ):
+        return None
     pair = pair_key(source.player1, source.player2)
     candidates = [item for item in watchlist
                   if pairs_exact(item["player1"], item["player2"], source.player1, source.player2)
