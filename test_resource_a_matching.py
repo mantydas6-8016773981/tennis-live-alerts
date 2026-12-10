@@ -25,12 +25,14 @@ class ResourceAMatchingTests(unittest.TestCase):
         self.assertTrue(accepted)
         self.assertEqual(reason, "accepted:scheduled_market")
 
-    def test_short_initial_and_diacritic_name_match(self):
+    def test_short_initial_is_not_accepted_as_exact_match(self):
         watchlist = [{
             "match_id": "m1", "player1": "Mathys Braun", "player2": "Joao Fonseca",
             "tournament_name": "ATP Test"
         }]
         source = SimpleNamespace(player1="João Fonseca", player2="M. Braun", tournament_name="ATP Test")
+        self.assertIsNone(find_watchlist_match(source, watchlist))
+        source.player2 = "Mathys Braun"
         self.assertEqual(find_watchlist_match(source, watchlist)["match_id"], "m1")
 
     def test_ambiguous_short_name_keeps_both_matches_unmatched(self):
