@@ -1,6 +1,5 @@
 === ATP Next Gen Finals 2026 ===
 Darwin Blanch | Joel Schwaerzler
-Martin Landaluce | Federico Cina
 
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Buvaysar Gadamauri
@@ -8,7 +7,7 @@ Daniel Rincon | Johannus Monday
 
 === La Paz Challenger 2026 ===
 Juan Pablo Ficovich | Lucas Andrade Da Silva
-Valerio Aboian | Mateus Alves
+Mateus Alves | Luis Carlos Alvarez Val
 
 === Monastir Challenger 2026 ===
 Felix Balshaw | Pavel Lagutin

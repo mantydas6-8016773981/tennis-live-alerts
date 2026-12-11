@@ -2,13 +2,12 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "8e9c6b2fd1a2e41aed8383882fbb4ebc01a6d3d8f888bb83c62a8f6d00236cf1",
-  "match_count": 14,
+  "master_sha256": "fb077f371f7ba6ee40b684fa68eb001451d8ea13e948002b4bac348ce41a0932",
+  "match_count": 13,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
-        "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
         "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3"
       ]
     },
@@ -23,7 +22,7 @@
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
         "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
-        "2d9ed40ccc719caa9199c7dd2ecd99c72b09afe4fa4bec7598419ca7bfe35e35"
+        "479112a20f744e5ecfcbfb6d7fc5501822f0bcff308722fb791931fbff9bda82"
       ]
     },
     {
@@ -74,37 +73,6 @@
         "competitor_names": [
           "Darwin Blanch",
           "Joel Schwaerzler"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "11bee84c734554fc29173da4e65b94859569a61c543683669366828edbafc072",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Martin Landaluce",
-      "competitor_b": "Federico Cina",
-      "identity_key": [
-        "federico cina",
-        "martin landaluce"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Martin Landaluce",
-          "Federico Cina"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
@@ -212,23 +180,23 @@
       }
     },
     {
-      "match_id": "2d9ed40ccc719caa9199c7dd2ecd99c72b09afe4fa4bec7598419ca7bfe35e35",
+      "match_id": "479112a20f744e5ecfcbfb6d7fc5501822f0bcff308722fb791931fbff9bda82",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "competitor_a": "Valerio Aboian",
-      "competitor_b": "Mateus Alves",
+      "competitor_a": "Mateus Alves",
+      "competitor_b": "Luis Carlos Alvarez Val",
       "identity_key": [
-        "mateus alves",
-        "valerio aboian"
+        "luis carlos alvarez val",
+        "mateus alves"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "competitor_names": [
-          "Valerio Aboian",
-          "Mateus Alves"
+          "Mateus Alves",
+          "Luis Carlos Alvarez Val"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
