@@ -2,20 +2,13 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "f23e6afc841ececeb19eeaab917f012e95251b3c4597617a8b746b735313d8d0",
-  "match_count": 11,
+  "master_sha256": "baec5075891407cbcd4945e16fda2f16e054fe0fbae82f29ffde5a93fccd5d12",
+  "match_count": 9,
   "tournament_groups": [
-    {
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "match_ids": [
-        "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807"
-      ]
-    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
         "061131aa1ab2b7ac5b5975b408d29e8d7a06b35ab3d853ad824de7fd80b1f328",
-        "57418205c472cf160929c5fcee7595e85288e34cbf2f4856288de3c52882298e",
         "acedab3dc17f9e90cb3cd074ffbda9b84da739cd444d02958345acaf98cc2257"
       ]
     },
@@ -38,37 +31,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "5601ea238754842fe7eebf6ff01816fdbb4063f14b21088f764c792f889b6807",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "competitor_a": "Rei Sakamoto",
-      "competitor_b": "Moise Kouame",
-      "identity_key": [
-        "moise kouame",
-        "rei sakamoto"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Rei Sakamoto",
-          "Moise Kouame"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
     {
       "match_id": "acedab3dc17f9e90cb3cd074ffbda9b84da739cd444d02958345acaf98cc2257",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -118,37 +80,6 @@
         "competitor_names": [
           "Elmer Moller",
           "Arthur Cazaux"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "57418205c472cf160929c5fcee7595e85288e34cbf2f4856288de3c52882298e",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "competitor_a": "Kenta   Miyoshi",
-      "competitor_b": "Johannus Monday",
-      "identity_key": [
-        "johannus monday",
-        "kenta miyoshi"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Kenta   Miyoshi",
-          "Johannus Monday"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
