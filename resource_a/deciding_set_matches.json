@@ -2,7 +2,7 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "fb077f371f7ba6ee40b684fa68eb001451d8ea13e948002b4bac348ce41a0932",
+  "master_sha256": "f766f3f3e8225e6b0c1883ad942422a84e98d8f2972a9ba616cd44cc5d265a90",
   "match_count": 13,
   "tournament_groups": [
     {
@@ -21,7 +21,7 @@
     {
       "tournament_name": "La Paz Challenger 2026",
       "match_ids": [
-        "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
+        "3a89dc4747645ccf786b0a80b525d5df63adf4128be04bf3d1e50e36ce7d4f98",
         "479112a20f744e5ecfcbfb6d7fc5501822f0bcff308722fb791931fbff9bda82"
       ]
     },
@@ -191,23 +191,23 @@
       }
     },
     {
-      "match_id": "1986fd1c1b4c9fe8324709949b1a230de0f86e02daf44cf6207f491b43fa9fb2",
+      "match_id": "3a89dc4747645ccf786b0a80b525d5df63adf4128be04bf3d1e50e36ce7d4f98",
       "tournament_name": "La Paz Challenger 2026",
       "tournament_group": "La Paz Challenger 2026",
       "tournament_key": "la paz challenger 2026",
-      "player1": "Juan Pablo Ficovich",
-      "player2": "Lucas Andrade Da Silva",
+      "player1": "Lucas Andrade Da Silva",
+      "player2": "Luciano Emanuel Ambrogi",
       "identity_key": [
-        "juan pablo ficovich",
-        "lucas andrade da silva"
+        "lucas andrade da silva",
+        "luciano emanuel ambrogi"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "La Paz Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Juan Pablo Ficovich",
-          "Lucas Andrade Da Silva"
+          "Lucas Andrade Da Silva",
+          "Luciano Emanuel Ambrogi"
         ],
         "require_unique_match": true
       },
