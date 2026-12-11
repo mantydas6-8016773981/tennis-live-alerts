@@ -2,15 +2,9 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "f766f3f3e8225e6b0c1883ad942422a84e98d8f2972a9ba616cd44cc5d265a90",
-  "match_count": 13,
+  "master_sha256": "4ad27ce4656d84b69380139f9639161ab19e5045a0506607bab373b2854e0623",
+  "match_count": 12,
   "tournament_groups": [
-    {
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "match_ids": [
-        "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3"
-      ]
-    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
@@ -43,7 +37,7 @@
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "match_ids": [
         "815bac2893ca01a8aaf0d923d011e985eac189c9591fc53d232c49f5e1c3dc19",
-        "cf5e7c75ac2a8c166b5065d00f5c77232696722f0782237c1609039430fec75f"
+        "f3cbca9a031939305d8274ed646cc6ff527d3d6ba2ee991b97e59dd88d957655"
       ]
     },
     {
@@ -55,51 +49,6 @@
     }
   ],
   "matches": [
-    {
-      "match_id": "a82f60eb9f8c70032be5d45c69a8f610b758b8f507328ff1a50bb7a6d281f9b3",
-      "tournament_name": "ATP Next Gen Finals 2026",
-      "tournament_group": "ATP Next Gen Finals 2026",
-      "tournament_key": "atp next gen finals 2026",
-      "player1": "Darwin Blanch",
-      "player2": "Joel Schwaerzler",
-      "identity_key": [
-        "darwin blanch",
-        "joel schwaerzler"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "ATP Next Gen Finals 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Darwin Blanch",
-          "Joel Schwaerzler"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
     {
       "match_id": "24a94de07ce92254011608d3c9a7521c92168014447fca8109dbdfaaf42400b6",
       "tournament_name": "Copenhagen Challenger 2026",
@@ -506,23 +455,23 @@
       }
     },
     {
-      "match_id": "cf5e7c75ac2a8c166b5065d00f5c77232696722f0782237c1609039430fec75f",
+      "match_id": "f3cbca9a031939305d8274ed646cc6ff527d3d6ba2ee991b97e59dd88d957655",
       "tournament_name": "Rio de Janeiro Challenger 2026",
       "tournament_group": "Rio de Janeiro Challenger 2026",
       "tournament_key": "rio de janeiro challenger 2026",
-      "player1": "Leonardo Storck Franca",
-      "player2": "Lorenzo Joaquin Rodrigu",
+      "player1": "Oriol Roca Batalla",
+      "player2": "Leonardo Storck Franca",
       "identity_key": [
         "leonardo storck franca",
-        "lorenzo joaquin rodrigu"
+        "oriol roca batalla"
       ],
       "provider": "skyfair247",
       "lookup": {
         "tournament_name": "Rio de Janeiro Challenger 2026",
         "require_tournament_match_when_provided": true,
         "player_names": [
-          "Leonardo Storck Franca",
-          "Lorenzo Joaquin Rodrigu"
+          "Oriol Roca Batalla",
+          "Leonardo Storck Franca"
         ],
         "require_unique_match": true
       },

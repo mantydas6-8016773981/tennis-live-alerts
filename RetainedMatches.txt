@@ -1,6 +1,3 @@
-=== ATP Next Gen Finals 2026 ===
-Darwin Blanch | Joel Schwaerzler
-
 === Copenhagen Challenger 2026 ===
 Arthur Cazaux | Buvaysar Gadamauri
 Daniel Rincon | Johannus Monday
@@ -19,7 +16,7 @@ Maximus Jones | Max Purcell
 
 === Rio de Janeiro Challenger 2026 ===
 Gonzalo Villanueva | Federico Agustin Gomez
-Leonardo Storck Franca | Lorenzo Joaquin Rodrigu
+Oriol Roca Batalla | Leonardo Storck Franca
 
 === Trnava Challenger 2026 ===
 Ivan Ivanov | Milos Karol
