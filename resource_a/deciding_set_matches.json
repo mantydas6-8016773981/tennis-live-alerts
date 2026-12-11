@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "0b9ae9b026188a63639ddcd1eb8f0f686abe0cffd7020bbbca5638e359bf5a36",
-  "match_count": 25,
+  "master_sha256": "4cd94c120d6784d236f769b0a408beaf80210ffc1d2d37193c819d2e223db839",
+  "match_count": 22,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -42,10 +42,7 @@
     {
       "tournament_name": "Nonthaburi Challenger 2026",
       "match_ids": [
-        "126364c5fcac8eb07444f455c2b45b52a080d6db5b844c95cc4c875cfa30acee",
-        "16ad52d15105229a609f899fbbb3abfeee7d58c577564dee0e6905583a4d1662",
-        "279e1563299fbae1b2d924e3cf263e154bad44ad63908d2b1997a720e807bd22",
-        "b72d2bf7aa90d0047d8843ed528366d64e5cb2fdc80c3c32997d1b238f2b51a3"
+        "279e1563299fbae1b2d924e3cf263e154bad44ad63908d2b1997a720e807bd22"
       ]
     },
     {
@@ -698,96 +695,6 @@
       }
     },
     {
-      "match_id": "b72d2bf7aa90d0047d8843ed528366d64e5cb2fdc80c3c32997d1b238f2b51a3",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Casey Hoole",
-      "player2": "Jie Cui",
-      "identity_key": [
-        "casey hoole",
-        "jie cui"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Casey Hoole",
-          "Jie Cui"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "126364c5fcac8eb07444f455c2b45b52a080d6db5b844c95cc4c875cfa30acee",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Matthew Dellavedova",
-      "player2": "Ognjen Milic",
-      "identity_key": [
-        "matthew dellavedova",
-        "ognjen milic"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Matthew Dellavedova",
-          "Ognjen Milic"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
       "match_id": "279e1563299fbae1b2d924e3cf263e154bad44ad63908d2b1997a720e807bd22",
       "tournament_name": "Nonthaburi Challenger 2026",
       "tournament_group": "Nonthaburi Challenger 2026",
@@ -805,51 +712,6 @@
         "player_names": [
           "Max Purcell",
           "Filip Peliwo"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "16ad52d15105229a609f899fbbb3abfeee7d58c577564dee0e6905583a4d1662",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Maximus Jones",
-      "player2": "Yasutaka Uchiyama",
-      "identity_key": [
-        "maximus jones",
-        "yasutaka uchiyama"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Maximus Jones",
-          "Yasutaka Uchiyama"
         ],
         "require_unique_match": true
       },
