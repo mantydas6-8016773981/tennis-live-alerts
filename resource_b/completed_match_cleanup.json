@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "a4abd0301b962f4f4a72bde69373e257c9dd5e07fcb28291a293a088bcef4002",
-  "match_count": 21,
+  "master_sha256": "e7251bccb318d129fd41052f82f3dbfbff03a8a5dcf14d0c0bd8778785e06204",
+  "match_count": 18,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -34,9 +34,7 @@
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
         "5e32f3691db85d3f5102b225f14be40549ab272597a58e1a7fa97a426c95cb74",
-        "5e8ef088de27e1af636b686f0bf01076eb83de267ae2a3b1d73d6dd539fe484a",
-        "788d247eab693030b2375fa727b8553df970b0104e92b31b345d90d82d86a776",
-        "c44705f58eb9ff3baafc1ffd4314e3e89cbae7697e03b2b6efe01cd012f1584c"
+        "5e8ef088de27e1af636b686f0bf01076eb83de267ae2a3b1d73d6dd539fe484a"
       ]
     },
     {
@@ -52,8 +50,7 @@
       "match_ids": [
         "2bc9035c25c4f07a927ce66096dbd748a75f98608bbbd71ac28069a004544800",
         "8c9e9e60888f781bd54ee70856cb907ddfb6b4f110027913685f10f20c67f496",
-        "c0858efa75acf4496a8015595d854be63beadc6ca1a4a03fb8bd239c7c6671de",
-        "f2496e30cf30f7663eb9f8bea34ed7a92ed5ff3b4d201c73116c0ccc92dead12"
+        "c0858efa75acf4496a8015595d854be63beadc6ca1a4a03fb8bd239c7c6671de"
       ]
     }
   ],
@@ -369,68 +366,6 @@
       }
     },
     {
-      "match_id": "c44705f58eb9ff3baafc1ffd4314e3e89cbae7697e03b2b6efe01cd012f1584c",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "competitor_a": "Aziz Ouakaa",
-      "competitor_b": "Roberto Carballes Baena",
-      "identity_key": [
-        "aziz ouakaa",
-        "roberto carballes baena"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Aziz Ouakaa",
-          "Roberto Carballes Baena"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "788d247eab693030b2375fa727b8553df970b0104e92b31b345d90d82d86a776",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "competitor_a": "Felix Balshaw",
-      "competitor_b": "Tiago Pereira",
-      "identity_key": [
-        "felix balshaw",
-        "tiago pereira"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Felix Balshaw",
-          "Tiago Pereira"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
       "match_id": "5e32f3691db85d3f5102b225f14be40549ab272597a58e1a7fa97a426c95cb74",
       "tournament_name": "Monastir Challenger 2026",
       "tournament_group": "Monastir Challenger 2026",
@@ -572,37 +507,6 @@
         "competitor_names": [
           "Santiago Rodriguez Tave",
           "Gonzalo Villanueva"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f2496e30cf30f7663eb9f8bea34ed7a92ed5ff3b4d201c73116c0ccc92dead12",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "competitor_a": "Ivan Ivanov",
-      "competitor_b": "Petr Brunclik",
-      "identity_key": [
-        "ivan ivanov",
-        "petr brunclik"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Ivan Ivanov",
-          "Petr Brunclik"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true

@@ -15,8 +15,6 @@ Luis Carlos Alvarez Val | Franco Agamenone
 Valerio Aboian | Mateus Alves
 
 === Monastir Challenger 2026 ===
-Aziz Ouakaa | Roberto Carballes Baena
-Felix Balshaw | Tiago Pereira
 Karim Bennani | Gilles Arnaud Bailly
 Sergi Perez Contri | Pavel Lagutin
 
@@ -26,7 +24,6 @@ Oriol Roca Batalla | Alvaro Guillen Meza
 Santiago Rodriguez Tave | Gonzalo Villanueva
 
 === Trnava Challenger 2026 ===
-Ivan Ivanov | Petr Brunclik
 Lui Maxted | Lukas Pokorny
 Max Wiskandt | Aidan Mchugh
 Milos Karol | Oskari Paldanius
