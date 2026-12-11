@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-11T11:46:20.683591+00:00",
+  "updated_at_utc": "2026-12-11T13:02:14.625001+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -4174,6 +4174,19 @@
       ],
       "first_quarantined_utc": "2026-12-09T16:08:04.965588+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-09T16:08:04.965588+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Milos Karol",
+      "player2": "Oskari Paldanius",
+      "identity_key": [
+        "milos karol",
+        "oskari paldanius"
+      ],
+      "first_quarantined_utc": "2026-12-11T13:02:14.625001+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-11T13:02:14.625001+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {
