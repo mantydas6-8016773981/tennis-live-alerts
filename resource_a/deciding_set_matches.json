@@ -2,9 +2,15 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "d14955157d5e3ba8ab8daeb9bc5290108ca2f30ae783c7875c065baf8192f515",
-  "match_count": 10,
+  "master_sha256": "c0eb6b84b50aa75e73c7729ab68696c8b48421cac9a72cd9045d70dbea28503f",
+  "match_count": 11,
   "tournament_groups": [
+    {
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "match_ids": [
+        "c6f078a3b8b3a339ebf49f48eb634e2aef8ee58f9358bbcef2a155d27480071e"
+      ]
+    },
     {
       "tournament_name": "Copenhagen Challenger 2026",
       "match_ids": [
@@ -42,6 +48,51 @@
     }
   ],
   "matches": [
+    {
+      "match_id": "c6f078a3b8b3a339ebf49f48eb634e2aef8ee58f9358bbcef2a155d27480071e",
+      "tournament_name": "ATP Next Gen Finals 2026",
+      "tournament_group": "ATP Next Gen Finals 2026",
+      "tournament_key": "atp next gen finals 2026",
+      "player1": "Martin Landaluce",
+      "player2": "Rei Sakamoto",
+      "identity_key": [
+        "martin landaluce",
+        "rei sakamoto"
+      ],
+      "provider": "skyfair247",
+      "lookup": {
+        "tournament_name": "ATP Next Gen Finals 2026",
+        "require_tournament_match_when_provided": true,
+        "player_names": [
+          "Martin Landaluce",
+          "Rei Sakamoto"
+        ],
+        "require_unique_match": true
+      },
+      "alert_rule": {
+        "event": "bo3_final_winner",
+        "terminal_set_scores": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "one_set_each_is_not_final": true,
+        "send_once_per_event": true
+      }
+    },
     {
       "match_id": "24a94de07ce92254011608d3c9a7521c92168014447fca8109dbdfaaf42400b6",
       "tournament_name": "Copenhagen Challenger 2026",
