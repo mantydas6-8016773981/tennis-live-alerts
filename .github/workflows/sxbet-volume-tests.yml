@@ -6,7 +6,7 @@ on:
       - "test_sxbet_public_volume.py"
       - ".github/workflows/sxbet-volume-tests.yml"
   push:
-    branches: [sxbet-volume-candidate]
+    branches: [main, sxbet-volume-candidate]
     paths:
       - "sxbet_public_volume.py"
       - "test_sxbet_public_volume.py"
@@ -53,9 +53,11 @@ jobs:
               "outcomeOneName": "Mateus De Carvalho Cardoso Alves",
               "outcomeTwoName": "Luis Carlos Alvarez Valdes",
           }
-          monitor = SXBetTennisVolumeMonitor(
-              market_request_fn=lambda _params: {"status": "success", "data": {"markets": [market]}}
-          )
+          def market_request(params):
+              if params.get("_endpoint") == "/sports":
+                  return {"status": "success", "data": [{"label": "Tennis", "sportId": 6}]}
+              return {"status": "success", "data": {"markets": [market]}}
+          monitor = SXBetTennisVolumeMonitor(market_request_fn=market_request)
           snapshot = monitor.snapshot_for_match(
               "Mateus De Carvalho Cardoso Alves", "Luis Carlos Alvarez Valdes", "La Paz Challenger ATP"
           )
