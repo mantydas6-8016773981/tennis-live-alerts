@@ -63,3 +63,69 @@ def test_rejects_incomplete_pagination():
 
     with pytest.raises(SXBetError, match="exceeded max_pages"):
         fetch_market_volume(HASH, "Player A", "Player B", max_pages=1, request_fn=fake)
+
+
+def test_live_monitor_uses_exact_moneyline_outcomes_and_maps_requested_player_order():
+    from sxbet_public_volume import SXBetTennisVolumeMonitor
+
+    market = {
+        "marketHash": HASH,
+        "type": 52,
+        "status": "ACTIVE",
+        "liveEnabled": True,
+        "hasVolume": True,
+        "teamOneName": "Player B",
+        "teamTwoName": "Player A",
+        "outcomeOneName": "Player B",
+        "outcomeTwoName": "Player A",
+    }
+
+    def market_request(_params):
+        return {"status": "success", "data": {"markets": [market]}}
+
+    def trade_request(_params):
+        return {
+            "status": "success",
+            "data": {
+                "trades": [
+                    {"tradeId": "x1", "marketHash": HASH, "isBettingOutcomeOne": True,
+                     "isParlay": False, "totalStake": "2000000"},
+                    {"tradeId": "x2", "marketHash": HASH, "isBettingOutcomeOne": False,
+                     "isParlay": False, "totalStake": "3000000"},
+                ]
+            },
+        }
+
+    monitor = SXBetTennisVolumeMonitor(
+        market_request_fn=market_request,
+        trade_request_fn=trade_request,
+    )
+    result = monitor.snapshot_for_match("Player A", "Player B", "Test Tournament")
+    assert result is not None
+    assert result["player_a_volume"] == 3.0
+    assert result["player_b_volume"] == 2.0
+    assert result["total_match_volume"] == 5.0
+    assert result["currency"] == "USDC"
+    assert result["trade_count"] == 2
+
+
+def test_live_monitor_rejects_spread_outcome_labels():
+    from sxbet_public_volume import SXBetTennisVolumeMonitor
+
+    market = {
+        "marketHash": HASH,
+        "type": 201,
+        "status": "ACTIVE",
+        "liveEnabled": True,
+        "hasVolume": True,
+        "teamOneName": "Player A",
+        "teamTwoName": "Player B",
+        "outcomeOneName": "Player A +3.5",
+        "outcomeTwoName": "Player B -3.5",
+    }
+    monitor = SXBetTennisVolumeMonitor(
+        market_request_fn=lambda _params: {"status": "success", "data": {"markets": [market]}},
+        trade_request_fn=lambda _params: {"status": "success", "data": {"trades": []}},
+    )
+    assert monitor.snapshot_for_match("Player A", "Player B") is None
+    assert "No exact live SX Bet match-winner" in monitor.last_error
