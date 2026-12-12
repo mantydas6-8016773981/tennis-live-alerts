@@ -80,7 +80,9 @@ def test_live_monitor_uses_exact_moneyline_outcomes_and_maps_requested_player_or
         "outcomeTwoName": "Player A",
     }
 
-    def market_request(_params):
+    def market_request(params):
+        if params.get("_endpoint") == "/sports":
+            return {"status": "success", "data": [{"label": "Tennis", "sportId": 6}]}
         return {"status": "success", "data": {"markets": [market]}}
 
     def trade_request(_params):
@@ -124,7 +126,11 @@ def test_live_monitor_rejects_spread_outcome_labels():
         "outcomeTwoName": "Player B -3.5",
     }
     monitor = SXBetTennisVolumeMonitor(
-        market_request_fn=lambda _params: {"status": "success", "data": {"markets": [market]}},
+        market_request_fn=lambda params: (
+            {"status": "success", "data": [{"label": "Tennis", "sportId": 6}]}
+            if params.get("_endpoint") == "/sports"
+            else {"status": "success", "data": {"markets": [market]}}
+        ),
         trade_request_fn=lambda _params: {"status": "success", "data": {"trades": []}},
     )
     assert monitor.snapshot_for_match("Player A", "Player B") is None
