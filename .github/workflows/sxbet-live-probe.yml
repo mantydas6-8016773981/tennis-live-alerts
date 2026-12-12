@@ -90,5 +90,4 @@ jobs:
                   print("TRADE_VERIFICATION",label,"rows",len(seen),"outcome_one_usdc",sums[True]/1_000_000,"outcome_two_usdc",sums[False]/1_000_000,"total_usdc",(sums[True]+sums[False])/1_000_000)
                   if seen:
                       print("VERIFIED_LIVE_MONEYLINE",label,m["marketHash"])
-                      break
           PY
