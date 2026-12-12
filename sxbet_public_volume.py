@@ -282,7 +282,7 @@ def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "")
     amount_b = float(snapshot["player_b_volume"])
     total = float(snapshot["total_match_volume"])
     return (
-        f"{snapshot.get('player_a') or 'Player A'}\\n{symbol}{amount_a:,.2f}\\n"
-        f"{snapshot.get('player_b') or 'Player B'}\\n{symbol}{amount_b:,.2f}\\n"
+        f"{snapshot.get('player_a') or 'Player A'}\n{symbol}{amount_a:,.2f}\n"
+        f"{snapshot.get('player_b') or 'Player B'}\n{symbol}{amount_b:,.2f}\n"
         f"TOTAL MATCH VOLUME: {symbol}{total:,.2f}"
     )
