@@ -1,0 +1,24 @@
+name: SX Bet public volume adapter tests
+on:
+  pull_request:
+    paths:
+      - "sxbet_public_volume.py"
+      - "test_sxbet_public_volume.py"
+      - ".github/workflows/sxbet-volume-tests.yml"
+  push:
+    branches: [sxbet-volume-candidate]
+    paths:
+      - "sxbet_public_volume.py"
+      - "test_sxbet_public_volume.py"
+      - ".github/workflows/sxbet-volume-tests.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m py_compile sxbet_public_volume.py
+      - run: python -m pytest -q test_sxbet_public_volume.py
