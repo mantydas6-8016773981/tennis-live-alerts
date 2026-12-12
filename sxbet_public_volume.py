@@ -1,7 +1,7 @@
 """Read-only SX Bet public trade-tape adapter.
 
 This reports native USDC stake by binary outcome. It is deliberately separate
-from Betfair BACK/LAY matched volume and is not wired into production alerts.
+from Betfair BACK/LAY matched volume and is used by the tennis alert worker.
 """
 from __future__ import annotations
 
@@ -270,3 +270,19 @@ def _request_markets(params: dict[str, str], timeout: float = 15.0) -> dict[str,
     if not isinstance(payload, dict):
         raise SXBetError("SX Bet returned a malformed live-market response.")
     return payload
+
+
+def format_volume_snapshot(snapshot: dict[str, Any] | None, *, reason: str = "") -> str:
+    """Format exact SX Bet outcome stakes; do not imply Betfair BACK/LAY semantics."""
+    if snapshot is None:
+        return f"PLAYER VOLUMES: UNAVAILABLE ({reason or 'no exact live SX Bet match-winner market with trade records'})"
+    currency = str(snapshot.get("currency") or "USDC").upper()
+    symbol = "£" if currency == "GBP" else f"{currency} "
+    amount_a = float(snapshot["player_a_volume"])
+    amount_b = float(snapshot["player_b_volume"])
+    total = float(snapshot["total_match_volume"])
+    return (
+        f"{snapshot.get('player_a') or 'Player A'}\\n{symbol}{amount_a:,.2f}\\n"
+        f"{snapshot.get('player_b') or 'Player B'}\\n{symbol}{amount_b:,.2f}\\n"
+        f"TOTAL MATCH VOLUME: {symbol}{total:,.2f}"
+    )
