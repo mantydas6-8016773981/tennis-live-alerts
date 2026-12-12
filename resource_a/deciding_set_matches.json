@@ -2,19 +2,13 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "ae4307897cbccc7dfdd0355eff2a331cfb110ebac50ce7bd20dc9aaca20d5774",
-  "match_count": 5,
+  "master_sha256": "b7a17ea09a646e1656dfd095d25ae792c732975e7fd48f8f8f4fd0f2e953e48b",
+  "match_count": 4,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
       "match_ids": [
         "c6f078a3b8b3a339ebf49f48eb634e2aef8ee58f9358bbcef2a155d27480071e"
-      ]
-    },
-    {
-      "tournament_name": "Copenhagen Challenger 2026",
-      "match_ids": [
-        "24a94de07ce92254011608d3c9a7521c92168014447fca8109dbdfaaf42400b6"
       ]
     },
     {
@@ -50,51 +44,6 @@
         "player_names": [
           "Martin Landaluce",
           "Rei Sakamoto"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "24a94de07ce92254011608d3c9a7521c92168014447fca8109dbdfaaf42400b6",
-      "tournament_name": "Copenhagen Challenger 2026",
-      "tournament_group": "Copenhagen Challenger 2026",
-      "tournament_key": "copenhagen challenger 2026",
-      "player1": "Arthur Cazaux",
-      "player2": "Buvaysar Gadamauri",
-      "identity_key": [
-        "arthur cazaux",
-        "buvaysar gadamauri"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Copenhagen Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Arthur Cazaux",
-          "Buvaysar Gadamauri"
         ],
         "require_unique_match": true
       },
