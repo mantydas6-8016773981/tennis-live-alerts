@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe public sports, active markets and trade endpoints
+      - name: Probe SX public markets and trade tape for tennis and cricket
         run: |
           python - <<'PY'
           import json, urllib.request, urllib.parse
@@ -20,29 +20,26 @@ jobs:
           def get(path, params=None):
               url = base + path + (("?" + urllib.parse.urlencode(params)) if params else "")
               req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"sx-public-read-probe/1.0"})
-              try:
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      raw = r.read().decode()
-                      print(path, "HTTP", r.status)
-                      return json.loads(raw)
-              except Exception as e:
-                  print(path, "ERROR", type(e).__name__, str(e)[:250])
-                  return None
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  data = json.loads(r.read().decode())
+                  print(path, "HTTP", r.status, "params", params or {})
+                  return data
           sports = get("/sports")
-          if isinstance(sports, dict):
-              print("SPORTS_TOP_KEYS", sorted(sports.keys()))
-              print("SPORTS_DATA", json.dumps(sports.get("data"), ensure_ascii=False)[:2500])
-          markets = get("/markets/active", {"pageSize":100})
-          market_rows = []
-          if isinstance(markets, dict):
-              data = markets.get("data") or {}
-              market_rows = data.get("markets") or []
-              print("ACTIVE_MARKETS_COUNT", len(market_rows), "NEXT_KEY", bool(data.get("nextKey") or markets.get("nextKey")))
-              for m in market_rows[:5]:
-                  print("MARKET_SAMPLE", json.dumps({k:m.get(k) for k in ("marketHash","eventId","sportId","type","status","outcomeOneName","outcomeTwoName","gameLabel","leagueLabel")}, ensure_ascii=False))
-          if market_rows:
-              h = market_rows[0].get("marketHash")
-              if h:
-                  get("/trades-v3/public", {"marketHash":h,"perPage":5})
-                  get("/trades/consolidated", {"marketHash":h,"settled":"false","page":1,"perPage":5,"sortBy":"betTime","sortAsc":"false"})
+          print("SPORT_IDS", json.dumps(sports.get("data"), ensure_ascii=False))
+          for sport_id, label in ((6,"Tennis"),(15,"Cricket")):
+              payload = get("/markets/active", {"sportIds":sport_id,"liveOnly":"true","pageSize":100})
+              data = payload.get("data") or {}
+              rows = data.get("markets") or []
+              print("LIVE_MARKET_COUNT", label, len(rows), "NEXT_KEY", bool(data.get("nextKey") or payload.get("nextKey")))
+              for m in rows[:15]:
+                  print("MARKET", label, json.dumps({k:m.get(k) for k in ("marketHash","sportId","type","status","outcomeOneName","outcomeTwoName","leagueId","leagueLabel","gameTime","liveEnabled","hasVolume")}, ensure_ascii=False))
+              if rows:
+                  h = rows[0].get("marketHash")
+                  if h:
+                      trades = get("/trades-v3/public", {"marketHash":h,"perPage":5})
+                      td = trades.get("data") or {}
+                      tr = td.get("trades") or []
+                      print("TRADE_RESPONSE_KEYS", label, sorted(trades.keys()), sorted(td.keys()))
+                      for item in tr[:3]:
+                          print("TRADE_SAMPLE", label, json.dumps({k:item.get(k) for k in ("tradeId","marketHash","isBettingOutcomeOne","totalStake","outcomeLabel","teamOneName","teamTwoName","isParlay")}, ensure_ascii=False))
           PY
