@@ -295,7 +295,11 @@ class SXBetTennisVolumeMonitor:
 
 
 def _request_markets(params: dict[str, str], timeout: float = 15.0) -> dict[str, Any]:
-    url = "https://api.sx.bet/markets/active?" + urllib.parse.urlencode(params)
+    params = dict(params)
+    endpoint = params.pop("_endpoint", "/markets/active")
+    if endpoint not in {"/sports", "/markets/active"}:
+        raise SXBetError("Unsupported SX Bet discovery endpoint.")
+    url = "https://api.sx.bet" + endpoint + ("?" + urllib.parse.urlencode(params) if params else "")
     request = urllib.request.Request(
         url, headers={"Accept": "application/json", "User-Agent": "market-volume-monitor/1.0"}
     )
