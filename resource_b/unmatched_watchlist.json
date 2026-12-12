@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "skyfair247",
-  "updated_at_utc": "2026-12-12T11:59:51.202842+00:00",
+  "updated_at_utc": "2026-12-12T13:02:51.078692+00:00",
   "unmatched_matches": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -4109,6 +4109,19 @@
       ],
       "first_quarantined_utc": "2026-12-04T13:27:43.839674+00:00",
       "last_seen_in_retained_watchlist_utc": "2026-12-04T13:27:43.839674+00:00",
+      "status": "feed_absent_not_confirmed_finished"
+    },
+    {
+      "tournament_name": "Trnava Challenger 2026",
+      "tournament_key": "trnava challenger",
+      "player1": "Ivan Ivanov",
+      "player2": "Milos Karol",
+      "identity_key": [
+        "ivan ivanov",
+        "milos karol"
+      ],
+      "first_quarantined_utc": "2026-12-12T13:02:51.078692+00:00",
+      "last_seen_in_retained_watchlist_utc": "2026-12-12T13:02:51.078692+00:00",
       "status": "feed_absent_not_confirmed_finished"
     },
     {

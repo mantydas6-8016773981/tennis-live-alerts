@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "db95bb85efcd6dad6de395ac9073fb61aa37b6b8b219e95f3b48757497abbe95",
-  "match_count": 10,
+  "master_sha256": "3db5a7942a466a7fcbe2f4e9a17ddfb6a43d158783c81a065f698f8ce634dccf",
+  "match_count": 9,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -41,7 +41,6 @@
     {
       "tournament_name": "Trnava Challenger 2026",
       "match_ids": [
-        "7f300ea701ebff3be602b0e0b41617f7b11c10ea38383a42c637f3cfc29dda70",
         "a499cae89edf6d6fabff3a492903f80fccdae3634f83e5c1894cc2037135e762"
       ]
     }
@@ -380,51 +379,6 @@
         "player_names": [
           "Oriol Roca Batalla",
           "Leonardo Storck Franca"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "7f300ea701ebff3be602b0e0b41617f7b11c10ea38383a42c637f3cfc29dda70",
-      "tournament_name": "Trnava Challenger 2026",
-      "tournament_group": "Trnava Challenger 2026",
-      "tournament_key": "trnava challenger",
-      "player1": "Ivan Ivanov",
-      "player2": "Milos Karol",
-      "identity_key": [
-        "ivan ivanov",
-        "milos karol"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Trnava Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Ivan Ivanov",
-          "Milos Karol"
         ],
         "require_unique_match": true
       },
