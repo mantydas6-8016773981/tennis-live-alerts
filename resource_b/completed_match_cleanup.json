@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "completed_match_cleanup",
   "provider": "skyfair247",
-  "master_sha256": "b7a17ea09a646e1656dfd095d25ae792c732975e7fd48f8f8f4fd0f2e953e48b",
-  "match_count": 4,
+  "master_sha256": "fbc24bcad6fd38a9c55b645f2e3e6d5d6cf93f642afdd4ead1f963d889e40205",
+  "match_count": 3,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -16,12 +16,6 @@
       "match_ids": [
         "3a89dc4747645ccf786b0a80b525d5df63adf4128be04bf3d1e50e36ce7d4f98",
         "479112a20f744e5ecfcbfb6d7fc5501822f0bcff308722fb791931fbff9bda82"
-      ]
-    },
-    {
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "match_ids": [
-        "f3cbca9a031939305d8274ed646cc6ff527d3d6ba2ee991b97e59dd88d957655"
       ]
     }
   ],
@@ -106,37 +100,6 @@
         "competitor_names": [
           "Mateus Alves",
           "Luis Carlos Alvarez Val"
-        ],
-        "require_unique_match": true,
-        "verify_full_names_on_results_board": true
-      },
-      "removal_rule": {
-        "explicit_winner_record_required": true,
-        "winner_must_match_player_pair": true,
-        "source": "resource_a_final_results",
-        "source_publishes_tournament_name": true,
-        "source_publishes_final_score": true,
-        "ambiguous_or_missing_matches_must_be_kept": true
-      }
-    },
-    {
-      "match_id": "f3cbca9a031939305d8274ed646cc6ff527d3d6ba2ee991b97e59dd88d957655",
-      "tournament_name": "Rio de Janeiro Challenger 2026",
-      "tournament_group": "Rio de Janeiro Challenger 2026",
-      "tournament_key": "rio de janeiro challenger 2026",
-      "competitor_a": "Oriol Roca Batalla",
-      "competitor_b": "Leonardo Storck Franca",
-      "identity_key": [
-        "leonardo storck franca",
-        "oriol roca batalla"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Rio de Janeiro Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "competitor_names": [
-          "Oriol Roca Batalla",
-          "Leonardo Storck Franca"
         ],
         "require_unique_match": true,
         "verify_full_names_on_results_board": true
