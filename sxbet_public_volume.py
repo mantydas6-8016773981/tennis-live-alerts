@@ -160,11 +160,30 @@ class SXBetTennisVolumeMonitor:
             self._last_error = "Both distinct player names are required."
             return None
 
-        cursor = ""
-        candidates: list[dict[str, Any]] = []
         try:
+            sports_payload = self.market_request_fn({"_endpoint": "/sports"})
+            if not isinstance(sports_payload, dict) or sports_payload.get("status") != "success":
+                raise SXBetError("SX Bet returned an unsuccessful sports-catalog response.")
+            sports = sports_payload.get("data")
+            if not isinstance(sports, list):
+                raise SXBetError("SX Bet sports catalog is missing data array.")
+            tennis_ids = []
+            for sport in sports:
+                if not isinstance(sport, dict):
+                    continue
+                label = " ".join(str(sport.get("label") or sport.get("name") or "").casefold().split())
+                if label == "tennis" and sport.get("sportId") is not None:
+                    tennis_ids.append(str(sport["sportId"]))
+            if len(tennis_ids) != 1:
+                raise SXBetError(f"Could not resolve one exact Tennis sport ID from SX catalog; matches={tennis_ids!r}")
+            tennis_id = tennis_ids[0]
+
+            cursor = ""
+            candidates: list[dict[str, Any]] = []
+            pages = rows_seen = 0
+            samples: list[dict[str, Any]] = []
             for _ in range(self.max_market_pages):
-                params: dict[str, str] = {"sportIds": "6", "liveOnly": "true", "pageSize": "100"}
+                params: dict[str, str] = {"sportIds": tennis_id, "liveOnly": "true", "pageSize": "100"}
                 if cursor:
                     params["paginationKey"] = cursor
                 payload = self.market_request_fn(params)
@@ -173,12 +192,23 @@ class SXBetTennisVolumeMonitor:
                 data = payload.get("data")
                 if not isinstance(data, dict) or not isinstance(data.get("markets"), list):
                     raise SXBetError("SX Bet live-market response is missing data.markets.")
+                pages += 1
                 for market in data["markets"]:
                     if not isinstance(market, dict):
                         continue
+                    rows_seen += 1
+                    if len(samples) < 8:
+                        samples.append({
+                            "status": market.get("status"),
+                            "type": market.get("type"),
+                            "teamOneName": market.get("teamOneName"),
+                            "teamTwoName": market.get("teamTwoName"),
+                            "outcomeOneName": market.get("outcomeOneName"),
+                            "outcomeTwoName": market.get("outcomeTwoName"),
+                            "liveEnabled": market.get("liveEnabled"),
+                            "hasVolume": market.get("hasVolume"),
+                        })
                     if market.get("status") not in {"ACTIVE", "LIVE"}:
-                        continue
-                    if market.get("liveEnabled") is not True or market.get("hasVolume") is not True:
                         continue
                     team_one = " ".join(str(market.get("teamOneName") or "").casefold().split())
                     team_two = " ".join(str(market.get("teamTwoName") or "").casefold().split())
@@ -186,13 +216,16 @@ class SXBetTennisVolumeMonitor:
                     outcome_two = " ".join(str(market.get("outcomeTwoName") or "").casefold().split())
                     if not team_one or not team_two or {team_one, team_two} != wanted:
                         continue
-                    # A match-winner market has the two unmodified participants as its outcomes.
+                    # Require exact two-way participant outcomes; do not require
+                    # undocumented liveEnabled/hasVolume flags to be present.
                     if {outcome_one, outcome_two} != {team_one, team_two}:
                         continue
                     market_type = market.get("type")
                     if isinstance(market_type, str) and market_type.strip().upper() not in {
-                        "MONEY_LINE", "MONEYLINE", "MONEY LINE", "ML"
+                        "MONEY_LINE", "MONEYLINE", "MONEY LINE", "ML", "52"
                     }:
+                        continue
+                    if isinstance(market_type, (int, float)) and int(market_type) == 201:
                         continue
                     if not market.get("marketHash"):
                         continue
@@ -202,6 +235,10 @@ class SXBetTennisVolumeMonitor:
                     break
             else:
                 raise SXBetError("SX Bet live-market pagination exceeded its safety limit.")
+            print("SX_BET_TENNIS_DISCOVERY", json.dumps({
+                "sport_id": tennis_id, "pages": pages, "rows": rows_seen,
+                "samples": samples, "exact_candidates": len(candidates)
+            }, ensure_ascii=False))
 
             if len(candidates) != 1:
                 self._last_error = (
