@@ -1,4 +1,4 @@
-name: SX Bet live read-only volume discovery
+name: SX Bet live moneyline discovery
 on:
   push:
     branches: [sxbet-volume-candidate]
@@ -12,57 +12,76 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Scan tennis and cricket markets for real public trades
+      - name: Find live two-way match-winner markets and verify public trades
         run: |
           python - <<'PY'
-          import json, urllib.request, urllib.parse, urllib.error, time
+          import json, urllib.request, urllib.parse, time
           BASE = "https://api.sx.bet"
           def get(path, params=None):
               url = BASE + path + (("?" + urllib.parse.urlencode(params)) if params else "")
-              req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"sx-public-volume-discovery/1.0"})
+              req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"sx-live-moneyline-check/1.0"})
               try:
-                  with urllib.request.urlopen(req, timeout=25) as response:
-                      body = response.read().decode("utf-8")
-                      payload = json.loads(body)
-                      print("HTTP_OK", path, response.status, params or {})
-                      return payload
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      obj = json.loads(r.read().decode("utf-8"))
+                      print("HTTP", r.status, path, params or {})
+                      return obj
               except Exception as exc:
-                  print("HTTP_ERROR", path, type(exc).__name__, str(exc)[:300], params or {})
+                  print("REQUEST_ERROR", path, type(exc).__name__, str(exc)[:250])
                   return None
           sports = get("/sports")
-          print("SPORTS", json.dumps((sports or {}).get("data"), ensure_ascii=False))
-          for sport_id, label in ((6, "TENNIS"), (15, "CRICKET")):
+          print("SPORTS_OK", bool(sports and sports.get("status") == "success"))
+          for sport_id, label in ((6,"TENNIS"),(15,"CRICKET")):
               cursor = None
               scanned = 0
+              has_volume = 0
               candidates = []
-              for page in range(15):
-                  params = {"sportIds": sport_id, "pageSize": 100}
+              type_counts = {}
+              for page in range(20):
+                  params = {"sportIds":sport_id,"liveOnly":"true","pageSize":100}
                   if cursor:
                       params["paginationKey"] = cursor
-                  payload = get("/markets/active", params)
-                  if not isinstance(payload, dict):
+                  payload = get("/markets/active",params)
+                  if not payload or payload.get("status") != "success":
                       break
                   data = payload.get("data") or {}
                   rows = data.get("markets") or []
                   scanned += len(rows)
-                  for market in rows:
-                      if market.get("hasVolume") is True and market.get("marketHash"):
-                          candidates.append(market)
+                  for m in rows:
+                      typ = str(m.get("type"))
+                      type_counts[typ] = type_counts.get(typ,0)+1
+                      if m.get("hasVolume") is True:
+                          has_volume += 1
+                      one = str(m.get("outcomeOneName") or "").strip().casefold()
+                      two = str(m.get("outcomeTwoName") or "").strip().casefold()
+                      p1 = str(m.get("teamOneName") or "").strip().casefold()
+                      p2 = str(m.get("teamTwoName") or "").strip().casefold()
+                      exact_pair = bool(one and two and p1 and p2 and ((one == p1 and two == p2) or (one == p2 and two == p1)))
+                      if exact_pair and m.get("marketHash") and m.get("hasVolume") is True:
+                          candidates.append(m)
                   cursor = data.get("nextKey") or payload.get("nextKey")
                   if not cursor:
                       break
-                  time.sleep(0.15)
-              print("SCAN_SUMMARY", label, "markets_scanned", scanned, "hasVolume_candidates", len(candidates))
-              for market in candidates[:25]:
-                  meta = {k: market.get(k) for k in ("marketHash","eventId","sportId","type","status","outcomeOneName","outcomeTwoName","gameLabel","leagueLabel","gameTime","liveEnabled","hasVolume")}
-                  print("VOLUME_MARKET", label, json.dumps(meta, ensure_ascii=False))
-                  trades = get("/trades-v3/public", {"marketHash": market["marketHash"], "perPage": 20})
-                  rows = ((trades or {}).get("data") or {}).get("trades") or []
-                  print("TRADE_COUNT_SAMPLE", label, len(rows))
-                  for trade in rows[:5]:
-                      print("TRADE", json.dumps({k: trade.get(k) for k in ("tradeId","marketHash","isBettingOutcomeOne","totalStake","outcomeLabel","teamOneName","teamTwoName","isParlay")}, ensure_ascii=False))
-                  if rows:
-                      print("FIRST_MARKET_WITH_TRADES", label, json.dumps(meta, ensure_ascii=False))
+                  time.sleep(0.1)
+              print("LIVE_SCAN",label,"markets",scanned,"hasVolume",has_volume,"types",json.dumps(type_counts))
+              print("LIVE_MONEYLINE_CANDIDATES",label,len(candidates))
+              for m in candidates[:10]:
+                  meta = {k:m.get(k) for k in ("marketHash","type","status","outcomeOneName","outcomeTwoName","teamOneName","teamTwoName","leagueLabel","gameTime","liveEnabled","hasVolume")}
+                  print("CANDIDATE",label,json.dumps(meta,ensure_ascii=False))
+                  trade_payload = get("/trades-v3/public",{"marketHash":m["marketHash"],"perPage":100})
+                  trades = ((trade_payload or {}).get("data") or {}).get("trades") or []
+                  seen = set()
+                  sums = {True:0,False:0}
+                  for t in trades:
+                      tid = t.get("tradeId")
+                      if not tid or tid in seen or str(t.get("marketHash","")).lower()!=m["marketHash"].lower() or t.get("isParlay") is True:
+                          continue
+                      seen.add(tid)
+                      try:
+                          sums[bool(t["isBettingOutcomeOne"])] += int(t["totalStake"])
+                      except (KeyError,TypeError,ValueError):
+                          continue
+                  print("TRADE_VERIFICATION",label,"rows",len(seen),"outcome_one_usdc",sums[True]/1_000_000,"outcome_two_usdc",sums[False]/1_000_000,"total_usdc",(sums[True]+sums[False])/1_000_000)
+                  if seen:
+                      print("VERIFIED_LIVE_MONEYLINE",label,m["marketHash"])
                       break
-                  time.sleep(0.15)
           PY
