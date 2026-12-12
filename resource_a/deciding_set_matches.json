@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "c0eb6b84b50aa75e73c7729ab68696c8b48421cac9a72cd9045d70dbea28503f",
-  "match_count": 11,
+  "master_sha256": "db95bb85efcd6dad6de395ac9073fb61aa37b6b8b219e95f3b48757497abbe95",
+  "match_count": 10,
   "tournament_groups": [
     {
       "tournament_name": "ATP Next Gen Finals 2026",
@@ -28,8 +28,7 @@
     {
       "tournament_name": "Monastir Challenger 2026",
       "match_ids": [
-        "580d96424d9cf1ae6e96a030748fbd89c19bb272467e3826bee472842da99837",
-        "d19a7946d2ee4e2d373e499e08f109bee0f3aa72d0b7a238defc3c2048f808a0"
+        "580d96424d9cf1ae6e96a030748fbd89c19bb272467e3826bee472842da99837"
       ]
     },
     {
@@ -291,51 +290,6 @@
         "player_names": [
           "Felix Balshaw",
           "Pavel Lagutin"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "d19a7946d2ee4e2d373e499e08f109bee0f3aa72d0b7a238defc3c2048f808a0",
-      "tournament_name": "Monastir Challenger 2026",
-      "tournament_group": "Monastir Challenger 2026",
-      "tournament_key": "monastir challenger 2026",
-      "player1": "Karim Bennani",
-      "player2": "Roberto Carballes Baena",
-      "identity_key": [
-        "karim bennani",
-        "roberto carballes baena"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Monastir Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Karim Bennani",
-          "Roberto Carballes Baena"
         ],
         "require_unique_match": true
       },
