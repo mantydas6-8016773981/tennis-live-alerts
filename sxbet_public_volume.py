@@ -1,0 +1,272 @@
+"""Read-only SX Bet public trade-tape adapter.
+
+This reports native USDC stake by binary outcome. It is deliberately separate
+from Betfair BACK/LAY matched volume and is not wired into production alerts.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any
+
+BASE_URL = "https://api.sx.bet/trades-v3/public"
+USDC_SCALE = Decimal("1000000")
+
+
+class SXBetError(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class SXBetVolume:
+    market_hash: str
+    outcome_one_name: str
+    outcome_two_name: str
+    outcome_one_usdc: Decimal
+    outcome_two_usdc: Decimal
+    total_usdc: Decimal
+    trade_count: int
+    pages: int
+
+
+def _request(params: dict[str, str], timeout: float = 15.0) -> dict[str, Any]:
+    url = BASE_URL + "?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(
+        url, headers={"Accept": "application/json", "User-Agent": "market-volume-monitor/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise SXBetError(f"SX Bet public trade request failed: {exc}") from exc
+    if not isinstance(payload, dict) or payload.get("status") != "success":
+        raise SXBetError("SX Bet returned an unsuccessful or malformed trade response.")
+    return payload
+
+
+def fetch_market_volume(
+    market_hash: str,
+    outcome_one_name: str,
+    outcome_two_name: str,
+    *,
+    per_page: int = 100,
+    max_pages: int = 100,
+    request_fn=_request,
+) -> SXBetVolume:
+    """Fetch and aggregate every available page for one exact binary market."""
+    market_hash = str(market_hash).strip().lower()
+    if len(market_hash) != 66 or not market_hash.startswith("0x"):
+        raise ValueError("market_hash must be a 32-byte 0x-prefixed hex string")
+    if not outcome_one_name.strip() or not outcome_two_name.strip():
+        raise ValueError("Both outcome names are required")
+    if outcome_one_name.strip().casefold() == outcome_two_name.strip().casefold():
+        raise ValueError("Outcome names must be distinct")
+    if not 1 <= per_page <= 100 or max_pages < 1:
+        raise ValueError("Invalid pagination limits")
+
+    totals = {True: Decimal("0"), False: Decimal("0")}
+    seen: set[str] = set()
+    cursor = ""
+    pages = 0
+    trade_count = 0
+
+    for _ in range(max_pages):
+        params = {"marketHash": market_hash, "perPage": str(per_page)}
+        if cursor:
+            params["nextKey"] = cursor
+        payload = request_fn(params)
+        data = payload.get("data")
+        if not isinstance(data, dict) or not isinstance(data.get("trades"), list):
+            raise SXBetError("SX Bet response is missing data.trades.")
+        pages += 1
+        for trade in data["trades"]:
+            if not isinstance(trade, dict):
+                raise SXBetError("Malformed trade row.")
+            if str(trade.get("marketHash", "")).lower() != market_hash:
+                raise SXBetError("Trade row marketHash mismatch; refusing to aggregate.")
+            if trade.get("isParlay") is True:
+                continue
+            trade_id = str(trade.get("tradeId", "")).strip()
+            if not trade_id:
+                raise SXBetError("Trade row has no tradeId; cannot deduplicate safely.")
+            if trade_id in seen:
+                continue
+            side = trade.get("isBettingOutcomeOne")
+            if not isinstance(side, bool):
+                raise SXBetError("Trade row has no boolean isBettingOutcomeOne.")
+            raw_stake = trade.get("totalStake")
+            try:
+                stake = Decimal(str(raw_stake))
+            except Exception as exc:
+                raise SXBetError("Trade row has invalid totalStake.") from exc
+            if not stake.is_finite() or stake < 0:
+                raise SXBetError("Trade row has invalid totalStake.")
+            seen.add(trade_id)
+            totals[side] += stake / USDC_SCALE
+            trade_count += 1
+
+        next_cursor = data.get("nextKey") or payload.get("nextKey")
+        if not next_cursor:
+            break
+        next_cursor = str(next_cursor)
+        if next_cursor == cursor:
+            raise SXBetError("SX Bet pagination cursor repeated; stopping to avoid double counting.")
+        cursor = next_cursor
+    else:
+        raise SXBetError("SX Bet pagination exceeded max_pages; totals are incomplete.")
+
+    a = totals[True]
+    b = totals[False]
+    return SXBetVolume(
+        market_hash=market_hash,
+        outcome_one_name=outcome_one_name.strip(),
+        outcome_two_name=outcome_two_name.strip(),
+        outcome_one_usdc=a,
+        outcome_two_usdc=b,
+        total_usdc=a + b,
+        trade_count=trade_count,
+        pages=pages,
+    )
+
+
+class SXBetTennisVolumeMonitor:
+    """Resolve an exact live tennis match-winner market and read its public trade tape."""
+
+    def __init__(self, *, market_request_fn=None, trade_request_fn=None, max_market_pages=20):
+        self.market_request_fn = market_request_fn or _request_markets
+        self.trade_request_fn = trade_request_fn or _request
+        self.max_market_pages = max_market_pages
+        self._last_error = ""
+        self._last_meta: dict[str, Any] = {}
+
+    @property
+    def last_error(self) -> str:
+        return self._last_error
+
+    @property
+    def last_meta(self) -> dict[str, Any]:
+        return dict(self._last_meta)
+
+    def snapshot_for_match(self, player_a: str, player_b: str, tournament: str = "") -> dict[str, Any] | None:
+        """Return outcome stake totals only for one exact, live, two-way match-winner market."""
+        wanted = {" ".join(player_a.casefold().split()), " ".join(player_b.casefold().split())}
+        if not player_a.strip() or not player_b.strip() or len(wanted) != 2:
+            self._last_error = "Both distinct player names are required."
+            return None
+
+        cursor = ""
+        candidates: list[dict[str, Any]] = []
+        try:
+            for _ in range(self.max_market_pages):
+                params: dict[str, str] = {"sportIds": "6", "liveOnly": "true", "pageSize": "100"}
+                if cursor:
+                    params["paginationKey"] = cursor
+                payload = self.market_request_fn(params)
+                if not isinstance(payload, dict) or payload.get("status") != "success":
+                    raise SXBetError("SX Bet returned an unsuccessful live-market response.")
+                data = payload.get("data")
+                if not isinstance(data, dict) or not isinstance(data.get("markets"), list):
+                    raise SXBetError("SX Bet live-market response is missing data.markets.")
+                for market in data["markets"]:
+                    if not isinstance(market, dict):
+                        continue
+                    if market.get("status") not in {"ACTIVE", "LIVE"}:
+                        continue
+                    if market.get("liveEnabled") is not True or market.get("hasVolume") is not True:
+                        continue
+                    team_one = " ".join(str(market.get("teamOneName") or "").casefold().split())
+                    team_two = " ".join(str(market.get("teamTwoName") or "").casefold().split())
+                    outcome_one = " ".join(str(market.get("outcomeOneName") or "").casefold().split())
+                    outcome_two = " ".join(str(market.get("outcomeTwoName") or "").casefold().split())
+                    if not team_one or not team_two or {team_one, team_two} != wanted:
+                        continue
+                    # A match-winner market has the two unmodified participants as its outcomes.
+                    if {outcome_one, outcome_two} != {team_one, team_two}:
+                        continue
+                    market_type = market.get("type")
+                    if isinstance(market_type, str) and market_type.strip().upper() not in {
+                        "MONEY_LINE", "MONEYLINE", "MONEY LINE", "ML"
+                    }:
+                        continue
+                    if not market.get("marketHash"):
+                        continue
+                    candidates.append(market)
+                cursor = str(data.get("nextKey") or payload.get("nextKey") or "")
+                if not cursor:
+                    break
+            else:
+                raise SXBetError("SX Bet live-market pagination exceeded its safety limit.")
+
+            if len(candidates) != 1:
+                self._last_error = (
+                    "No exact live SX Bet match-winner market with traded volume was found."
+                    if not candidates else
+                    "Multiple exact live SX Bet match-winner markets matched; refusing ambiguous volume."
+                )
+                print("SX_BET_TENNIS_MARKET_MATCH", len(candidates), self._last_error)
+                return None
+
+            market = candidates[0]
+            volume = fetch_market_volume(
+                str(market["marketHash"]),
+                str(market["outcomeOneName"]),
+                str(market["outcomeTwoName"]),
+                request_fn=self.trade_request_fn,
+            )
+            if volume.trade_count <= 0:
+                self._last_error = "The exact SX Bet market returned no non-parlay trade records."
+                return None
+
+            outcome_one_is_a = (
+                " ".join(str(market["outcomeOneName"]).casefold().split())
+                == " ".join(player_a.casefold().split())
+            )
+            amount_a = volume.outcome_one_usdc if outcome_one_is_a else volume.outcome_two_usdc
+            amount_b = volume.outcome_two_usdc if outcome_one_is_a else volume.outcome_one_usdc
+            result = {
+                "player_a": player_a,
+                "player_b": player_b,
+                "player_a_volume": float(amount_a),
+                "player_b_volume": float(amount_b),
+                "total_match_volume": float(amount_a + amount_b),
+                "currency": "USDC",
+                "market_id": volume.market_hash,
+                "tournament": market.get("leagueLabel") or tournament,
+                "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "provider": "SX Bet public trade tape",
+                "trade_count": volume.trade_count,
+            }
+            self._last_error = ""
+            self._last_meta = {
+                "provider": "SX Bet",
+                "market_hash": volume.market_hash,
+                "market_type": market.get("type"),
+                "trade_count": volume.trade_count,
+            }
+            print("SX_BET_TENNIS_VOLUME_AVAILABLE", json.dumps(result, sort_keys=True))
+            return result
+        except Exception as exc:
+            self._last_error = str(exc)
+            print("SX_BET_TENNIS_VOLUME_LOOKUP_FAILED", type(exc).__name__, str(exc)[:220])
+            return None
+
+
+def _request_markets(params: dict[str, str], timeout: float = 15.0) -> dict[str, Any]:
+    url = "https://api.sx.bet/markets/active?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(
+        url, headers={"Accept": "application/json", "User-Agent": "market-volume-monitor/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise SXBetError(f"SX Bet live-market request failed: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise SXBetError("SX Bet returned a malformed live-market response.")
+    return payload
