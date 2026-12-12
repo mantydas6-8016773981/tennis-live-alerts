@@ -11,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
@@ -237,9 +238,7 @@ class SXBetTennisVolumeMonitor:
                 "currency": "USDC",
                 "market_id": volume.market_hash,
                 "tournament": market.get("leagueLabel") or tournament,
-                "captured_at": __import__("datetime").datetime.now(
-                    __import__("datetime").timezone.utc
-                ).isoformat(timespec="seconds"),
+                "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "provider": "SX Bet public trade tape",
                 "trade_count": volume.trade_count,
             }
