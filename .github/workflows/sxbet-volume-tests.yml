@@ -22,3 +22,21 @@ jobs:
       - run: python -m pip install pytest
       - run: python -m py_compile sxbet_public_volume.py
       - run: python -m pytest -q test_sxbet_public_volume.py
+      - name: Live SX Bet trade-tape smoke test
+        run: |
+          python - <<'PY'
+          from sxbet_public_volume import fetch_market_volume
+          result = fetch_market_volume(
+              "0xa18f35d233e0bb0750e32ec43944883f5e9223de5a07ceb453364afbc301caf5",
+              "Mateus De Carvalho Cardoso Alves",
+              "Luis Carlos Alvarez Valdes",
+              per_page=100,
+          )
+          print("LIVE_MARKET", result.market_hash)
+          print("PLAYER_ONE_USDC", result.outcome_one_usdc)
+          print("PLAYER_TWO_USDC", result.outcome_two_usdc)
+          print("TOTAL_USDC", result.total_usdc)
+          print("TRADE_COUNT", result.trade_count)
+          if result.trade_count <= 0 or result.total_usdc <= 0:
+              raise SystemExit("No live SX Bet trade volume returned.")
+          PY
