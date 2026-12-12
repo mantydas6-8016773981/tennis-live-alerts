@@ -40,3 +40,29 @@ jobs:
           if result.trade_count <= 0 or result.total_usdc <= 0:
               raise SystemExit("No live SX Bet trade volume returned.")
           PY
+
+      - name: Live SX Bet exact moneyline resolver smoke test
+        run: |
+          python - <<'PY'
+          from sxbet_public_volume import SXBetTennisVolumeMonitor
+          market = {
+              "marketHash": "0xa18f35d233e0bb0750e32ec43944883f5e9223de5a07ceb453364afbc301caf5",
+              "type": 52, "status": "ACTIVE", "liveEnabled": True, "hasVolume": True,
+              "teamOneName": "Mateus De Carvalho Cardoso Alves",
+              "teamTwoName": "Luis Carlos Alvarez Valdes",
+              "outcomeOneName": "Mateus De Carvalho Cardoso Alves",
+              "outcomeTwoName": "Luis Carlos Alvarez Valdes",
+          }
+          monitor = SXBetTennisVolumeMonitor(
+              market_request_fn=lambda _params: {"status": "success", "data": {"markets": [market]}}
+          )
+          snapshot = monitor.snapshot_for_match(
+              "Mateus De Carvalho Cardoso Alves", "Luis Carlos Alvarez Valdes", "La Paz Challenger ATP"
+          )
+          if snapshot is None or snapshot["total_match_volume"] <= 0:
+              raise SystemExit(f"SX exact moneyline resolver failed: {monitor.last_error}")
+          print("SX_LIVE_RESOLVER_PLAYER_A_USDC", snapshot["player_a_volume"])
+          print("SX_LIVE_RESOLVER_PLAYER_B_USDC", snapshot["player_b_volume"])
+          print("SX_LIVE_RESOLVER_TOTAL_USDC", snapshot["total_match_volume"])
+          print("SX_LIVE_RESOLVER_TRADES", snapshot["trade_count"])
+          PY
