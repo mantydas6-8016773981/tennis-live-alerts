@@ -41,3 +41,5 @@ jobs:
               raise SystemExit("Telegram rejected the demo notification.")
           print("TELEGRAM_DEMO_ACCEPTED message_id=" + str(result["result"].get("message_id", "unknown")))
           PY
+
+# Manual test trigger refresh: 2026-12-12
