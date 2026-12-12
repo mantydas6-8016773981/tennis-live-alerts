@@ -2,8 +2,8 @@
   "schema_version": 2,
   "resource": "deciding_set_alerts",
   "provider": "skyfair247",
-  "master_sha256": "4ad27ce4656d84b69380139f9639161ab19e5045a0506607bab373b2854e0623",
-  "match_count": 12,
+  "master_sha256": "d14955157d5e3ba8ab8daeb9bc5290108ca2f30ae783c7875c065baf8192f515",
+  "match_count": 10,
   "tournament_groups": [
     {
       "tournament_name": "Copenhagen Challenger 2026",
@@ -24,13 +24,6 @@
       "match_ids": [
         "580d96424d9cf1ae6e96a030748fbd89c19bb272467e3826bee472842da99837",
         "d19a7946d2ee4e2d373e499e08f109bee0f3aa72d0b7a238defc3c2048f808a0"
-      ]
-    },
-    {
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "match_ids": [
-        "2286deb3636418a0818375e093724cb1254a14c01deed3096b0c36f2a77458bc",
-        "2f89af591a80651c2973da9c3cb406ef16e49ab26ac394b4ab3dded396133804"
       ]
     },
     {
@@ -292,96 +285,6 @@
         "player_names": [
           "Karim Bennani",
           "Roberto Carballes Baena"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2f89af591a80651c2973da9c3cb406ef16e49ab26ac394b4ab3dded396133804",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Matthew Dellavedova",
-      "player2": "Casey Hoole",
-      "identity_key": [
-        "casey hoole",
-        "matthew dellavedova"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Matthew Dellavedova",
-          "Casey Hoole"
-        ],
-        "require_unique_match": true
-      },
-      "alert_rule": {
-        "event": "bo3_final_winner",
-        "terminal_set_scores": [
-          [
-            2,
-            0
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "one_set_each_is_not_final": true,
-        "send_once_per_event": true
-      }
-    },
-    {
-      "match_id": "2286deb3636418a0818375e093724cb1254a14c01deed3096b0c36f2a77458bc",
-      "tournament_name": "Nonthaburi Challenger 2026",
-      "tournament_group": "Nonthaburi Challenger 2026",
-      "tournament_key": "nonthaburi challenger 2026",
-      "player1": "Maximus Jones",
-      "player2": "Max Purcell",
-      "identity_key": [
-        "max purcell",
-        "maximus jones"
-      ],
-      "provider": "skyfair247",
-      "lookup": {
-        "tournament_name": "Nonthaburi Challenger 2026",
-        "require_tournament_match_when_provided": true,
-        "player_names": [
-          "Maximus Jones",
-          "Max Purcell"
         ],
         "require_unique_match": true
       },
